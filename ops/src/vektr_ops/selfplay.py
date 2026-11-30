@@ -10,9 +10,10 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from vektr_ops import manifest
+from vektr_ops import builds, manifest
 from vektr_ops.builds import ensure_build
 from vektr_ops.gate import machine
+from vektr_ops.manifest import version_id
 from vektr_ops.match import bot_here, concurrency
 from vektr_ops.store import Store
 
@@ -100,6 +101,28 @@ def _champion_net(store: Store, root: Path) -> tuple[str, Path | None]:
     return champion.net, local
 
 
+def _binary(store: Store, root: Path, commit: str, net: str, net_file: Path | None, build) -> Path:
+    """The engine to play with. A built engine takes only the width of the network committed with
+    it, so a champion of another width gets its own build, with its network compiled in."""
+    if net_file is None:
+        return build(root, commit)
+    data = net_file.read_bytes()
+    checkout = builds.commit_hidden(root, commit)
+    wanted = builds.net_hidden(data)
+    if wanted is not None and wanted == checkout:
+        return build(root, commit)
+    shown = "unreadable" if wanted is None else str(wanted)
+    here = "unreadable" if checkout is None else str(checkout)
+    check = store.read_bytes("nets", f"nets/{net}.check")
+    if wanted is None or check is None:
+        raise DatagenFailed(
+            f"the champion's network {net} has hidden size {shown}, this checkout builds {here}"
+            + (": its header cannot be read" if wanted is None else " and the store has no check file for it")
+            + "; pull the commit that carries it"
+        )
+    return build(root, commit, id=version_id(commit, net, "store"), overlay=(data, check))
+
+
 def _starts_file(store: Store, root: Path, folder: Path) -> Path | None:
     """All lost-game positions in one file; None when the store has none."""
     cache = Path(root) / "state" / "experience"
@@ -148,7 +171,7 @@ def _generate(store, root, folder, commit, threads, positions, build, run) -> st
     for stale in [*folder.glob("*.part"), *folder.glob("*.vkd")]:  # left by a killed engine
         stale.unlink()
     net, net_file = _champion_net(store, root)
-    binary = build(root, commit)
+    binary = _binary(store, root, commit, net, net_file, build)
     starts = _starts_file(store, root, folder)
     out = folder / "shard.vkd"
     command = [str(binary), "datagen", "--out", str(out), "--positions", str(positions),

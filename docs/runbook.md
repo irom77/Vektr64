@@ -373,10 +373,13 @@ been promoted.
 
 The procedure is "Training a network" steps 2 to 6 with one extra word, `--hidden`:
 
-1. Push the commit, as in step 2.
+1. Push the commit, as in step 2 of "Training a network".
 2. `vektr-ops burst --minutes 45 --hidden 256 --run h256-<date>`. This is a spend: it needs the
    owner's go-ahead each time. At the default price cap the worst case is $0.65 for 45 minutes
-   and $1.10 for 90.
+   and $1.10 for 90. Repeat `--hidden 256` on every by-hand burst for a champion whose width is
+   not 128, and on every resume of a run (the same `--run`): without it the burst trains 128 (up
+   to $0.65 for nothing), and a resume with another width than the run began with is refused only
+   inside the pod, after it has been paid for.
 3. `vektr-ops install-net h256-<date>`, then a branch, the two network files and a
    `docs/bench.md` row, push, and `vektr-ops gate <branch>`.
 
@@ -384,11 +387,26 @@ A wider network has more to learn. If 256 is rejected after 45 minutes, the next
 `--minutes 90` on the same data before giving up on the width. Record every try in
 `docs/bench.md`, rejected ones too.
 
-After a promotion, automatic rounds train the champion's width by themselves. The self-play count
-starts again for the new network, as for any new network.
+Before gating the first wide network, run `git pull` on the box and on any other worker, so that
+their ops code and engine checkout have this change. Once the champion's network is wide, rebase
+other engine branches onto `main` before gating them: an engine commit without `engine/build.rs`
+cannot hold a wide network, and the gate reports "engine and trainer disagree on the network".
 
-To go back, `vektr-ops rollback` returns to the previous champion and its width, with no other
-step.
+After a promotion, automatic rounds train the champion's width by themselves. They always train 45
+minutes (`ROUND_MINUTES` in `rounds.py`). If the promoted network needed 90 minutes, watch the
+first automatic rounds after the promotion, and if their candidates keep being rejected, switch
+automatic rounds off with `VEKTR_AUTO_ROUNDS=0` in `.env` on the box. The self-play count starts
+again for the new network, as for any new network.
+
+Self-play works at any width, with nothing to do by hand. When the champion's network is not the
+width of the network committed in the worker's checkout (a wide network promoted from its branch
+while the worker is on `main`, or a rollback across widths), the worker builds the engine once
+more for that commit with the champion's network compiled in, and keeps it for later shards. The
+first shard after the change waits for that build. If the store has no check file for the network,
+self-play stops with an error that names both widths.
+
+To go back, `vektr-ops rollback` returns to the previous champion and its width. Self-play
+follows it as described above.
 
 After any change to `engine/src/nnue.rs` or `engine/build.rs`, run the check that builds the
 engine with random networks of width 256 and 512 (four release builds, about three minutes in all):

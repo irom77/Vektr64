@@ -43,6 +43,7 @@ def test_the_engine_builds_and_agrees_with_the_trainer_at_a_wider_network(tmp_pa
     # test is left out: it expects a trained network, and a random one does not know material.
     tests = subprocess.run(
         ["cargo", "test", "--release", "--test", "nnue", "--", "--skip", "the_embedded_network_knows_material"],
-        cwd=engine, capture_output=True, text=True,
+        cwd=engine, capture_output=True, text=True, timeout=900,
     )
     assert tests.returncode == 0, tests.stdout[-3000:] + tests.stderr[-3000:]
+    assert "a_saturated_network_scores_as_the_reference_does ... ok" in tests.stdout

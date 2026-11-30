@@ -86,6 +86,14 @@ def version_hidden(store: Store, root: Path, version: Version) -> int | None:
     return None if data is None else net_hidden(data)
 
 
+def commit_hidden(root: Path, commit: str) -> int | None:
+    """The hidden width of the default network committed at `commit`; None when absent or unreadable."""
+    shown = subprocess.run(
+        ["git", "show", f"{commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
+    )
+    return net_hidden(shown.stdout) if shown.returncode == 0 else None
+
+
 def changes_net(root: Path, commit: str) -> bool:
     """True when `commit` changes the committed default network relative to origin/main."""
     done = subprocess.run(
