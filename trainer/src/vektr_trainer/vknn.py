@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .features import HIDDEN, INPUTS, flip, fen_features
+from .features import DEFAULT_HIDDEN, INPUTS, flip, fen_features
 
 QA = 255
 QB = 64
@@ -17,20 +17,44 @@ SCALE = 400
 
 MAGIC = b"VKNN"
 VERSION = 1
-FILE_SIZE = 12 + INPUTS * HIDDEN * 2 + HIDDEN * 2 + 2 * HIDDEN * 2 + 4  # 197,392
+MIN_HIDDEN = 16
+MAX_HIDDEN = 1024
 MAX_FT = 505
 MAX_OUT_W = 127
 
 
+def valid_hidden(hidden: int) -> bool:
+    """Allowed hidden widths: multiples of 16 from 16 to 1024."""
+    return MIN_HIDDEN <= hidden <= MAX_HIDDEN and hidden % 16 == 0
+
+
+def file_size(hidden: int) -> int:
+    """Bytes in a network file of this width (197,392 at 128)."""
+    return 12 + INPUTS * hidden * 2 + hidden * 2 + 2 * hidden * 2 + 4
+
+
+def _check_hidden(hidden: int) -> None:
+    if not valid_hidden(hidden):
+        raise ValueError(f"unsupported hidden size {hidden}")
+
+
 @dataclass
 class QNet:
-    ft_w: np.ndarray  # int16 (768, 128), feature-major
-    ft_b: np.ndarray  # int16 (128,)
-    out_w: np.ndarray  # int16 (256,)
+    ft_w: np.ndarray  # int16 (768, hidden), feature-major
+    ft_b: np.ndarray  # int16 (hidden,)
+    out_w: np.ndarray  # int16 (2 * hidden,)
     out_b: int
+
+    @property
+    def hidden(self) -> int:
+        return len(self.ft_b)
 
 
 def _validate(net: QNet) -> None:
+    h = net.hidden
+    _check_hidden(h)
+    if net.ft_w.shape != (INPUTS, h) or net.out_w.shape != (2 * h,):
+        raise ValueError(f"unsupported hidden size {h}: array shapes disagree")
     if np.abs(net.ft_w.astype(np.int32)).max() > MAX_FT or np.abs(net.ft_b.astype(np.int32)).max() > MAX_FT:
         raise ValueError(f"feature weights outside +-{MAX_FT}")
     if np.abs(net.out_w.astype(np.int32)).max() > MAX_OUT_W:
@@ -44,14 +68,14 @@ def write(path: Path, net: QNet) -> None:
     data = b"".join(
         [
             MAGIC,
-            struct.pack("<II", VERSION, HIDDEN),
+            struct.pack("<II", VERSION, net.hidden),
             net.ft_w.astype("<i2").tobytes(),
             net.ft_b.astype("<i2").tobytes(),
             net.out_w.astype("<i2").tobytes(),
             struct.pack("<i", int(net.out_b)),
         ]
     )
-    assert len(data) == FILE_SIZE
+    assert len(data) == file_size(net.hidden)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_bytes(data)
     os.replace(tmp, path)
@@ -64,28 +88,28 @@ def read(path: Path) -> QNet:
     version, hidden = struct.unpack("<II", data[4:12])
     if version != VERSION:
         raise ValueError(f"unsupported VKNN version {version}")
-    if hidden != HIDDEN:
-        raise ValueError(f"unsupported hidden size {hidden}")
-    if len(data) != FILE_SIZE:
-        raise ValueError(f"wrong file length {len(data)}, expected {FILE_SIZE}")
+    _check_hidden(hidden)
+    if len(data) != file_size(hidden):
+        raise ValueError(f"wrong file length {len(data)}, expected {file_size(hidden)}")
     pos = 12
-    ft_w = np.frombuffer(data, "<i2", INPUTS * HIDDEN, pos).reshape(INPUTS, HIDDEN).astype(np.int16)
-    pos += INPUTS * HIDDEN * 2
-    ft_b = np.frombuffer(data, "<i2", HIDDEN, pos).astype(np.int16)
-    pos += HIDDEN * 2
-    out_w = np.frombuffer(data, "<i2", 2 * HIDDEN, pos).astype(np.int16)
-    pos += 2 * HIDDEN * 2
+    ft_w = np.frombuffer(data, "<i2", INPUTS * hidden, pos).reshape(INPUTS, hidden).astype(np.int16)
+    pos += INPUTS * hidden * 2
+    ft_b = np.frombuffer(data, "<i2", hidden, pos).astype(np.int16)
+    pos += hidden * 2
+    out_w = np.frombuffer(data, "<i2", 2 * hidden, pos).astype(np.int16)
+    pos += 2 * hidden * 2
     (out_b,) = struct.unpack("<i", data[pos:])
     net = QNet(ft_w, ft_b, out_w, out_b)
     _validate(net)
     return net
 
 
-def random_net(seed: int) -> QNet:
+def random_net(seed: int, hidden: int = DEFAULT_HIDDEN) -> QNet:
+    _check_hidden(hidden)
     rng = np.random.default_rng(seed)
-    ft_w = rng.integers(-64, 65, (INPUTS, HIDDEN)).astype(np.int16)
-    ft_b = rng.integers(-64, 65, HIDDEN).astype(np.int16)
-    out_w = rng.integers(-127, 128, 2 * HIDDEN).astype(np.int16)
+    ft_w = rng.integers(-64, 65, (INPUTS, hidden)).astype(np.int16)
+    ft_b = rng.integers(-64, 65, hidden).astype(np.int16)
+    out_w = rng.integers(-127, 128, 2 * hidden).astype(np.int16)
     out_b = int(rng.integers(-20000, 20001))
     return QNet(ft_w, ft_b, out_w, out_b)
 
@@ -113,9 +137,10 @@ def evaluate(net: QNet, fen: str) -> int:
     us, them = (white, black) if stm == 0 else (black, white)
     out_w = net.out_w.tolist()
     total = 0
-    for j in range(HIDDEN):
+    hidden = net.hidden
+    for j in range(hidden):
         total += min(max(us[j], 0), QA) ** 2 * out_w[j]
-        total += min(max(them[j], 0), QA) ** 2 * out_w[HIDDEN + j]
+        total += min(max(them[j], 0), QA) ** 2 * out_w[hidden + j]
     return _div((_div(total, QA) + int(net.out_b)) * SCALE, QA * QB)
 
 
@@ -144,9 +169,10 @@ def main() -> None:
     rnd = sub.add_parser("random", help="write a seeded random network and its check file")
     rnd.add_argument("--seed", type=int, required=True)
     rnd.add_argument("--out", type=Path, required=True)
+    rnd.add_argument("--hidden", type=int, default=DEFAULT_HIDDEN)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    net = random_net(args.seed)
+    net = random_net(args.seed, args.hidden)
     write(args.out / "default.vknn", net)
     write_check(args.out / "default.check", net)
     print(f"wrote {args.out / 'default.vknn'} ({net_hash(args.out / 'default.vknn')})")

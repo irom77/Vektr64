@@ -6,10 +6,13 @@ from vektr_trainer.vknn import (
     QNet,
     check_fens,
     evaluate,
+    file_size,
+    net_hash,
     random_net,
     read,
     read_check,
     write,
+    valid_hidden,
     write_check,
 )
 
@@ -58,7 +61,7 @@ def test_write_read_round_trip(tmp_path):
     assert (back.ft_b == net.ft_b).all()
 
 
-@pytest.mark.parametrize("damage", ["truncate", "magic", "version", "hidden", "range"])
+@pytest.mark.parametrize("damage", ["truncate", "magic", "version", "hidden", "other width", "range"])
 def test_read_rejects_bad_files(tmp_path, damage):
     path = tmp_path / "n.vknn"
     write(path, random_net(3))
@@ -70,7 +73,9 @@ def test_read_rejects_bad_files(tmp_path, damage):
     elif damage == "version":
         data[4:8] = (2).to_bytes(4, "little")
     elif damage == "hidden":
-        data[8:12] = (64).to_bytes(4, "little")
+        data[8:12] = (100).to_bytes(4, "little")
+    elif damage == "other width":  # an allowed width, but the file is a 128 file
+        data[8:12] = (256).to_bytes(4, "little")
     else:  # first ft_w entry beyond 505
         data[12:14] = (506).to_bytes(2, "little", signed=True)
     path.write_bytes(bytes(data))
@@ -87,3 +92,41 @@ def test_check_file_round_trip(tmp_path):
     net = random_net(5)
     write_check(tmp_path / "c", net)
     assert read_check(tmp_path / "c") == [(f, evaluate(net, f)) for f in check_fens()]
+
+
+@pytest.mark.parametrize("hidden", [16, 128, 256, 1024])
+def test_round_trip_at_each_width(tmp_path, hidden):
+    net = random_net(3, hidden)
+    write(tmp_path / "n.vknn", net)
+    assert (tmp_path / "n.vknn").stat().st_size == file_size(hidden) == 12 + 768 * hidden * 2 + hidden * 6 + 4
+    back = read(tmp_path / "n.vknn")
+    assert back.hidden == hidden and (back.ft_w == net.ft_w).all() and (back.out_w == net.out_w).all()
+
+
+def test_default_width_file_is_what_it_was(tmp_path):
+    write(tmp_path / "n.vknn", random_net(3))
+    assert file_size(128) == 197_392
+    assert net_hash(tmp_path / "n.vknn") == "5f226d411913ab25"
+
+
+@pytest.mark.parametrize("hidden", [0, 8, 100, 1040])
+def test_widths_that_are_not_allowed_are_refused(tmp_path, hidden):
+    assert not valid_hidden(hidden)
+    with pytest.raises(ValueError, match=f"unsupported hidden size {hidden}"):
+        random_net(1, hidden)
+    net = QNet(np.zeros((768, 128), np.int16), np.zeros(128, np.int16), np.zeros(256, np.int16), 0)
+    net.ft_b = np.zeros(hidden, np.int16)
+    with pytest.raises(ValueError, match=f"unsupported hidden size {hidden}"):
+        write(tmp_path / "n.vknn", net)
+
+
+def test_write_refuses_arrays_whose_shapes_disagree(tmp_path):
+    net = QNet(np.zeros((768, 32), np.int16), np.zeros(32, np.int16), np.zeros(32, np.int16), 0)
+    with pytest.raises(ValueError, match="unsupported hidden size 32"):
+        write(tmp_path / "n.vknn", net)
+
+
+def test_saturated_network_matches_the_engine_formula():
+    h = 256
+    net = QNet(np.zeros((768, h), np.int16), np.full(h, 255, np.int16), np.full(2 * h, 127, np.int16), 0)
+    assert evaluate(net, START) == (2 * h * 255 * 127) * 400 // (255 * 64)

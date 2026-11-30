@@ -1,7 +1,7 @@
 """Feature indices from a FEN (White's view unless flipped)."""
 
 INPUTS = 768
-HIDDEN = 128
+DEFAULT_HIDDEN = 128
 EMPTY = 768  # padding index meaning "no feature"
 MAX_PIECES = 32
 

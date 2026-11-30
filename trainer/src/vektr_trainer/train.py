@@ -12,6 +12,7 @@ import numpy as np
 import torch
 
 from . import vknn
+from .features import DEFAULT_HIDDEN
 from .model import Net, quantise
 from .prep import NO_RESULT, read_shard
 from .records import read_records
@@ -28,6 +29,7 @@ class Config:
     holdout: float = 0.01
     checkpoint_s: float = 600
     seed: int = 1
+    hidden: int = DEFAULT_HIDDEN
 
 
 def pick_device() -> str:
@@ -121,6 +123,8 @@ def _save_checkpoint(path: Path, net, opt, steps: int, elapsed: float, train_los
 
 
 def train(shards: Path, out: Path, cfg: Config, *, device: str | None = None, clock=time.monotonic) -> dict:
+    if not vknn.valid_hidden(cfg.hidden):
+        raise ValueError(f"unsupported hidden size {cfg.hidden}")
     device = device or pick_device()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -135,7 +139,7 @@ def train(shards: Path, out: Path, cfg: Config, *, device: str | None = None, cl
 
     fingerprint = _fingerprint(shards, total, n_train, cfg.holdout, cfg.seed)
     torch.manual_seed(cfg.seed)
-    net = Net().to(device)
+    net = Net(cfg.hidden).to(device)
     net.clip_()
     opt = torch.optim.Adam(net.parameters(), lr=cfg.lr)
     steps, elapsed, train_loss = 0, 0.0, None
@@ -147,6 +151,9 @@ def train(shards: Path, out: Path, cfg: Config, *, device: str | None = None, cl
                 f"checkpoint {checkpoint} was made with different data or holdout: "
                 f"{state['fingerprint']} != {fingerprint}"
             )
+        saved = state["model"]["ft_bias"].shape[0]
+        if saved != cfg.hidden:
+            raise ValueError(f"checkpoint {checkpoint} has hidden size {saved}, this run asks for {cfg.hidden}")
         net.load_state_dict(state["model"])
         opt.load_state_dict(state["optimiser"])
         steps, elapsed, train_loss = int(state["steps"]), float(state["elapsed"]), state["train_loss"]
@@ -209,8 +216,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--minutes", type=float, required=True)
     parser.add_argument("--checkpoint-s", type=float, default=600)
+    parser.add_argument("--hidden", type=int, default=DEFAULT_HIDDEN)
     args = parser.parse_args(argv)
-    info = train(args.shards, args.out, Config(minutes=args.minutes, checkpoint_s=args.checkpoint_s))
+    info = train(args.shards, args.out, Config(minutes=args.minutes, checkpoint_s=args.checkpoint_s, hidden=args.hidden))
     print(json.dumps(info, indent=2))
 
 
