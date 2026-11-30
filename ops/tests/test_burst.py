@@ -9,7 +9,7 @@ from typer.testing import CliRunner
 
 from vektr_ops import runpod
 from vektr_ops.burst import (
-    GPUS, BurstFailed, hard_limit, kill_all, launch, pod_body, start_cmd, watch,
+    GPUS, BurstFailed, hard_limit, kill_all, launch, pod_body, run_pod, start_cmd, watch,
 )
 from vektr_ops.cli import app
 from vektr_ops.store import LocalStore
@@ -350,6 +350,91 @@ def test_kill_all_continues_past_a_failed_delete_and_reports_it():
     assert len(failed) == 1 and failed[0].startswith("a ")
 
 
+# --- run_pod -------------------------------------------------------------------------------
+
+class Clock:
+    """A clock the fake sleep advances."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    c = Clock()
+    monkeypatch.setattr("vektr_ops.burst.time.sleep", c.sleep)
+    return c
+
+
+RUN_POD = {"id": "p1", "cost": 0.25, "status": "RUNNING", "gpu": {"id": "NVIDIA RTX A4000"}}
+
+
+def test_run_pod_returns_the_rate_the_outcome_and_the_seconds(clock):
+    api = FakeApi(creates=[RUN_POD], states=[{"status": "RUNNING"}, None])
+    lines = []
+    got = run_pod("k", bodies(1), 3900, api=api, clock=clock, say=lambda text, err=False: lines.append(text))
+    assert got == {"pod": "p1", "gpu": "NVIDIA RTX A4000", "rate": 0.25, "outcome": "gone", "seconds": 30.0}
+    assert api.deleted() == []
+    assert lines == [
+        "pod p1: NVIDIA RTX A4000, $0.25/h, SECURE cloud",
+        "worst case $0.27 (the pod removes itself after 65 minutes)",
+        "pod gone",
+    ]
+
+
+def test_run_pod_deletes_a_pod_that_watch_gave_up_on(clock):
+    api = FakeApi(creates=[RUN_POD], states=[{"status": "EXITED"}])
+    got = run_pod("k", bodies(1), 3900, api=api, clock=clock)
+    assert got["outcome"] == "deleted: status EXITED" and api.deleted() == ["p1"]
+
+
+def test_a_falsy_confirm_deletes_the_pod_and_says_cancelled(clock):
+    api = FakeApi(creates=[RUN_POD], states=[{"status": "RUNNING"}])
+    asked = []
+    got = run_pod("k", bodies(1), 3900, api=api, clock=clock, confirm=lambda pod, rate: asked.append((pod, rate)) or False)
+    assert got["outcome"] == "cancelled" and asked == [("p1", 0.25)]
+    assert api.deleted() == ["p1"] and ("get", "p1") not in api.calls
+
+
+def test_a_truthy_confirm_goes_on_to_watch(clock):
+    api = FakeApi(creates=[RUN_POD], states=[{"status": "RUNNING"}, None])
+    got = run_pod("k", bodies(1), 3900, api=api, clock=clock, confirm=lambda pod, rate: True)
+    assert got["outcome"] == "gone"
+
+
+def test_a_watch_that_raises_still_deletes_the_pod(clock, monkeypatch):
+    api = FakeApi(creates=[RUN_POD])
+
+    def boom(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr("vektr_ops.burst.watch", boom)
+    with pytest.raises(RuntimeError):
+        run_pod("k", bodies(1), 3900, api=api, clock=clock)
+    assert api.deleted() == ["p1"]
+
+
+def test_a_failed_delete_is_reported_through_say(clock):
+    api = FakeApi(creates=[RUN_POD], states=[{"status": "RUNNING"}], delete_fails=["p1"])
+    lines = []
+    run_pod("k", bodies(1), 3900, api=api, clock=clock, confirm=lambda p, r: False,
+            say=lambda text, err=False: lines.append((text, err)))
+    assert any(err and "could not delete pod p1" in text for text, err in lines)
+
+
+def test_run_pod_raises_when_no_pod_started(clock):
+    api = FakeApi(creates=[{"id": "p0", "cost": 0.9}])
+    with pytest.raises(BurstFailed):
+        run_pod("k", bodies(1), 3900, api=api, clock=clock)
+    assert api.deleted() == ["p0"]
+
+
 # --- the command ---------------------------------------------------------------------------
 
 @pytest.fixture
@@ -598,3 +683,64 @@ def test_the_launcher_deletes_the_pod_when_the_run_record_appears(isolated, monk
     r = CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1", "--yes"])
     assert api.deleted() == ["p1"] and len(polls) == 3
     assert "pod deleted: the network is in the store" in r.output and "network ready" in r.output
+
+
+def ledger(isolated):
+    store = LocalStore(isolated / "store")
+    return [p for p in store.list("nets", "spend/")], store
+
+
+def test_the_manual_burst_writes_one_closed_ledger_entry(isolated, monkeypatch):
+    import json
+
+    api = FakeApi(creates=[GOOD], states=[{"status": "RUNNING"}, None])
+    configured(monkeypatch, isolated, api)
+    LocalStore(isolated / "store").write_bytes("nets", "runs/r1/net.vknn", b"n")
+    r = CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1", "--yes"])
+    paths, store = ledger(isolated)
+    assert len(paths) == 1 and "/r1-" in paths[0]
+    entry = json.loads(store.read_bytes("nets", paths[0]))
+    assert entry["pod"] == "p1" and entry["rate"] == 0.2 and entry["reserved"] == 0.65
+    assert entry["cost"] >= 0.0 and "ended" in entry
+    assert f"spent: ${entry['cost']:.2f} (this month: ${entry['cost']:.2f})" in r.output
+
+
+def test_a_burst_that_starts_no_pod_closes_its_entry_at_zero(isolated, monkeypatch):
+    import json
+
+    api = FakeApi(creates=[{"id": f"p{i}", "cost": 0.9} for i in range(4)])
+    configured(monkeypatch, isolated, api)
+    r = CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1", "--yes"])
+    paths, store = ledger(isolated)
+    entry = json.loads(store.read_bytes("nets", paths[0]))
+    assert r.exit_code == 1 and entry["cost"] == 0.0 and entry["seconds"] == 0
+    assert "spent: $0.00 (this month: $0.00)" in r.output
+
+
+def test_a_declined_burst_is_still_recorded(isolated, monkeypatch):
+    api = FakeApi(creates=[GOOD], states=[{"status": "RUNNING"}])
+    configured(monkeypatch, isolated, api)
+    r = CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1"], input="n\n")
+    paths, _ = ledger(isolated)
+    assert r.exit_code == 1 and len(paths) == 1 and "cancelled; deleting the pod" in r.output
+
+
+def test_a_failing_ledger_write_starts_no_pod(isolated, monkeypatch):
+    api = FakeApi(creates=[GOOD], states=[{"status": "RUNNING"}, None])
+    configured(monkeypatch, isolated, api)
+
+    def boom(*a, **k):
+        raise OSError("disk full")
+
+    monkeypatch.setattr("vektr_ops.spend.open_entry", boom)
+    r = CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1", "--yes"])
+    assert r.exit_code == 1 and "error: could not record the spend; not starting a pod" in r.output
+    assert api.calls == []
+
+
+def test_list_kill_and_local_write_no_ledger_entry(isolated, monkeypatch):
+    api = FakeApi(pods=[{"id": "p1", "name": "vektr64-x", "status": "RUNNING", "cost": 0.2}])
+    configured(monkeypatch, isolated, api)
+    CliRunner().invoke(app, ["burst", "--list"])
+    CliRunner().invoke(app, ["burst", "--kill"])
+    assert ledger(isolated)[0] == []

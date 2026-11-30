@@ -13,7 +13,7 @@ import yaml
 
 from vektr_ops import builds
 from vektr_ops import gate as gate_mod
-from vektr_ops import manifest, selfplay
+from vektr_ops import manifest, selfplay, spend
 from vektr_ops.selfplay import PER_NET
 from vektr_ops.botconfig import load_env, render
 from vektr_ops.sizing import hash_mb
@@ -378,30 +378,42 @@ def burst(
             "limited to the two vektr64-* repos"
         )
     bodies = [burst_mod.pod_body(run, commit, minutes, token, gpu, cloud) for gpu in burst_mod.GPUS]
+    now = utc_now()
     try:
-        pod = burst_mod.launch(key, bodies, max_rate=rate_cap, api=api)
-    except burst_mod.BurstFailed as error:
-        typer.echo(f"error: {error}")
+        ledger = open_store(env)
+        entry = spend.open_entry(ledger, run, now, rate_cap * hard_s / 3600)
+    except Exception:
+        typer.echo("error: could not record the spend; not starting a pod")
         raise typer.Exit(1)
 
-    pod_id = pod["id"]
-    gone = False
+    def settle(**fields) -> None:
+        """Close the ledger entry and say what the burst cost; a failure here only warns."""
+        try:
+            cost = spend.close_entry(ledger, entry, ended=utc_now(), **fields)
+            total = spend.month_total(ledger, spend.month_of(now))
+        except Exception as error:
+            typer.echo(f"WARNING: could not close the spend entry {entry} ({error}); it counts at its reserve", err=True)
+            return
+        typer.echo(f"spent: ${cost:.2f} (this month: ${total:.2f})")
+
     try:
-        rate = float(pod["cost"])
-        typer.echo(f"pod {pod_id}: {pod.get('gpu', {}).get('id') or bodies[0]['gpu']['id']}, ${rate:.2f}/h, {cloud} cloud")
-        typer.echo(f"worst case ${rate * hard_s / 3600:.2f} (the pod removes itself after {hard_s // 60} minutes)")
-        if not yes and not typer.confirm("continue?", default=False):
-            typer.echo("cancelled; deleting the pod")
-            raise typer.Exit(1)
-        outcome = burst_mod.watch(key, pod_id, hard_s, api=api, finished=_run_state(root, run))
-        gone = outcome == "gone" or outcome.startswith("deleted")
-        typer.echo(f"pod {outcome}")
-    finally:
-        if not gone:
-            try:
-                api.delete_pod(key, pod_id)
-            except Exception as error:
-                typer.echo(f"WARNING: could not delete pod {pod_id} ({error}); run `vektr-ops burst --kill`", err=True)
+        result = burst_mod.run_pod(
+            key,
+            bodies,
+            hard_s,
+            max_rate=rate_cap,
+            api=api,
+            finished=_run_state(root, run),
+            confirm=None if yes else (lambda pod, rate: typer.confirm("continue?", default=False)),
+            say=lambda text, err=False: typer.echo(text, err=err),
+        )
+    except burst_mod.BurstFailed as error:
+        settle(pod="", gpu="", rate=0.0, seconds=0)
+        typer.echo(f"error: {error}")
+        raise typer.Exit(1)
+    settle(pod=result["pod"], gpu=result["gpu"], rate=result["rate"], seconds=result["seconds"])
+    if result["outcome"] == "cancelled":
+        raise typer.Exit(1)
     try:
         finished = the_store(root).read_bytes("nets", f"runs/{run}/net.vknn") is not None
     except typer.Exit:

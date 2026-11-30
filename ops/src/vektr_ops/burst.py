@@ -210,6 +210,54 @@ def watch(
         sleep(poll_s)
 
 
+def _quiet(text: str, err: bool = False) -> None:
+    """The default `say`: nothing."""
+
+
+def run_pod(
+    key: str,
+    bodies: list[dict],
+    hard_s: int,
+    *,
+    max_rate: float = MAX_RATE,
+    api=runpod,
+    finished=None,
+    confirm=None,
+    clock=time.monotonic,
+    say=_quiet,
+) -> dict:
+    """Launch a pod, wait for it, and make sure it is gone; returns what happened.
+
+    The result has `pod`, `gpu`, `rate`, `outcome` (what `watch` returned, or "cancelled" when
+    `confirm(pod, rate)` said no) and `seconds` (creation until the pod was gone). `say(text, err=False)`
+    gets the progress lines. `BurstFailed` propagates when no pod started. Whatever goes wrong after
+    the pod exists, a pod that is not known to be gone is deleted before the error leaves.
+    """
+    pod = launch(key, bodies, max_rate=max_rate, api=api)
+    started = clock()
+    pod_id = pod["id"]
+    gone = False
+    try:
+        rate = float(pod["cost"])
+        gpu = pod.get("gpu", {}).get("id") or bodies[0]["gpu"]["id"]
+        say(f"pod {pod_id}: {gpu}, ${rate:.2f}/h, {bodies[0].get('cloud', '')} cloud")
+        say(f"worst case ${rate * hard_s / 3600:.2f} (the pod removes itself after {hard_s // 60} minutes)")
+        if confirm is not None and not confirm(pod_id, rate):
+            say("cancelled; deleting the pod")
+            outcome = "cancelled"
+        else:
+            outcome = watch(key, pod_id, hard_s, api=api, finished=finished, clock=clock)
+            gone = outcome == "gone" or outcome.startswith("deleted")
+            say(f"pod {outcome}")
+    finally:
+        if not gone:
+            try:
+                api.delete_pod(key, pod_id)
+            except Exception as error:
+                say(f"WARNING: could not delete pod {pod_id} ({error}); run `vektr-ops burst --kill`", True)
+    return {"pod": pod_id, "gpu": gpu, "rate": rate, "outcome": outcome, "seconds": clock() - started}
+
+
 def kill_all(key: str, *, api=runpod) -> tuple[list[str], list[str]]:
     """Delete every pod this tool created (by name prefix); returns (deleted ids, failures).
 
