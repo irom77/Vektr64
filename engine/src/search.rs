@@ -104,6 +104,19 @@ fn capture_score(board: &Board, mv: Move) -> i32 {
     victim * 8 - attacker
 }
 
+/// `floor(base + ln(depth) * ln(move number) / div)` clamped to `0..=depth - 2`.
+fn lmr_table(p: &Params) -> Box<[[u8; 64]; 64]> {
+    let mut table = Box::new([[0u8; 64]; 64]);
+    let (base, div) = (p.lmr_base as f64 / 100.0, p.lmr_div as f64 / 100.0);
+    for depth in 1..64usize {
+        for number in 1..64usize {
+            let r = (base + (depth as f64).ln() * (number as f64).ln() / div).floor();
+            table[depth][number] = r.clamp(0.0, (depth as f64 - 2.0).max(0.0)) as u8;
+        }
+    }
+    table
+}
+
 pub struct Searcher {
     stop: Arc<AtomicBool>,
     nodes: u64,
@@ -116,6 +129,8 @@ pub struct Searcher {
     tt: TT,
     history: History,
     params: Params,
+    /// Reductions indexed `[depth][move number]`, rebuilt when `lmr_base` or `lmr_div` changes.
+    lmr_table: Box<[[u8; 64]; 64]>,
     net: Arc<Network>,
     /// One accumulator per ply, allocated once; `accs[ply]` matches the position at `ply`.
     accs: Vec<Accumulator>,
@@ -136,6 +151,7 @@ impl Searcher {
             pv: (0..=MAX_PLY).map(|_| Vec::with_capacity(MAX_PLY)).collect(),
             tt: TT::new(hash_mb),
             history: History::new(),
+            lmr_table: lmr_table(&Params::default()),
             params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
             net,
@@ -149,7 +165,11 @@ impl Searcher {
 
     /// Sets a search parameter by name (clamped to its range). False for an unknown name.
     pub fn set_param(&mut self, name: &str, value: i32) -> bool {
-        self.params.set(name, value)
+        let known = self.params.set(name, value);
+        if known && matches!(name.to_lowercase().as_str(), "lmr_base" | "lmr_div") {
+            self.lmr_table = lmr_table(&self.params);
+        }
+        known
     }
 
     /// Evaluates with `net` from the next search on.
@@ -334,17 +354,38 @@ impl Searcher {
             let mv = list.pick(i);
             pos.play(mv);
             self.push(ply, &board, &pos.board);
-            let score = if self.params.pvs != 0 && i > 0 {
-                // Later moves are expected to fail low: try the null window first.
-                let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha, true);
-                if s > alpha && s < beta && !self.aborted {
-                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
-                } else {
-                    s
+            let mut reduced = false;
+            let mut score = 0;
+            if self.params.lmr != 0
+                && depth >= self.params.lmr_min_depth
+                && i as i32 >= self.params.lmr_min_moves
+                && !in_check
+                && mv.promotion.is_none()
+                && !is_capture(&board, mv)
+                && pos.board.checkers().is_empty()
+            {
+                let mut r = self.lmr_table[(depth as usize).min(63)][i.min(63)] as i32;
+                if r > 0 && self.history.is_killer(ply, mv) {
+                    r -= 1;
                 }
-            } else {
-                -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
-            };
+                if r > 0 {
+                    score = -self.negamax(pos, depth - 1 - r, ply + 1, -alpha - 1, -alpha, true);
+                    reduced = true;
+                }
+            }
+            if !reduced || (score > alpha && !self.aborted) {
+                score = if self.params.pvs != 0 && i > 0 {
+                    // Later moves are expected to fail low: try the null window first.
+                    let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha, true);
+                    if s > alpha && s < beta && !self.aborted {
+                        -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                    } else {
+                        s
+                    }
+                } else {
+                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                };
+            }
             pos.undo_to(board.clone());
             if self.aborted {
                 return 0;

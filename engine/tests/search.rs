@@ -421,3 +421,75 @@ fn null_move_cut_off_mid_search_returns_the_last_completed_iteration() {
     assert!(last.is_some());
     assert_eq!(r.best_move, last);
 }
+
+#[test]
+fn lmr_solves_the_tactics() {
+    for &(fen, depth, mv) in TACTICS {
+        let mut s = searcher_with(&[("lmr", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth + 2), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn lmr_with_pvs_solves_the_tactics() {
+    for &(fen, depth, mv) in TACTICS {
+        let mut s = searcher_with(&[("lmr", 1), ("pvs", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth + 2), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn lmr_searches_fewer_nodes() {
+    for fen in [BENCH[1], BENCH[3]] {
+        let off = nodes_at(&mut searcher_with(&[("lmr", 0)]), fen, 8);
+        let on = nodes_at(&mut searcher_with(&[("lmr", 1)]), fen, 8);
+        assert!(on < off, "{fen}: {on} >= {off}");
+    }
+}
+
+#[test]
+fn lmr_never_reduces_into_quiescence_or_below() {
+    let mut s = searcher_with(&[("lmr", 1), ("lmr_base", 200), ("lmr_div", 100)]);
+    let mut p = Position::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap();
+    let r = s.search(&mut p, &Limits::depth(3), &mut |_, _| {});
+    assert_eq!(r.depth, 3);
+    assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+}
+
+#[test]
+fn lmr_table_follows_its_parameters() {
+    let n = |lmr, base| nodes_at(&mut searcher_with(&[("lmr", lmr), ("lmr_base", base)]), BENCH[1], 8);
+    assert_ne!(n(1, 75), n(1, 150));
+    assert_eq!(n(0, 75), n(0, 150));
+}
+
+#[test]
+fn lmr_cut_off_mid_search_returns_the_last_completed_iteration() {
+    for limit in [5_000u64, 10_000, 20_000, 40_000] {
+        for pvs in [0, 1] {
+            let mut p = Position::from_fen(BENCH[1]).unwrap();
+            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+            let mut last = None;
+            let r = searcher_with(&[("lmr", 1), ("pvs", pvs)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
+            assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+            assert!(last.is_some());
+            assert_eq!(r.best_move, last);
+            assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+        }
+    }
+}
+
+#[test]
+fn lmr_table_is_right_for_a_fresh_searcher() {
+    // Defaults give the same table as setting the same values explicitly.
+    let a = nodes_at(&mut Searcher::new(16), BENCH[3], 6);
+    let b = nodes_at(&mut searcher_with(&[("lmr_base", 75), ("lmr_div", 225)]), BENCH[3], 6);
+    assert_eq!(a, b);
+    let on_a = nodes_at(&mut searcher_with(&[("lmr", 1)]), BENCH[3], 7);
+    let on_b = nodes_at(&mut searcher_with(&[("lmr", 1), ("lmr_base", 75), ("lmr_div", 225)]), BENCH[3], 7);
+    assert_eq!(on_a, on_b);
+}
