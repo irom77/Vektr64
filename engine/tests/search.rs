@@ -517,3 +517,62 @@ fn see_searches_fewer_quiescence_nodes() {
     let on = nodes_at(&mut searcher_with(&[("see", 1)]), BENCH[1], 7);
     assert!(on < off, "{on} >= {off}");
 }
+
+#[test]
+fn aspiration_solves_the_tactics() {
+    for &(fen, depth, mv) in TACTICS {
+        let mut s = searcher_with(&[("aspiration", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn aspiration_gives_the_same_score_and_depth() {
+    for fen in BENCH {
+        let run = |asp| {
+            let mut p = Position::from_fen(fen).unwrap();
+            let r = searcher_with(&[("aspiration", asp)]).search(&mut p, &Limits::depth(8), &mut |_, _| {});
+            (r.score, r.depth)
+        };
+        assert_eq!(run(1), run(0), "{fen}");
+    }
+}
+
+#[test]
+fn aspiration_finds_a_mate_that_appears_late() {
+    let mut p = Position::from_fen("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1").unwrap();
+    let mut s = searcher_with(&[("aspiration", 1), ("asp_window", 5)]);
+    let r = s.search(&mut p, &Limits::depth(8), &mut |_, _| {});
+    assert_eq!(r.score, MATE - 3);
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "d2h6");
+}
+
+#[test]
+fn aspiration_reports_each_depth_once() {
+    for fen in [BENCH[1], BENCH[3]] {
+        let mut p = Position::from_fen(fen).unwrap();
+        let mut depths = Vec::new();
+        searcher_with(&[("aspiration", 1), ("asp_window", 5)])
+            .search(&mut p, &Limits::depth(8), &mut |r, _| depths.push(r.depth));
+        assert_eq!(depths, (1..=8).collect::<Vec<u32>>(), "{fen}");
+    }
+}
+
+#[test]
+fn aspiration_cut_off_in_a_retry_keeps_the_last_completed_move() {
+    for limit in [5_000u64, 10_000, 30_000, 60_000] {
+        for fen in [BENCH[1], BENCH[3]] {
+            let mut p = Position::from_fen(fen).unwrap();
+            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+            let mut last = None;
+            let r = searcher_with(&[("aspiration", 1), ("asp_window", 5)])
+                .search(&mut p, &l, &mut |r, _| last = r.best_move);
+            assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+            assert!(last.is_some());
+            assert_eq!(r.best_move, last, "{fen} at {limit}");
+            assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+        }
+    }
+}

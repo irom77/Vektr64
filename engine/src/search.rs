@@ -233,7 +233,14 @@ impl Searcher {
         let max_depth = limits.depth.unwrap_or(MAX_PLY as u32 - 1).clamp(1, MAX_PLY as u32 - 1);
         for depth in 1..=max_depth {
             self.root_depth = depth;
-            let score = self.negamax(pos, depth as i32, 0, -INF, INF, false);
+            let score = if self.params.aspiration != 0
+                && depth as i32 >= self.params.asp_min_depth
+                && result.score.abs() < MATE - MAX_PLY as i32
+            {
+                self.aspirate(pos, depth, result.score)
+            } else {
+                self.negamax(pos, depth as i32, 0, -INF, INF, false)
+            };
             if self.aborted {
                 break;
             }
@@ -252,6 +259,28 @@ impl Searcher {
         }
         result.nodes = self.nodes;
         result
+    }
+
+    /// Searches the root around `prev`, widening the failed bound and trying
+    /// again until the score lies strictly inside the window. Only a result
+    /// inside the window leaves `self.pv[0]` trustworthy; an abort returns early.
+    fn aspirate(&mut self, pos: &mut Position, depth: u32, prev: i32) -> i32 {
+        let mut w = self.params.asp_window;
+        let mut alpha = (prev - w).max(-INF);
+        let mut beta = (prev + w).min(INF);
+        loop {
+            let score = self.negamax(pos, depth as i32, 0, alpha, beta, false);
+            if self.aborted || (score > alpha && score < beta) {
+                return score;
+            }
+            let wide = w * 2 > 1000;
+            if score <= alpha {
+                alpha = if wide { -INF } else { (alpha - w).max(-INF) };
+            } else {
+                beta = if wide { INF } else { (beta + w).min(INF) };
+            }
+            w *= 2;
+        }
     }
 
     /// Polls the limits. The first iteration is never interrupted, so a search

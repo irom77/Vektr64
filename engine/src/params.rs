@@ -47,7 +47,7 @@ macro_rules! params {
     };
 }
 
-params!(tm_divisor, tm_soft_pct, tm_hard_pct, history_max, pvs, see, null_move, null_min_depth, null_base, null_depth_div, lmr, lmr_min_depth, lmr_min_moves, lmr_base, lmr_div);
+params!(tm_divisor, tm_soft_pct, tm_hard_pct, history_max, pvs, see, null_move, null_min_depth, null_base, null_depth_div, lmr, lmr_min_depth, lmr_min_moves, lmr_base, lmr_div, aspiration, asp_min_depth, asp_window);
 
 const FILE: &str = include_str!("../params/search.txt");
 
