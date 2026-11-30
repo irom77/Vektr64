@@ -360,6 +360,43 @@ an automatic round is open: it prints `an automatic round (<id>, <status>) is op
 it to end, or pass --anyway` and exits 2. An open test already holds a new round back.
 `--anyway` starts the gate regardless (with a note). `gate --work` is not affected.
 
+## Larger networks
+
+The network's hidden width is 128 by default. A wider network has more to learn from and more to
+compute: the engine evaluates each position more slowly, so it searches less deep in the same
+time. It plays better only if it is better per position by more than it loses in depth. The gate
+plays at equal time and settles that; it also records how much slower the candidate is, and the
+box's switch expects that slowdown instead of refusing it as a regression.
+
+Allowed widths are the multiples of 16 from 16 to 1024. Try 256 first, and 512 only after 256 has
+been promoted.
+
+The procedure is "Training a network" steps 2 to 6 with one extra word, `--hidden`:
+
+1. Push the commit, as in step 2.
+2. `vektr-ops burst --minutes 45 --hidden 256 --run h256-<date>`. This is a spend: it needs the
+   owner's go-ahead each time. At the default price cap the worst case is $0.65 for 45 minutes
+   and $1.10 for 90.
+3. `vektr-ops install-net h256-<date>`, then a branch, the two network files and a
+   `docs/bench.md` row, push, and `vektr-ops gate <branch>`.
+
+A wider network has more to learn. If 256 is rejected after 45 minutes, the next try is
+`--minutes 90` on the same data before giving up on the width. Record every try in
+`docs/bench.md`, rejected ones too.
+
+After a promotion, automatic rounds train the champion's width by themselves. The self-play count
+starts again for the new network, as for any new network.
+
+To go back, `vektr-ops rollback` returns to the previous champion and its width, with no other
+step.
+
+After any change to `engine/src/nnue.rs` or `engine/build.rs`, run the check that builds the
+engine with random networks of width 256 and 512 (four release builds, about three minutes in all):
+
+```bash
+uv run --project ops pytest ops/tests/test_wide_build.py -m slow
+```
+
 ## The status page
 
 `http://100.114.82.19:8064/` (or the box's LAN address, port 8064), regenerated every ten
