@@ -216,39 +216,9 @@ fn the_loaded_network_survives_a_hash_change() {
     assert!((350..=450).contains(&diff), "score moved by {diff}");
 }
 
-/// The `time` of the last `info` line: when the last completed iteration ended.
-fn last_info_ms(out: &str) -> u64 {
-    let line = out.lines().rev().find(|l| l.starts_with("info depth")).unwrap();
-    let mut it = line.split(' ');
-    it.find(|&t| t == "time");
-    it.next().unwrap().parse().unwrap()
-}
-
 #[test]
 fn parameters_are_listed_as_options() {
     let (out, _) = session("uci\nquit\n", 0);
     assert!(out.contains("option name tm_divisor type spin default 30 min 10 max 60"));
     assert!(out.contains("option name history_max type spin default 70000 min 10000 max 79000"));
-}
-
-// With 6 s on the clock and no overhead: the default divisor 30 gives a hard limit of 400 ms;
-// divisor 10 with tm_soft_pct 100 gives a soft limit of 600 ms.
-const CLOCK: &str = "setoption name Move Overhead value 0\nposition startpos\ngo wtime 6000 btime 6000\n";
-
-#[test]
-fn a_parameter_set_by_setoption_survives_a_hash_rebuild() {
-    let script = format!(
-        "setoption name tm_divisor value 10\nsetoption name TM_SOFT_PCT value 100\n\
-         setoption name Hash value 8\n{CLOCK}"
-    );
-    let (out, _) = session(&script, 1500);
-    assert!(last_info_ms(&out) >= 450, "{out}");
-}
-
-#[test]
-fn a_non_numeric_parameter_value_is_ignored() {
-    let script = format!("setoption name tm_divisor value abc\n{CLOCK}");
-    let (out, _) = session(&script, 800);
-    assert!(out.contains("bestmove "));
-    assert!(last_info_ms(&out) < 450, "{out}");
 }

@@ -9,7 +9,6 @@ use std::sync::{Arc, Mutex};
 use cozy_chess::Color;
 
 use crate::nnue::Network;
-
 use crate::params::{self, Params};
 use crate::position::Position;
 use crate::search::{Limits, SearchResult, Searcher};
@@ -84,6 +83,23 @@ struct Engine {
 }
 
 impl Engine {
+    fn new(output: Box<dyn Write + Send>, tx: Sender<Msg>, rx: Receiver<Msg>) -> Engine {
+        let searcher = Searcher::new(DEFAULT_HASH_MB);
+        Engine {
+            out: Arc::new(Mutex::new(output)),
+            tx,
+            rx,
+            backlog: VecDeque::new(),
+            pos: Position::startpos(),
+            stop: searcher.stop_flag(),
+            searcher: Some(Box::new(searcher)),
+            overhead_ms: DEFAULT_OVERHEAD_MS,
+            params: Params::default(),
+            net: Network::embedded(),
+            input_closed: false,
+        }
+    }
+
     /// Blocks until the search thread, if any, hands the searcher back.
     fn wait_for_search(&mut self) {
         while self.searcher.is_none() {
@@ -291,20 +307,7 @@ pub fn run(input: impl BufRead + Send + 'static, output: impl Write + Send + 'st
         let _ = reader_tx.send(Msg::Eof);
     });
 
-    let searcher = Searcher::new(DEFAULT_HASH_MB);
-    let mut engine = Engine {
-        out: Arc::new(Mutex::new(Box::new(output))),
-        tx,
-        rx,
-        backlog: VecDeque::new(),
-        pos: Position::startpos(),
-        stop: searcher.stop_flag(),
-        searcher: Some(Box::new(searcher)),
-        overhead_ms: DEFAULT_OVERHEAD_MS,
-        params: Params::default(),
-        net: Network::embedded(),
-        input_closed: false,
-    };
+    let mut engine = Engine::new(Box::new(output), tx, rx);
 
     loop {
         let line = if let Some(line) = engine.backlog.pop_front() {
@@ -326,4 +329,45 @@ pub fn run(input: impl BufRead + Send + 'static, output: impl Write + Send + 'st
         }
     }
     engine.stop_search();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn engine() -> Engine {
+        let (tx, rx) = channel();
+        Engine::new(Box::new(std::io::sink()), tx, rx)
+    }
+
+    fn go_limits(e: &Engine) -> (Option<u64>, Option<u64>) {
+        let l = e.limits(&["wtime", "60000", "btime", "60000"]);
+        (l.soft_ms, l.hard_ms)
+    }
+
+    #[test]
+    fn a_parameter_survives_a_hash_rebuild() {
+        let mut e = engine();
+        e.set_option(&["name", "tm_divisor", "value", "20"]);
+        e.set_option(&["name", "Hash", "value", "8"]);
+        let mut p = Params::default();
+        p.tm_divisor = 20;
+        let (soft, hard) = time::allocate(
+            &Clock { remaining_ms: 60_000, inc_ms: 0, moves_to_go: None },
+            e.overhead_ms,
+            &p,
+        );
+        assert_eq!(go_limits(&e), (Some(soft), Some(hard)));
+        assert_eq!(e.searcher.as_ref().unwrap().params().tm_divisor, 20);
+    }
+
+    #[test]
+    fn a_non_numeric_value_changes_nothing() {
+        let mut e = engine();
+        let before = go_limits(&e);
+        e.set_option(&["name", "tm_divisor", "value", "abc"]);
+        e.set_option(&["name", "Hash", "value", "8"]);
+        assert_eq!(go_limits(&e), before);
+        assert_eq!(e.searcher.as_ref().unwrap().params().tm_divisor, 30);
+    }
 }

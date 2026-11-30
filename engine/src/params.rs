@@ -53,6 +53,12 @@ const FILE: &str = include_str!("../params/search.txt");
 
 /// `(name, default, min, max)` for every parameter, in file order.
 pub fn spec() -> Vec<(&'static str, i32, i32, i32)> {
+    static SPEC: std::sync::OnceLock<Vec<(&'static str, i32, i32, i32)>> =
+        std::sync::OnceLock::new();
+    SPEC.get_or_init(parse).clone()
+}
+
+fn parse() -> Vec<(&'static str, i32, i32, i32)> {
     let mut out = Vec::new();
     for line in FILE.lines() {
         let line = line.split('#').next().unwrap_or("").trim();
