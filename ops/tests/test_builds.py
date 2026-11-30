@@ -250,3 +250,40 @@ def test_compile_into_overlays_the_network_before_building(tmp_path, monkeypatch
     monkeypatch.setattr("vektr_ops.builds.subprocess.run", run)
     builds.compile_into(tmp_path, "a" * 40, tmp_path, overlay=(b"new net", b"new check"))
     assert seen == {"net": b"new net", "check": b"new check"}
+
+
+# changes_net: does a commit change the committed default network?
+
+
+def test_changes_net_reads_git_diff_exit_status(tmp_path):
+    import subprocess
+
+    import pytest
+
+    from vektr_ops.builds import changes_net
+
+    def git(*args):
+        return subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            cwd=tmp_path, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+
+    git("init", "-q")
+    net = tmp_path / "engine" / "nets" / "default.vknn"
+    net.parent.mkdir(parents=True)
+    net.write_bytes(b"network one")
+    git("add", ".")
+    git("commit", "-q", "-m", "base")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    (tmp_path / "code.rs").write_text("fn main() {}")
+    git("add", ".")
+    git("commit", "-q", "-m", "code only")
+    code_only = git("rev-parse", "HEAD")
+    net.write_bytes(b"network two")
+    git("add", ".")
+    git("commit", "-q", "-m", "new net")
+    with_net = git("rev-parse", "HEAD")
+    assert changes_net(tmp_path, code_only) is False
+    assert changes_net(tmp_path, with_net) is True
+    with pytest.raises(RuntimeError, match="bad revision|unknown revision|fatal"):
+        changes_net(tmp_path, "f" * 40)

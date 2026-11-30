@@ -109,20 +109,35 @@ def gate(
     if not is_pushed(root, commit):
         typer.echo(f"error: {commit[:12]} is not on origin; push it first so every machine can build it")
         raise typer.Exit(2)
-    if manifest.load(store).champion is None:
+    m0 = manifest.load(store)
+    if m0.champion is None:
         typer.echo("error: there is no champion yet; run `vektr-ops promote <ref> --bootstrap`")
         raise typer.Exit(2)
-    net = builds.net_hash(root, commit)
-    if net is not None:
+    champion = m0.get(m0.champion)
+    paired = False
+    if champion.net_source == "store":
         try:
-            binary = builds.ensure_build(root, commit)
+            paired = not builds.changes_net(root, commit)
+        except RuntimeError as error:
+            typer.echo(f"error: cannot tell whether {commit[:12]} changes the network\n{str(error)[-500:]}")
+            raise typer.Exit(2)
+    net, net_source = (champion.net, "store") if paired else (builds.net_hash(root, commit), None)
+    if paired:
+        probe = manifest.Version(
+            id=manifest.version_id(commit, net, "store"), engine_commit=commit, net=net, created=utc_now(), net_source="store"
+        )
+    if paired or net is not None:
+        try:
+            binary = builds.build_version(store, root, probe) if paired else builds.ensure_build(root, commit)
         except builds.BuildFailed as error:
             typer.echo(f"error: {commit[:12]} does not build\n{str(error)[-500:]}")
             raise typer.Exit(2)
         if not builds.netcheck(binary):
             typer.echo("error: engine and trainer disagree on the network")
             raise typer.Exit(2)
-    candidate = manifest.update(store, lambda m: manifest.add_candidate(m, commit, utc_now(), net))
+    candidate = manifest.update(store, lambda m: manifest.add_candidate(m, commit, utc_now(), net, net_source))
+    if paired:
+        typer.echo(f"testing with the champion's network {net}")
     if candidate.status == "champion":
         typer.echo(f"{candidate.id} is already the champion")
         return

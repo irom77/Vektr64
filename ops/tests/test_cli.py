@@ -564,3 +564,91 @@ def test_status_survives_a_broken_round_file(cli, tmp_path):
     s.write_bytes("nets", "rounds/broken.json", b"{not json")
     r = cli("status")
     assert r.exit_code == 0 and "rounds: unavailable (" in r.output and "champion: aaaaaaaaaaaa" in r.output
+
+
+NET = "0123456789abcdef"
+
+
+def paired_setup(monkeypatch, tmp_path, *, champion_store, changes, own_net="fedcba9876543210", passes=True, builds_ok=True):
+    """A store whose champion has a (store or committed) network, with the build steps faked."""
+    from helpers import A
+
+    from vektr_ops import builds
+    from vektr_ops.manifest import Manifest, add_candidate, promote, save
+    from vektr_ops.store import LocalStore
+
+    s = LocalStore(tmp_path / "store")
+    m = Manifest(None, [])
+    add_candidate(m, A, "2026-11-27T00:00:00Z", NET if champion_store else None, "store" if champion_store else None)
+    promote(m, m.versions[0].id, bootstrap=True)
+    save(s, m)
+    built = []
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "b" * 40)
+    monkeypatch.setattr("vektr_ops.cli.is_pushed", lambda root, commit: True)
+    monkeypatch.setattr("vektr_ops.builds.net_hash", lambda root, commit: own_net)
+    monkeypatch.setattr("vektr_ops.builds.changes_net", lambda root, commit: changes)
+
+    def build_version(store, root, version):
+        built.append(("store", version.id))
+        if not builds_ok:
+            raise builds.BuildFailed("boom")
+        return tmp_path / "vektr"
+
+    def ensure_build(root, commit):
+        built.append(("commit", commit[:12]))
+        return tmp_path / "vektr"
+
+    monkeypatch.setattr("vektr_ops.builds.build_version", build_version)
+    monkeypatch.setattr("vektr_ops.builds.ensure_build", ensure_build)
+    monkeypatch.setattr("vektr_ops.builds.netcheck", lambda binary: passes)
+    monkeypatch.setattr("vektr_ops.gate.step", lambda *a, **k: {"decision": "continue", "games": 0, "llr": 0.0, "elo": 0.0, "margin": 0.0})
+    return s, built
+
+
+def test_gate_pairs_a_code_only_commit_with_the_champions_store_network(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    _, built = paired_setup(monkeypatch, tmp_path, champion_store=True, changes=False)
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert f"testing with the champion's network {NET}" in r.output
+    assert built == [("store", "b" * 12 + "-" + NET[:8])]
+    v = load(store).get("b" * 12 + "-" + NET[:8])
+    assert (v.net, v.net_source, v.engine_commit) == (NET, "store", "b" * 40)
+
+
+def test_gate_keeps_the_commits_own_network_when_the_commit_changes_it(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    _, built = paired_setup(monkeypatch, tmp_path, champion_store=True, changes=True)
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "champion's network" not in r.output
+    assert built == [("commit", "b" * 12)]
+    v = load(store).get("b" * 12)
+    assert (v.net, v.net_source) == ("fedcba9876543210", None)
+
+
+def test_gate_is_unchanged_when_the_champions_network_is_committed(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    _, built = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    monkeypatch.setattr("vektr_ops.builds.changes_net", lambda root, commit: 1 / 0)  # must not be asked
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "champion's network" not in r.output
+    assert built == [("commit", "b" * 12)]
+    assert load(store).get("b" * 12).net_source is None
+
+
+def test_a_paired_candidate_that_fails_to_build_or_check_registers_nothing(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    paired_setup(monkeypatch, tmp_path, champion_store=True, changes=False, builds_ok=False)
+    r = cli("gate", "HEAD")
+    assert r.exit_code == 2 and "does not build" in r.output
+    assert [v.id for v in load(store).versions] == ["a" * 12 + "-" + NET[:8]]
+    paired_setup(monkeypatch, tmp_path, champion_store=True, changes=False, passes=False)
+    r = cli("gate", "HEAD")
+    assert r.exit_code == 2 and "engine and trainer disagree on the network" in r.output
+    assert [v.id for v in load(store).versions] == ["a" * 12 + "-" + NET[:8]]

@@ -60,6 +60,17 @@ def net_hash(root: Path, commit: str) -> str | None:
     return hashlib.sha256(shown.stdout).hexdigest()[:16]
 
 
+def changes_net(root: Path, commit: str) -> bool:
+    """True when `commit` changes the committed default network relative to origin/main."""
+    done = subprocess.run(
+        ["git", "diff", "--quiet", f"origin/main...{commit}", "--", "engine/nets/default.vknn"],
+        cwd=root, capture_output=True, text=True,
+    )
+    if done.returncode not in (0, 1):
+        raise RuntimeError(f"git diff failed ({done.returncode}): {done.stderr.strip()}")
+    return done.returncode == 1
+
+
 def ensure_build(
     root: Path, commit: str, *, id: str | None = None, overlay: tuple[bytes, bytes] | None = None
 ) -> Path:
