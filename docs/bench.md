@@ -13,6 +13,11 @@ of that commit.
 | 0.2.0 (stage 3) | NNUE evaluation, bootstrap network f4e77e4c4ed3f87f, not gated | 34,234,013 | 3.4–3.7M | not measured |
 | 0.2.0 (stage 3) | first trained network 4a10db9d9f3f084c (run first-20261128: 45 minutes, 30M positions, validation loss 0.00932) | 27,251,534 | 4.6–4.7M | not measured |
 | 0.2.0 (stage 4) | network d68bb16d42047a19 (run gen2-20261129: 45 minutes, 90M positions of which 60M self-play, validation loss 0.00826, not comparable with the row above) | 28,450,838 | 5.0–5.1M | not measured |
+| 0.2.0 (stage 5b) | `pvs` switched on, same network | 20,890,392 | 4.4M | not measured |
+| 0.2.0 (stage 5b) | `null_move` switched on as well, same network | 3,473,106 | 4.7M | not measured |
+| 0.2.0 (stage 5b) | `lmr` switched on as well, same network | 457,651 | 3.9M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5b) | `see` switched on as well, same network | 333,798 | 3.1M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5b) | `aspiration` switched on as well, same network | 357,364 | 3.2M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
