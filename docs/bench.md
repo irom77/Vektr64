@@ -15,6 +15,7 @@ of that commit.
 | 0.2.0 (stage 4) | network d68bb16d42047a19 (run gen2-20261129: 45 minutes, 90M positions of which 60M self-play, validation loss 0.00826, not comparable with the row above) | 28,450,838 | 5.0–5.1M | not measured |
 | 0.2.0 (stage 5b) | `pvs` switched on, same network | 20,890,392 | 4.4M | not measured |
 | 0.2.0 (stage 5b) | `null_move` switched on as well, same network | 3,473,106 | 4.7M | not measured |
+| 0.2.0 (stage 5b) | `lmr` switched on as well, same network | 457,651 | 3.9M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
