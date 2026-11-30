@@ -47,7 +47,7 @@ macro_rules! params {
     };
 }
 
-params!(tm_divisor, tm_soft_pct, tm_hard_pct, history_max, pvs);
+params!(tm_divisor, tm_soft_pct, tm_hard_pct, history_max, pvs, null_move, null_min_depth, null_base, null_depth_div);
 
 const FILE: &str = include_str!("../params/search.txt");
 

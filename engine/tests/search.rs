@@ -361,3 +361,63 @@ fn pvs_cut_off_mid_search_returns_the_last_completed_iteration() {
     assert_eq!(r.best_move, last);
     assert!(p.legal_moves().contains(&r.best_move.unwrap()));
 }
+
+#[test]
+fn null_move_solves_the_tactics() {
+    for &(fen, depth, mv) in TACTICS {
+        let mut s = searcher_with(&[("null_move", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn null_move_searches_fewer_nodes() {
+    for fen in [BENCH[1], BENCH[3]] {
+        let off = nodes_at(&mut searcher_with(&[("null_move", 0)]), fen, 7);
+        let on = nodes_at(&mut searcher_with(&[("null_move", 1)]), fen, 7);
+        assert!(on < off, "{fen}: {on} >= {off}");
+    }
+}
+
+#[test]
+fn null_move_is_not_tried_with_only_king_and_pawns() {
+    let fen = "8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1";
+    let off = nodes_at(&mut searcher_with(&[("null_move", 0)]), fen, 12);
+    let on = nodes_at(&mut searcher_with(&[("null_move", 1)]), fen, 12);
+    assert_eq!(on, off);
+}
+
+#[test]
+fn null_move_still_sees_it_is_being_mated() {
+    let mut p = Position::from_fen("6k1/8/8/8/8/6r1/7r/K7 w - - 0 1").unwrap();
+    let r = searcher_with(&[("null_move", 1)]).search(&mut p, &Limits::depth(3), &mut |_, _| {});
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "a1b1");
+    assert_eq!(r.score, -(MATE - 2));
+}
+
+#[test]
+fn null_move_mate_distance_is_exact() {
+    let mut p = Position::from_fen("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1").unwrap();
+    let r = searcher_with(&[("null_move", 1)]).search(&mut p, &Limits::depth(5), &mut |_, _| {});
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "d2h6");
+    assert_eq!(r.score, MATE - 3);
+}
+
+#[test]
+fn null_move_accumulators_match_refresh() {
+    for fen in TACTICAL.iter().chain(BENCH.iter()) {
+        run(&mut searcher_with(&[("null_move", 1)]), fen, 5);
+    }
+}
+
+#[test]
+fn null_move_cut_off_mid_search_returns_the_last_completed_iteration() {
+    let mut p = Position::from_fen(BENCH[1]).unwrap();
+    let l = Limits { depth: None, nodes: Some(20_000), soft_ms: None, hard_ms: None };
+    let mut last = None;
+    let r = searcher_with(&[("null_move", 1)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
+    assert!(last.is_some());
+    assert_eq!(r.best_move, last);
+}

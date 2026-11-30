@@ -36,6 +36,23 @@ impl Position {
         self.board.play_unchecked(mv);
     }
 
+    /// Passes the turn. False, changing nothing, when the side to move is in check.
+    pub fn play_null(&mut self) -> bool {
+        match self.board.null_move() {
+            Some(next) => {
+                self.history.push(self.board.hash());
+                self.board = next;
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// How many earlier positions are recorded.
+    pub fn history_len(&self) -> usize {
+        self.history.len()
+    }
+
     /// Reverses one `play`, given the board as it was before that move.
     pub fn undo_to(&mut self, board: Board) {
         self.history.pop();

@@ -91,6 +91,12 @@ pub(crate) fn is_capture(board: &Board, mv: Move) -> bool {
     board.piece_on(mv.from) == Some(Piece::Pawn) && mv.from.file() != mv.to.file()
 }
 
+/// True when the side to move has a piece other than king and pawns.
+fn has_piece(board: &Board) -> bool {
+    let own = board.colors(board.side_to_move());
+    !(own & !(board.pieces(Piece::Pawn) | board.pieces(Piece::King))).is_empty()
+}
+
 /// Most valuable victim first, least valuable attacker as the tie-break.
 fn capture_score(board: &Board, mv: Move) -> i32 {
     let victim = board.piece_on(mv.to).unwrap_or(Piece::Pawn) as i32;
@@ -206,7 +212,7 @@ impl Searcher {
         let max_depth = limits.depth.unwrap_or(MAX_PLY as u32 - 1).clamp(1, MAX_PLY as u32 - 1);
         for depth in 1..=max_depth {
             self.root_depth = depth;
-            let score = self.negamax(pos, depth as i32, 0, -INF, INF);
+            let score = self.negamax(pos, depth as i32, 0, -INF, INF, false);
             if self.aborted {
                 break;
             }
@@ -244,7 +250,7 @@ impl Searcher {
         self.aborted
     }
 
-    fn negamax(&mut self, pos: &mut Position, mut depth: i32, ply: usize, mut alpha: i32, beta: i32) -> i32 {
+    fn negamax(&mut self, pos: &mut Position, mut depth: i32, ply: usize, mut alpha: i32, beta: i32, null_ok: bool) -> i32 {
         self.pv[ply].clear();
         // Inside the search any earlier occurrence of a position counts as a draw,
         // including occurrences from the game itself. Scores then depend only on
@@ -286,6 +292,30 @@ impl Searcher {
             }
         }
 
+        if self.params.null_move != 0
+            && null_ok
+            && !in_check
+            && ply > 0
+            && depth >= self.params.null_min_depth
+            && beta.abs() < MATE - MAX_PLY as i32
+            && self.eval(ply, &board) >= beta
+            && has_piece(&board)
+        {
+            let reduction = self.params.null_base + depth / self.params.null_depth_div;
+            if pos.play_null() {
+                let (head, tail) = self.accs.split_at_mut(ply + 1);
+                tail[0] = head[ply].clone();
+                let score = -self.negamax(pos, depth - 1 - reduction, ply + 1, -beta, -beta + 1, false);
+                pos.undo_to(board.clone());
+                if self.aborted {
+                    return 0;
+                }
+                if score >= beta {
+                    return if score.abs() >= MATE - MAX_PLY as i32 { beta } else { score };
+                }
+            }
+        }
+
         let mut list = MoveList::new();
         board.generate_moves(|moves| {
             for mv in moves {
@@ -306,14 +336,14 @@ impl Searcher {
             self.push(ply, &board, &pos.board);
             let score = if self.params.pvs != 0 && i > 0 {
                 // Later moves are expected to fail low: try the null window first.
-                let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha);
+                let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha, true);
                 if s > alpha && s < beta && !self.aborted {
-                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha)
+                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
                 } else {
                     s
                 }
             } else {
-                -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha)
+                -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
             };
             pos.undo_to(board.clone());
             if self.aborted {

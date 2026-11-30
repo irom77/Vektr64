@@ -75,3 +75,29 @@ fn fifty_move_rule_and_bare_kings() {
     assert!(Position::from_fen("8/8/8/4k3/8/8/4K3/8 w - - 0 1").unwrap().is_draw(0));
     assert!(Position::from_fen("8/8/8/4k3/8/8/4K1N1/8 w - - 0 1").unwrap().is_draw(0));
 }
+
+#[test]
+fn a_null_move_passes_the_turn_and_undoes_cleanly() {
+    let mut p = Position::startpos();
+    p.play_uci("e2e4").unwrap();
+    let before = p.board.clone();
+    let history = p.history_len();
+    assert!(p.play_null());
+    assert_eq!(p.board.side_to_move(), !before.side_to_move());
+    assert_ne!(p.board.hash(), before.hash());
+    assert_eq!(p.history_len(), history + 1);
+    p.undo_to(before.clone());
+    assert_eq!(p.board.hash(), before.hash());
+    assert_eq!(p.board.side_to_move(), before.side_to_move());
+    assert_eq!(p.history_len(), history);
+}
+
+#[test]
+fn no_null_move_when_in_check() {
+    let mut p = Position::from_fen("4k3/8/8/8/8/8/4r3/4K3 w - - 0 1").unwrap();
+    let before = p.board.clone();
+    assert!(!p.board.checkers().is_empty());
+    assert!(!p.play_null());
+    assert_eq!(p.board.hash(), before.hash());
+    assert_eq!(p.history_len(), 0);
+}
