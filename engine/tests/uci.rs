@@ -215,3 +215,14 @@ fn the_loaded_network_survives_a_hash_change() {
     let diff = last_cp(&raised) - last_cp(&base);
     assert!((350..=450).contains(&diff), "score moved by {diff}");
 }
+
+#[test]
+fn parameters_are_listed_as_options() {
+    let (out, _) = session("uci\nquit\n", 0);
+    let spec = vektr::params::spec();
+    assert!(!spec.is_empty());
+    for (name, default, lo, hi) in spec {
+        let line = format!("option name {name} type spin default {default} min {lo} max {hi}");
+        assert!(out.contains(&line), "missing: {line}");
+    }
+}

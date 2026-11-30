@@ -1,4 +1,5 @@
 use vektr::{
+    bench::POSITIONS as BENCH,
     position::Position,
     search::{Limits, Searcher},
     MATE,
@@ -6,7 +7,7 @@ use vektr::{
 
 fn best(fen: &str, depth: u32) -> (String, i32) {
     let mut p = Position::from_fen(fen).unwrap();
-    let r = Searcher::new(16).search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+    let r = searcher_with(&[]).search(&mut p, &Limits::depth(depth), &mut |_, _| {});
     (p.move_to_uci(r.best_move.unwrap()), r.score)
 }
 
@@ -46,7 +47,7 @@ fn quiescence_does_not_grab_a_defended_pawn() {
 #[test]
 fn stalemate_scores_zero_and_has_no_move() {
     let mut p = Position::from_fen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1").unwrap();
-    let r = Searcher::new(16).search(&mut p, &Limits::depth(3), &mut |_, _| {});
+    let r = searcher_with(&[]).search(&mut p, &Limits::depth(3), &mut |_, _| {});
     assert!(r.best_move.is_none());
     assert_eq!(r.score, 0);
 }
@@ -60,7 +61,7 @@ fn winning_side_avoids_threefold() {
         p.play_uci(m).unwrap();
     }
     assert!(!p.is_draw(0));
-    let r = Searcher::new(16).search(&mut p, &Limits::depth(4), &mut |_, _| {});
+    let r = searcher_with(&[]).search(&mut p, &Limits::depth(4), &mut |_, _| {});
     assert_ne!(p.move_to_uci(r.best_move.unwrap()), "d2e2");
     assert!(r.score > 500);
 }
@@ -69,7 +70,7 @@ fn winning_side_avoids_threefold() {
 fn hard_limit_of_one_ms_still_returns_a_legal_move() {
     let mut p = Position::startpos();
     let l = Limits { depth: None, nodes: None, soft_ms: Some(0), hard_ms: Some(1) };
-    let r = Searcher::new(16).search(&mut p, &l, &mut |_, _| {});
+    let r = searcher_with(&[]).search(&mut p, &l, &mut |_, _| {});
     assert!(p.legal_moves().contains(&r.best_move.unwrap()));
     assert!(r.depth >= 1);
 }
@@ -78,13 +79,13 @@ fn hard_limit_of_one_ms_still_returns_a_legal_move() {
 fn node_limit_is_respected() {
     let mut p = Position::startpos();
     let l = Limits { depth: None, nodes: Some(20_000), soft_ms: None, hard_ms: None };
-    let r = Searcher::new(16).search(&mut p, &l, &mut |_, _| {});
+    let r = searcher_with(&[]).search(&mut p, &l, &mut |_, _| {});
     assert!(r.nodes < 20_000 + 4096);
 }
 
 #[test]
 fn stop_flag_ends_an_infinite_search() {
-    let mut s = Searcher::new(16);
+    let mut s = searcher_with(&[]);
     let flag = s.stop_flag();
     std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_millis(50));
@@ -99,7 +100,7 @@ fn stop_flag_ends_an_infinite_search() {
 #[test]
 fn pv_is_a_legal_line_starting_with_best_move() {
     let mut p = Position::startpos();
-    let r = Searcher::new(16).search(&mut p, &Limits::depth(5), &mut |_, _| {});
+    let r = searcher_with(&[]).search(&mut p, &Limits::depth(5), &mut |_, _| {});
     assert_eq!(r.pv[0], r.best_move.unwrap());
     for m in &r.pv {
         assert!(p.legal_moves().contains(m));
@@ -113,7 +114,7 @@ fn finds_the_fine_70_key_move() {
     // Every table size from 1 to 64 MiB settles on Kb1 by depth 30; shallower depths
     // flip between Kb1 and Kb2 depending on which entries were overwritten.
     let mut p = Position::from_fen("8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1").unwrap();
-    let r = Searcher::new(64).search(&mut p, &Limits::depth(30), &mut |_, _| {});
+    let r = searcher_sized(64, &[]).search(&mut p, &Limits::depth(30), &mut |_, _| {});
     assert_eq!(p.move_to_uci(r.best_move.unwrap()), "a1b1");
     assert!(r.score > 250, "score = {}", r.score);
     // 20M with the hand-written evaluation; 98.2M measured with the bootstrap network.
@@ -123,14 +124,14 @@ fn finds_the_fine_70_key_move() {
 #[test]
 fn reaches_depth_7_from_startpos_in_under_one_million_nodes() {
     let mut p = Position::startpos();
-    let r = Searcher::new(16).search(&mut p, &Limits::depth(7), &mut |_, _| {});
+    let r = searcher_with(&[]).search(&mut p, &Limits::depth(7), &mut |_, _| {});
     assert!(r.nodes < 1_000_000, "nodes = {}", r.nodes);
 }
 
 #[test]
 fn mate_distance_is_exact_with_a_warm_table() {
     let mut p = Position::from_fen("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
-    let mut s = Searcher::new(16);
+    let mut s = searcher_with(&[]);
     s.search(&mut p, &Limits::depth(6), &mut |_, _| {});
     let r = s.search(&mut p, &Limits::depth(6), &mut |_, _| {});
     assert_eq!(r.score, MATE - 1);
@@ -142,7 +143,7 @@ fn mate_distance_is_exact_with_a_warm_table() {
 fn first_threefold(fen: &str, plies: usize, nodes: u64, seed: u64) -> Option<usize> {
     use std::collections::HashMap;
     let mut p = Position::from_fen(fen).unwrap();
-    let mut s = Searcher::new(64);
+    let mut s = searcher_sized(64, &[]);
     let mut rng = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
     let mut seen: HashMap<u64, u32> = HashMap::new();
     seen.insert(p.board.hash(), 1);
@@ -198,8 +199,8 @@ fn a_position_scores_the_same_however_it_was_reached() {
     }
     let mut parsed =
         Position::from_fen("r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3").unwrap();
-    let a = Searcher::new(16).search(&mut played, &Limits::depth(5), &mut |_, _| {});
-    let b = Searcher::new(16).search(&mut parsed, &Limits::depth(5), &mut |_, _| {});
+    let a = searcher_with(&[]).search(&mut played, &Limits::depth(5), &mut |_, _| {});
+    let b = searcher_with(&[]).search(&mut parsed, &Limits::depth(5), &mut |_, _| {});
     assert_eq!((a.score, a.nodes), (b.score, b.nodes));
 }
 
@@ -229,10 +230,10 @@ fn run(s: &mut Searcher, fen: &str, depth: u32) -> (i32, u64) {
 
 #[test]
 fn a_reused_searcher_matches_a_fresh_one() {
-    let mut reused = Searcher::new(16);
+    let mut reused = searcher_with(&[]);
     for (i, fen) in TACTICAL.iter().enumerate() {
         reused.new_game();
-        let fresh = run(&mut Searcher::new(16), fen, 4);
+        let fresh = run(&mut searcher_with(&[]), fen, 4);
         assert_eq!(run(&mut reused, fen, 4), fresh, "position {i}");
     }
 }
@@ -240,12 +241,12 @@ fn a_reused_searcher_matches_a_fresh_one() {
 #[test]
 fn a_new_network_is_used_from_the_next_search() {
     let net = halved_net();
-    let mut reused = Searcher::new(16);
+    let mut reused = searcher_with(&[]);
     for (i, fen) in TACTICAL.iter().enumerate() {
         run(&mut reused, fen, 3);
         reused.set_network(net.clone());
         reused.new_game();
-        let mut fresh = Searcher::new(16);
+        let mut fresh = searcher_with(&[]);
         fresh.set_network(net.clone());
         assert_eq!(run(&mut reused, fen, 4), run(&mut fresh, fen, 4), "position {i}");
         reused.set_network(vektr::nnue::Network::embedded());
@@ -257,7 +258,7 @@ fn a_new_network_is_used_from_the_next_search() {
 #[test]
 fn incremental_accumulators_match_refresh_at_every_node() {
     for fen in TACTICAL {
-        run(&mut Searcher::new(16), fen, 4);
+        run(&mut searcher_with(&[]), fen, 4);
     }
 }
 
@@ -278,12 +279,335 @@ fn depth_one_equals_the_best_child_evaluated_from_scratch() {
             })
             .max()
             .unwrap();
-        let mut s = Searcher::new(16);
+        let mut s = searcher_with(&[]);
         // Searched twice so the second run also starts from a root left over by the first.
         for _ in 0..2 {
             let r = s.search(&mut p, &Limits::depth(1), &mut |_, _| {});
             assert_eq!(r.score, expected, "{fen}");
             s.new_game();
+        }
+    }
+}
+
+/// What this plan shipped for every parameter but the five switches (which start at 0).
+/// Tests build on these so that they do not change when the params file does.
+const SHIPPED: [(&str, i32); 13] = [
+    ("tm_divisor", 30),
+    ("tm_soft_pct", 50),
+    ("tm_hard_pct", 200),
+    ("history_max", 70000),
+    ("null_min_depth", 3),
+    ("null_base", 3),
+    ("null_depth_div", 4),
+    ("lmr_min_depth", 3),
+    ("lmr_min_moves", 3),
+    ("lmr_base", 75),
+    ("lmr_div", 225),
+    ("asp_min_depth", 4),
+    ("asp_window", 25),
+];
+
+const SWITCHES: [&str; 5] = ["pvs", "null_move", "lmr", "see", "aspiration"];
+
+/// A searcher with a table of `hash_mb` MiB, the five switches off and every other
+/// parameter at the value this plan shipped, then `settings` applied.
+fn searcher_sized(hash_mb: usize, settings: &[(&str, i32)]) -> Searcher {
+    let mut s = Searcher::new(hash_mb);
+    for name in SWITCHES {
+        assert!(s.set_param(name, 0), "unknown parameter {name}");
+    }
+    for (name, value) in SHIPPED.iter().chain(settings) {
+        assert!(s.set_param(name, *value), "unknown parameter {name}");
+    }
+    s
+}
+
+/// A searcher with a 16 MiB table and the given parameters set.
+fn searcher_with(settings: &[(&str, i32)]) -> Searcher {
+    searcher_sized(16, settings)
+}
+
+/// Nodes searched from `fen` to `depth`.
+fn nodes_at(s: &mut Searcher, fen: &str, depth: u32) -> u64 {
+    let mut p = Position::from_fen(fen).unwrap();
+    s.search(&mut p, &Limits::depth(depth), &mut |_, _| {}).nodes
+}
+
+/// `(fen, depth, best move, table MiB)`: the positions of the tactical tests above.
+const TACTICS: &[(&str, u32, &str, usize)] = &[
+    ("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1", 3, "a1a8", 16),
+    ("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1", 5, "d2h6", 16),
+    ("4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1", 3, "d1d5", 16),
+    ("8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1", 30, "a1b1", 64),
+];
+
+#[test]
+fn pvs_solves_the_tactics() {
+    for &(fen, depth, mv, mb) in TACTICS {
+        let mut s = searcher_sized(mb, &[("pvs", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn pvs_gives_the_same_score_as_plain_alpha_beta() {
+    for fen in BENCH {
+        let score = |pvs| {
+            let mut p = Position::from_fen(fen).unwrap();
+            searcher_with(&[("pvs", pvs)]).search(&mut p, &Limits::depth(6), &mut |_, _| {}).score
+        };
+        assert_eq!(score(1), score(0), "{fen}");
+    }
+}
+
+#[test]
+fn pvs_changes_the_node_count() {
+    let off = nodes_at(&mut searcher_with(&[("pvs", 0)]), BENCH[1], 7);
+    let on = nodes_at(&mut searcher_with(&[("pvs", 1)]), BENCH[1], 7);
+    assert_ne!(on, off);
+}
+
+#[test]
+fn pvs_pv_is_legal_and_starts_with_the_best_move() {
+    let mut p = Position::startpos();
+    let r = searcher_with(&[("pvs", 1)]).search(&mut p, &Limits::depth(5), &mut |_, _| {});
+    assert_eq!(r.pv[0], r.best_move.unwrap());
+    for m in &r.pv {
+        assert!(p.legal_moves().contains(m));
+        p.play(*m);
+    }
+}
+
+#[test]
+fn pvs_cut_off_mid_search_returns_the_last_completed_iteration() {
+    for limit in [5_000u64, 10_000, 20_000, 40_000] {
+        let mut p = Position::from_fen(BENCH[1]).unwrap();
+        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+        let mut last = None;
+        let r = searcher_with(&[("pvs", 1)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
+        assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+        assert!(last.is_some());
+        assert_eq!(r.best_move, last);
+        assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+    }
+}
+
+#[test]
+fn null_move_solves_the_tactics() {
+    for &(fen, depth, mv, mb) in TACTICS {
+        let mut s = searcher_sized(mb, &[("null_move", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn null_move_searches_fewer_nodes() {
+    for fen in [BENCH[1], BENCH[3]] {
+        let off = nodes_at(&mut searcher_with(&[("null_move", 0)]), fen, 7);
+        let on = nodes_at(&mut searcher_with(&[("null_move", 1)]), fen, 7);
+        assert!(on < off, "{fen}: {on} >= {off}");
+    }
+}
+
+#[test]
+fn null_move_is_not_tried_with_only_king_and_pawns() {
+    let fen = "8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1";
+    let off = nodes_at(&mut searcher_with(&[("null_move", 0)]), fen, 12);
+    let on = nodes_at(&mut searcher_with(&[("null_move", 1)]), fen, 12);
+    assert_eq!(on, off);
+}
+
+#[test]
+fn null_move_still_sees_it_is_being_mated() {
+    let mut p = Position::from_fen("6k1/8/8/8/8/6r1/7r/K7 w - - 0 1").unwrap();
+    let r = searcher_with(&[("null_move", 1)]).search(&mut p, &Limits::depth(3), &mut |_, _| {});
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "a1b1");
+    assert_eq!(r.score, -(MATE - 2));
+}
+
+#[test]
+fn null_move_mate_distance_is_exact() {
+    let mut p = Position::from_fen("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1").unwrap();
+    let r = searcher_with(&[("null_move", 1)]).search(&mut p, &Limits::depth(5), &mut |_, _| {});
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "d2h6");
+    assert_eq!(r.score, MATE - 3);
+}
+
+#[test]
+fn null_move_accumulators_match_refresh() {
+    for fen in TACTICAL.iter().chain(BENCH.iter()) {
+        run(&mut searcher_with(&[("null_move", 1)]), fen, 5);
+    }
+}
+
+#[test]
+fn null_move_cut_off_mid_search_returns_the_last_completed_iteration() {
+    for limit in [5_000u64, 10_000, 20_000, 40_000] {
+        let mut p = Position::from_fen(BENCH[1]).unwrap();
+        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+        let mut last = None;
+        let r = searcher_with(&[("null_move", 1)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
+        assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+        assert!(last.is_some());
+        assert_eq!(r.best_move, last);
+        assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+    }
+}
+
+#[test]
+fn lmr_solves_the_tactics() {
+    for &(fen, depth, mv, mb) in TACTICS {
+        let mut s = searcher_sized(mb, &[("lmr", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth + 2), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn lmr_with_pvs_solves_the_tactics() {
+    for &(fen, depth, mv, mb) in TACTICS {
+        let mut s = searcher_sized(mb, &[("lmr", 1), ("pvs", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth + 2), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn lmr_searches_fewer_nodes() {
+    for fen in [BENCH[1], BENCH[3]] {
+        let off = nodes_at(&mut searcher_with(&[("lmr", 0)]), fen, 8);
+        let on = nodes_at(&mut searcher_with(&[("lmr", 1)]), fen, 8);
+        assert!(on < off, "{fen}: {on} >= {off}");
+    }
+}
+
+#[test]
+fn lmr_never_reduces_into_quiescence_or_below() {
+    let mut s = searcher_with(&[("lmr", 1), ("lmr_base", 200), ("lmr_div", 100)]);
+    let mut p = Position::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap();
+    let r = s.search(&mut p, &Limits::depth(3), &mut |_, _| {});
+    assert_eq!(r.depth, 3);
+    assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+}
+
+#[test]
+fn lmr_table_follows_its_parameters() {
+    let n = |lmr, base| nodes_at(&mut searcher_with(&[("lmr", lmr), ("lmr_base", base)]), BENCH[1], 8);
+    assert_ne!(n(1, 75), n(1, 150));
+    assert_eq!(n(0, 75), n(0, 150));
+}
+
+#[test]
+fn lmr_cut_off_mid_search_returns_the_last_completed_iteration() {
+    for limit in [5_000u64, 10_000, 20_000, 40_000] {
+        for pvs in [0, 1] {
+            let mut p = Position::from_fen(BENCH[1]).unwrap();
+            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+            let mut last = None;
+            let r = searcher_with(&[("lmr", 1), ("pvs", pvs)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
+            assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+            assert!(last.is_some());
+            assert_eq!(r.best_move, last);
+            assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+        }
+    }
+}
+
+#[test]
+fn lmr_table_is_rebuilt_when_its_parameters_change() {
+    // A searcher whose table was changed and changed back matches one that never was.
+    let mut changed = searcher_with(&[("lmr", 1), ("lmr_base", 150)]);
+    assert!(changed.set_param("lmr_base", 75));
+    let a = nodes_at(&mut changed, BENCH[3], 7);
+    let b = nodes_at(&mut searcher_with(&[("lmr", 1)]), BENCH[3], 7);
+    assert_eq!(a, b);
+}
+
+#[test]
+fn see_solves_the_tactics() {
+    for &(fen, depth, mv, mb) in TACTICS {
+        let mut s = searcher_sized(mb, &[("see", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn see_keeps_the_quiescence_test() {
+    let mut p = Position::from_fen("4k3/8/4p3/3p4/8/8/8/3QK3 w - - 0 1").unwrap();
+    let r = searcher_with(&[("see", 1)]).search(&mut p, &Limits::depth(1), &mut |_, _| {});
+    assert_ne!(p.move_to_uci(r.best_move.unwrap()), "d1d5");
+}
+
+#[test]
+fn see_searches_fewer_quiescence_nodes() {
+    let off = nodes_at(&mut searcher_with(&[("see", 0)]), BENCH[1], 7);
+    let on = nodes_at(&mut searcher_with(&[("see", 1)]), BENCH[1], 7);
+    assert!(on < off, "{on} >= {off}");
+}
+
+#[test]
+fn aspiration_solves_the_tactics() {
+    for &(fen, depth, mv, mb) in TACTICS {
+        let mut s = searcher_sized(mb, &[("aspiration", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn aspiration_gives_the_same_score_and_depth() {
+    for fen in BENCH {
+        let run = |asp| {
+            let mut p = Position::from_fen(fen).unwrap();
+            let r = searcher_with(&[("aspiration", asp)]).search(&mut p, &Limits::depth(8), &mut |_, _| {});
+            (r.score, r.depth)
+        };
+        assert_eq!(run(1), run(0), "{fen}");
+    }
+}
+
+#[test]
+fn aspiration_finds_a_mate_that_appears_late() {
+    let mut p = Position::from_fen("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1").unwrap();
+    let mut s = searcher_with(&[("aspiration", 1), ("asp_window", 5)]);
+    let r = s.search(&mut p, &Limits::depth(8), &mut |_, _| {});
+    assert_eq!(r.score, MATE - 3);
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "d2h6");
+}
+
+#[test]
+fn aspiration_reports_each_depth_once() {
+    for fen in [BENCH[1], BENCH[3]] {
+        let mut p = Position::from_fen(fen).unwrap();
+        let mut depths = Vec::new();
+        searcher_with(&[("aspiration", 1), ("asp_window", 5)])
+            .search(&mut p, &Limits::depth(8), &mut |r, _| depths.push(r.depth));
+        assert_eq!(depths, (1..=8).collect::<Vec<u32>>(), "{fen}");
+    }
+}
+
+#[test]
+fn aspiration_cut_off_in_a_retry_keeps_the_last_completed_move() {
+    for limit in [5_000u64, 10_000, 30_000, 60_000] {
+        for fen in [BENCH[1], BENCH[3]] {
+            let mut p = Position::from_fen(fen).unwrap();
+            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+            let mut last = None;
+            let r = searcher_with(&[("aspiration", 1), ("asp_window", 5)])
+                .search(&mut p, &l, &mut |r, _| last = r.best_move);
+            assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+            assert!(last.is_some());
+            assert_eq!(r.best_move, last, "{fen} at {limit}");
+            assert!(p.legal_moves().contains(&r.best_move.unwrap()));
         }
     }
 }

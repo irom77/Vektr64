@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from typer.testing import CliRunner
 
 from vektr_ops.cli import app
@@ -707,18 +710,256 @@ def test_the_datagen_lambda_passes_the_shards_a_round_used(cli, monkeypatch, tmp
     assert seen["after"] == paths[-1]
 
 
-def test_a_by_hand_gate_notes_an_open_round(cli, monkeypatch, tmp_path):
+OPEN_ROUND_REFUSAL = "an automatic round (auto-20261129-1, gating) is open; wait for it to end, or pass --anyway"
+
+
+def test_gate_refuses_while_an_automatic_round_is_open(cli, monkeypatch, tmp_path):
+    from test_rounds import put_round
+    from vektr_ops.manifest import load
+
+    s, built = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    put_round(s, status="gating")
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 2
+    assert OPEN_ROUND_REFUSAL in r.output
+    assert [v.id for v in load(s).versions] == ["a" * 12]
+    assert built == []
+
+
+def test_gate_anyway_adds_the_candidate_and_notes_the_round(cli, monkeypatch, tmp_path):
+    from test_rounds import put_round
+    from vektr_ops.manifest import load
+
+    s, _ = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    put_round(s, status="gating")
+    r = cli("gate", "HEAD", "--anyway", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    note = "note: automatic round auto-20261129-1 is open; its candidate was built on the champion's engine at that time"
+    assert note in r.output
+    assert load(s).get("b" * 12) is not None
+
+
+def test_gate_is_unchanged_when_no_round_is_open(cli, monkeypatch, tmp_path):
+    from test_rounds import put_round
+    from vektr_ops.manifest import load
+
+    s, _ = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    put_round(s, status="rejected")
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "automatic round" not in r.output
+    assert load(s).get("b" * 12) is not None
+
+
+def test_gate_work_runs_while_a_round_is_open(cli, monkeypatch, tmp_path):
     from test_rounds import champion_store, put_round
 
     s = champion_store(tmp_path)
     put_round(s, status="gating")
-    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "b" * 40)
-    monkeypatch.setattr("vektr_ops.cli.is_pushed", lambda root, commit: True)
-    monkeypatch.setattr("vektr_ops.cli.builds.changes_net", lambda root, commit: True)
-    monkeypatch.setattr("vektr_ops.cli.builds.net_hash", lambda root, commit: None)
-    monkeypatch.setattr("vektr_ops.cli.manifest.update", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("stop")))
-    out = cli("gate", "HEAD").output
-    note = "note: automatic round auto-20261129-1 is open; its candidate was built on the champion's engine at that time"
-    assert note in out
-    put_round(s, status="rejected")
-    assert "note: automatic round" not in cli("gate", "HEAD").output
+    ran = []
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.work", lambda store, root, datagen=None: ran.append(True))
+    r = cli("gate", "--work")
+    assert r.exit_code == 0, r.output
+    assert ran == [True] and "automatic round" not in r.output
+
+
+TUNE_FILE = "# search parameters\nlmr_base 75 0 200\nlmr 1 0 1\naspiration 1 0 1\nasp_window 25 5 100  # width\n"
+
+
+def tune_setup(monkeypatch, tmp_path, batches=None, committed=TUNE_FILE, working=TUNE_FILE):
+    """`committed` is what the commit holds (the tuner reads it); `working` the file on disk."""
+    from vektr_ops.results import BatchResult
+
+    params = tmp_path / "engine" / "params"
+    params.mkdir(parents=True, exist_ok=True)
+    (params / "search.txt").write_text(working)
+    monkeypatch.setattr("vektr_ops.cli.committed_params", lambda root, commit: committed)
+    monkeypatch.setattr("vektr_ops.match.bot_here", lambda: False)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.machine", lambda: (4, 8000))
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "c" * 40)
+    monkeypatch.setattr("vektr_ops.builds.ensure_build", lambda root, commit: tmp_path / "vektr")
+    monkeypatch.setattr("vektr_ops.builds.bench_nps", lambda binary: 1_000_000)
+    monkeypatch.setattr("vektr_ops.tools.ensure", lambda tool, folder: tmp_path / tool.member)
+    calls = []
+
+    def run_batch(fastchess, a, b, **kw):
+        calls.append((a, b, kw))
+        if batches is not None and len(calls) > batches:
+            from vektr_ops.match import Interrupted
+
+            raise Interrupted(BatchResult((0, 0, 0, 0, 0), 0, 0, 0, 0, 0), "")
+        return BatchResult((0, 0, 1, 0, 1), 4, 8, 4, 8, 0), ""
+
+    monkeypatch.setattr("vektr_ops.match.run_batch", run_batch)
+    return calls
+
+
+def test_tune_refuses_on_the_bots_machine(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    monkeypatch.setattr("vektr_ops.match.bot_here", lambda: True)
+    r = cli("tune", "t1")
+    assert r.exit_code == 2 and "plays rated games" in r.output
+
+
+def test_tune_plays_saves_and_prints_a_table(cli, monkeypatch, tmp_path):
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    assert len(calls) == 2  # 32 / (2 * 8)
+    a, b, kw = calls[0]
+    assert a.cmd == b.cmd and a.options["Hash"] == "16" and "lmr_base" in a.options and "lmr" not in a.options
+    assert kw["tc"] == "4.00+0.040" and kw["pairs"] == 8 and kw["jobs"] == 3
+    saved = json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())
+    assert saved["k"] == 2 and saved["games"] == 32
+    assert "name" in r.output and "lmr_base" in r.output and "asp_window" in r.output
+    assert (tmp_path / "engine" / "params" / "search.txt").read_text() == TUNE_FILE
+
+
+def test_tune_resumes_from_the_saved_state(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path, batches=2)
+    r = cli("tune", "t1", "--games", "64", "--pairs", "8")
+    assert r.exit_code == 130
+    assert json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())["k"] == 2
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "64", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    assert "resuming from 2/4" in r.output and len(calls) == 2
+
+
+def test_tune_refuses_a_changed_games_value(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8").exit_code == 0
+    r = cli("tune", "t1", "--games", "48", "--pairs", "8")
+    assert r.exit_code == 2 and "--games" in r.output and "32" in r.output and "48" in r.output
+
+
+def test_tune_write_changes_only_the_value_column(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8").exit_code == 0
+    state_file = tmp_path / "state" / "tune" / "t1.json"
+    saved = json.loads(state_file.read_text())
+    saved["theta"] = {"lmr_base": 99.6, "asp_window": 31.2}
+    state_file.write_text(json.dumps(saved))
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8", "--write")
+    assert r.exit_code == 0, r.output
+    assert (tmp_path / "engine" / "params" / "search.txt").read_text() == TUNE_FILE.replace(
+        "lmr_base 75", "lmr_base 100"
+    ).replace("asp_window 25 5 100", "asp_window 31 5 100")
+
+
+def test_tune_write_on_an_unfinished_run_says_so(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path, batches=2)
+    assert cli("tune", "t1", "--games", "64", "--pairs", "8").exit_code == 130
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "64", "--pairs", "8", "--write")
+    assert r.exit_code == 0, r.output
+    assert "note: this run is unfinished (2/4 iterations); these are intermediate values" in r.output
+    assert r.output.index("note: this run") < r.output.index("name")
+    assert calls == []
+
+
+def test_tune_write_on_a_finished_run_has_no_unfinished_note(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8", "--write")
+    assert r.exit_code == 0, r.output
+    assert "unfinished" not in r.output
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8", "--write").exit_code == 0
+
+
+def test_tune_reads_its_parameters_from_the_commit_not_the_working_tree(cli, monkeypatch, tmp_path):
+    edited = TUNE_FILE.replace("lmr_base 75 0 200", "lmr_base 10 0 50")
+    calls = tune_setup(monkeypatch, tmp_path, committed=TUNE_FILE, working=edited)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    saved = json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())
+    assert saved["start"]["lmr_base"] == 75 and saved["hi"]["lmr_base"] == 200
+    assert (tmp_path / "engine" / "params" / "search.txt").read_text() == edited
+
+
+def test_tune_asks_git_for_the_file_at_the_commit(monkeypatch, tmp_path):
+    from vektr_ops import cli as cli_mod
+
+    seen = []
+
+    def run(cmd, **kw):
+        seen.append((cmd, kw["cwd"]))
+        return type("Done", (), {"returncode": 0, "stdout": TUNE_FILE})()
+
+    monkeypatch.setattr("vektr_ops.cli.subprocess.run", run)
+    assert cli_mod.committed_params(tmp_path, "c" * 40) == TUNE_FILE
+    assert seen == [(["git", "show", "c" * 40 + ":engine/params/search.txt"], tmp_path)]
+
+
+def test_tune_write_refuses_when_the_file_no_longer_matches_the_run(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8").exit_code == 0
+    changed = TUNE_FILE.replace("lmr_base 75 0 200", "lmr_base 75 0 150").replace("asp_window 25 5 100  # width\n", "")
+    (tmp_path / "engine" / "params" / "search.txt").write_text(changed)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8", "--write")
+    assert r.exit_code == 2, r.output
+    assert "lmr_base" in r.output and "asp_window" in r.output
+    assert (tmp_path / "engine" / "params" / "search.txt").read_text() == changed
+
+
+def test_tune_leaves_out_parameters_of_techniques_that_are_off(cli, monkeypatch, tmp_path):
+    off = "lmr_base 75 0 200\nlmr 0 0 1\nasp_window 25 5 100\naspiration 1 0 1\nnull_base 3 2 5\nnull_move 0 0 1\n"
+    calls = tune_setup(monkeypatch, tmp_path, committed=off, working=off)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    saved = json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())
+    assert list(saved["start"]) == ["asp_window"]
+    assert "left out, technique is off: lmr_base (lmr is 0), null_base (null_move is 0)" in r.output
+    assert "lmr_base" not in calls[0][0].options
+
+
+def test_tune_only_still_tunes_a_parameter_of_a_technique_that_is_off(cli, monkeypatch, tmp_path):
+    off = "lmr_base 75 0 200\nlmr 0 0 1\n"
+    tune_setup(monkeypatch, tmp_path, committed=off, working=off)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8", "--only", "lmr_base")
+    assert r.exit_code == 0, r.output
+    assert "left out" not in r.output
+    assert list(json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())["start"]) == ["lmr_base"]
+
+
+def test_tune_refuses_zero_pairs_and_too_few_games(cli, monkeypatch, tmp_path):
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--pairs", "0")
+    assert r.exit_code == 2 and "--pairs" in r.output and "Traceback" not in r.output
+    r = cli("tune", "t1", "--games", "15", "--pairs", "8")
+    assert r.exit_code == 2 and "--games" in r.output and "16" in r.output
+    assert calls == [] and not (tmp_path / "state" / "tune" / "t1.json").exists()
+
+
+def test_tune_says_when_it_cannot_read_the_boxs_speed(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    monkeypatch.setattr("vektr_ops.cli.open_store", lambda env: (_ for _ in ()).throw(OSError("no store")))
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    assert "note: could not read the box's speed from the store; using this machine's" in r.output
+
+
+def test_tune_is_quiet_about_the_boxs_speed_when_the_store_answers(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    assert "could not read the box's speed" not in r.output
+
+
+def test_tune_saves_its_state_through_a_part_file_named_after_the_run(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    renames = []
+    real = Path.replace
+    monkeypatch.setattr(Path, "replace", lambda self, target: (renames.append((self.name, Path(target).name)), real(self, target))[1])
+    assert cli("tune", "t1.v2", "--games", "32", "--pairs", "8").exit_code == 0
+    assert renames == [("t1.v2.json.part", "t1.v2.json")] * 2
+
+
+def test_a_fault_reading_the_rounds_counts_as_no_open_round(cli, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    s, _ = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    monkeypatch.setattr("vektr_ops.cli.rounds.load_rounds", lambda store: (_ for _ in ()).throw(RuntimeError("store down")))
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "automatic round" not in r.output
+    assert load(s).get("b" * 12) is not None

@@ -203,9 +203,10 @@ shards up, so the next one may start on the same data), no test is open, and the
 
 **A round by hand** (`burst`, `install-net`, branch, `gate`) still works. Its burst writes its own
 ledger entry, so it counts against the month's cap too. An open test, by hand or automatic, holds
-automatic rounds back. A by-hand `gate` while an automatic round is open prints
-`note: automatic round <id> is open; ...`: the round's candidate keeps the engine the champion
-had when it registered, and everything is still gated.
+automatic rounds back. A by-hand `gate` while an automatic round is open refuses (exit 2) unless
+you pass `--anyway`; see "Gate and automatic rounds do not overlap" under "Search techniques and
+tuning". Under `--anyway` it prints `note: automatic round <id> is open; ...`: the round's
+candidate keeps the engine the champion had when it registered, and everything is still gated.
 
 **`main`'s committed network can fall behind the champion's.** An accepted automatic round
 promotes a network that lives only in the store; no commit carries it. A code-only branch is then
@@ -240,6 +241,125 @@ Bridge or ops changes (anything outside `engine/`) do not need the gate:
 Before the `git pull` on the play machine, confirm `vektr-ops status` shows a pinned champion
 (`playing: be104b19b30e` style). If `builds/current` is missing the bot would play the
 working-tree engine instead of the champion.
+
+## Search techniques and tuning
+
+The engine's search constants (how it spends its clock, how it orders moves) and five technique
+switches live in one text file, `engine/params/search.txt`. Each line is
+`name value min max` (the default and the range of each parameter are in that file itself);
+`#` starts a comment. The file is compiled into the engine, and every
+line is also a UCI option, so a test can set it with `setoption name <name> value <n>`.
+Changing a line changes what the engine plays, so it goes through the gate like any other
+engine change.
+
+The five switches are `0` (off) or `1` (on). All are `0` today, so merging this stage changes
+nothing about how the bot plays. Each has a few numbers of its own, listed after the switch in
+the file.
+
+| Switch | What it does, in plain words | Its numbers |
+|---|---|---|
+| `pvs` | Looks at the best-looking move in full and checks the others only roughly, re-checking one in full if it turns out better than expected. Saves time when the first move is usually best. | none |
+| `null_move` | Lets the opponent move twice in a row; if the position is still good for the side to move, it skips looking deeper there. A big saver of time. | `null_min_depth`, `null_base`, `null_depth_div` |
+| `lmr` | Late moves in a list are rarely best, so it looks at them less deeply, and looks again properly only if one turns out to be good. | `lmr_min_depth`, `lmr_min_moves`, `lmr_base`, `lmr_div` |
+| `see` | Works out who wins a sequence of captures on one square, so obviously losing captures are tried last and ignored in the final tactical check. | none |
+| `aspiration` | Starts each deeper search by guessing the score will be near the last one, which narrows the search; widens and retries if the guess was wrong. | `asp_min_depth`, `asp_window` |
+
+### Turning a switch on
+
+One switch at a time, in this order: `pvs`, `null_move`, `lmr`, `see`, `aspiration`. Each is
+a separate gate, and each changes what the bot plays if accepted, so each starts only on the
+owner's word.
+
+Once, to start (later switches stack on the accepted ones):
+
+```bash
+git switch -c stage5b-enable main
+```
+
+For each switch, in turn:
+
+```bash
+$EDITOR engine/params/search.txt             # set <switch> to 1
+(cd engine && cargo test --release)             # must be green
+(cd engine && cargo run --release -q -- bench)   # note the node count
+# add a row with that count to docs/bench.md, then
+git commit -am "enable <switch>" && git push origin stage5b-enable
+uv run --project ops vektr-ops status        # must show no open round
+uv run --project ops vektr-ops gate stage5b-enable
+```
+
+The tests do not depend on the values in the file, so they pass with any switch on. If
+`cargo test --release` is red after you turn a switch on, that is a real fault in the engine:
+do not wave it through, and do not gate it.
+
+On `accept` the box switches within ten minutes; go on to the next switch. On `reject`,
+`git revert` the commit (the technique stays in the code, switched off) and go on. When all
+five are decided, open a pull request for `stage5b-enable` so `main` carries what plays. The
+anchors run by themselves after each promotion; add their rows to `docs/bench.md`.
+
+### Tuning the numbers
+
+`vektr-ops tune <name>` looks for better values of the numbers in the file. It plays the
+engine against itself with two slightly different sets of values, moves the values towards
+the set that won more, and repeats (the method is called SPSA). It only proposes: it commits
+nothing and starts no gate. Switches are not tuned, only numbers with a range wider than 0 to 1.
+
+```bash
+uv run --project ops vektr-ops tune first                    # 10,000 games, all tunable numbers
+uv run --project ops vektr-ops tune first --write            # put the tuned values in the file
+```
+
+- Run it on the laptop. It refuses (exit 2) on the machine that plays rated games.
+- Turn the switches you want on first (and have them accepted). `tune` builds the engine from
+  the commit given by `--ref` (default `HEAD`) and takes the parameters, their start values and
+  their ranges from that same commit, not from edits you have not committed.
+- Numbers that belong to a technique that is switched off (`null_*`, `lmr_*`, `asp_*` while
+  `null_move`, `lmr` or `aspiration` is 0) are not tuned, because they would only drift at
+  random. The command prints one line saying what it left out. To tune one anyway, name it
+  with `--only`.
+- It reads the champion's speed on the box from the store, so the `.env` must be on the laptop,
+  to scale the time per game. If it cannot, it prints `note: could not read the box's speed
+  from the store; using this machine's` and goes on with the laptop's own speed.
+- Flags: `--games` (default 10000), `--pairs` (opening pairs per iteration, default 8; an
+  iteration plays `2 * pairs` games), `--only a,b` (tune just those numbers), `--ref`.
+- Time: roughly 3,000 games an hour on the laptop at 10 games at a time, so 10,000 games is
+  three to four hours. This is an estimate; measure it in the first real run and correct it
+  here.
+- It prints a line every 25 iterations and, at the end, a table of `name  start  tuned`.
+- State is saved after every iteration in `state/tune/<name>.json`. Ctrl-C (exit 130) drops
+  the unfinished batch; run the same command again to resume (`resuming from k/N`). Changing
+  `--ref`, `--games`, `--pairs` or `--only` against a saved run is an error that names the
+  difference; use a new name for a new run.
+- `--write` rewrites only the value column of `engine/params/search.txt` in the working tree.
+  On a saved run it never plays: it prints the table and writes the values as they stand,
+  finished or not (an unfinished run prints `note: this run is unfinished (<k>/<N>
+  iterations); these are intermediate values`). To carry on playing, run the same command
+  without `--write`. If the working-tree file no longer has the same parameter names or
+  ranges as the saved run, `--write` refuses (exit 2) and names the lines. `--write` changes
+  the file, not the bot: commit it, push, and `gate` it
+  like any other change.
+- Exit codes: 0 done, 1 three batches in a row played no games, 2 refused or bad arguments,
+  130 interrupted.
+
+A second run restricted with `--only` to the time-management values (`tm_*`) is worth it only
+if the first run shows them moving.
+
+What to expect: in the final review's measurements, aspiration windows at window 25 did not
+save any nodes on top of the other four techniques, so the `aspiration` gate may well reject.
+That is fine; it is what the gate is for.
+
+After `lmr` is promoted, the engine's built-in `bench` searches about fifty times fewer
+nodes and takes about a tenth of a second. The speed figure that `sync` compares comes from
+that bench and may get noisier. After that promotion, check `vektr-ops status` on the box.
+
+### Gate and automatic rounds do not overlap
+
+A test is identified by the champion and the candidate. If an automatic round's network is
+promoted while an engine change is being tested (or the other way round), the unfinished test
+starts again from zero against the new champion. So `vektr-ops gate <ref>` now refuses while
+an automatic round is open: it prints `an automatic round (<id>, <status>) is open; wait for
+it to end, or pass --anyway` and exits 2. An open test already holds a new round back.
+`--anyway` starts the gate regardless (with a note). `gate --work` is not affected.
 
 ## The status page
 

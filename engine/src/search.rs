@@ -8,7 +8,9 @@ use cozy_chess::{Board, Move, Piece, Square};
 
 use crate::nnue::{Accumulator, Network};
 use crate::ordering::History;
+use crate::params::Params;
 use crate::position::Position;
+use crate::see::see;
 use crate::tt::{Bound, Entry, TT};
 use crate::{INF, MATE, MAX_PLY};
 
@@ -90,11 +92,30 @@ pub(crate) fn is_capture(board: &Board, mv: Move) -> bool {
     board.piece_on(mv.from) == Some(Piece::Pawn) && mv.from.file() != mv.to.file()
 }
 
+/// True when the side to move has a piece other than king and pawns.
+fn has_piece(board: &Board) -> bool {
+    let own = board.colors(board.side_to_move());
+    !(own & !(board.pieces(Piece::Pawn) | board.pieces(Piece::King))).is_empty()
+}
+
 /// Most valuable victim first, least valuable attacker as the tie-break.
 fn capture_score(board: &Board, mv: Move) -> i32 {
     let victim = board.piece_on(mv.to).unwrap_or(Piece::Pawn) as i32;
     let attacker = board.piece_on(mv.from).unwrap_or(Piece::Pawn) as i32;
     victim * 8 - attacker
+}
+
+/// `floor(base + ln(depth) * ln(move number) / div)` clamped to `0..=depth - 2`.
+fn lmr_table(p: &Params) -> Box<[[u8; 64]; 64]> {
+    let mut table = Box::new([[0u8; 64]; 64]);
+    let (base, div) = (p.lmr_base as f64 / 100.0, p.lmr_div as f64 / 100.0);
+    for depth in 1..64usize {
+        for number in 1..64usize {
+            let r = (base + (depth as f64).ln() * (number as f64).ln() / div).floor();
+            table[depth][number] = r.clamp(0.0, (depth as f64 - 2.0).max(0.0)) as u8;
+        }
+    }
+    table
 }
 
 pub struct Searcher {
@@ -108,6 +129,9 @@ pub struct Searcher {
     pv: Vec<Vec<Move>>,
     tt: TT,
     history: History,
+    params: Params,
+    /// Reductions indexed `[depth][move number]`, rebuilt when `lmr_base` or `lmr_div` changes.
+    lmr_table: Box<[[u8; 64]; 64]>,
     net: Arc<Network>,
     /// One accumulator per ply, allocated once; `accs[ply]` matches the position at `ply`.
     accs: Vec<Accumulator>,
@@ -128,9 +152,25 @@ impl Searcher {
             pv: (0..=MAX_PLY).map(|_| Vec::with_capacity(MAX_PLY)).collect(),
             tt: TT::new(hash_mb),
             history: History::new(),
+            lmr_table: lmr_table(&Params::default()),
+            params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
             net,
         }
+    }
+
+    /// The search parameters in force.
+    pub fn params(&self) -> &Params {
+        &self.params
+    }
+
+    /// Sets a search parameter by name (clamped to its range). False for an unknown name.
+    pub fn set_param(&mut self, name: &str, value: i32) -> bool {
+        let known = self.params.set(name, value);
+        if known && matches!(name.to_lowercase().as_str(), "lmr_base" | "lmr_div") {
+            self.lmr_table = lmr_table(&self.params);
+        }
+        known
     }
 
     /// Evaluates with `net` from the next search on.
@@ -193,7 +233,14 @@ impl Searcher {
         let max_depth = limits.depth.unwrap_or(MAX_PLY as u32 - 1).clamp(1, MAX_PLY as u32 - 1);
         for depth in 1..=max_depth {
             self.root_depth = depth;
-            let score = self.negamax(pos, depth as i32, 0, -INF, INF);
+            let score = if self.params.aspiration != 0
+                && depth as i32 >= self.params.asp_min_depth
+                && result.score.abs() < MATE - MAX_PLY as i32
+            {
+                self.aspirate(pos, depth, result.score)
+            } else {
+                self.negamax(pos, depth as i32, 0, -INF, INF, false)
+            };
             if self.aborted {
                 break;
             }
@@ -214,6 +261,28 @@ impl Searcher {
         result
     }
 
+    /// Searches the root around `prev`, widening the failed bound and trying
+    /// again until the score lies strictly inside the window. Only a result
+    /// inside the window leaves `self.pv[0]` trustworthy; an abort returns early.
+    fn aspirate(&mut self, pos: &mut Position, depth: u32, prev: i32) -> i32 {
+        let mut w = self.params.asp_window;
+        let mut alpha = (prev - w).max(-INF);
+        let mut beta = (prev + w).min(INF);
+        loop {
+            let score = self.negamax(pos, depth as i32, 0, alpha, beta, false);
+            if self.aborted || (score > alpha && score < beta) {
+                return score;
+            }
+            let wide = w * 2 > 1000;
+            if score <= alpha {
+                alpha = if wide { -INF } else { (alpha - w).max(-INF) };
+            } else {
+                beta = if wide { INF } else { (beta + w).min(INF) };
+            }
+            w *= 2;
+        }
+    }
+
     /// Polls the limits. The first iteration is never interrupted, so a search
     /// always has a move to return.
     fn should_abort(&mut self) -> bool {
@@ -231,7 +300,7 @@ impl Searcher {
         self.aborted
     }
 
-    fn negamax(&mut self, pos: &mut Position, mut depth: i32, ply: usize, mut alpha: i32, beta: i32) -> i32 {
+    fn negamax(&mut self, pos: &mut Position, mut depth: i32, ply: usize, mut alpha: i32, beta: i32, null_ok: bool) -> i32 {
         self.pv[ply].clear();
         // Inside the search any earlier occurrence of a position counts as a draw,
         // including occurrences from the game itself. Scores then depend only on
@@ -273,10 +342,34 @@ impl Searcher {
             }
         }
 
+        if self.params.null_move != 0
+            && null_ok
+            && !in_check
+            && ply > 0
+            && depth >= self.params.null_min_depth
+            && beta.abs() < MATE - MAX_PLY as i32
+            && self.eval(ply, &board) >= beta
+            && has_piece(&board)
+        {
+            let reduction = self.params.null_base + depth / self.params.null_depth_div;
+            if pos.play_null() {
+                let (head, tail) = self.accs.split_at_mut(ply + 1);
+                tail[0] = head[ply].clone();
+                let score = -self.negamax(pos, depth - 1 - reduction, ply + 1, -beta, -beta + 1, false);
+                pos.undo_to(board.clone());
+                if self.aborted {
+                    return 0;
+                }
+                if score >= beta {
+                    return if score.abs() >= MATE - MAX_PLY as i32 { beta } else { score };
+                }
+            }
+        }
+
         let mut list = MoveList::new();
         board.generate_moves(|moves| {
             for mv in moves {
-                list.push(mv, self.history.score(&board, mv, tt_move, ply));
+                list.push(mv, self.history.score(&board, mv, tt_move, ply, self.params.see != 0));
             }
             false
         });
@@ -291,7 +384,38 @@ impl Searcher {
             let mv = list.pick(i);
             pos.play(mv);
             self.push(ply, &board, &pos.board);
-            let score = -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha);
+            let mut reduced = false;
+            let mut score = 0;
+            if self.params.lmr != 0
+                && depth >= self.params.lmr_min_depth
+                && i as i32 >= self.params.lmr_min_moves
+                && !in_check
+                && mv.promotion.is_none()
+                && !is_capture(&board, mv)
+                && pos.board.checkers().is_empty()
+            {
+                let mut r = self.lmr_table[(depth as usize).min(63)][i.min(63)] as i32;
+                if r > 0 && self.history.is_killer(ply, mv) {
+                    r -= 1;
+                }
+                if r > 0 {
+                    score = -self.negamax(pos, depth - 1 - r, ply + 1, -alpha - 1, -alpha, true);
+                    reduced = true;
+                }
+            }
+            if !reduced || (score > alpha && !self.aborted) {
+                score = if self.params.pvs != 0 && i > 0 {
+                    // Later moves are expected to fail low: try the null window first.
+                    let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha, true);
+                    if s > alpha && s < beta && !self.aborted {
+                        -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                    } else {
+                        s
+                    }
+                } else {
+                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                };
+            }
             pos.undo_to(board.clone());
             if self.aborted {
                 return 0;
@@ -307,7 +431,7 @@ impl Searcher {
                     line.extend_from_slice(&tail[0]);
                     best_move = Some(mv);
                     if score >= beta {
-                        self.history.on_cutoff(&board, mv, ply, depth as u32);
+                        self.history.on_cutoff(&board, mv, ply, depth as u32, &self.params);
                         break;
                     }
                 }
@@ -348,12 +472,16 @@ impl Searcher {
         }
 
         let mut list = MoveList::new();
+        let use_see = self.params.see != 0;
         let mut any_legal = false;
         board.generate_moves(|moves| {
             for mv in moves {
                 any_legal = true;
                 let capture = is_capture(&board, mv);
                 let queening = mv.promotion == Some(Piece::Queen);
+                if capture && !in_check && use_see && see(&board, mv) < 0 {
+                    continue;
+                }
                 if in_check || capture || queening {
                     let score = if capture { 1000 + capture_score(&board, mv) } else { 0 };
                     list.push(mv, score + if queening { 500 } else { 0 });

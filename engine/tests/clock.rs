@@ -20,7 +20,7 @@ fn play(base_ms: i64, inc_ms: i64, max_moves: usize) -> [Vec<i64>; 2] {
             break;
         }
         let clock = Clock { remaining_ms: clocks[side], inc_ms, moves_to_go: None };
-        let (soft, hard) = allocate(&clock, 20);
+        let (soft, hard) = allocate(&clock, 20, &vektr::params::Params::default());
         let limits = Limits { depth: None, nodes: None, soft_ms: Some(soft), hard_ms: Some(hard) };
         let start = Instant::now();
         let result = searchers[side].search(&mut pos, &limits, &mut |_, _| {});

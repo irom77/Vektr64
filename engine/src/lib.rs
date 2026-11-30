@@ -8,9 +8,11 @@ pub const MATE: i32 = 30000;
 pub const INF: i32 = 32000;
 /// Maximum search depth in plies.
 pub const MAX_PLY: usize = 128;
+pub mod params;
 pub mod nnue;
 pub mod search;
 pub mod ordering;
+pub mod see;
 pub mod tt;
 pub mod time;
 pub mod bench;

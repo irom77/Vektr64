@@ -5,6 +5,7 @@ import os
 import subprocess
 import time
 import urllib.request
+import zlib
 from pathlib import Path
 
 import psutil
@@ -97,6 +98,7 @@ def gate(
     ref: str = typer.Argument(None, help="Git ref of the candidate engine."),
     work: bool = typer.Option(False, "--work", help="Run as a worker on every open test."),
     max_batches: int = typer.Option(0, "--max-batches", help="Stop after this many batches."),
+    anyway: bool = typer.Option(False, "--anyway", help="Start even while an automatic round is open."),
 ) -> None:
     """Test a candidate engine against the champion until the result is decided."""
     root = repo_root()
@@ -124,8 +126,14 @@ def gate(
     champion = m0.get(m0.champion)
     try:
         open_round = rounds.newest_open(rounds.load_rounds(store))
-    except Exception:  # the note is a courtesy; a fault reading rounds never stops a gate
+    except Exception:  # a fault reading rounds is treated as no open round
         open_round = None
+    if open_round is not None and not anyway:
+        typer.echo(
+            f"an automatic round ({open_round['id']}, {open_round['status']}) is open; "
+            "wait for it to end, or pass --anyway"
+        )
+        raise typer.Exit(2)
     if open_round is not None:
         typer.echo(
             f"note: automatic round {open_round['id']} is open; "
@@ -174,6 +182,155 @@ def gate(
         if max_batches and played >= max_batches:
             typer.echo("stopped: batch limit reached, test still open")
             return
+
+
+@app.command()
+def tune(
+    name: str = typer.Argument(..., help="Name of this tuning run; its state is kept under state/tune/."),
+    ref: str = typer.Option("HEAD", "--ref", help="Git ref of the engine to tune."),
+    games: int = typer.Option(10000, "--games", help="Games to play in all."),
+    pairs: int = typer.Option(8, "--pairs", help="Opening pairs per iteration."),
+    only: str = typer.Option(None, "--only", help="Comma-separated parameters to tune."),
+    write: bool = typer.Option(False, "--write", help="Write the tuned values to engine/params/search.txt."),
+) -> None:
+    """Propose search parameters by self-play (SPSA); commits nothing and starts no gate."""
+    from vektr_ops import match, tools, tune as tune_mod
+
+    root = repo_root()
+    if match.bot_here():
+        typer.echo("error: this machine plays rated games; tune on another machine")
+        raise typer.Exit(2)
+    if pairs < 1:
+        typer.echo("error: --pairs must be at least 1")
+        raise typer.Exit(2)
+    if games < 2 * pairs:
+        typer.echo(f"error: --games must be at least 2 * --pairs ({2 * pairs}); one iteration plays two games per pair")
+        raise typer.Exit(2)
+    commit = resolve_commit(root, ref)
+    names = [n for n in only.split(",") if n] if only else None
+    iterations = games // (2 * pairs)
+    params_file = root / "engine" / "params" / "search.txt"
+    path = root / "state" / "tune" / f"{name}.json"
+    if path.exists():
+        state = json.loads(path.read_text())
+        for flag, saved, given in (
+            ("--ref", state["ref"], commit),
+            ("--games", state["games_total"], games),
+            ("--pairs", state["pairs"], pairs),
+            ("--only", state["only"], names),
+        ):
+            if saved != given:
+                typer.echo(f"error: {name} was started with {flag} {saved}, not {given}")
+                raise typer.Exit(2)
+    else:
+        try:
+            params = tune_mod.read_params(committed_params(root, commit))
+            chosen = tune_mod.tunable(params, names)
+        except (OSError, ValueError) as error:
+            typer.echo(f"error: {error}")
+            raise typer.Exit(2)
+        if names is None:
+            left = [f"{p.name} ({switch} is 0)" for p, switch in tune_mod.switched_off(params)]
+            if left:
+                typer.echo(f"left out, technique is off: {', '.join(left)}; name them with --only to tune them")
+        state = tune_mod.new_state(chosen, iterations, zlib.crc32(name.encode()))
+        state.update(name=name, ref=commit, only=names, games_total=games, pairs=pairs)
+    resumed = path.exists()
+    if resumed and write:
+        _tune_report(state, params_file, write)
+        return
+    if resumed:
+        typer.echo(f"resuming from {state['k']}/{state['iterations']}")
+    if state["k"] < state["iterations"]:
+        try:
+            binary = builds.ensure_build(root, commit)
+        except builds.BuildFailed as error:
+            typer.echo(f"error: {commit[:12]} does not build\n{str(error)[-500:]}")
+            raise typer.Exit(2)
+        here_nps = builds.bench_nps(binary)
+        box_nps = here_nps
+        try:
+            champion = manifest.load(open_store(load_env(root))).champion_version()
+            box_nps = (champion.box_nps if champion else None) or here_nps
+        except Exception:  # without a store the box's speed is unknown: assume this machine's
+            typer.echo("note: could not read the box's speed from the store; using this machine's")
+        base, inc = match.scaled_tc(box_nps, here_nps).split("+")
+        tc = f"{float(base) / 2:.2f}+{float(inc) / 2:.3f}"
+        jobs = match.concurrency(*gate_mod.machine(), False)
+        fastchess = tools.ensure(tools.FASTCHESS, root / "tools")
+        book = tools.ensure(tools.BOOK, root / "tools")
+
+        def play(plus: dict, minus: dict, seed: int) -> tuple[int, int, int]:
+            options = {**gate_mod.ENGINE_OPTIONS}
+            a = match.Engine("plus", binary, {**options, **{k: str(v) for k, v in plus.items()}})
+            b = match.Engine("minus", binary, {**options, **{k: str(v) for k, v in minus.items()}})
+            result, _ = match.run_batch(
+                fastchess, a, b, tc=tc, book=book, pairs=pairs, jobs=jobs, seed=seed % 2**31,
+                workdir=root / "state" / "tune" / f"{name}-work", low_priority=False,
+            )
+            if result.games == 0:
+                return 0, 0, 0
+            return result.wins, result.draws, result.losses
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            while state["k"] < state["iterations"]:
+                state = tune_mod.step(state, play)
+                part = path.with_name(path.name + ".part")
+                part.write_text(json.dumps(state))
+                part.replace(path)
+                if state["k"] % 25 == 0:
+                    values = " ".join(f"{k}={v}" for k, v in tune_mod.rounded(state).items())
+                    typer.echo(f"{state['k']}/{state['iterations']} games={state['games']} theta: {values}")
+        except (match.Interrupted, KeyboardInterrupt):
+            typer.echo(f"interrupted at {state['k']}/{state['iterations']}; the unfinished batch is dropped")
+            raise typer.Exit(130)
+        except tune_mod.TuneFailed as error:
+            typer.echo(f"error: {error}")
+            raise typer.Exit(1)
+    _tune_report(state, params_file, write)
+
+
+def committed_params(root: Path, commit: str) -> str:
+    """The text of engine/params/search.txt as the commit has it."""
+    done = subprocess.run(
+        ["git", "show", f"{commit}:engine/params/search.txt"], cwd=root, capture_output=True, text=True
+    )
+    if done.returncode != 0:
+        raise ValueError(f"{commit[:12]} has no engine/params/search.txt")
+    return done.stdout
+
+
+def _tune_report(state: dict, params_file: Path, write: bool) -> None:
+    """Print the start and tuned values; with `write`, put the tuned ones in the params file."""
+    from vektr_ops import tune as tune_mod
+
+    if write:
+        try:
+            working = {p.name: p for p in tune_mod.read_params(params_file.read_text())}
+        except (OSError, ValueError) as error:
+            typer.echo(f"error: cannot read {params_file}: {error}")
+            raise typer.Exit(2)
+        differing = []
+        for param in state["start"]:
+            now = working.get(param)
+            saved = (state["lo"][param], state["hi"][param])
+            if now is None:
+                differing.append(f"{param}: not in {params_file.name} any more")
+            elif (now.lo, now.hi) != saved:
+                differing.append(f"{param}: range is {now.lo} {now.hi} in {params_file.name}, {saved[0]} {saved[1]} in the saved run")
+        if differing:
+            typer.echo(f"error: {params_file} no longer matches the run; not writing:\n" + "\n".join(differing))
+            raise typer.Exit(2)
+    tuned = tune_mod.rounded(state)
+    if write and state["k"] < state["iterations"]:
+        typer.echo(f"note: this run is unfinished ({state['k']}/{state['iterations']} iterations); these are intermediate values")
+    typer.echo(f"{'name':<20}{'start':>8}{'tuned':>8}")
+    for param, start in state["start"].items():
+        typer.echo(f"{param:<20}{start:>8}{tuned[param]:>8}")
+    if write:
+        params_file.write_text(tune_mod.write_params(params_file.read_text(), tuned))
+        typer.echo(f"wrote {params_file}")
 
 
 @app.command()
