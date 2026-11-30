@@ -8,6 +8,7 @@ use cozy_chess::{Board, Move, Piece, Square};
 
 use crate::nnue::{Accumulator, Network};
 use crate::ordering::History;
+use crate::params::Params;
 use crate::position::Position;
 use crate::tt::{Bound, Entry, TT};
 use crate::{INF, MATE, MAX_PLY};
@@ -108,6 +109,7 @@ pub struct Searcher {
     pv: Vec<Vec<Move>>,
     tt: TT,
     history: History,
+    params: Params,
     net: Arc<Network>,
     /// One accumulator per ply, allocated once; `accs[ply]` matches the position at `ply`.
     accs: Vec<Accumulator>,
@@ -128,9 +130,20 @@ impl Searcher {
             pv: (0..=MAX_PLY).map(|_| Vec::with_capacity(MAX_PLY)).collect(),
             tt: TT::new(hash_mb),
             history: History::new(),
+            params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
             net,
         }
+    }
+
+    /// The search parameters in force.
+    pub fn params(&self) -> &Params {
+        &self.params
+    }
+
+    /// Sets a search parameter by name (clamped to its range). False for an unknown name.
+    pub fn set_param(&mut self, name: &str, value: i32) -> bool {
+        self.params.set(name, value)
     }
 
     /// Evaluates with `net` from the next search on.
@@ -307,7 +320,7 @@ impl Searcher {
                     line.extend_from_slice(&tail[0]);
                     best_move = Some(mv);
                     if score >= beta {
-                        self.history.on_cutoff(&board, mv, ply, depth as u32);
+                        self.history.on_cutoff(&board, mv, ply, depth as u32, &self.params);
                         break;
                     }
                 }

@@ -10,6 +10,7 @@ use cozy_chess::Color;
 
 use crate::nnue::Network;
 
+use crate::params::{self, Params};
 use crate::position::Position;
 use crate::search::{Limits, SearchResult, Searcher};
 use crate::time::{self, Clock};
@@ -76,6 +77,8 @@ struct Engine {
     searcher: Option<Box<Searcher>>,
     stop: Arc<AtomicBool>,
     overhead_ms: i64,
+    /// Applied to every searcher, including one rebuilt by `Hash`.
+    params: Params,
     net: Arc<Network>,
     input_closed: bool,
 }
@@ -123,6 +126,9 @@ impl Engine {
                 if let Ok(mb) = value.parse::<usize>() {
                     let mut searcher = Searcher::new(mb.clamp(1, 4096));
                     searcher.set_network(self.net.clone());
+                    for (name, ..) in params::spec() {
+                        searcher.set_param(name, self.params.get(name).unwrap_or_default());
+                    }
                     self.stop = searcher.stop_flag();
                     self.searcher = Some(Box::new(searcher));
                 }
@@ -142,7 +148,15 @@ impl Engine {
                     self.overhead_ms = ms.clamp(0, 5000);
                 }
             }
-            _ => {}
+            other => {
+                if let Ok(n) = value.trim().parse::<i32>() {
+                    if self.params.set(other, n) {
+                        if let (Some(s), Some(v)) = (self.searcher.as_mut(), self.params.get(other)) {
+                            s.set_param(other, v);
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -173,7 +187,7 @@ impl Engine {
             Some(time::fixed(ms, self.overhead_ms))
         } else {
             remaining.map(|remaining_ms| {
-                time::allocate(&Clock { remaining_ms, inc_ms: inc, moves_to_go }, self.overhead_ms)
+                time::allocate(&Clock { remaining_ms, inc_ms: inc, moves_to_go }, self.overhead_ms, &self.params)
             })
         };
         if let Some((soft, hard)) = budget {
@@ -223,6 +237,12 @@ impl Engine {
                 );
                 say(&self.out, "option name EvalFile type string default <embedded>");
                 say(&self.out, "option name Threads type spin default 1 min 1 max 1");
+                for (name, default, lo, hi) in params::spec() {
+                    say(
+                        &self.out,
+                        &format!("option name {name} type spin default {default} min {lo} max {hi}"),
+                    );
+                }
                 say(&self.out, "uciok");
             }
             "isready" => say(&self.out, "readyok"),
@@ -281,6 +301,7 @@ pub fn run(input: impl BufRead + Send + 'static, output: impl Write + Send + 'st
         stop: searcher.stop_flag(),
         searcher: Some(Box::new(searcher)),
         overhead_ms: DEFAULT_OVERHEAD_MS,
+        params: Params::default(),
         net: Network::embedded(),
         input_closed: false,
     };

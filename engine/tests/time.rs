@@ -1,4 +1,9 @@
-use vektr::time::{allocate, fixed, Clock};
+use vektr::params::Params;
+use vektr::time::{allocate as alloc, fixed, Clock};
+
+fn allocate(clock: &Clock, overhead_ms: i64) -> (u64, u64) {
+    alloc(clock, overhead_ms, &Params::default())
+}
 
 fn c(r: i64, i: i64, m: Option<u32>) -> Clock {
     Clock { remaining_ms: r, inc_ms: i, moves_to_go: m }
@@ -40,4 +45,14 @@ fn hard_never_exceeds_usable_time() {
 fn movetime() {
     assert_eq!(fixed(1_000, 100), (900, 900));
     assert_eq!(fixed(50, 100), (1, 1));
+}
+
+#[test]
+fn divisor_parameter_is_used() {
+    let mut p = Params::default();
+    p.tm_divisor = 20;
+    // target 60000 / 20 = 3000; soft half, hard double
+    assert_eq!(alloc(&c(60_000, 0, None), 0, &p), (1_500, 6_000));
+    // moves_to_go above the divisor is clamped to it
+    assert_eq!(alloc(&c(60_000, 0, Some(25)), 0, &p), (1_500, 6_000));
 }

@@ -1,0 +1,7 @@
+# Search and time parameters: name value min max. Later stages append their lines.
+# Time management (engine/src/time.rs)
+tm_divisor 30 10 60
+tm_soft_pct 50 20 100
+tm_hard_pct 200 100 400
+# Move ordering (engine/src/ordering.rs)
+history_max 70000 10000 79000
