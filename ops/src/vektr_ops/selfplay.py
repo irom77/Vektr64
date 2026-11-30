@@ -2,6 +2,7 @@
 
 import fcntl
 import gzip
+import hashlib
 import secrets
 import shutil
 import socket
@@ -119,6 +120,11 @@ def _binary(store: Store, root: Path, commit: str, net: str, net_file: Path | No
             f"the champion's network {net} has hidden size {shown}, this checkout builds {here}"
             + (": its header cannot be read" if wanted is None else " and the store has no check file for it")
             + "; pull the commit that carries it"
+        )
+    if hashlib.sha256(data).hexdigest()[:16] != net:  # the build is cached and shared: never from damaged bytes
+        net_file.unlink(missing_ok=True)
+        raise DatagenFailed(
+            f"the local copy of network {net} does not match its name; it was removed and will be fetched again"
         )
     return build(root, commit, id=version_id(commit, net, "store"), overlay=(data, check))
 

@@ -1,4 +1,5 @@
 import gzip
+import hashlib
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -283,16 +284,36 @@ def test_the_same_width_builds_the_checkout_as_before(tmp_path):
     assert calls == [("a" * 40, {})]
 
 
+def named(data):
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
 def test_a_different_width_builds_with_the_champions_network_compiled_in(tmp_path):
-    store = champion_store(tmp_path, net_bytes=vknn(256))
-    store.write_bytes("nets", f"nets/{NET}.check", b"checkbytes")
+    net = named(vknn(256))
+    store = champion_store(tmp_path, net=net, net_bytes=vknn(256))
+    store.write_bytes("nets", f"nets/{net}.check", b"checkbytes")
     calls, commands = [], []
     path = go(store, tmp_path, fake_run(commands), build=recording_build(calls))
     [(commit, kw)] = calls
     assert commit == "a" * 40
     assert kw["overlay"] == (vknn(256), b"checkbytes")
-    assert kw["id"] == f"{'a' * 12}-{NET[:8]}"
+    assert kw["id"] == f"{'a' * 12}-{net[:8]}"
     assert store.list("data", selfplay.PREFIX) == [path]
+
+
+def test_a_damaged_local_copy_is_removed_and_never_compiled_in(tmp_path):
+    good = vknn(256)
+    net = named(good)
+    store = champion_store(tmp_path, net=net, net_bytes=good)
+    store.write_bytes("nets", f"nets/{net}.check", b"checkbytes")
+    local = tmp_path / "state" / "nets" / f"{net}.vknn"
+    local.parent.mkdir(parents=True)
+    local.write_bytes(good[:-1] + b"X")
+    calls = []
+    with pytest.raises(DatagenFailed, match="does not match its name; it was removed and will be fetched again"):
+        go(store, tmp_path, fake_run(), build=recording_build(calls))
+    assert calls == [] and not local.exists()
+    assert store.list("data", selfplay.PREFIX) == []
 
 
 def test_a_different_width_without_a_check_file_names_both_widths(tmp_path):

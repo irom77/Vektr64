@@ -96,7 +96,8 @@ shard is finished.
   worker, so `status` can show more than 120.
 - One round by hand (or let the box do it: see "Automatic rounds"): `vektr-ops burst` (trains on the Lichess data and the newest 120 self-play
   shards), `vektr-ops install-net`, then branch, commit and push, then `vektr-ops gate`, exactly as
-  in "Training a network".
+  in "Training a network". Once the champion's network is wider than 128, the burst needs
+  `--hidden` with the champion's width (see "Larger networks").
 - `vektr-ops train --selfplay 0` trains on the Lichess data alone.
 
 ## Automatic rounds
