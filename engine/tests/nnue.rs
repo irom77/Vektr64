@@ -164,18 +164,51 @@ fn bad_network_bytes_are_errors_not_panics() {
     m[4..8].copy_from_slice(&2u32.to_le_bytes());
     cases.push(("version 2", m));
     let mut m = good.clone();
-    m[8..12].copy_from_slice(&256u32.to_le_bytes());
-    cases.push(("hidden 256", m));
+    m[8..12].copy_from_slice(&((2 * HIDDEN) as u32).to_le_bytes());
+    cases.push(("doubled width", m));
     let mut m = good.clone();
     m[12..14].copy_from_slice(&506i16.to_le_bytes());
     cases.push(("ft weight 506", m));
     let mut m = good.clone();
-    let out_w = 12 + 768 * 128 * 2 + 128 * 2;
+    let out_w = 12 + 768 * HIDDEN * 2 + HIDDEN * 2;
     m[out_w..out_w + 2].copy_from_slice(&128i16.to_le_bytes());
     cases.push(("output weight 128", m));
     for (name, bytes) in cases {
         assert!(Network::from_bytes(&bytes).is_err(), "{name} must be an error");
     }
+}
+
+/// Bytes of a network whose every hidden unit saturates: zero feature weights, bias 255,
+/// output weights 127, output bias 0.
+fn saturated_bytes() -> Vec<u8> {
+    let mut b = Vec::new();
+    b.extend_from_slice(b"VKNN");
+    b.extend_from_slice(&1u32.to_le_bytes());
+    b.extend_from_slice(&(HIDDEN as u32).to_le_bytes());
+    b.extend(std::iter::repeat(0u8).take(768 * HIDDEN * 2));
+    for _ in 0..HIDDEN { b.extend_from_slice(&255i16.to_le_bytes()); }
+    for _ in 0..2 * HIDDEN { b.extend_from_slice(&127i16.to_le_bytes()); }
+    b.extend_from_slice(&0i32.to_le_bytes());
+    b
+}
+
+#[test]
+fn a_saturated_network_scores_as_the_reference_does() {
+    let net = Network::from_bytes(&saturated_bytes()).unwrap();
+    let sum = 2 * HIDDEN as i64 * 255 * 255 * 127;
+    let want = ((sum / 255) * 400 / (255 * 64)).clamp(-20000, 20000) as i32;
+    let acc = Accumulator::refresh(&net, &Board::default());
+    for stm in [Color::White, Color::Black] {
+        assert_eq!(net.evaluate(&acc, stm), want);
+        assert_eq!(net.evaluate_scalar(&acc, stm), want);
+    }
+}
+
+#[test]
+fn the_width_is_the_embedded_network_s() {
+    let header = u32::from_le_bytes(DEFAULT_NET[8..12].try_into().unwrap()) as usize;
+    assert_eq!(HIDDEN, header);
+    assert_eq!(HIDDEN % 16, 0);
 }
 
 #[test]
