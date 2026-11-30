@@ -173,14 +173,14 @@ def fill(store, net, n):
         store.write_bytes("data", f"selfplay/20261128T{i:06d}Z-{net}-box-0000.vkd.gz", b"x")
 
 
-def calls_of(store, tmp_path, env=None, jobs=2):
+def calls_of(store, tmp_path, env=None, jobs=2, after=""):
     seen = []
 
     def fake_generate(store, root, *, commit, threads):
         seen.append(threads)
         return "selfplay/x"
 
-    done = selfplay.step(store, tmp_path, {} if env is None else env, commit="a" * 40, generate=fake_generate)
+    done = selfplay.step(store, tmp_path, {} if env is None else env, commit="a" * 40, generate=fake_generate, after=after)
     return done, seen
 
 
@@ -207,6 +207,14 @@ def test_shards_of_an_older_network_do_not_count(tmp_path, machine):
     store = champion_store(tmp_path)
     fill(store, "0123456789abcdef", selfplay.PER_NET)
     done, seen = calls_of(store, tmp_path)
+    assert done is True and seen == [2]
+
+
+def test_step_counts_only_shards_after_the_given_one(tmp_path, machine):
+    store = champion_store(tmp_path)
+    fill(store, NET, selfplay.PER_NET)
+    last = max(selfplay.shards_for(store, NET))
+    done, seen = calls_of(store, tmp_path, after=last)
     assert done is True and seen == [2]
 
 

@@ -210,3 +210,16 @@ def test_a_store_version_is_saved_with_net_source_and_loads_back(tmp_path):
 def test_version_id_of_a_store_version_needs_a_network():
     with pytest.raises(ValueError):
         version_id("5ba3789a5954aaaa", None, "store")
+
+
+def test_a_version_with_an_unknown_key_loads(tmp_path):
+    import json
+
+    from helpers import store_with_champion
+
+    s = store_with_champion(tmp_path / "s")
+    raw = json.loads(s.read_bytes("nets", "manifest.json"))
+    raw["versions"][0]["from_the_future"] = 1
+    s.write_bytes("nets", "manifest.json", json.dumps(raw).encode(), overwrite=True)
+    m = load(s)
+    assert m.champion_version().id == raw["champion"]

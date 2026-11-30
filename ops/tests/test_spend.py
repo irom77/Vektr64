@@ -70,3 +70,33 @@ def test_parse_cap_off(text):
 
 def test_parse_cap_reads_a_number():
     assert spend.parse_cap(" 5 ") == 5.0
+
+
+@pytest.mark.parametrize("cost", [float("nan"), -1, None, "x", True, float("inf")])
+def test_a_bad_cost_counts_at_the_rate_cap(store, cost):
+    write_json(store, "nets", "spend/2026-11/a.json", {"run": "a", "reserved": 0.1, "cost": cost})
+    assert spend.month_total(store, "2026-11") == burst.MAX_RATE
+
+
+def test_a_bad_reserve_counts_at_the_rate_cap(store):
+    write_json(store, "nets", "spend/2026-11/a.json", {"run": "a", "reserved": float("nan")})
+    write_json(store, "nets", "spend/2026-11/b.json", {"run": "b", "reserved": -2})
+    assert spend.month_total(store, "2026-11") == round(2 * burst.MAX_RATE, 2)
+
+
+def test_a_broken_entry_counts_the_larger_of_the_rate_cap_and_its_reserve(store):
+    write_json(store, "nets", "spend/2026-11/a.json", {"run": "a", "reserved": 0.65, "cost": float("nan")})
+    assert spend.month_total(store, "2026-11") == 0.65
+
+
+def test_a_bad_cost_cannot_lower_or_hide_the_total(store):
+    write_json(store, "nets", "spend/2026-11/a.json", {"run": "a", "reserved": 0.65, "cost": -5})
+    write_json(store, "nets", "spend/2026-11/b.json", {"run": "b", "reserved": 0.65, "cost": 1.0})
+    assert spend.month_total(store, "2026-11") == 1.65
+
+
+def test_over_cap_treats_a_non_finite_total_as_over(store, monkeypatch):
+    from vektr_ops import rounds
+
+    monkeypatch.setattr(rounds.spend, "month_total", lambda s, m: float("nan"))
+    assert rounds.over_cap(store, T, 10.0) is not None

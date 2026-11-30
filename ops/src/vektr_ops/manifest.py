@@ -1,6 +1,6 @@
 """The version manifest: which engine builds exist, and which one plays."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 
 import json
 
@@ -62,7 +62,8 @@ def load(store: Store) -> Manifest:
     if raw is None:
         return Manifest(revision=revision)
     body = json.loads(raw)
-    versions = [Version(**v) for v in body.get("versions", [])]
+    known = {f.name for f in fields(Version)}  # a key from newer code is ignored, not an error
+    versions = [Version(**{k: x for k, x in v.items() if k in known}) for v in body.get("versions", [])]
     return Manifest(body.get("champion"), versions, revision)
 
 

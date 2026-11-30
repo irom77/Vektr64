@@ -497,10 +497,26 @@ def test_round_exits_zero_when_another_step_holds_the_lock(cli, tmp_path):
     (tmp_path / "state").mkdir()
     with open(tmp_path / "state" / "round.lock", "w") as held:
         fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for args in (("round",), ("round", "--dry-run")):
-            r = cli(*args)
-            assert r.exit_code == 0 and r.output.strip() == "another round step is running"
+        r = cli("round")
+        assert r.exit_code == 0 and r.output.strip() == "another round step is running"
+        # a dry run takes no lock: it reads the state even while a step holds it
+        assert cli("round", "--dry-run").output.strip() == "no round: automatic rounds are off"
     assert cli("round", "--dry-run").output.strip() == "no round: automatic rounds are off"
+
+
+def test_round_dry_run_reports_an_open_round_while_a_step_holds_the_lock(cli, tmp_path):
+    import fcntl
+
+    from helpers import store_with_champion
+    from test_rounds import put_round
+
+    s = store_with_champion(tmp_path / "store")
+    put_round(s, status="training")
+    (tmp_path / "state").mkdir()
+    with open(tmp_path / "state" / "round.lock", "w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        r = cli("round", "--dry-run")
+    assert r.exit_code == 0 and r.output.strip() == "round auto-20261129-1: training"
 
 
 def test_status_shows_spend_round_and_switch(cli, monkeypatch, tmp_path):
@@ -652,3 +668,57 @@ def test_a_paired_candidate_that_fails_to_build_or_check_registers_nothing(cli, 
     r = cli("gate", "HEAD")
     assert r.exit_code == 2 and "engine and trainer disagree on the network" in r.output
     assert [v.id for v in load(store).versions] == ["a" * 12 + "-" + NET[:8]]
+
+
+def test_status_shows_a_failed_round_s_reason(cli, tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+
+    s = store_with_champion(tmp_path / "store")
+    put_round(s, status="failed", reason="no network after 2 attempts")
+    assert "round: auto-20261129-1 failed (no network after 2 attempts)" in cli("status").output
+    put_round(s, status="failed", reason="y" * 300)
+    assert "round: auto-20261129-1 failed (" + "y" * 120 + ")" in cli("status").output
+    assert "y" * 121 not in cli("status").output
+    put_round(s, status="rejected", reason="ignored")
+    assert "round: auto-20261129-1 rejected\n" in cli("status").output
+
+
+def test_status_selfplay_line_counts_only_shards_after_the_last_round(cli, tmp_path):
+    from test_rounds import NET, add_shards, champion_store, put_round
+
+    s = champion_store(tmp_path)
+    paths = add_shards(s, 125)
+    put_round(s, status="rejected", newest_shard=paths[119], net="f" * 16)
+    assert f"self-play: 5 of 120 shards for network {NET}" in cli("status").output
+
+
+def test_the_datagen_lambda_passes_the_shards_a_round_used(cli, monkeypatch, tmp_path):
+    from test_rounds import NET, add_shards, champion_store, put_round
+
+    s = champion_store(tmp_path)
+    paths = add_shards(s, 120)
+    put_round(s, status="rejected", newest_shard=paths[-1], net="f" * 16)
+    seen = {}
+    monkeypatch.setattr("vektr_ops.cli.selfplay.step", lambda *a, **k: seen.update(k) or False)
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "a" * 40)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.work", lambda store, root, datagen=None: datagen())
+    assert cli("gate", "--work").exit_code == 0
+    assert seen["after"] == paths[-1]
+
+
+def test_a_by_hand_gate_notes_an_open_round(cli, monkeypatch, tmp_path):
+    from test_rounds import champion_store, put_round
+
+    s = champion_store(tmp_path)
+    put_round(s, status="gating")
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "b" * 40)
+    monkeypatch.setattr("vektr_ops.cli.is_pushed", lambda root, commit: True)
+    monkeypatch.setattr("vektr_ops.cli.builds.changes_net", lambda root, commit: True)
+    monkeypatch.setattr("vektr_ops.cli.builds.net_hash", lambda root, commit: None)
+    monkeypatch.setattr("vektr_ops.cli.manifest.update", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("stop")))
+    out = cli("gate", "HEAD").output
+    note = "note: automatic round auto-20261129-1 is open; its candidate was built on the champion's engine at that time"
+    assert note in out
+    put_round(s, status="rejected")
+    assert "note: automatic round" not in cli("gate", "HEAD").output

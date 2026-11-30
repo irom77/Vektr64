@@ -139,3 +139,13 @@ def test_page_leaves_the_tiles_out_when_a_round_file_is_broken(tmp_path):
     d = collect(s, tmp_path, fetch_json=lambda url: {}, now="2026-12-01T04:00:00Z")
     assert d.spend is None and d.last_round is None
     render(d)
+
+
+def test_page_tile_shows_a_failed_round_s_reason(tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+
+    s = store_with_champion(tmp_path / "s")
+    put_round(s, status="failed", reason="no network after 2 attempts")
+    d = collect(s, tmp_path, fetch_json=lambda url: {}, now="2026-12-01T04:00:00Z")
+    assert d.last_round == "auto-20261129-1 failed (no network after 2 attempts)"

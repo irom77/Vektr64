@@ -5,6 +5,7 @@ that dies leaves the round in a state the next step understands. Times are UTC s
 """
 
 import hashlib
+import math
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,6 +51,28 @@ def new_round_id(store: Store, now: str) -> str:
     return f"auto-{day}-{n}"
 
 
+def used_up_to(existing: list[dict], net: str | None) -> str:
+    """The newest shard a round that trained on `net`'s data had seen, or "" when there is none."""
+    if not net:
+        return ""
+    return max(
+        (
+            r.get("newest_shard") or ""
+            for r in existing
+            if r.get("net_parent") == net and r.get("net")  # a round that never trained used no data
+        ),
+        default="",
+    )
+
+
+def describe(r: dict) -> str:
+    """`<id> <status>`, with a failed round's reason (cut to 120 characters) after it."""
+    text = f"{r['id']} {r['status']}"
+    if r["status"] == "failed" and r.get("reason"):
+        text += f" ({' '.join(str(r['reason']).split())[:120]})"
+    return text
+
+
 def not_due(
     store: Store, m: manifest.Manifest, rounds: list[dict], now: str, cap: float | None, enabled: bool
 ) -> str | None:
@@ -69,14 +92,7 @@ def not_due(
         last = max(datetime.strptime(r["started"], TIME) for r in rounds)
         if (datetime.strptime(now, TIME) - last).total_seconds() < MIN_GAP_S:
             return "the last round started less than a day ago"
-    seen = max(
-        (
-            r.get("newest_shard") or ""
-            for r in rounds
-            if r.get("net_parent") == champion.net and r.get("net")  # a round that never trained used no data
-        ),
-        default="",
-    )
+    seen = used_up_to(rounds, champion.net)
     new = [p for p in shards_for(store, champion.net) if p > seen]
     if len(new) < NEW_SHARDS:
         return f"{len(new)} of {NEW_SHARDS} new shards"
@@ -86,7 +102,7 @@ def not_due(
 def over_cap(store: Store, now: str, cap: float) -> str | None:
     """The sentence for a month that has no room for one more burst, or None."""
     total = spend.month_total(store, spend.month_of(now))
-    if total + worst_case() > cap:
+    if not math.isfinite(total) or total + worst_case() > cap:
         return f"the month's spend ${total:.2f} plus ${worst_case():.2f} would pass the cap of ${cap:.2f}"
     return None
 
@@ -105,16 +121,25 @@ def pod_listed(key: str, run: str, api) -> bool:
     return any(p.get("name") == name for p in api.list_pods(key))
 
 
-def train_with_pod(store: Store, root: Path, env: dict, round: dict, *, api, now: str) -> None:
+def delete_listed(key: str, run: str, api) -> None:
+    """Delete every listed pod named for the run; a failed delete raises."""
+    name = f"{burst.NAME_PREFIX}{run}"
+    for pod in api.list_pods(key):
+        if pod.get("name") == name:
+            api.delete_pod(key, pod["id"])
+
+
+def train_with_pod(store: Store, root: Path, env: dict, round: dict, *, api, now: str) -> str | None:
     """Run the round's training on a pod and book what it cost.
 
     Does nothing while the run's pod is still listed. No pod at all (`BurstFailed`) closes the
     entry at zero and returns; the next step tries again or fails the round. The ledger entry is
     opened before the pod exists; any other error leaves it open, counted at its reserve.
+    Returns None when a pod ran, else the (redacted, short) text of why none did.
     """
     key, run = env["RUNPOD_API_KEY"], round["run"]
     if pod_listed(key, run, api):
-        return
+        return None
     token = env.get("HF_BURST_TOKEN") or env["HF_TOKEN"]
     commit = origin_main(root)
     hard_s = burst.hard_limit(ROUND_MINUTES)
@@ -125,13 +150,13 @@ def train_with_pod(store: Store, root: Path, env: dict, round: dict, *, api, now
             key, bodies, hard_s, max_rate=burst.MAX_RATE, api=api, finished=burst.run_state(store, run)
         )
     except burst.BurstFailed as error:
-        if error.pod_may_exist:
-            return  # the entry stays open, at its reserve; the next step looks for the pod before any retry
-        spend.close_entry(store, entry, pod="", gpu="", rate=0.0, seconds=0, ended=now)
-        return
+        if not error.pod_may_exist:  # else the entry stays open, at its reserve; the next step looks for the pod
+            spend.close_entry(store, entry, pod="", gpu="", rate=0.0, seconds=0, ended=now)
+        return burst.redact(str(error), env)[:300]
     spend.close_entry(
         store, entry, pod=result["pod"], gpu=result["gpu"], rate=result["rate"], seconds=result["seconds"], ended=now
     )
+    return None
 
 
 def register_candidate(store: Store, root: Path, round: dict, now: str) -> str:
@@ -140,6 +165,12 @@ def register_candidate(store: Store, root: Path, round: dict, now: str) -> str:
     check = store.read_bytes("nets", f"runs/{round['run']}/net.check")
     if check is None:
         raise BuildFailed(f"run {round['run']} has no check file")
+    data = store.read_bytes("nets", f"runs/{round['run']}/net.vknn")
+    if data is None:
+        raise BuildFailed(f"run {round['run']} has no network file")
+    if hashlib.sha256(data).hexdigest()[:16] != net:
+        raise BuildFailed(f"run {round['run']}'s network is not {net}")
+    store.write_bytes("nets", f"nets/{net}.vknn", data, overwrite=True)
     store.write_bytes("nets", f"nets/{net}.check", check, overwrite=True)
     champion = manifest.load(store).champion_version()
     if champion is None:
@@ -158,7 +189,7 @@ def register_candidate(store: Store, root: Path, round: dict, now: str) -> str:
 def _close(store: Store, r: dict, status: str, now: str, reason: str | None = None) -> None:
     r.update(status=status, ended=now)
     if reason is not None:
-        r["reason"] = reason
+        r["reason"] = reason[-500:]
     save_round(store, r)
 
 
@@ -179,6 +210,16 @@ def _start(store: Store, m: manifest.Manifest, now: str) -> dict:
     }
     r["run"] = r["id"]
     return r
+
+
+def _trained(store: Store, r: dict, failure: str | None, line: str) -> str:
+    """The journal line after a `train` call; a launch that started no pod says why, in the line and the round."""
+    if not failure:
+        return f"round {r['id']}: {line}"
+    attempt = r["attempts"]
+    r["reason"] = failure[-500:]
+    save_round(store, r)
+    return f"round {r['id']}: no pod started (attempt {attempt}): {failure}"
 
 
 def newest_open(existing: list[dict]) -> dict | None:
@@ -212,7 +253,9 @@ def retry_blocked(store: Store, env: dict, now: str) -> str | None:
     return over_cap(store, now, cap)
 
 
-def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=None, running=None) -> str:
+def step(
+    store: Store, root: Path, env: dict, now: str, *, train=None, register=None, running=None, reap=None
+) -> str:
     """Advance the newest open round by one stage, or start one when due; returns a line for the journal.
 
     A failure of `train` or `register` other than a failed build leaves the round file as it was
@@ -222,6 +265,7 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
     train = train or (lambda r: train_with_pod(store, root, env, r, api=runpod, now=now))
     register = register or (lambda r: register_candidate(store, root, r, now))
     running = running or (lambda r: pod_listed(key, r["run"], runpod))
+    reap = reap or (lambda r: delete_listed(key, r["run"], runpod))
     existing = load_rounds(store)
     r = newest_open(existing)
     if r is None:
@@ -230,9 +274,11 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
         if reason is not None:
             return f"no round: {reason}"
         r = _start(store, m, now)
+        if running(r):  # nothing is written: a listing fault must not use up an attempt
+            return f"round {r['id']}: a pod named {burst.NAME_PREFIX}{r['run']} is already listed; nothing started"
+        r["launched"] = now
         save_round(store, r, new=True)
-        train(r)
-        return f"round {r['id']}: started, training (attempt 1)"
+        return _trained(store, r, train(r), "started, training (attempt 1)")
     if r["status"] == "training":
         net = store.read_bytes("nets", f"runs/{r['run']}/net.vknn")
         if net is not None:
@@ -240,6 +286,10 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
             save_round(store, r)
             return f"round {r['id']}: trained, network {r['net']}"
         if running(r):
+            launched = datetime.strptime(r.get("launched") or r["started"], TIME)
+            if (datetime.strptime(now, TIME) - launched).total_seconds() > burst.hard_limit(ROUND_MINUTES) + 600:
+                reap(r)
+                return f"round {r['id']}: deleted a pod that outlived its limit"
             return f"round {r['id']}: training, the pod is still running"
         if r["attempts"] < MAX_ATTEMPTS:
             reason = retry_blocked(store, env, now)
@@ -247,9 +297,9 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
                 _close(store, r, "failed", now, reason)
                 return f"round {r['id']}: failed, {reason}"
             r["attempts"] += 1
+            r["launched"] = now
             save_round(store, r)
-            train(r)
-            return f"round {r['id']}: training again (attempt {r['attempts']})"
+            return _trained(store, r, train(r), f"training again (attempt {r['attempts']})")
         _close(store, r, "failed", now, f"no network after {MAX_ATTEMPTS} attempts")
         return f"round {r['id']}: failed, {r['reason']}"
     if r["status"] == "trained":

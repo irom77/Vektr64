@@ -43,15 +43,32 @@ def close_entry(
     return cost
 
 
+def _amount(value) -> bool:
+    """True for a plain finite number of at least zero (a bool is not a number here)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
+
+
 def month_total(store: Store, month: str) -> float:
-    """What the month's bursts cost: `cost` where closed, else `reserved`; a broken entry is an hour at the rate cap."""
+    """What the month's bursts cost: `cost` where closed, else `reserved`.
+
+    An entry whose `cost` or `reserved` is not a finite number >= 0 is broken; it counts as the larger
+    of an hour at the rate cap and its `reserved` when that is valid, so it can never lower the total.
+    """
     total = 0.0
     for path in store.list(REPO, f"spend/{month}/"):
         try:
             entry = read_json(store, REPO, path)
-            total += float(entry["cost"] if "cost" in entry else entry["reserved"])
-        except (ValueError, KeyError, TypeError):
+        except ValueError:
+            entry = None
+        if not isinstance(entry, dict):
             total += burst.MAX_RATE
+            continue
+        given = [entry[k] for k in ("cost", "reserved") if k in entry]
+        if given and all(_amount(v) for v in given):
+            total += float(entry["cost"] if "cost" in entry else entry["reserved"])
+        else:
+            reserved = entry.get("reserved")
+            total += max(burst.MAX_RATE, reserved if _amount(reserved) else 0.0)
     return round(total, 2)
 
 

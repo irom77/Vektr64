@@ -86,6 +86,12 @@ def progress_line(v: dict) -> str:
     return f"games={v['games']} llr={v['llr']:+.2f} elo={v['elo']:+.1f} ±{v['margin']:.1f}"
 
 
+def shards_used(store: Store) -> str:
+    """The newest self-play shard a finished round already trained on, for the champion's network."""
+    champion = manifest.load(store).champion_version()
+    return rounds.used_up_to(rounds.load_rounds(store), champion.net if champion else None)
+
+
 @app.command()
 def gate(
     ref: str = typer.Argument(None, help="Git ref of the candidate engine."),
@@ -99,7 +105,9 @@ def gate(
         gate_mod.work(
             store,
             root,
-            datagen=lambda: selfplay.step(store, root, load_env(root), commit=resolve_commit(root, "HEAD")),
+            datagen=lambda: selfplay.step(
+                store, root, load_env(root), commit=resolve_commit(root, "HEAD"), after=shards_used(store)
+            ),
         )
         return
     if ref is None:
@@ -114,6 +122,15 @@ def gate(
         typer.echo("error: there is no champion yet; run `vektr-ops promote <ref> --bootstrap`")
         raise typer.Exit(2)
     champion = m0.get(m0.champion)
+    try:
+        open_round = rounds.newest_open(rounds.load_rounds(store))
+    except Exception:  # the note is a courtesy; a fault reading rounds never stops a gate
+        open_round = None
+    if open_round is not None:
+        typer.echo(
+            f"note: automatic round {open_round['id']} is open; "
+            "its candidate was built on the champion's engine at that time"
+        )
     paired = False
     if champion.net_source == "store":
         try:
@@ -563,6 +580,15 @@ def round_command(
         root = repo_root()
         env = load_env(root)
         store = the_store(root)
+        if dry_run:  # reads only, so it takes no lock and works while a step runs
+            found = rounds.load_rounds(store)
+            current = rounds.newest_open(found)
+            if current:
+                typer.echo(f"round {current['id']}: {current['status']}")
+                return
+            reason = rounds.why_not(store, manifest.load(store), found, env, utc_now())
+            typer.echo("would start a round" if reason is None else f"no round: {reason}")
+            return
         lock_path = root / "state" / "round.lock"
         lock_path.parent.mkdir(parents=True, exist_ok=True)
         with open(lock_path, "a") as lock:
@@ -571,16 +597,7 @@ def round_command(
             except BlockingIOError:
                 typer.echo("another round step is running")
                 return
-            if not dry_run:
-                typer.echo(rounds.step(store, root, env, utc_now()))
-                return
-            found = rounds.load_rounds(store)
-            current = rounds.newest_open(found)
-            if current:
-                typer.echo(f"round {current['id']}: {current['status']}")
-                return
-            reason = rounds.why_not(store, manifest.load(store), found, env, utc_now())
-            typer.echo("would start a round" if reason is None else f"no round: {reason}")
+            typer.echo(rounds.step(store, root, env, utc_now()))
     except typer.Exit:
         raise
     except Exception as error:
@@ -648,7 +665,13 @@ def selfplay_line(store: Store, champion) -> None:
         return
     net = champion.net or "none"
     try:
-        shards = len(selfplay.shards_for(store, net))
+        try:
+            after = shards_used(store)
+        except StoreUnavailable:
+            raise
+        except Exception:  # a broken round file: show the plain count
+            after = ""
+        shards = len([p for p in selfplay.shards_for(store, net) if p > after])
         lost = sum(path.endswith(".fens") for path in store.list("data", "experience/"))
     except StoreUnavailable:
         return
@@ -663,7 +686,7 @@ def round_lines(store: Store, env: dict) -> None:
         cap = spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD"))
         lines = [
             f"spend this month: ${total:.2f} " + (f"of ${cap:.2f}" if cap else "(no cap set)"),
-            f"round: {found[-1]['id']} {found[-1]['status']}" if found else "round: none yet",
+            f"round: {rounds.describe(found[-1])}" if found else "round: none yet",
         ]
     except StoreUnavailable:
         return
