@@ -56,10 +56,26 @@ def write_params(text: str, values: dict[str, int]) -> str:
     return "".join(out)
 
 
+SWITCH_OF = (("null_", "null_move"), ("lmr_", "lmr"), ("asp_", "aspiration"))
+
+
+def switched_off(params: list[Param]) -> list[tuple[Param, str]]:
+    """The parameters of a technique whose switch is 0, each with the name of that switch."""
+    value = {p.name: p.value for p in params}
+    return [
+        (p, switch)
+        for p in params
+        for prefix, switch in SWITCH_OF
+        if p.name.startswith(prefix) and p.hi - p.lo > 1 and value.get(switch) == 0
+    ]
+
+
 def tunable(params: list[Param], only: list[str] | None) -> list[Param]:
-    """Parameters with a range wider than a switch's, or exactly the ones named in `only`."""
+    """Parameters with a range wider than a switch's and whose technique is on, or exactly
+    the ones named in `only`."""
     if only is None:
-        return [p for p in params if p.hi - p.lo > 1]
+        off = {p.name for p, _ in switched_off(params)}
+        return [p for p in params if p.hi - p.lo > 1 and p.name not in off]
     by_name = {p.name: p for p in params}
     chosen = []
     for name in only:

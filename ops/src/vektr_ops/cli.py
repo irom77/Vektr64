@@ -200,9 +200,15 @@ def tune(
     if match.bot_here():
         typer.echo("error: this machine plays rated games; tune on another machine")
         raise typer.Exit(2)
+    if pairs < 1:
+        typer.echo("error: --pairs must be at least 1")
+        raise typer.Exit(2)
+    if games < 2 * pairs:
+        typer.echo(f"error: --games must be at least 2 * --pairs ({2 * pairs}); one iteration plays two games per pair")
+        raise typer.Exit(2)
     commit = resolve_commit(root, ref)
     names = [n for n in only.split(",") if n] if only else None
-    iterations = max(1, games // (2 * pairs))
+    iterations = games // (2 * pairs)
     params_file = root / "engine" / "params" / "search.txt"
     path = root / "state" / "tune" / f"{name}.json"
     if path.exists():
@@ -218,10 +224,15 @@ def tune(
                 raise typer.Exit(2)
     else:
         try:
-            chosen = tune_mod.tunable(tune_mod.read_params(params_file.read_text()), names)
+            params = tune_mod.read_params(committed_params(root, commit))
+            chosen = tune_mod.tunable(params, names)
         except (OSError, ValueError) as error:
             typer.echo(f"error: {error}")
             raise typer.Exit(2)
+        if names is None:
+            left = [f"{p.name} ({switch} is 0)" for p, switch in tune_mod.switched_off(params)]
+            if left:
+                typer.echo(f"left out, technique is off: {', '.join(left)}; name them with --only to tune them")
         state = tune_mod.new_state(chosen, iterations, zlib.crc32(name.encode()))
         state.update(name=name, ref=commit, only=names, games_total=games, pairs=pairs)
     resumed = path.exists()
@@ -242,7 +253,7 @@ def tune(
             champion = manifest.load(open_store(load_env(root))).champion_version()
             box_nps = (champion.box_nps if champion else None) or here_nps
         except Exception:  # without a store the box's speed is unknown: assume this machine's
-            pass
+            typer.echo("note: could not read the box's speed from the store; using this machine's")
         base, inc = match.scaled_tc(box_nps, here_nps).split("+")
         tc = f"{float(base) / 2:.2f}+{float(inc) / 2:.3f}"
         jobs = match.concurrency(*gate_mod.machine(), False)
@@ -265,7 +276,7 @@ def tune(
         try:
             while state["k"] < state["iterations"]:
                 state = tune_mod.step(state, play)
-                part = path.with_suffix(".part")
+                part = path.with_name(path.name + ".part")
                 part.write_text(json.dumps(state))
                 part.replace(path)
                 if state["k"] % 25 == 0:
@@ -280,10 +291,37 @@ def tune(
     _tune_report(state, params_file, write)
 
 
+def committed_params(root: Path, commit: str) -> str:
+    """The text of engine/params/search.txt as the commit has it."""
+    done = subprocess.run(
+        ["git", "show", f"{commit}:engine/params/search.txt"], cwd=root, capture_output=True, text=True
+    )
+    if done.returncode != 0:
+        raise ValueError(f"{commit[:12]} has no engine/params/search.txt")
+    return done.stdout
+
+
 def _tune_report(state: dict, params_file: Path, write: bool) -> None:
     """Print the start and tuned values; with `write`, put the tuned ones in the params file."""
     from vektr_ops import tune as tune_mod
 
+    if write:
+        try:
+            working = {p.name: p for p in tune_mod.read_params(params_file.read_text())}
+        except (OSError, ValueError) as error:
+            typer.echo(f"error: cannot read {params_file}: {error}")
+            raise typer.Exit(2)
+        differing = []
+        for param in state["start"]:
+            now = working.get(param)
+            saved = (state["lo"][param], state["hi"][param])
+            if now is None:
+                differing.append(f"{param}: not in {params_file.name} any more")
+            elif (now.lo, now.hi) != saved:
+                differing.append(f"{param}: range is {now.lo} {now.hi} in {params_file.name}, {saved[0]} {saved[1]} in the saved run")
+        if differing:
+            typer.echo(f"error: {params_file} no longer matches the run; not writing:\n" + "\n".join(differing))
+            raise typer.Exit(2)
     tuned = tune_mod.rounded(state)
     if write and state["k"] < state["iterations"]:
         typer.echo(f"note: this run is unfinished ({state['k']}/{state['iterations']} iterations); these are intermediate values")

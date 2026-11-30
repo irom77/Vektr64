@@ -5,7 +5,7 @@ import pytest
 
 from vektr_ops import tune
 
-PARAMS = "# c\nlmr_base 75 0 200\nlmr 0 0 1\nasp_window 25 5 100\n"
+PARAMS = "# c\nlmr_base 75 0 200\nlmr 1 0 1\nasp_window 25 5 100\n"
 
 
 def fresh(iterations=10, seed=1, only=None):
@@ -24,7 +24,7 @@ def test_write_keeps_spacing_and_trailing_comments():
 def test_read_params_values():
     assert tune.read_params(PARAMS) == [
         tune.Param("lmr_base", 75, 0, 200),
-        tune.Param("lmr", 0, 0, 1),
+        tune.Param("lmr", 1, 0, 1),
         tune.Param("asp_window", 25, 5, 100),
     ]
 
@@ -32,6 +32,18 @@ def test_read_params_values():
 def test_switches_are_not_tuned():
     names = [p.name for p in tune.tunable(tune.read_params(PARAMS), None)]
     assert names == ["lmr_base", "asp_window"]
+
+
+def test_parameters_of_a_switched_off_technique_are_left_out():
+    text = "lmr_base 75 0 200\nlmr 0 0 1\nnull_base 3 2 5\nnull_move 1 0 1\nasp_window 25 5 100\naspiration 0 0 1\ntm_divisor 30 10 60\n"
+    params = tune.read_params(text)
+    assert [p.name for p in tune.tunable(params, None)] == ["null_base", "tm_divisor"]
+    assert [(p.name, sw) for p, sw in tune.switched_off(params)] == [("lmr_base", "lmr"), ("asp_window", "aspiration")]
+
+
+def test_only_can_name_a_parameter_of_a_switched_off_technique():
+    params = tune.read_params("lmr_base 75 0 200\nlmr 0 0 1\n")
+    assert [p.name for p in tune.tunable(params, ["lmr_base"])] == ["lmr_base"]
 
 
 def test_only_picks_the_named_parameters():

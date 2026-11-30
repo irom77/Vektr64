@@ -280,13 +280,17 @@ For each switch, in turn:
 
 ```bash
 $EDITOR engine/params/search.txt             # set <switch> to 1
-(cd engine && cargo test --release)
+(cd engine && cargo test --release)             # must be green
 (cd engine && cargo run --release -q -- bench)   # note the node count
 # add a row with that count to docs/bench.md, then
 git commit -am "enable <switch>" && git push origin stage5b-enable
 uv run --project ops vektr-ops status        # must show no open round
 uv run --project ops vektr-ops gate stage5b-enable
 ```
+
+The tests do not depend on the values in the file, so they pass with any switch on. If
+`cargo test --release` is red after you turn a switch on, that is a real fault in the engine:
+do not wave it through, and do not gate it.
 
 On `accept` the box switches within ten minutes; go on to the next switch. On `reject`,
 `git revert` the commit (the technique stays in the code, switched off) and go on. When all
@@ -306,8 +310,16 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
 ```
 
 - Run it on the laptop. It refuses (exit 2) on the machine that plays rated games.
-- Turn the switches you want on first (and have them accepted): it tunes whatever the file
-  says at the moment, with the commit given by `--ref` (default `HEAD`).
+- Turn the switches you want on first (and have them accepted). `tune` builds the engine from
+  the commit given by `--ref` (default `HEAD`) and takes the parameters, their start values and
+  their ranges from that same commit, not from edits you have not committed.
+- Numbers that belong to a technique that is switched off (`null_*`, `lmr_*`, `asp_*` while
+  `null_move`, `lmr` or `aspiration` is 0) are not tuned, because they would only drift at
+  random. The command prints one line saying what it left out. To tune one anyway, name it
+  with `--only`.
+- It reads the champion's speed on the box from the store, so the `.env` must be on the laptop,
+  to scale the time per game. If it cannot, it prints `note: could not read the box's speed
+  from the store; using this machine's` and goes on with the laptop's own speed.
 - Flags: `--games` (default 10000), `--pairs` (opening pairs per iteration, default 8; an
   iteration plays `2 * pairs` games), `--only a,b` (tune just those numbers), `--ref`.
 - Time: roughly 3,000 games an hour on the laptop at 10 games at a time, so 10,000 games is
@@ -322,13 +334,23 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
   On a saved run it never plays: it prints the table and writes the values as they stand,
   finished or not (an unfinished run prints `note: this run is unfinished (<k>/<N>
   iterations); these are intermediate values`). To carry on playing, run the same command
-  without `--write`. `--write` changes the file, not the bot: commit it, push, and `gate` it
+  without `--write`. If the working-tree file no longer has the same parameter names or
+  ranges as the saved run, `--write` refuses (exit 2) and names the lines. `--write` changes
+  the file, not the bot: commit it, push, and `gate` it
   like any other change.
 - Exit codes: 0 done, 1 three batches in a row played no games, 2 refused or bad arguments,
   130 interrupted.
 
 A second run restricted with `--only` to the time-management values (`tm_*`) is worth it only
 if the first run shows them moving.
+
+What to expect: in the final review's measurements, aspiration windows at window 25 did not
+save any nodes on top of the other four techniques, so the `aspiration` gate may well reject.
+That is fine; it is what the gate is for.
+
+After `lmr` is promoted, the engine's built-in `bench` searches about fifty times fewer
+nodes and takes about a tenth of a second. The speed figure that `sync` compares comes from
+that bench and may get noisier. After that promotion, check `vektr-ops status` on the box.
 
 ### Gate and automatic rounds do not overlap
 
