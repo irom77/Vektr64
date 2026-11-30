@@ -68,7 +68,7 @@ def collect(store: Store | None, root: Path, fetch_json=fetch_json, now: str | N
             spent = f"${spend.month_total(store, spend.month_of(now)):.2f}"
             found = rounds.load_rounds(store)
             last_round = f"{found[-1]['id']} {found[-1]['status']}" if found else "none yet"
-        except StoreUnavailable:
+        except Exception:  # a store fault or a broken file leaves the tiles out
             spent = last_round = None
 
     note = Path(root) / "state" / "sync-error"

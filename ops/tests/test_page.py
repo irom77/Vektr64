@@ -129,3 +129,13 @@ def test_page_survives_a_store_failure_in_spend(tmp_path):
     d = collect(Down(tmp_path / "s"), tmp_path, fetch_json=lambda url: {})
     assert d.spend is None and d.last_round is None
     render(d)
+
+
+def test_page_leaves_the_tiles_out_when_a_round_file_is_broken(tmp_path):
+    from helpers import store_with_champion
+
+    s = store_with_champion(tmp_path / "s")
+    s.write_bytes("nets", "rounds/broken.json", b"{not json")
+    d = collect(s, tmp_path, fetch_json=lambda url: {}, now="2026-12-01T04:00:00Z")
+    assert d.spend is None and d.last_round is None
+    render(d)

@@ -543,31 +543,34 @@ def round_command(
     """Advance the training round by one step, or start one when due. Run by a timer."""
     import fcntl
 
-    root = repo_root()
-    env = load_env(root)
-    store = the_store(root)
-    lock_path = root / "state" / "round.lock"
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(lock_path, "a") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            typer.echo("another round step is running")
-            return
-        try:
+    env: dict = {}
+    try:
+        root = repo_root()
+        env = load_env(root)
+        store = the_store(root)
+        lock_path = root / "state" / "round.lock"
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(lock_path, "a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                typer.echo("another round step is running")
+                return
             if not dry_run:
                 typer.echo(rounds.step(store, root, env, utc_now()))
                 return
             found = rounds.load_rounds(store)
-            open_rounds = [r for r in found if r["status"] in rounds.OPEN]
-            if open_rounds:
-                typer.echo(f"round {open_rounds[-1]['id']}: {open_rounds[-1]['status']}")
+            current = rounds.newest_open(found)
+            if current:
+                typer.echo(f"round {current['id']}: {current['status']}")
                 return
             reason = rounds.why_not(store, manifest.load(store), found, env, utc_now())
             typer.echo("would start a round" if reason is None else f"no round: {reason}")
-        except Exception as error:
-            typer.echo(f"round failed: {type(error).__name__}: {burst_mod.redact(str(error), env)}")
-            raise typer.Exit(1)
+    except typer.Exit:
+        raise
+    except Exception as error:
+        typer.echo(f"round failed: {type(error).__name__}: {burst_mod.redact(str(error), env)}")
+        raise typer.Exit(1)
 
 
 def refresh_page(root: Path) -> None:
@@ -638,16 +641,28 @@ def selfplay_line(store: Store, champion) -> None:
 
 
 def round_lines(store: Store, env: dict) -> None:
-    """The spend and round lines; left out when the store fails."""
+    """The spend and round lines; left out when the store fails, one line when they cannot be built."""
     try:
         total = spend.month_total(store, spend.month_of(utc_now()))
         found = rounds.load_rounds(store)
+        cap = spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD"))
+        lines = [
+            f"spend this month: ${total:.2f} " + (f"of ${cap:.2f}" if cap else "(no cap set)"),
+            f"round: {found[-1]['id']} {found[-1]['status']}" if found else "round: none yet",
+        ]
     except StoreUnavailable:
         return
-    cap = spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD"))
-    typer.echo(f"spend this month: ${total:.2f} " + (f"of ${cap:.2f}" if cap else "(no cap set)"))
-    typer.echo(f"round: {found[-1]['id']} {found[-1]['status']}" if found else "round: none yet")
-    typer.echo(f"automatic rounds: {'on' if env.get('VEKTR_AUTO_ROUNDS') == '1' else 'off'}")
+    except Exception as error:  # a broken file must not break `status`
+        typer.echo(f"rounds: unavailable ({type(error).__name__})")
+        return
+    if env.get("VEKTR_AUTO_ROUNDS") != "1":
+        lines.append("automatic rounds: off")
+    elif cap is None:
+        lines.append("automatic rounds: off (no monthly cap is set)")
+    else:
+        lines.append("automatic rounds: on")
+    for line in lines:
+        typer.echo(line)
 
 
 def store_lines(root: Path) -> None:

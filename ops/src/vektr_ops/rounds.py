@@ -181,10 +181,16 @@ def _start(store: Store, m: manifest.Manifest, now: str) -> dict:
     return r
 
 
-def why_not(store: Store, m: manifest.Manifest, rounds: list[dict], env: dict, now: str) -> str | None:
+def newest_open(existing: list[dict]) -> dict | None:
+    """The newest round that is still open, or None."""
+    open_rounds = [r for r in existing if r["status"] in OPEN]
+    return open_rounds[-1] if open_rounds else None
+
+
+def why_not(store: Store, m: manifest.Manifest, existing: list[dict], env: dict, now: str) -> str | None:
     """Why no round starts now (the switch, the cap, the schedule, the keys), or None when one will."""
     enabled = env.get("VEKTR_AUTO_ROUNDS") == "1"
-    reason = not_due(store, m, rounds, now, spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD")), enabled)
+    reason = not_due(store, m, existing, now, spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD")), enabled)
     if reason is None and not env.get("RUNPOD_API_KEY"):
         reason = "RUNPOD_API_KEY is not set"
     if reason is None and not (env.get("HF_BURST_TOKEN") or env.get("HF_TOKEN")):
@@ -217,8 +223,8 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
     register = register or (lambda r: register_candidate(store, root, r, now))
     running = running or (lambda r: pod_listed(key, r["run"], runpod))
     existing = load_rounds(store)
-    open_rounds = [r for r in existing if r["status"] in OPEN]
-    if not open_rounds:
+    r = newest_open(existing)
+    if r is None:
         m = manifest.load(store)
         reason = why_not(store, m, existing, env, now)
         if reason is not None:
@@ -227,7 +233,6 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
         save_round(store, r, new=True)
         train(r)
         return f"round {r['id']}: started, training (attempt 1)"
-    r = open_rounds[-1]
     if r["status"] == "training":
         net = store.read_bytes("nets", f"runs/{r['run']}/net.vknn")
         if net is not None:

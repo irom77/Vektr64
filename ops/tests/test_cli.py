@@ -520,3 +520,47 @@ def test_status_shows_spend_round_and_switch(cli, monkeypatch, tmp_path):
     out = cli("status").output
     assert "spend this month: $0.21 of $5.00" in out
     assert "round: auto-20261129-1 gating" in out and "automatic rounds: on" in out
+
+
+@pytest.mark.parametrize("cap", ["", "abc", "0", "-1", "nan"])
+def test_status_says_off_when_the_flag_is_on_without_a_cap(cli, monkeypatch, tmp_path, cap):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", cap)
+    out = cli("status").output
+    assert "automatic rounds: off (no monthly cap is set)" in out and "automatic rounds: on" not in out
+
+
+def test_status_says_on_with_a_valid_cap(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "5")
+    assert "automatic rounds: on" in cli("status").output
+
+
+def test_round_reports_a_fault_before_the_lock_as_round_failed(cli, monkeypatch):
+    def boom(root):
+        raise OSError("cannot read .env")
+
+    monkeypatch.setattr("vektr_ops.cli.load_env", boom)
+    r = cli("round")
+    assert r.exit_code == 1 and "round failed: OSError: cannot read .env" in r.output
+
+
+def test_round_keeps_the_store_message_and_exit_code(cli, monkeypatch):
+    monkeypatch.delenv("VEKTR_STORE")
+    r = cli("round")
+    assert r.exit_code == 2 and "set HF_TOKEN or VEKTR_STORE" in r.output and "round failed" not in r.output
+
+
+def test_status_survives_a_broken_round_file(cli, tmp_path):
+    from helpers import store_with_champion
+
+    s = store_with_champion(tmp_path / "store")
+    s.write_bytes("nets", "rounds/broken.json", b"{not json")
+    r = cli("status")
+    assert r.exit_code == 0 and "rounds: unavailable (" in r.output and "champion: aaaaaaaaaaaa" in r.output
