@@ -28,4 +28,4 @@ Never leave the model out of a dispatch; an omitted model inherits the session's
 - Work on a feature branch; never commit to `main`. Commit and push only when asked. Never merge
   pull requests.
 - Spending money (RunPod) and changing what the bot plays need the owner's explicit go-ahead
-  each time.
+  each time. The one exception is the automatic round on the box, which spends within the monthly cap the owner set in the box's `.env`.
