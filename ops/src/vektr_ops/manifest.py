@@ -25,6 +25,7 @@ class Version:
     gate: dict | None = None
     anchor: dict | None = None
     box_nps: int | None = None
+    net_source: str | None = None  # None: the network committed at engine_commit; "store": nets:nets/<net>.vknn
 
 
 @dataclass
@@ -84,18 +85,22 @@ def update(store: Store, change, attempts: int = 5):
         return result
 
 
-def version_id(engine_commit: str, net: str | None = None) -> str:
-    """A version is named by its engine commit (a network hash joins it in stage 3)."""
+def version_id(engine_commit: str, net: str | None = None, net_source: str | None = None) -> str:
+    """A version is named by its engine commit; a network from the store joins it."""
+    if net_source == "store" and net:
+        return f"{engine_commit[:12]}-{net[:8]}"
     return engine_commit[:12]
 
 
-def add_candidate(m: Manifest, engine_commit: str, now: str, net: str | None = None) -> Version:
+def add_candidate(
+    m: Manifest, engine_commit: str, now: str, net: str | None = None, net_source: str | None = None
+) -> Version:
     """Register a commit as a candidate; returns the existing version if already known."""
-    id = version_id(engine_commit)
+    id = version_id(engine_commit, net, net_source)
     try:
         return m.get(id)
     except KeyError:
-        version = Version(id=id, engine_commit=engine_commit, net=net, created=now)
+        version = Version(id=id, engine_commit=engine_commit, net=net, created=now, net_source=net_source)
         m.versions.append(version)
         return version
 
