@@ -1,3 +1,5 @@
+import json
+
 from typer.testing import CliRunner
 
 from vektr_ops.cli import app
@@ -722,3 +724,85 @@ def test_a_by_hand_gate_notes_an_open_round(cli, monkeypatch, tmp_path):
     assert note in out
     put_round(s, status="rejected")
     assert "note: automatic round" not in cli("gate", "HEAD").output
+
+
+TUNE_FILE = "# search parameters\nlmr_base 75 0 200\nlmr 0 0 1\nasp_window 25 5 100  # width\n"
+
+
+def tune_setup(monkeypatch, tmp_path, batches=None):
+    from vektr_ops.results import BatchResult
+
+    params = tmp_path / "engine" / "params"
+    params.mkdir(parents=True, exist_ok=True)
+    (params / "search.txt").write_text(TUNE_FILE)
+    monkeypatch.setattr("vektr_ops.match.bot_here", lambda: False)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.machine", lambda: (4, 8000))
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "c" * 40)
+    monkeypatch.setattr("vektr_ops.builds.ensure_build", lambda root, commit: tmp_path / "vektr")
+    monkeypatch.setattr("vektr_ops.builds.bench_nps", lambda binary: 1_000_000)
+    monkeypatch.setattr("vektr_ops.tools.ensure", lambda tool, folder: tmp_path / tool.member)
+    calls = []
+
+    def run_batch(fastchess, a, b, **kw):
+        calls.append((a, b, kw))
+        if batches is not None and len(calls) > batches:
+            from vektr_ops.match import Interrupted
+
+            raise Interrupted(BatchResult((0, 0, 0, 0, 0), 0, 0, 0, 0, 0), "")
+        return BatchResult((0, 0, 1, 0, 1), 4, 8, 4, 8, 0), ""
+
+    monkeypatch.setattr("vektr_ops.match.run_batch", run_batch)
+    return calls
+
+
+def test_tune_refuses_on_the_bots_machine(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    monkeypatch.setattr("vektr_ops.match.bot_here", lambda: True)
+    r = cli("tune", "t1")
+    assert r.exit_code == 2 and "plays rated games" in r.output
+
+
+def test_tune_plays_saves_and_prints_a_table(cli, monkeypatch, tmp_path):
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    assert len(calls) == 2  # 32 / (2 * 8)
+    a, b, kw = calls[0]
+    assert a.cmd == b.cmd and a.options["Hash"] == "16" and "lmr_base" in a.options and "lmr" not in a.options
+    assert kw["tc"] == "4.00+0.040" and kw["pairs"] == 8 and kw["jobs"] == 3
+    saved = json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())
+    assert saved["k"] == 2 and saved["games"] == 32
+    assert "name" in r.output and "lmr_base" in r.output and "asp_window" in r.output
+    assert (tmp_path / "engine" / "params" / "search.txt").read_text() == TUNE_FILE
+
+
+def test_tune_resumes_from_the_saved_state(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path, batches=2)
+    r = cli("tune", "t1", "--games", "64", "--pairs", "8")
+    assert r.exit_code == 130
+    assert json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())["k"] == 2
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "64", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    assert "resuming from 2/4" in r.output and len(calls) == 2
+
+
+def test_tune_refuses_a_changed_games_value(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8").exit_code == 0
+    r = cli("tune", "t1", "--games", "48", "--pairs", "8")
+    assert r.exit_code == 2 and "--games" in r.output and "32" in r.output and "48" in r.output
+
+
+def test_tune_write_changes_only_the_value_column(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8").exit_code == 0
+    state_file = tmp_path / "state" / "tune" / "t1.json"
+    saved = json.loads(state_file.read_text())
+    saved["theta"] = {"lmr_base": 99.6, "asp_window": 31.2}
+    state_file.write_text(json.dumps(saved))
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8", "--write")
+    assert r.exit_code == 0, r.output
+    assert (tmp_path / "engine" / "params" / "search.txt").read_text() == TUNE_FILE.replace(
+        "lmr_base 75", "lmr_base 100"
+    ).replace("asp_window 25 5 100", "asp_window 31 5 100")
