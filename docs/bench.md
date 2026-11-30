@@ -18,6 +18,7 @@ of that commit.
 | 0.2.0 (stage 5b) | `lmr` switched on as well, same network | 457,651 | 3.9M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5b) | `see` switched on as well, same network | 333,798 | 3.1M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5b) | `aspiration` switched on as well, same network | 357,364 | 3.2M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5b) | values from the tuning run `first` (10,000 games), same network | 384,416 | 2.9M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
@@ -30,6 +31,8 @@ and it is only good for comparing one version of Vektr64 with another.
 |---|---|---|---|---|---|---|---|
 | be104b19b30e | 0.1.0 (stage 1) | 2167 ±33 | 1000 | 283/1/16 | 143/6/51 | 185/21/94 | 58/18/124 |
 | 16df60e265a9 | 0.2.0 (stage 3), network 4a10db9d9f3f084c | 2410 ±39 | 800 | 196/2/2 | 179/4/17 | 162/8/30 | 113/21/66 |
+| 5ba3789a5954 | 0.2.0 (stage 4), network d68bb16d42047a19 | 2618 ±48 | 800 | 199/1/0 | 197/2/1 | 182/5/13 | 153/18/29 |
+| 7a98fb509425 | 0.2.0 (stage 5b), all five search techniques on, same network | 2787 ±67 | 800 | 200/0/0 | 198/1/1 | 191/5/4 | 180/8/12 |
 
 The 1500 and 2100 anchors got 300 games each because the laptop and the box both started a
 batch for them at the same moment; extra games are counted, not thrown away.

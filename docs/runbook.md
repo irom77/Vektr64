@@ -322,9 +322,8 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
   from the store; using this machine's` and goes on with the laptop's own speed.
 - Flags: `--games` (default 10000), `--pairs` (opening pairs per iteration, default 8; an
   iteration plays `2 * pairs` games), `--only a,b` (tune just those numbers), `--ref`.
-- Time: roughly 3,000 games an hour on the laptop at 10 games at a time, so 10,000 games is
-  three to four hours. This is an estimate; measure it in the first real run and correct it
-  here.
+- Time: about 4,100 games an hour on the laptop at 10 games at a time, so 10,000 games is
+  about two and a half hours (measured on the run `first`, 2026-11-30).
 - It prints a line every 25 iterations and, at the end, a table of `name  start  tuned`.
 - State is saved after every iteration in `state/tune/<name>.json`. Ctrl-C (exit 130) drops
   the unfinished batch; run the same command again to resume (`resuming from k/N`). Changing
