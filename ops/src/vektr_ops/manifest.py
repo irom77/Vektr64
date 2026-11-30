@@ -48,6 +48,14 @@ class Manifest:
         return [v for v in self.versions if v.status == "candidate"]
 
 
+def saved(v: Version) -> dict:
+    """A version as saved; `net_source` is left out when None so older code can still read it."""
+    d = asdict(v)
+    if d["net_source"] is None:
+        del d["net_source"]
+    return d
+
+
 def load(store: Store) -> Manifest:
     """Read the newest manifest; an empty one when the store has none yet."""
     raw, revision = store.read_versioned("nets", PATH)
@@ -60,7 +68,7 @@ def load(store: Store) -> Manifest:
 
 def save(store: Store, m: Manifest) -> None:
     """Write the manifest; `StoreConflict` if someone else wrote it since `m` was loaded."""
-    body = {"schema": SCHEMA, "champion": m.champion, "versions": [asdict(v) for v in m.versions]}
+    body = {"schema": SCHEMA, "champion": m.champion, "versions": [saved(v) for v in m.versions]}
     data = json.dumps(body, indent=1, sort_keys=True).encode()
     store.write_bytes("nets", PATH, data, overwrite=True, expect=m.revision)
 
@@ -72,9 +80,9 @@ def update(store: Store, change, attempts: int = 5):
     """
     for attempt in range(attempts):
         m = load(store)
-        before = (m.champion, [asdict(v) for v in m.versions])
+        before = (m.champion, [saved(v) for v in m.versions])
         result = change(m)
-        if before == (m.champion, [asdict(v) for v in m.versions]):
+        if before == (m.champion, [saved(v) for v in m.versions]):
             return result
         try:
             save(store, m)
@@ -87,7 +95,9 @@ def update(store: Store, change, attempts: int = 5):
 
 def version_id(engine_commit: str, net: str | None = None, net_source: str | None = None) -> str:
     """A version is named by its engine commit; a network from the store joins it."""
-    if net_source == "store" and net:
+    if net_source == "store":
+        if not net:
+            raise ValueError("a store version needs a network")
         return f"{engine_commit[:12]}-{net[:8]}"
     return engine_commit[:12]
 

@@ -184,3 +184,29 @@ def test_a_manifest_saved_before_net_source_still_loads(tmp_path):
     store.write_bytes("nets", "manifest.json", json.dumps(body).encode(), overwrite=True)
     m = load(store)
     assert m.get("5ba3789a5954").net_source is None
+
+
+def saved_versions(store):
+    raw, _ = store.read_versioned("nets", "manifest.json")
+    return json.loads(raw)["versions"]
+
+
+def test_committed_network_versions_are_saved_without_net_source(tmp_path):
+    store = LocalStore(tmp_path)
+    save(store, boot())
+    assert all("net_source" not in v for v in saved_versions(store))
+
+
+def test_a_store_version_is_saved_with_net_source_and_loads_back(tmp_path):
+    store = LocalStore(tmp_path)
+    m = Manifest()
+    add_candidate(m, "5ba3789a5954aaaa", "t", "0123456789abcdef", "store")
+    save(store, m)
+    assert saved_versions(store)[0]["net_source"] == "store"
+    back = load(store).get("5ba3789a5954-01234567")
+    assert back.net_source == "store"
+
+
+def test_version_id_of_a_store_version_needs_a_network():
+    with pytest.raises(ValueError):
+        version_id("5ba3789a5954aaaa", None, "store")
