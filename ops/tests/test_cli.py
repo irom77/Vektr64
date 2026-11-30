@@ -417,6 +417,7 @@ def test_round_dry_run_would_start_and_names_missing_keys(cli, monkeypatch, tmp_
     s = store_with_champion(tmp_path / "store", A)
     manifest.update(s, lambda m: setattr(m.get(A[:12]), "net", NET))
     add_shards(s, 120)
+    monkeypatch.setattr("vektr_ops.builds.version_hidden", lambda store, root, version: 128)
     monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
     monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "10")
     assert cli("round", "--dry-run").output.strip() == "no round: RUNPOD_API_KEY is not set"
@@ -963,3 +964,25 @@ def test_a_fault_reading_the_rounds_counts_as_no_open_round(cli, monkeypatch, tm
     assert r.exit_code == 0, r.output
     assert "automatic round" not in r.output
     assert load(s).get("b" * 12) is not None
+
+
+def test_train_passes_the_width(monkeypatch, tmp_path):
+    cli_setup(monkeypatch, tmp_path)
+    seen = {}
+
+    def fake(*a, **k):
+        seen.update(k)
+        return {"net": "n", "val_loss": 1.0}
+
+    monkeypatch.setattr("vektr_ops.training.run_training", fake)
+    r = CliRunner().invoke(app, ["train", "--run", "r1", "--minutes", "1", "--hidden", "256"])
+    assert r.exit_code == 0 and seen["hidden"] == 256
+    CliRunner().invoke(app, ["train", "--run", "r1", "--minutes", "1"])
+    assert seen["hidden"] is None
+
+
+def test_train_refuses_a_width_that_is_not_allowed(monkeypatch, tmp_path):
+    cli_setup(monkeypatch, tmp_path)
+    monkeypatch.setattr("vektr_ops.training.run_training", lambda *a, **k: pytest.fail("trained"))
+    r = CliRunner().invoke(app, ["train", "--run", "r1", "--minutes", "1", "--hidden", "2000"])
+    assert r.exit_code == 2 and "error: --hidden must be a multiple of 16 from 16 to 1024" in r.output

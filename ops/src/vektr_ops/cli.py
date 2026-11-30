@@ -471,14 +471,20 @@ def train(
     minutes: float = typer.Option(..., "--minutes", help="Training time budget in minutes."),
     shards: int = typer.Option(None, "--shards", help="Use only the first N shards."),
     selfplay: int = typer.Option(PER_NET, "--selfplay", help="Also train on the newest N self-play shards (0 = none)."),
+    hidden: int = typer.Option(None, "--hidden", help="Hidden width of the network (default 128)."),
 ) -> None:
     """Train a network on the prepared shards; checkpoints and results go to the store."""
     from vektr_ops import training
 
+    if hidden is not None and not training.valid_hidden(hidden):
+        typer.echo(f"error: {training.HIDDEN_ERROR}")
+        raise typer.Exit(2)
     root = repo_root()
     store = the_store(root)
     try:
-        record = training.run_training(store, root, run, minutes=minutes, shards=shards, selfplay=selfplay, env=load_env(root))
+        record = training.run_training(
+            store, root, run, minutes=minutes, shards=shards, selfplay=selfplay, hidden=hidden, env=load_env(root)
+        )
     except (RuntimeError, ValueError, OSError, StoreUnavailable) as error:
         typer.echo(f"error: {error}")
         raise typer.Exit(1)
@@ -502,9 +508,15 @@ def burst(
     kill: bool = typer.Option(False, "--kill", help="Delete every pod this tool started."),
     local: bool = typer.Option(False, "--local", help="Run the burst script on this machine; no RunPod."),
     cloud: str = typer.Option("secure", "--cloud", help="RunPod cloud: secure (default) or community."),
+    hidden: int = typer.Option(None, "--hidden", help="Hidden width of the network (default 128)."),
 ) -> None:
     """Rent a GPU pod that trains a network, uploads it and always deletes itself."""
     from vektr_ops import burst as burst_mod
+    from vektr_ops import training
+
+    if hidden is not None and not training.valid_hidden(hidden):
+        typer.echo(f"error: {training.HIDDEN_ERROR}")
+        raise typer.Exit(2)
 
     root = repo_root()
     env = load_env(root)
@@ -516,7 +528,10 @@ def burst(
         done = subprocess.run(
             ["bash", str(root / "deploy" / "burst.sh")],
             cwd=root,
-            env={**env, "VEKTR_LOCAL": "1", "VEKTR_RUN": run, "VEKTR_MINUTES": str(minutes)},
+            env={
+                **env, "VEKTR_LOCAL": "1", "VEKTR_RUN": run, "VEKTR_MINUTES": str(minutes),
+                **({"VEKTR_HIDDEN": str(hidden)} if hidden is not None else {}),
+            },
         )
         raise typer.Exit(done.returncode)
 
@@ -567,7 +582,7 @@ def burst(
             "note: the pod gets your full HF_TOKEN; set HF_BURST_TOKEN to a fine-grained token "
             "limited to the two vektr64-* repos"
         )
-    bodies = [burst_mod.pod_body(run, commit, minutes, token, gpu, cloud) for gpu in burst_mod.GPUS]
+    bodies = [burst_mod.pod_body(run, commit, minutes, token, gpu, cloud, hidden) for gpu in burst_mod.GPUS]
     now = utc_now()
     try:
         ledger = open_store(env)
@@ -743,7 +758,7 @@ def round_command(
             if current:
                 typer.echo(f"round {current['id']}: {current['status']}")
                 return
-            reason = rounds.why_not(store, manifest.load(store), found, env, utc_now())
+            reason = rounds.why_not(store, root, manifest.load(store), found, env, utc_now())
             typer.echo("would start a round" if reason is None else f"no round: {reason}")
             return
         lock_path = root / "state" / "round.lock"

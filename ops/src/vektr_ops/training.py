@@ -11,6 +11,14 @@ from vektr_ops.selfplay import PER_NET, PREFIX, SUFFIX
 from vektr_ops.store import Store, StoreUnavailable
 
 
+HIDDEN_ERROR = "--hidden must be a multiple of 16 from 16 to 1024"
+
+
+def valid_hidden(hidden: int) -> bool:
+    """True for a hidden width the trainer accepts: a multiple of 16 from 16 to 1024."""
+    return 16 <= hidden <= 1024 and hidden % 16 == 0
+
+
 def trainer_cmd(env: dict, module: str, *args: str) -> list[str]:
     """Command that runs a trainer module: the python named by `VEKTR_TRAINER_PYTHON`, else `uv run`."""
     python = env.get("VEKTR_TRAINER_PYTHON")
@@ -85,6 +93,7 @@ def run_training(
     minutes: float,
     shards: int | None = None,
     selfplay: int = PER_NET,
+    hidden: int | None = None,
     env: dict,
     start=subprocess.Popen,
     poll_s: float = 15,
@@ -132,6 +141,7 @@ def run_training(
     cmd = trainer_cmd(
         env, "vektr_trainer.train",
         "--shards", str(work / "shards"), "--out", str(out), "--minutes", str(minutes),
+        *(["--hidden", str(hidden)] if hidden is not None else []),
     )
     log_path = work / "trainer.log"
     with open(log_path, "wb") as log:

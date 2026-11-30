@@ -287,3 +287,53 @@ def test_changes_net_reads_git_diff_exit_status(tmp_path):
     assert changes_net(tmp_path, with_net) is True
     with pytest.raises(RuntimeError, match="bad revision|unknown revision|fatal"):
         changes_net(tmp_path, "f" * 40)
+
+
+def vknn(hidden: int) -> bytes:
+    return b"VKNN" + (1).to_bytes(4, "little") + hidden.to_bytes(4, "little") + b"\0" * 8
+
+
+def test_net_hidden_reads_the_header():
+    from vektr_ops.builds import net_hidden
+
+    assert net_hidden(vknn(256)) == 256
+    assert net_hidden(b"XXXX" + b"\0" * 20) is None and net_hidden(b"VKNN") is None
+
+
+def test_version_hidden_for_a_store_network_and_a_committed_one(tmp_path):
+    import subprocess
+
+    from vektr_ops.builds import version_hidden
+    from vektr_ops.manifest import Version
+    from vektr_ops.store import LocalStore
+
+    store = LocalStore(tmp_path / "store")
+    store.write_bytes("nets", "nets/abc.vknn", vknn(256))
+    from_store = Version(id="v1", engine_commit="x" * 40, net="abc", net_source="store")
+    assert version_hidden(store, tmp_path, from_store) == 256
+    assert version_hidden(store, tmp_path, Version(id="v2", engine_commit="x" * 40, net="gone", net_source="store")) is None
+    store.write_bytes("nets", "nets/bad.vknn", b"not a network")
+    assert version_hidden(store, tmp_path, Version(id="v3", engine_commit="x" * 40, net="bad", net_source="store")) is None
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+
+    def git(*args):
+        return subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            cwd=repo, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+
+    git("init", "-q")
+    (repo / "a.txt").write_text("x")
+    git("add", ".")
+    git("commit", "-q", "-m", "one")
+    before = git("rev-parse", "HEAD")
+    net = repo / "engine" / "nets" / "default.vknn"
+    net.parent.mkdir(parents=True)
+    net.write_bytes(vknn(128))
+    git("add", ".")
+    git("commit", "-q", "-m", "two")
+    after = git("rev-parse", "HEAD")
+    assert version_hidden(store, repo, Version(id="v4", engine_commit=after)) == 128
+    assert version_hidden(store, repo, Version(id="v5", engine_commit=before)) is None

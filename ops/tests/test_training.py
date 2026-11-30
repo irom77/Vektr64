@@ -398,3 +398,20 @@ def test_a_pinned_shard_missing_from_the_store_stops_before_training(tmp_path):
     with pytest.raises(FileNotFoundError, match="20261124"):
         train(tmp_path, store, starter([], seen=started, on_exit=finish), selfplay=2)
     assert started == []
+
+
+def test_the_width_reaches_the_trainer_command(tmp_path):
+    store, seen = store_with_shards(tmp_path), []
+    train(tmp_path, store, starter([], seen=seen, on_exit=finish), shards=2, hidden=256)
+    cmd = seen[0][0]
+    assert cmd[-2:] == ["--hidden", "256"]
+    seen.clear()
+    train(tmp_path, store, starter([], seen=seen, on_exit=finish), shards=2)
+    assert "--hidden" not in seen[0][0]
+
+
+@pytest.mark.parametrize("width, ok", [(16, True), (128, True), (1024, True), (0, False), (8, False), (100, False), (1040, False)])
+def test_valid_hidden(width, ok):
+    from vektr_ops.training import valid_hidden
+
+    assert valid_hidden(width) is ok

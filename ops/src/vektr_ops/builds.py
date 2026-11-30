@@ -60,6 +60,25 @@ def net_hash(root: Path, commit: str) -> str | None:
     return hashlib.sha256(shown.stdout).hexdigest()[:16]
 
 
+def net_hidden(data: bytes) -> int | None:
+    """The hidden width in a VKNN header (bytes 8..12), or None when it is not a VKNN file."""
+    if len(data) < 12 or data[:4] != b"VKNN":
+        return None
+    return int.from_bytes(data[8:12], "little")
+
+
+def version_hidden(store: Store, root: Path, version: Version) -> int | None:
+    """The hidden width of a version's network; None when the file is absent or unreadable."""
+    if version.net_source == "store":
+        data = store.read_bytes("nets", f"nets/{version.net}.vknn")
+    else:
+        shown = subprocess.run(
+            ["git", "show", f"{version.engine_commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
+        )
+        data = shown.stdout if shown.returncode == 0 else None
+    return None if data is None else net_hidden(data)
+
+
 def changes_net(root: Path, commit: str) -> bool:
     """True when `commit` changes the committed default network relative to origin/main."""
     done = subprocess.run(
