@@ -304,7 +304,17 @@ impl Searcher {
             let mv = list.pick(i);
             pos.play(mv);
             self.push(ply, &board, &pos.board);
-            let score = -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha);
+            let score = if self.params.pvs != 0 && i > 0 {
+                // Later moves are expected to fail low: try the null window first.
+                let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha);
+                if s > alpha && s < beta && !self.aborted {
+                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha)
+                } else {
+                    s
+                }
+            } else {
+                -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha)
+            };
             pos.undo_to(board.clone());
             if self.aborted {
                 return 0;

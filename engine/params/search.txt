@@ -5,3 +5,5 @@ tm_soft_pct 50 20 100
 tm_hard_pct 200 100 400
 # Move ordering (engine/src/ordering.rs)
 history_max 70000 10000 79000
+# Search techniques: 0 = off, 1 = on
+pvs 0 0 1

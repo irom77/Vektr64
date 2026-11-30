@@ -1,4 +1,5 @@
 use vektr::{
+    bench::POSITIONS as BENCH,
     position::Position,
     search::{Limits, Searcher},
     MATE,
@@ -286,4 +287,77 @@ fn depth_one_equals_the_best_child_evaluated_from_scratch() {
             s.new_game();
         }
     }
+}
+
+/// A searcher with a 16 MiB table and the given parameters set.
+fn searcher_with(settings: &[(&str, i32)]) -> Searcher {
+    let mut s = Searcher::new(16);
+    for &(name, value) in settings {
+        assert!(s.set_param(name, value), "unknown parameter {name}");
+    }
+    s
+}
+
+/// Nodes searched from `fen` to `depth`.
+fn nodes_at(s: &mut Searcher, fen: &str, depth: u32) -> u64 {
+    let mut p = Position::from_fen(fen).unwrap();
+    s.search(&mut p, &Limits::depth(depth), &mut |_, _| {}).nodes
+}
+
+/// `(fen, depth, best move)`: the positions of the tactical tests above.
+const TACTICS: &[(&str, u32, &str)] = &[
+    ("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1", 3, "a1a8"),
+    ("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1", 5, "d2h6"),
+    ("4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1", 3, "d1d5"),
+    ("8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1", 30, "a1b1"),
+];
+
+#[test]
+fn pvs_solves_the_tactics() {
+    for &(fen, depth, mv) in TACTICS {
+        let mut s = searcher_with(&[("pvs", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn pvs_gives_the_same_score_as_plain_alpha_beta() {
+    for fen in BENCH {
+        let score = |pvs| {
+            let mut p = Position::from_fen(fen).unwrap();
+            searcher_with(&[("pvs", pvs)]).search(&mut p, &Limits::depth(6), &mut |_, _| {}).score
+        };
+        assert_eq!(score(1), score(0), "{fen}");
+    }
+}
+
+#[test]
+fn pvs_changes_the_node_count() {
+    let off = nodes_at(&mut searcher_with(&[("pvs", 0)]), BENCH[1], 7);
+    let on = nodes_at(&mut searcher_with(&[("pvs", 1)]), BENCH[1], 7);
+    assert_ne!(on, off);
+}
+
+#[test]
+fn pvs_pv_is_legal_and_starts_with_the_best_move() {
+    let mut p = Position::startpos();
+    let r = searcher_with(&[("pvs", 1)]).search(&mut p, &Limits::depth(5), &mut |_, _| {});
+    assert_eq!(r.pv[0], r.best_move.unwrap());
+    for m in &r.pv {
+        assert!(p.legal_moves().contains(m));
+        p.play(*m);
+    }
+}
+
+#[test]
+fn pvs_cut_off_mid_search_returns_the_last_completed_iteration() {
+    let mut p = Position::from_fen(BENCH[1]).unwrap();
+    let l = Limits { depth: None, nodes: Some(20_000), soft_ms: None, hard_ms: None };
+    let mut last = None;
+    let r = searcher_with(&[("pvs", 1)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
+    assert!(last.is_some());
+    assert_eq!(r.best_move, last);
+    assert!(p.legal_moves().contains(&r.best_move.unwrap()));
 }
