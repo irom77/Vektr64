@@ -5,7 +5,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from vektr_ops.builds import bench_nps, ensure_build, netcheck as engine_netcheck
+from vektr_ops.builds import bench_nps, build_version, netcheck as engine_netcheck
 from vektr_ops.manifest import load, update, usable_ratio
 from vektr_ops.store import Store
 
@@ -57,7 +57,7 @@ def follow(store: Store, root: Path, build, bench, starts, record_speed: bool, n
     if playing == champion.id and (root / "builds" / playing / "vektr").exists():
         return "unchanged"
 
-    binary = Path(build(root, champion.engine_commit))
+    binary = Path(build(store, root, champion))
     if not binary.exists():
         raise SyncRefused(f"{champion.id}: no engine binary at {binary}")
     if not starts(binary):
@@ -95,7 +95,7 @@ def sync(
     store: Store,
     root: Path,
     *,
-    build=ensure_build,
+    build=build_version,
     bench=bench_nps,
     starts=engine_starts,
     netcheck=engine_netcheck,

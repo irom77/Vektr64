@@ -13,7 +13,7 @@ from pathlib import Path
 import psutil
 
 from vektr_ops import tools
-from vektr_ops.builds import bench_nps, ensure_build
+from vektr_ops.builds import bench_nps, build_version
 from vektr_ops.manifest import Version, load, promote, reject, update, usable_ratio
 from vektr_ops.match import (
     PAIRS_PER_BATCH,
@@ -213,8 +213,8 @@ def step(store: Store, root: Path, candidate: Version, runner=None) -> dict:
     if current["decision"] != "continue":  # another machine played the deciding batch
         return settled(store, version.id, champion.id, current)
 
-    champion_bin = ensure_build(root, champion.engine_commit)
-    candidate_bin = ensure_build(root, version.engine_commit)
+    champion_bin = build_version(store, root, champion)
+    candidate_bin = build_version(store, root, version)
     here_nps = bench_nps(champion_bin)
     try:
         ratio = usable_ratio(round(bench_nps(candidate_bin) / here_nps, 3))

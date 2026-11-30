@@ -138,3 +138,115 @@ def test_net_hash_reads_the_file_at_that_commit(tmp_path):
     after = git("rev-parse", "HEAD")
     assert net_hash(tmp_path, before) is None
     assert net_hash(tmp_path, after) == hashlib.sha256(b"network bytes").hexdigest()[:16]
+
+
+# build_version: a version whose network comes from the store
+
+import hashlib
+
+from helpers import A
+from vektr_ops import builds
+from vektr_ops.builds import BuildFailed, build_version
+from vektr_ops.manifest import Version, version_id
+from vektr_ops.store import LocalStore
+
+NET, CHECK = b"network bytes", b"check bytes"
+NET_HASH = hashlib.sha256(NET).hexdigest()[:16]
+
+
+def store_version(net=NET_HASH):
+    return Version(version_id(A, net, "store"), A, net=net, net_source="store")
+
+
+def store_with_net(tmp_path, net=NET, check=CHECK, name=NET_HASH):
+    s = LocalStore(tmp_path / "store")
+    if net is not None:
+        s.write_bytes("nets", f"nets/{name}.vknn", net)
+    if check is not None:
+        s.write_bytes("nets", f"nets/{name}.check", check)
+    return s
+
+
+def record_builds(monkeypatch):
+    calls = []
+
+    def fake(root, commit, **kwargs):
+        calls.append((root, commit, kwargs))
+        return root / "builds" / "x" / "vektr"
+
+    monkeypatch.setattr(builds, "ensure_build", fake)
+    return calls
+
+
+def test_build_version_for_a_committed_network_builds_the_commit(tmp_path, monkeypatch):
+    calls = record_builds(monkeypatch)
+    version = Version(A[:12], A, net="0123456789abcdef")
+    build_version(LocalStore(tmp_path / "store"), tmp_path, version)
+    assert calls == [(tmp_path, A, {})]
+
+
+def test_build_version_fetches_and_overlays_a_store_network(tmp_path, monkeypatch):
+    calls = record_builds(monkeypatch)
+    s = store_with_net(tmp_path)
+    version = store_version()
+    build_version(s, tmp_path, version)
+    assert calls == [(tmp_path, A, {"id": f"{A[:12]}-{NET_HASH[:8]}", "overlay": (NET, CHECK)})]
+
+
+def test_build_version_refuses_a_network_that_does_not_match_its_name(tmp_path, monkeypatch):
+    calls = record_builds(monkeypatch)
+    s = store_with_net(tmp_path, net=b"other bytes", name="0123456789abcdef")
+    with pytest.raises(BuildFailed, match="0123456789abcdef"):
+        build_version(s, tmp_path, store_version("0123456789abcdef"))
+    assert calls == []
+
+
+def test_build_version_refuses_a_missing_check_file(tmp_path, monkeypatch):
+    calls = record_builds(monkeypatch)
+    s = store_with_net(tmp_path, check=None)
+    with pytest.raises(BuildFailed, match="check"):
+        build_version(s, tmp_path, store_version())
+    assert calls == []
+
+
+def test_build_version_refuses_a_missing_network(tmp_path, monkeypatch):
+    calls = record_builds(monkeypatch)
+    s = store_with_net(tmp_path, net=None)
+    with pytest.raises(BuildFailed):
+        build_version(s, tmp_path, store_version())
+    assert calls == []
+
+
+def test_build_version_does_not_read_the_store_when_the_binary_exists(tmp_path, monkeypatch):
+    calls = record_builds(monkeypatch)
+    version = store_version()
+    binary = tmp_path / "builds" / version.id / "vektr"
+    binary.parent.mkdir(parents=True)
+    binary.write_bytes(b"x")
+
+    class Broken:
+        def read_bytes(self, repo, path):
+            raise AssertionError("the store must not be read")
+
+    assert build_version(Broken(), tmp_path, version) == binary
+    assert calls == []
+
+
+def test_compile_into_overlays_the_network_before_building(tmp_path, monkeypatch):
+    seen = {}
+
+    def run(args, **kwargs):
+        if args[0] == "tar":  # the export holds the committed network
+            nets = tmp_path / "engine" / "nets"
+            nets.mkdir(parents=True)
+            (nets / "default.vknn").write_bytes(b"committed")
+            (nets / "default.check").write_bytes(b"committed check")
+        if args[0] == "cargo":
+            nets = kwargs["cwd"] / "nets"
+            seen["net"] = (nets / "default.vknn").read_bytes()
+            seen["check"] = (nets / "default.check").read_bytes()
+        return Done()
+
+    monkeypatch.setattr("vektr_ops.builds.subprocess.run", run)
+    builds.compile_into(tmp_path, "a" * 40, tmp_path, overlay=(b"new net", b"new check"))
+    assert seen == {"net": b"new net", "check": b"new check"}

@@ -12,7 +12,7 @@ from vektr_ops.results import BatchResult
 
 @pytest.fixture(autouse=True)
 def no_real_tools(monkeypatch):
-    monkeypatch.setattr(anchors, "ensure_build", lambda root, commit: Path(root) / commit[:12])
+    monkeypatch.setattr(anchors, "build_version", lambda store, root, version: Path(root) / version.id)
     monkeypatch.setattr(anchors, "bench_nps", lambda binary: 2_850_000)
     monkeypatch.setattr(gate.tools, "ensure", lambda tool, tools_dir: Path(tools_dir) / tool.member)
     monkeypatch.setattr(gate, "bot_here", lambda: False)
@@ -67,3 +67,21 @@ def test_discarded_anchor_batches_do_not_count(tmp_path):
     bad = lambda *a, **k: (BatchResult((0, 0, 50, 0, 0), 50, 0, 50, 100, 9), "pgn")
     out = anchor_step(s, tmp_path, load(s).champion_version(), runner=bad)
     assert out["games"] == 0 and load(s).champion_version().anchor is None
+
+
+def test_anchor_step_builds_a_store_network_version_through_build_version(tmp_path, monkeypatch):
+    from vektr_ops.manifest import add_candidate, save
+
+    s, m = store_with_champion_only(tmp_path)
+    add_candidate(m, "b" * 40, "2026-11-29T00:00:00Z", "0123456789abcdef", "store")
+    save(s, m)
+    built = []
+
+    def build(store, root, version):
+        built.append((version.id, version.net_source))
+        return Path(root) / version.id
+
+    monkeypatch.setattr(anchors, "build_version", build)
+    bad = lambda *a, **k: (BatchResult((0, 0, 50, 0, 0), 50, 0, 50, 100, 9), "pgn")
+    anchor_step(s, tmp_path, load(s).get("b" * 12 + "-01234567"), runner=bad)
+    assert built == [("b" * 12 + "-01234567", "store")]

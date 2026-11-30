@@ -7,8 +7,8 @@ from vektr_ops.store import LocalStore, StoreUnavailable
 from vektr_ops.sync import SyncRefused, current_id, engine_dir, sync, upload_games
 
 
-def fake_build(root, commit):
-    p = root / "builds" / commit[:12] / "vektr"
+def fake_build(store, root, version):
+    p = root / "builds" / version.id / "vektr"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(b"x")
     return p
@@ -70,7 +70,7 @@ def test_build_failure_leaves_the_current_engine(tmp_path):
     run(s, tmp_path)
     promote_accepted(s, B)
 
-    def broken(root, commit):
+    def broken(store, root, version):
         raise BuildFailed("cargo said no")
 
     with pytest.raises(BuildFailed):
@@ -102,9 +102,9 @@ def test_rollback_switches_back_even_to_a_slower_build(tmp_path):
     rollback(m)
     save(s, m)
 
-    def no_build(root, commit):
-        assert (root / "builds" / commit[:12] / "vektr").exists()
-        return root / "builds" / commit[:12] / "vektr"
+    def no_build(store, root, version):
+        assert (root / "builds" / version.id / "vektr").exists()
+        return root / "builds" / version.id / "vektr"
 
     out = run(s, tmp_path, build=no_build, bench=lambda p: speeds[p.parent.name])
     assert out == f"switched to {A[:12]}" and current_id(tmp_path) == A[:12]
@@ -145,7 +145,7 @@ def test_build_that_left_no_binary_is_not_switched_to(tmp_path):
     run(s, tmp_path)
     promote_accepted(s, B)
     with pytest.raises(SyncRefused, match="no engine binary"):
-        run(s, tmp_path, build=lambda root, commit: root / "builds" / commit[:12] / "vektr")
+        run(s, tmp_path, build=lambda store, root, version: root / "builds" / version.id / "vektr")
     assert current_id(tmp_path) == A[:12]
 
 
@@ -235,3 +235,22 @@ def test_a_nonsensical_ratio_leaves_the_plain_speed_rule(tmp_path, ratio):
     s = slower_network_setup(tmp_path, ratio)
     with pytest.raises(SyncRefused, match="slower"):
         run_speeds(s, tmp_path, 1_500_000)
+
+
+def test_a_store_network_champion_is_built_through_build_version(tmp_path):
+    from vektr_ops.manifest import Manifest, add_candidate, promote
+
+    s = LocalStore(tmp_path / "store")
+    m = Manifest(None, [])
+    add_candidate(m, A, "2026-11-27T00:00:00Z", "0123456789abcdef", "store")
+    promote(m, f"{A[:12]}-01234567", bootstrap=True)
+    save(s, m)
+    built = []
+
+    def build(store, root, version):
+        built.append(version)
+        return fake_build(store, root, version)
+
+    out = run(s, tmp_path, build=build)
+    assert [v.net_source for v in built] == ["store"]
+    assert out == f"switched to {A[:12]}-01234567" and current_id(tmp_path) == f"{A[:12]}-01234567"

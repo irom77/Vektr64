@@ -9,7 +9,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from vektr_ops.manifest import version_id
+from vektr_ops.manifest import Version, version_id
+from vektr_ops.store import Store
 
 RETRY_AFTER_S = 3600
 BENCH = re.compile(r"^(\d+) nodes (\d+) nps\s*$")
@@ -59,15 +60,20 @@ def net_hash(root: Path, commit: str) -> str | None:
     return hashlib.sha256(shown.stdout).hexdigest()[:16]
 
 
-def ensure_build(root: Path, commit: str) -> Path:
+def ensure_build(
+    root: Path, commit: str, *, id: str | None = None, overlay: tuple[bytes, bytes] | None = None
+) -> Path:
     """The engine binary for `commit`, building it once from a clean export of that commit.
+
+    `id` names the build (default: the commit's id); `overlay` is a (network, check file) pair
+    compiled in place of the committed default network.
 
     One process builds a given commit at a time, in a scratch directory of its own, so a
     failed or interrupted build never touches a finished binary. A commit that failed to
     build is not tried again for `RETRY_AFTER_S`; the reason is kept in `builds/<id>.failed`.
     """
     builds = Path(root) / "builds"
-    id = version_id(commit)
+    id = id or version_id(commit)
     home = builds / id
     binary = home / "vektr"
     if binary.exists():
@@ -82,7 +88,7 @@ def ensure_build(root: Path, commit: str) -> Path:
             raise BuildFailed(f"failed earlier, not retried yet: {note.read_text()}")
         scratch = Path(tempfile.mkdtemp(dir=builds, prefix=f"{id}.build-"))
         try:
-            compile_into(root, commit, scratch)
+            compile_into(root, commit, scratch, overlay)
             home.mkdir(exist_ok=True)
             temp = home / "vektr.part"
             shutil.copy2(scratch / "engine" / "target" / "release" / "vektr", temp)
@@ -96,8 +102,13 @@ def ensure_build(root: Path, commit: str) -> Path:
             shutil.rmtree(scratch, ignore_errors=True)
 
 
-def compile_into(root: Path, commit: str, scratch: Path) -> None:
-    """Export the commit's `engine/` into `scratch` and build it there."""
+def compile_into(
+    root: Path, commit: str, scratch: Path, overlay: tuple[bytes, bytes] | None = None
+) -> None:
+    """Export the commit's `engine/` into `scratch` and build it there.
+
+    With `overlay`, the network and check file replace the default ones before the build.
+    """
     known = subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=root, capture_output=True)
     if known.returncode != 0:  # promoted elsewhere: this checkout has not fetched it yet
         subprocess.run(["git", "fetch", "--quiet", "origin"], cwd=root, capture_output=True)
@@ -107,8 +118,34 @@ def compile_into(root: Path, commit: str, scratch: Path) -> None:
     unpacked = subprocess.run(["tar", "-x", "-C", str(scratch)], input=archive.stdout, capture_output=True)
     if unpacked.returncode != 0:
         raise BuildFailed(unpacked.stderr.decode(errors="replace").strip())
+    if overlay is not None:
+        nets = scratch / "engine" / "nets"
+        nets.mkdir(parents=True, exist_ok=True)
+        (nets / "default.vknn").write_bytes(overlay[0])
+        (nets / "default.check").write_bytes(overlay[1])
     built = subprocess.run(
         ["cargo", "build", "--release"], cwd=scratch / "engine", capture_output=True, text=True
     )
     if built.returncode != 0:
         raise BuildFailed(built.stdout + built.stderr)
+
+
+def build_version(store: Store, root: Path, version: Version) -> Path:
+    """The engine binary for a version: its commit, with its store network compiled in if it has one.
+
+    A network that does not hash to its name, or has no check file, is refused before any build.
+    """
+    if version.net_source != "store":
+        return ensure_build(root, version.engine_commit)
+    binary = Path(root) / "builds" / version.id / "vektr"
+    if binary.exists():
+        return binary
+    net = store.read_bytes("nets", f"nets/{version.net}.vknn")
+    check = store.read_bytes("nets", f"nets/{version.net}.check")
+    if net is None:
+        raise BuildFailed(f"network {version.net} is not in the store")
+    if check is None:
+        raise BuildFailed(f"network {version.net} has no check file in the store")
+    if hashlib.sha256(net).hexdigest()[:16] != version.net:
+        raise BuildFailed(f"the stored network does not match its name {version.net}")
+    return ensure_build(root, version.engine_commit, id=version.id, overlay=(net, check))
