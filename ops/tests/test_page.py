@@ -96,3 +96,36 @@ def test_the_version_table_shows_the_network_hash():
                   {"decision": "accept", "games": 10}, {"elo": 1950.0, "margin": 30.0, "games": 800}, None)]
     html = render(data(versions=vs, champion="a" * 12, playing_id="a" * 12))
     assert html.count("0123456789abcdef") == 2
+
+
+def test_page_shows_spend_and_last_round(store, tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+    from vektr_ops import spend
+
+    s = store_with_champion(tmp_path / "s2")
+    entry = spend.open_entry(s, "r1", "2026-12-01T01:00:00Z", 0.65)
+    spend.close_entry(s, entry, pod="p", gpu="g", rate=0.42, seconds=1800, ended="2026-12-01T01:30:00Z")
+    put_round(s, status="rejected")
+    d = collect(s, tmp_path, fetch_json=lambda url: {}, now="2026-12-01T04:00:00Z")
+    assert d.spend == "$0.21" and d.last_round == "auto-20261129-1 rejected"
+    html = render(d)
+    assert "Spend this month" in html and "$0.21" in html and "Last round" in html and "auto-20261129-1 rejected" in html
+    empty = render(data())
+    assert "Spend this month" not in empty and "Last round" not in empty
+
+
+def test_page_survives_a_store_failure_in_spend(tmp_path):
+    from vektr_ops.store import StoreUnavailable
+
+    from vektr_ops.store import LocalStore
+
+    class Down(LocalStore):
+        def list(self, repo, prefix=""):
+            if prefix.startswith(("spend/", "rounds/")):
+                raise StoreUnavailable("down")
+            return super().list(repo, prefix)
+
+    d = collect(Down(tmp_path / "s"), tmp_path, fetch_json=lambda url: {})
+    assert d.spend is None and d.last_round is None
+    render(d)

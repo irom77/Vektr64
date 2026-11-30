@@ -166,6 +166,17 @@ def _start(store: Store, m: manifest.Manifest, now: str) -> dict:
     return r
 
 
+def why_not(store: Store, m: manifest.Manifest, rounds: list[dict], env: dict, now: str) -> str | None:
+    """Why no round starts now (the switch, the cap, the schedule, the keys), or None when one will."""
+    enabled = env.get("VEKTR_AUTO_ROUNDS") == "1"
+    reason = not_due(store, m, rounds, now, spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD")), enabled)
+    if reason is None and not env.get("RUNPOD_API_KEY"):
+        reason = "RUNPOD_API_KEY is not set"
+    if reason is None and not (env.get("HF_BURST_TOKEN") or env.get("HF_TOKEN")):
+        reason = "HF_TOKEN is not set"
+    return reason
+
+
 def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=None, running=None) -> str:
     """Advance the newest open round by one stage, or start one when due; returns a line for the journal.
 
@@ -180,12 +191,7 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
     open_rounds = [r for r in existing if r["status"] in OPEN]
     if not open_rounds:
         m = manifest.load(store)
-        enabled = env.get("VEKTR_AUTO_ROUNDS") == "1"
-        reason = not_due(store, m, existing, now, spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD")), enabled)
-        if reason is None and not key:
-            reason = "RUNPOD_API_KEY is not set"
-        if reason is None and not (env.get("HF_BURST_TOKEN") or env.get("HF_TOKEN")):
-            reason = "HF_TOKEN is not set"
+        reason = why_not(store, m, existing, env, now)
         if reason is not None:
             return f"no round: {reason}"
         r = _start(store, m, now)

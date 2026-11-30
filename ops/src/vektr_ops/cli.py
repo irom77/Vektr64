@@ -13,7 +13,8 @@ import yaml
 
 from vektr_ops import builds
 from vektr_ops import gate as gate_mod
-from vektr_ops import manifest, selfplay, spend
+from vektr_ops import burst as burst_mod
+from vektr_ops import manifest, rounds, selfplay, spend
 from vektr_ops.selfplay import PER_NET
 from vektr_ops.botconfig import load_env, render
 from vektr_ops.sizing import hash_mb
@@ -531,6 +532,40 @@ def sync() -> None:
         refresh_page(root)
 
 
+@app.command("round")
+def round_command(
+    dry_run: bool = typer.Option(False, "--dry-run", help="Say what a step would do; write and start nothing."),
+) -> None:
+    """Advance the training round by one step, or start one when due. Run by a timer."""
+    import fcntl
+
+    root = repo_root()
+    env = load_env(root)
+    store = the_store(root)
+    lock_path = root / "state" / "round.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock_path, "a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            typer.echo("another round step is running")
+            return
+        try:
+            if not dry_run:
+                typer.echo(rounds.step(store, root, env, utc_now()))
+                return
+            found = rounds.load_rounds(store)
+            open_rounds = [r for r in found if r["status"] in rounds.OPEN]
+            if open_rounds:
+                typer.echo(f"round {open_rounds[-1]['id']}: {open_rounds[-1]['status']}")
+                return
+            reason = rounds.why_not(store, manifest.load(store), found, env, utc_now())
+            typer.echo("would start a round" if reason is None else f"no round: {reason}")
+        except Exception as error:
+            typer.echo(f"round failed: {type(error).__name__}: {burst_mod.redact(str(error), env)}")
+            raise typer.Exit(1)
+
+
 def refresh_page(root: Path) -> None:
     """Regenerate the page after a sync; a page problem never fails the sync."""
     try:
@@ -598,6 +633,19 @@ def selfplay_line(store: Store, champion) -> None:
     typer.echo(f"self-play: {shards} of {PER_NET} shards for network {net}, lost games: {lost}")
 
 
+def round_lines(store: Store, env: dict) -> None:
+    """The spend and round lines; left out when the store fails."""
+    try:
+        total = spend.month_total(store, spend.month_of(utc_now()))
+        found = rounds.load_rounds(store)
+    except StoreUnavailable:
+        return
+    cap = spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD"))
+    typer.echo(f"spend this month: ${total:.2f} " + (f"of ${cap:.2f}" if cap else "(no cap set)"))
+    typer.echo(f"round: {found[-1]['id']} {found[-1]['status']}" if found else "round: none yet")
+    typer.echo(f"automatic rounds: {'on' if env.get('VEKTR_AUTO_ROUNDS') == '1' else 'off'}")
+
+
 def store_lines(root: Path) -> None:
     """Status lines that come from the store and from this machine's sync state."""
     from vektr_ops.sync import current_id
@@ -629,6 +677,7 @@ def store_lines(root: Path) -> None:
         if open_tests:
             typer.echo(f"open tests: {open_tests}")
         selfplay_line(store, champion)
+        round_lines(store, load_env(root))
     if note.is_file():
         typer.echo(f"sync error: {note.read_text().strip()}")
 

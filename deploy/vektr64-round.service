@@ -1,0 +1,15 @@
+[Unit]
+Description=Vektr64: advance the automatic training round by one step
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=irom
+WorkingDirectory=/home/irom/Vektr64
+EnvironmentFile=/home/irom/Vektr64/.env
+Environment=PATH=/home/irom/.cargo/bin:/home/irom/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/irom/.local/bin/uv run --project ops vektr-ops round
+Nice=19
+MemoryMax=700M
+TimeoutStartSec=2h

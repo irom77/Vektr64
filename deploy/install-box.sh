@@ -30,5 +30,5 @@ if [ "${1:-}" != "--no-service" ]; then
     sudo systemctl daemon-reload
     echo "Units installed; none was started or enabled by this script."
     echo "Bot:        sudo systemctl enable --now vektr64"
-    echo "Background: sudo systemctl enable --now vektr64-sync.timer vektr64-worker.service vektr64-page.service"
+    echo "Background: sudo systemctl enable --now vektr64-sync.timer vektr64-round.timer vektr64-worker.service vektr64-page.service"
 fi

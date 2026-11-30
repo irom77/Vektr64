@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from vektr_ops import rounds, spend
 from vektr_ops.manifest import Version, load
 from vektr_ops.store import Store, StoreUnavailable
 from vektr_ops.sync import current_id
@@ -29,6 +30,8 @@ class PageData:
     champion: str | None = None
     playing_id: str | None = None
     sync_error: str | None = None
+    spend: str | None = None
+    last_round: str | None = None
 
 
 def fetch_json(url: str):
@@ -37,7 +40,7 @@ def fetch_json(url: str):
         return json.load(response)
 
 
-def collect(store: Store | None, root: Path, fetch_json=fetch_json) -> PageData:
+def collect(store: Store | None, root: Path, fetch_json=fetch_json, now: str | None = None) -> PageData:
     """Gather everything the page shows; anything unreachable is simply left empty."""
     rating = rd = None
     games = 0
@@ -53,12 +56,20 @@ def collect(store: Store | None, root: Path, fetch_json=fetch_json) -> PageData:
 
     versions: list[Version] = []
     champion = None
+    spent = last_round = None
     if store is not None:
         try:
             m = load(store)
             versions, champion = m.versions, m.champion
         except StoreUnavailable:
             pass
+        now = now or datetime.now(timezone.utc).strftime(rounds.TIME)
+        try:
+            spent = f"${spend.month_total(store, spend.month_of(now)):.2f}"
+            found = rounds.load_rounds(store)
+            last_round = f"{found[-1]['id']} {found[-1]['status']}" if found else "none yet"
+        except StoreUnavailable:
+            spent = last_round = None
 
     note = Path(root) / "state" / "sync-error"
     return PageData(
@@ -71,6 +82,8 @@ def collect(store: Store | None, root: Path, fetch_json=fetch_json) -> PageData:
         champion=champion,
         playing_id=current_id(Path(root)),
         sync_error=note.read_text() if note.is_file() else None,
+        spend=spent,
+        last_round=last_round,
     )
 
 
@@ -152,7 +165,7 @@ h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:36px 0 8px}
 .muted,footer{color:var(--muted);font-size:.875rem}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
 .tile{border:1px solid var(--rule);border-radius:8px;padding:12px}
-.tile b{display:block;font-size:1.6rem;line-height:1.2}
+.tile b{display:block;font-size:1.6rem;line-height:1.2;overflow-wrap:anywhere}
 .notice{border-left:4px solid var(--warn);padding:8px 12px;margin:16px 0}
 svg{width:100%;height:auto;display:block}
 .grid{stroke:var(--rule);stroke-width:1}.tick{fill:var(--muted);font-size:12px}
@@ -192,8 +205,12 @@ def render(data: PageData) -> str:
         f"<div class=tile>Rated blitz games<b>{esc(data.blitz_games)} / {MIN_GAMES}</b></div>",
         f"<div class=tile>Rating deviation<b>{rd} / {MAX_RD}</b></div>",
         f"<div class=tile>Leaderboard<b>{'Eligible' if eligible else 'Not yet eligible'}</b></div>",
-        "</div>",
     ]
+    if data.spend is not None:
+        parts.append(f"<div class=tile>Spend this month<b>{esc(data.spend)}</b></div>")
+    if data.last_round is not None:
+        parts.append(f"<div class=tile>Last round<b>{esc(data.last_round)}</b></div>")
+    parts.append("</div>")
     if data.sync_error:
         parts.append(f"<p class=notice>Last sync failed: {esc(data.sync_error)}</p>")
     if data.champion and data.playing_id != data.champion:

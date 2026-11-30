@@ -371,3 +371,152 @@ def test_a_broken_experience_import_does_not_fail_the_sync(monkeypatch, tmp_path
     monkeypatch.setitem(sys.modules, "vektr_ops.experience", None)
     r = CliRunner().invoke(app, ["sync"])
     assert r.exit_code == 0 and "lost games not added:" in r.output
+
+
+# --- vektr-ops round, and spend and rounds in status ---
+
+import pytest
+
+ROUND_ENV = {"RUNPOD_API_KEY": "rk_SECRET", "HF_TOKEN": "hf_SECRET", "VEKTR_AUTO_ROUNDS": "1", "VEKTR_MONTHLY_CAP_USD": "10"}
+
+
+@pytest.fixture
+def cli(monkeypatch, tmp_path):
+    """Invoke the app with the repo root and the store inside tmp_path and a clean environment."""
+    for name in ("RUNPOD_API_KEY", "HF_TOKEN", "HF_BURST_TOKEN", "VEKTR_AUTO_ROUNDS", "VEKTR_MONTHLY_CAP_USD"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.cli.utc_now", lambda: "2026-12-01T04:00:00Z")
+    monkeypatch.setattr("vektr_ops.cli.urllib.request.urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("down")))
+    return lambda *args: CliRunner().invoke(app, list(args))
+
+
+def snapshot(path):
+    return sorted((str(p.relative_to(path)), p.read_bytes()) for p in path.rglob("*") if p.is_file())
+
+
+def test_round_dry_run_says_why_not_and_writes_nothing(cli, store, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    before = snapshot(tmp_path / "store")
+    r = cli("round", "--dry-run")
+    assert r.exit_code == 0 and r.output.strip() == "no round: automatic rounds are off"
+    assert snapshot(tmp_path / "store") == before
+
+
+def test_round_dry_run_would_start_and_names_missing_keys(cli, monkeypatch, tmp_path):
+    from helpers import A, store_with_champion
+    from vektr_ops import manifest
+    from test_rounds import add_shards, NET
+
+    s = store_with_champion(tmp_path / "store", A)
+    manifest.update(s, lambda m: setattr(m.get(A[:12]), "net", NET))
+    add_shards(s, 120)
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "10")
+    assert cli("round", "--dry-run").output.strip() == "no round: RUNPOD_API_KEY is not set"
+    monkeypatch.setenv("RUNPOD_API_KEY", "rk_SECRET")
+    assert cli("round", "--dry-run").output.strip() == "no round: HF_TOKEN is not set"
+    monkeypatch.setenv("HF_TOKEN", "hf_SECRET")
+    before = snapshot(tmp_path / "store")
+    r = cli("round", "--dry-run")
+    assert r.exit_code == 0 and r.output.strip() == "would start a round"
+    assert snapshot(tmp_path / "store") == before
+
+
+def test_round_dry_run_reports_an_open_round(cli, tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+
+    s = store_with_champion(tmp_path / "store")
+    put_round(s, status="gating")
+    assert cli("round", "--dry-run").output.strip() == "round auto-20261129-1: gating"
+
+
+def test_round_is_off_without_the_flag(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "10")
+    r = cli("round")
+    assert r.exit_code == 0 and r.output.strip() == "no round: automatic rounds are off"
+
+
+@pytest.mark.parametrize("cap", ["", "abc", "0", "-1", "nan"])
+def test_round_is_off_with_a_bad_cap(cli, monkeypatch, tmp_path, cap):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", cap)
+    r = cli("round")
+    assert r.exit_code == 0 and r.output.strip() == "no round: no monthly cap is set"
+
+
+def test_round_prints_the_step_line(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    seen = {}
+
+    def fake(store, root, env, now, **kw):
+        seen.update(root=root, env=env, now=now)
+        return "round x: started, training (attempt 1)"
+
+    monkeypatch.setattr("vektr_ops.rounds.step", fake)
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    r = cli("round")
+    assert r.exit_code == 0 and r.output.strip() == "round x: started, training (attempt 1)"
+    assert seen["root"] == tmp_path and seen["now"] == "2026-12-01T04:00:00Z"
+    assert seen["env"]["VEKTR_AUTO_ROUNDS"] == "1"
+
+
+def test_round_failure_exits_one_and_hides_secrets(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+
+    def boom(*a, **k):
+        raise RuntimeError("bad key rk_SECRET here")
+
+    monkeypatch.setattr("vektr_ops.rounds.step", boom)
+    monkeypatch.setenv("RUNPOD_API_KEY", "rk_SECRET")
+    r = cli("round")
+    assert r.exit_code == 1 and "round failed: RuntimeError: bad key *** here" in r.output
+    assert "rk_SECRET" not in r.output
+
+
+def test_round_exits_zero_when_another_step_holds_the_lock(cli, tmp_path):
+    import fcntl
+
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    (tmp_path / "state").mkdir()
+    with open(tmp_path / "state" / "round.lock", "w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for args in (("round",), ("round", "--dry-run")):
+            r = cli(*args)
+            assert r.exit_code == 0 and r.output.strip() == "another round step is running"
+    assert cli("round", "--dry-run").output.strip() == "no round: automatic rounds are off"
+
+
+def test_status_shows_spend_round_and_switch(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+    from vektr_ops import spend
+
+    s = store_with_champion(tmp_path / "store")
+    entry = spend.open_entry(s, "r1", "2026-12-01T01:00:00Z", 0.65)
+    spend.close_entry(s, entry, pod="p", gpu="g", rate=0.42, seconds=1800, ended="2026-12-01T01:30:00Z")
+    out = cli("status").output
+    assert "spend this month: $0.21 (no cap set)" in out
+    assert "round: none yet" in out and "automatic rounds: off" in out
+    put_round(s, status="gating")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "5")
+    out = cli("status").output
+    assert "spend this month: $0.21 of $5.00" in out
+    assert "round: auto-20261129-1 gating" in out and "automatic rounds: on" in out
