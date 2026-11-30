@@ -9,6 +9,7 @@ import shlex
 import time
 
 from vektr_ops import runpod
+from vektr_ops.store import Store, StoreUnavailable
 
 IMAGE = "runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404"
 GPUS = ["NVIDIA RTX A4000", "NVIDIA GeForce RTX 3090", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090"]
@@ -256,6 +257,27 @@ def run_pod(
             except Exception as error:
                 say(f"WARNING: could not delete pod {pod_id} ({error}); run `vektr-ops burst --kill`", True)
     return {"pod": pod_id, "gpu": gpu, "rate": rate, "outcome": outcome, "seconds": clock() - started}
+
+
+def run_state(store: Store, run: str):
+    """A check for `watch`: has the run's record or its failure log changed in the store since now?
+
+    None when the store cannot be read now.
+    """
+    paths = {f"runs/{run}/run.json": "the network is in the store", f"runs/{run}/burst.log": "the pod's script failed"}
+    try:
+        before = {path: store.read_bytes("nets", path) for path in paths}
+    except StoreUnavailable:
+        return None
+
+    def finished() -> str | None:
+        for path, reason in paths.items():
+            now = store.read_bytes("nets", path)
+            if now is not None and now != before[path]:
+                return reason
+        return None
+
+    return finished
 
 
 def kill_all(key: str, *, api=runpod) -> tuple[list[str], list[str]]:

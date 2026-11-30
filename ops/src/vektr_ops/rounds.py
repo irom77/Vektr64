@@ -1,0 +1,232 @@
+"""One training round, unattended: rent a pod to train a network, register it, follow its gate test.
+
+A round is `nets:rounds/<id>.json`. Every status change is one overwrite of that file, so a step
+that dies leaves the round in a state the next step understands. Times are UTC strings passed in.
+"""
+
+import hashlib
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+from vektr_ops import builds, burst, manifest, runpod, spend
+from vektr_ops.builds import BuildFailed
+from vektr_ops.gate import pooled, test_id
+from vektr_ops.selfplay import PER_NET, shards_for
+from vektr_ops.store import Store, read_json, write_json
+
+ROUND_MINUTES = 45
+NEW_SHARDS = PER_NET
+MIN_GAP_S = 86400
+MAX_ATTEMPTS = 2
+OPEN = ("training", "trained", "gating")
+PREFIX = "rounds/"
+TIME = "%Y-%m-%dT%H:%M:%SZ"
+
+
+def worst_case() -> float:
+    """The most one burst can cost, in USD."""
+    return burst.MAX_RATE * burst.hard_limit(ROUND_MINUTES) / 3600
+
+
+def load_rounds(store: Store) -> list[dict]:
+    """Every round, sorted by id."""
+    found = [read_json(store, "nets", p) for p in store.list("nets", PREFIX) if p.endswith(".json")]
+    return sorted((r for r in found if r), key=lambda r: r["id"])
+
+
+def save_round(store: Store, r: dict) -> None:
+    write_json(store, "nets", f"{PREFIX}{r['id']}.json", r, overwrite=True)
+
+
+def new_round_id(store: Store, now: str) -> str:
+    """`auto-<YYYYMMDD>-<n>`, n counting up from 1 to the first free one."""
+    day = now[:10].replace("-", "")
+    taken = set(store.list("nets", f"{PREFIX}auto-{day}-"))
+    n = 1
+    while f"{PREFIX}auto-{day}-{n}.json" in taken:
+        n += 1
+    return f"auto-{day}-{n}"
+
+
+def not_due(
+    store: Store, m: manifest.Manifest, rounds: list[dict], now: str, cap: float | None, enabled: bool
+) -> str | None:
+    """Why no round starts now, or None when one is due."""
+    if not enabled:
+        return "automatic rounds are off"
+    if cap is None:
+        return "no monthly cap is set"
+    champion = m.champion_version()
+    if champion is None:
+        return "there is no champion"
+    if not champion.net:
+        return "the champion has no network"
+    if m.candidates():
+        return "a test is open"
+    if rounds:
+        last = max(datetime.strptime(r["started"], TIME) for r in rounds)
+        if (datetime.strptime(now, TIME) - last).total_seconds() < MIN_GAP_S:
+            return "the last round started less than a day ago"
+    seen = max((r.get("newest_shard") or "" for r in rounds if r.get("net_parent") == champion.net), default="")
+    new = [p for p in shards_for(store, champion.net) if p > seen]
+    if len(new) < NEW_SHARDS:
+        return f"{len(new)} of {NEW_SHARDS} new shards"
+    total = spend.month_total(store, spend.month_of(now))
+    if total + worst_case() > cap:
+        return f"the month's spend ${total:.2f} plus ${worst_case():.2f} would pass the cap of ${cap:.2f}"
+    return None
+
+
+def origin_main(root: Path) -> str:
+    """The commit of `origin/main` in the checkout: what the pod trains with."""
+    done = subprocess.run(["git", "rev-parse", "origin/main"], cwd=root, capture_output=True, text=True)
+    if done.returncode != 0:
+        raise RuntimeError("cannot resolve origin/main in the checkout")
+    return done.stdout.strip()
+
+
+def pod_listed(key: str, run: str, api) -> bool:
+    """True while a pod named for the run is listed."""
+    name = f"{burst.NAME_PREFIX}{run}"
+    return any(p.get("name") == name for p in api.list_pods(key))
+
+
+def train_with_pod(store: Store, root: Path, env: dict, round: dict, *, api, now: str) -> None:
+    """Run the round's training on a pod and book what it cost.
+
+    Does nothing while the run's pod is still listed. No pod at all (`BurstFailed`) closes the
+    entry at zero and returns; the next step tries again or fails the round. The ledger entry is
+    opened before the pod exists; any other error leaves it open, counted at its reserve.
+    """
+    key, run = env["RUNPOD_API_KEY"], round["run"]
+    if pod_listed(key, run, api):
+        return
+    token = env.get("HF_BURST_TOKEN") or env["HF_TOKEN"]
+    commit = origin_main(root)
+    hard_s = burst.hard_limit(ROUND_MINUTES)
+    bodies = [burst.pod_body(run, commit, ROUND_MINUTES, token, gpu) for gpu in burst.GPUS]
+    entry = spend.open_entry(store, run, now, burst.MAX_RATE * hard_s / 3600)
+    try:
+        result = burst.run_pod(
+            key, bodies, hard_s, max_rate=burst.MAX_RATE, api=api, finished=burst.run_state(store, run)
+        )
+    except burst.BurstFailed:
+        spend.close_entry(store, entry, pod="", gpu="", rate=0.0, seconds=0, ended=now)
+        return
+    spend.close_entry(
+        store, entry, pod=result["pod"], gpu=result["gpu"], rate=result["rate"], seconds=result["seconds"], ended=now
+    )
+
+
+def register_candidate(store: Store, root: Path, round: dict, now: str) -> str:
+    """Make the round's network a candidate on the champion's engine; returns the version id."""
+    net = round["net"]
+    check = store.read_bytes("nets", f"runs/{round['run']}/net.check")
+    if check is None:
+        raise BuildFailed(f"run {round['run']} has no check file")
+    store.write_bytes("nets", f"nets/{net}.check", check, overwrite=True)
+    champion = manifest.load(store).champion_version()
+    if champion is None:
+        raise BuildFailed("there is no champion to build on")
+    version = manifest.Version(
+        id=manifest.version_id(champion.engine_commit, net, "store"),
+        engine_commit=champion.engine_commit,
+        net=net,
+        net_source="store",
+    )
+    if not builds.netcheck(builds.build_version(store, root, version)):
+        raise BuildFailed("the network check failed")
+    return manifest.update(store, lambda m: manifest.add_candidate(m, champion.engine_commit, now, net, "store").id)
+
+
+def _close(store: Store, r: dict, status: str, now: str, reason: str | None = None) -> None:
+    r.update(status=status, ended=now)
+    if reason is not None:
+        r["reason"] = reason
+    save_round(store, r)
+
+
+def _start(store: Store, m: manifest.Manifest, now: str) -> dict:
+    champion = m.champion_version()
+    r = {
+        "id": new_round_id(store, now),
+        "status": "training",
+        "parent": champion.id,
+        "net_parent": champion.net,
+        "newest_shard": max(shards_for(store, champion.net)),
+        "started": now,
+        "attempts": 1,
+        "net": None,
+        "candidate": None,
+        "reason": None,
+        "ended": None,
+    }
+    r["run"] = r["id"]
+    return r
+
+
+def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=None, running=None) -> str:
+    """Advance the newest open round by one stage, or start one when due; returns a line for the journal.
+
+    A failure of `train` or `register` other than a failed build leaves the round file as it was
+    written before the call and propagates.
+    """
+    key = env.get("RUNPOD_API_KEY", "")
+    train = train or (lambda r: train_with_pod(store, root, env, r, api=runpod, now=now))
+    register = register or (lambda r: register_candidate(store, root, r, now))
+    running = running or (lambda r: pod_listed(key, r["run"], runpod))
+    existing = load_rounds(store)
+    open_rounds = [r for r in existing if r["status"] in OPEN]
+    if not open_rounds:
+        m = manifest.load(store)
+        enabled = env.get("VEKTR_AUTO_ROUNDS") == "1"
+        reason = not_due(store, m, existing, now, spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD")), enabled)
+        if reason is None and not key:
+            reason = "RUNPOD_API_KEY is not set"
+        if reason is None and not (env.get("HF_BURST_TOKEN") or env.get("HF_TOKEN")):
+            reason = "HF_TOKEN is not set"
+        if reason is not None:
+            return f"no round: {reason}"
+        r = _start(store, m, now)
+        save_round(store, r)
+        train(r)
+        return f"round {r['id']}: started, training (attempt 1)"
+    r = open_rounds[-1]
+    if r["status"] == "training":
+        net = store.read_bytes("nets", f"runs/{r['run']}/net.vknn")
+        if net is not None:
+            r.update(net=hashlib.sha256(net).hexdigest()[:16], status="trained")
+            save_round(store, r)
+            return f"round {r['id']}: trained, network {r['net']}"
+        if running(r):
+            return f"round {r['id']}: training, the pod is still running"
+        if r["attempts"] < MAX_ATTEMPTS:
+            r["attempts"] += 1
+            save_round(store, r)
+            train(r)
+            return f"round {r['id']}: training again (attempt {r['attempts']})"
+        _close(store, r, "failed", now, f"no network after {MAX_ATTEMPTS} attempts")
+        return f"round {r['id']}: failed, {r['reason']}"
+    if r["status"] == "trained":
+        try:
+            candidate = register(r)
+        except BuildFailed as error:
+            _close(store, r, "failed", now, str(error))
+            return f"round {r['id']}: failed, {r['reason']}"
+        r.update(candidate=candidate, status="gating")
+        save_round(store, r)
+        return f"round {r['id']}: gating {candidate}"
+    try:
+        version = manifest.load(store).get(r["candidate"])
+    except KeyError:
+        _close(store, r, "failed", now, f"candidate {r['candidate']} is not in the manifest")
+        return f"round {r['id']}: failed, {r['reason']}"
+    if version.status in ("champion", "retired"):
+        _close(store, r, "accepted", now)
+        return f"round {r['id']}: accepted"
+    if version.status == "rejected":
+        _close(store, r, "rejected", now)
+        return f"round {r['id']}: rejected"
+    _, games = pooled(store, test_id(r["parent"], r["candidate"]))
+    return f"round {r['id']}: gating, {games} games so far"

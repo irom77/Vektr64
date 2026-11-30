@@ -427,21 +427,13 @@ def burst(
 
 def _run_state(root: Path, run: str):
     """A check for `watch`: has the run's record or its failure log changed in the store since now?"""
-    paths = {f"runs/{run}/run.json": "the network is in the store", f"runs/{run}/burst.log": "the pod's script failed"}
+    from vektr_ops import burst as burst_mod
+
     try:
         store = the_store(root)
-        before = {path: store.read_bytes("nets", path) for path in paths}
-    except (typer.Exit, StoreUnavailable):
+    except typer.Exit:
         return None
-
-    def finished() -> str | None:
-        for path, reason in paths.items():
-            now = store.read_bytes("nets", path)
-            if now is not None and now != before[path]:
-                return reason
-        return None
-
-    return finished
+    return burst_mod.run_state(store, run)
 
 
 def _show_burst_log(root: Path, run: str) -> None:
