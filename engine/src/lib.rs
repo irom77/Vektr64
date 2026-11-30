@@ -12,6 +12,7 @@ pub mod params;
 pub mod nnue;
 pub mod search;
 pub mod ordering;
+pub mod see;
 pub mod tt;
 pub mod time;
 pub mod bench;

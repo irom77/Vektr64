@@ -493,3 +493,27 @@ fn lmr_table_is_right_for_a_fresh_searcher() {
     let on_b = nodes_at(&mut searcher_with(&[("lmr", 1), ("lmr_base", 75), ("lmr_div", 225)]), BENCH[3], 7);
     assert_eq!(on_a, on_b);
 }
+
+#[test]
+fn see_solves_the_tactics() {
+    for &(fen, depth, mv) in TACTICS {
+        let mut s = searcher_with(&[("see", 1)]);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+#[test]
+fn see_keeps_the_quiescence_test() {
+    let mut p = Position::from_fen("4k3/8/4p3/3p4/8/8/8/3QK3 w - - 0 1").unwrap();
+    let r = searcher_with(&[("see", 1)]).search(&mut p, &Limits::depth(1), &mut |_, _| {});
+    assert_ne!(p.move_to_uci(r.best_move.unwrap()), "d1d5");
+}
+
+#[test]
+fn see_searches_fewer_quiescence_nodes() {
+    let off = nodes_at(&mut searcher_with(&[("see", 0)]), BENCH[1], 7);
+    let on = nodes_at(&mut searcher_with(&[("see", 1)]), BENCH[1], 7);
+    assert!(on < off, "{on} >= {off}");
+}

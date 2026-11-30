@@ -9,6 +9,7 @@ history_max 70000 10000 79000
 pvs 0 0 1
 null_move 0 0 1
 lmr 0 0 1
+see 0 0 1
 # Null move
 null_min_depth 3 2 6
 null_base 3 2 5

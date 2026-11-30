@@ -10,6 +10,7 @@ use crate::nnue::{Accumulator, Network};
 use crate::ordering::History;
 use crate::params::Params;
 use crate::position::Position;
+use crate::see::see;
 use crate::tt::{Bound, Entry, TT};
 use crate::{INF, MATE, MAX_PLY};
 
@@ -339,7 +340,7 @@ impl Searcher {
         let mut list = MoveList::new();
         board.generate_moves(|moves| {
             for mv in moves {
-                list.push(mv, self.history.score(&board, mv, tt_move, ply));
+                list.push(mv, self.history.score(&board, mv, tt_move, ply, self.params.see != 0));
             }
             false
         });
@@ -442,12 +443,16 @@ impl Searcher {
         }
 
         let mut list = MoveList::new();
+        let use_see = self.params.see != 0;
         let mut any_legal = false;
         board.generate_moves(|moves| {
             for mv in moves {
                 any_legal = true;
                 let capture = is_capture(&board, mv);
                 let queening = mv.promotion == Some(Piece::Queen);
+                if capture && !in_check && use_see && see(&board, mv) < 0 {
+                    continue;
+                }
                 if in_check || capture || queening {
                     let score = if capture { 1000 + capture_score(&board, mv) } else { 0 };
                     list.push(mv, score + if queening { 500 } else { 0 });
