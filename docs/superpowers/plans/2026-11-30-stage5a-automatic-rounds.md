@@ -295,7 +295,8 @@ def test_changes_net_reads_git_diff_exit_status(tmp_path, monkeypatch): ...
 
 ## After the code is merged (by hand, with the owner)
 
-1. **Owner decides the cap** and puts three lines in the box's `.env`: `RUNPOD_API_KEY=…`, `VEKTR_MONTHLY_CAP_USD=<amount>`, `VEKTR_AUTO_ROUNDS=1`. Until the last line is there, nothing spends.
-2. Update the box: `git pull`, `sudo cp deploy/vektr64-round.* /etc/systemd/system/`, `sudo systemctl daemon-reload`, `sudo systemctl enable --now vektr64-round.timer`, restart `vektr64-worker`.
-3. `vektr-ops round --dry-run` on the box: check the reason it prints is the expected one.
-4. Watch the first automatic round end to end in `journalctl -u vektr64-round` and `vektr-ops status`: pod gone, ledger entry closed, candidate gated, box switched on `accept`.
+1. **Owner decides the cap.** The box's `.env` gets `RUNPOD_API_KEY=…` and `VEKTR_MONTHLY_CAP_USD=<amount>`; `VEKTR_AUTO_ROUNDS=1` is added last (step 4). Only the box gets these lines: the lock is per machine, so two machines with the switch on could both start a round.
+2. Update, in this order, with `VEKTR_AUTO_ROUNDS` still absent: `git pull` on the box and on the laptop (older code fails with a `TypeError` once a store version is in the manifest), `sudo cp deploy/vektr64-round.* /etc/systemd/system/`, `sudo systemctl daemon-reload`, `sudo systemctl enable --now vektr64-round.timer` (this may fire a step at once), restart `vektr64-worker`.
+3. `vektr-ops round --dry-run` on the box: read the reason it prints and check it is the expected one (`automatic rounds are off`).
+4. Only then add `VEKTR_AUTO_ROUNDS=1` to the box's `.env`.
+5. Watch the first automatic round end to end in `journalctl -u vektr64-round` and `vektr-ops status`: pod gone, ledger entry closed, candidate gated, box switched on `accept`.

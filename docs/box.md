@@ -50,12 +50,18 @@ one costs time. How to operate the bot is in `docs/runbook.md`; this file is onl
   and a positive `VEKTR_MONTHLY_CAP_USD`.
 - `vektr64-round.timer` steps the round every 30 minutes. Its log is `journalctl -u vektr64-round`.
   The unit has `Nice=19` and `MemoryMax=700M`, like the worker.
-- Updating the box for it: `git pull`, `sudo cp deploy/vektr64-round.* /etc/systemd/system/`,
-  `sudo systemctl daemon-reload`, `sudo systemctl enable --now vektr64-round.timer`, and
-  `sudo systemctl restart vektr64-worker` (not the bot).
+- Updating the box for it, in this order: `git pull` (the laptop must pull too: older code fails with
+  a `TypeError` once a store version is in the manifest), `sudo cp deploy/vektr64-round.*
+  /etc/systemd/system/`, `sudo systemctl daemon-reload`, `sudo systemctl enable --now
+  vektr64-round.timer`, and `sudo systemctl restart vektr64-worker` (not the bot), all with
+  `VEKTR_AUTO_ROUNDS` still absent (enabling the timer may fire a step at once). Then run
+  `vektr-ops round --dry-run` and read the reason it prints. Only then add `VEKTR_AUTO_ROUNDS=1`.
+- Only the box gets these `.env` lines. The round lock is per machine; two machines with the switch
+  on could both start a round.
 - A version made from a network alone has an id like `5ba3789a5954-01234567`: the engine commit,
   then the first 8 characters of the network's hash. Older ids are unchanged.
-- A pod that stays listed at RunPod holds the round: `vektr-ops burst --list`, then `--kill`.
+- A pod that stays listed at RunPod holds the round until the step deletes it, ten minutes after its
+  hard limit (75 minutes after launch); `vektr-ops burst --list`, then `--kill`, does it by hand.
 
 ## Checking health without changing anything
 
