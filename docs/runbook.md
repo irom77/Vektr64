@@ -203,9 +203,10 @@ shards up, so the next one may start on the same data), no test is open, and the
 
 **A round by hand** (`burst`, `install-net`, branch, `gate`) still works. Its burst writes its own
 ledger entry, so it counts against the month's cap too. An open test, by hand or automatic, holds
-automatic rounds back. A by-hand `gate` while an automatic round is open prints
-`note: automatic round <id> is open; ...`: the round's candidate keeps the engine the champion
-had when it registered, and everything is still gated.
+automatic rounds back. A by-hand `gate` while an automatic round is open refuses (exit 2) unless
+you pass `--anyway`; see "Gate and automatic rounds do not overlap" under "Search techniques and
+tuning". Under `--anyway` it prints `note: automatic round <id> is open; ...`: the round's
+candidate keeps the engine the champion had when it registered, and everything is still gated.
 
 **`main`'s committed network can fall behind the champion's.** An accepted automatic round
 promotes a network that lives only in the store; no commit carries it. A code-only branch is then
@@ -245,7 +246,8 @@ working-tree engine instead of the champion.
 
 The engine's search constants (how it spends its clock, how it orders moves) and five technique
 switches live in one text file, `engine/params/search.txt`. Each line is
-`name value min max`; `#` starts a comment. The file is compiled into the engine, and every
+`name value min max` (the default and the range of each parameter are in that file itself);
+`#` starts a comment. The file is compiled into the engine, and every
 line is also a UCI option, so a test can set it with `setoption name <name> value <n>`.
 Changing a line changes what the engine plays, so it goes through the gate like any other
 engine change.
@@ -268,13 +270,20 @@ One switch at a time, in this order: `pvs`, `null_move`, `lmr`, `see`, `aspirati
 a separate gate, and each changes what the bot plays if accepted, so each starts only on the
 owner's word.
 
+Once, to start (later switches stack on the accepted ones):
+
 ```bash
-git switch -c stage5b-enable main            # once; later switches stack on the accepted ones
-$EDITOR engine/params/search.txt             # set the switch to 1
+git switch -c stage5b-enable main
+```
+
+For each switch, in turn:
+
+```bash
+$EDITOR engine/params/search.txt             # set <switch> to 1
 (cd engine && cargo test --release)
 (cd engine && cargo run --release -q -- bench)   # note the node count
 # add a row with that count to docs/bench.md, then
-git commit -am "enable pvs" && git push origin stage5b-enable
+git commit -am "enable <switch>" && git push origin stage5b-enable
 uv run --project ops vektr-ops status        # must show no open round
 uv run --project ops vektr-ops gate stage5b-enable
 ```
@@ -310,8 +319,11 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
   `--ref`, `--games`, `--pairs` or `--only` against a saved run is an error that names the
   difference; use a new name for a new run.
 - `--write` rewrites only the value column of `engine/params/search.txt` in the working tree.
-  On a saved run it just prints the table and writes, without playing. It changes the file,
-  not the bot: commit it, push, and `gate` it like any other change.
+  On a saved run it never plays: it prints the table and writes the values as they stand,
+  finished or not (an unfinished run prints `note: this run is unfinished (<k>/<N>
+  iterations); these are intermediate values`). To carry on playing, run the same command
+  without `--write`. `--write` changes the file, not the bot: commit it, push, and `gate` it
+  like any other change.
 - Exit codes: 0 done, 1 three batches in a row played no games, 2 refused or bad arguments,
   130 interrupted.
 

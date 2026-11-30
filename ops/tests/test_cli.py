@@ -842,3 +842,33 @@ def test_tune_write_changes_only_the_value_column(cli, monkeypatch, tmp_path):
     assert (tmp_path / "engine" / "params" / "search.txt").read_text() == TUNE_FILE.replace(
         "lmr_base 75", "lmr_base 100"
     ).replace("asp_window 25 5 100", "asp_window 31 5 100")
+
+
+def test_tune_write_on_an_unfinished_run_says_so(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path, batches=2)
+    assert cli("tune", "t1", "--games", "64", "--pairs", "8").exit_code == 130
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "64", "--pairs", "8", "--write")
+    assert r.exit_code == 0, r.output
+    assert "note: this run is unfinished (2/4 iterations); these are intermediate values" in r.output
+    assert r.output.index("note: this run") < r.output.index("name")
+    assert calls == []
+
+
+def test_tune_write_on_a_finished_run_has_no_unfinished_note(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8", "--write")
+    assert r.exit_code == 0, r.output
+    assert "unfinished" not in r.output
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8", "--write").exit_code == 0
+
+
+def test_a_fault_reading_the_rounds_counts_as_no_open_round(cli, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    s, _ = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    monkeypatch.setattr("vektr_ops.cli.rounds.load_rounds", lambda store: (_ for _ in ()).throw(RuntimeError("store down")))
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "automatic round" not in r.output
+    assert load(s).get("b" * 12) is not None

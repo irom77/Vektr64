@@ -285,6 +285,8 @@ def _tune_report(state: dict, params_file: Path, write: bool) -> None:
     from vektr_ops import tune as tune_mod
 
     tuned = tune_mod.rounded(state)
+    if write and state["k"] < state["iterations"]:
+        typer.echo(f"note: this run is unfinished ({state['k']}/{state['iterations']} iterations); these are intermediate values")
     typer.echo(f"{'name':<20}{'start':>8}{'tuned':>8}")
     for param, start in state["start"].items():
         typer.echo(f"{param:<20}{start:>8}{tuned[param]:>8}")
