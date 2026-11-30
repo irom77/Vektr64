@@ -13,7 +13,7 @@ from vektr_ops.match import Engine, Interrupted, run_batch
 from vektr_ops.stats import expected_score
 from vektr_ops.store import Store
 
-ANCHORS = (1500, 1800, 2100, 2400)
+ANCHORS = (2100, 2400, 2700, 3000)
 GAMES_PER_ANCHOR = 200
 LOW, HIGH = 0.0, 4000.0
 

@@ -37,6 +37,18 @@ and it is only good for comparing one version of Vektr64 with another.
 The 1500 and 2100 anchors got 300 games each because the laptop and the box both started a
 batch for them at the same moment; extra games are counted, not thrown away.
 
+### Ladder from 2026-11-30: 2100, 2400, 2700, 3000
+
+The table above used the ladder 1500, 1800, 2100, 2400. By the five-switch champion the engine
+lost 12 of 200 games to the strongest of them and none to the weakest, so the ladder could no
+longer tell two versions apart. Champions from `1cffe3433e7c` on are measured against 2100, 2400,
+2700 and 3000. The two ladders share 2100 and 2400, but a rating from one is not exactly
+comparable with a rating from the other: Stockfish's limited strengths are not evenly spaced at
+this time control.
+
+| Version | Engine | Anchor rating | Games | vs 2100 (W/D/L) | vs 2400 | vs 2700 | vs 3000 |
+|---|---|---|---|---|---|---|---|
+
 ## Self-play speed
 
 `vektr datagen` plays games against itself at 5000 nodes per move and writes one 68-byte record per

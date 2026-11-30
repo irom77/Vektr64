@@ -58,8 +58,8 @@ def test_anchor_step_records_the_rating_when_complete(tmp_path):
     while anchor_step(s, tmp_path, load(s).champion_version(), runner=runner) is not None:
         pass
     a = load(s).champion_version().anchor
-    assert a["games"] == 800 and a["elo"] == approx(1950, abs=1)
-    assert len(seen) == 8 and ("sf1500", "1500", "true") in seen and ("sf2400", "2400", "true") in seen
+    assert a["games"] == 800 and a["elo"] == approx(2550, abs=1)
+    assert len(seen) == 8 and ("sf2100", "2100", "true") in seen and ("sf3000", "3000", "true") in seen
 
 
 def test_discarded_anchor_batches_do_not_count(tmp_path):
