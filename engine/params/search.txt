@@ -10,7 +10,7 @@ pvs 1 0 1
 null_move 1 0 1
 lmr 1 0 1
 see 1 0 1
-aspiration 0 0 1
+aspiration 1 0 1
 # Null move
 null_min_depth 3 2 6
 null_base 3 2 5

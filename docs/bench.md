@@ -17,6 +17,7 @@ of that commit.
 | 0.2.0 (stage 5b) | `null_move` switched on as well, same network | 3,473,106 | 4.7M | not measured |
 | 0.2.0 (stage 5b) | `lmr` switched on as well, same network | 457,651 | 3.9M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5b) | `see` switched on as well, same network | 333,798 | 3.1M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5b) | `aspiration` switched on as well, same network | 357,364 | 3.2M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
