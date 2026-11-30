@@ -98,6 +98,7 @@ def gate(
     ref: str = typer.Argument(None, help="Git ref of the candidate engine."),
     work: bool = typer.Option(False, "--work", help="Run as a worker on every open test."),
     max_batches: int = typer.Option(0, "--max-batches", help="Stop after this many batches."),
+    anyway: bool = typer.Option(False, "--anyway", help="Start even while an automatic round is open."),
 ) -> None:
     """Test a candidate engine against the champion until the result is decided."""
     root = repo_root()
@@ -125,8 +126,14 @@ def gate(
     champion = m0.get(m0.champion)
     try:
         open_round = rounds.newest_open(rounds.load_rounds(store))
-    except Exception:  # the note is a courtesy; a fault reading rounds never stops a gate
+    except Exception:  # a fault reading rounds is treated as no open round
         open_round = None
+    if open_round is not None and not anyway:
+        typer.echo(
+            f"an automatic round ({open_round['id']}, {open_round['status']}) is open; "
+            "wait for it to end, or pass --anyway"
+        )
+        raise typer.Exit(2)
     if open_round is not None:
         typer.echo(
             f"note: automatic round {open_round['id']} is open; "

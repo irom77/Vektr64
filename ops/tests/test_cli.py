@@ -709,21 +709,57 @@ def test_the_datagen_lambda_passes_the_shards_a_round_used(cli, monkeypatch, tmp
     assert seen["after"] == paths[-1]
 
 
-def test_a_by_hand_gate_notes_an_open_round(cli, monkeypatch, tmp_path):
+OPEN_ROUND_REFUSAL = "an automatic round (auto-20261129-1, gating) is open; wait for it to end, or pass --anyway"
+
+
+def test_gate_refuses_while_an_automatic_round_is_open(cli, monkeypatch, tmp_path):
+    from test_rounds import put_round
+    from vektr_ops.manifest import load
+
+    s, built = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    put_round(s, status="gating")
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 2
+    assert OPEN_ROUND_REFUSAL in r.output
+    assert [v.id for v in load(s).versions] == ["a" * 12]
+    assert built == []
+
+
+def test_gate_anyway_adds_the_candidate_and_notes_the_round(cli, monkeypatch, tmp_path):
+    from test_rounds import put_round
+    from vektr_ops.manifest import load
+
+    s, _ = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    put_round(s, status="gating")
+    r = cli("gate", "HEAD", "--anyway", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    note = "note: automatic round auto-20261129-1 is open; its candidate was built on the champion's engine at that time"
+    assert note in r.output
+    assert load(s).get("b" * 12) is not None
+
+
+def test_gate_is_unchanged_when_no_round_is_open(cli, monkeypatch, tmp_path):
+    from test_rounds import put_round
+    from vektr_ops.manifest import load
+
+    s, _ = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    put_round(s, status="rejected")
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "automatic round" not in r.output
+    assert load(s).get("b" * 12) is not None
+
+
+def test_gate_work_runs_while_a_round_is_open(cli, monkeypatch, tmp_path):
     from test_rounds import champion_store, put_round
 
     s = champion_store(tmp_path)
     put_round(s, status="gating")
-    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "b" * 40)
-    monkeypatch.setattr("vektr_ops.cli.is_pushed", lambda root, commit: True)
-    monkeypatch.setattr("vektr_ops.cli.builds.changes_net", lambda root, commit: True)
-    monkeypatch.setattr("vektr_ops.cli.builds.net_hash", lambda root, commit: None)
-    monkeypatch.setattr("vektr_ops.cli.manifest.update", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("stop")))
-    out = cli("gate", "HEAD").output
-    note = "note: automatic round auto-20261129-1 is open; its candidate was built on the champion's engine at that time"
-    assert note in out
-    put_round(s, status="rejected")
-    assert "note: automatic round" not in cli("gate", "HEAD").output
+    ran = []
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.work", lambda store, root, datagen=None: ran.append(True))
+    r = cli("gate", "--work")
+    assert r.exit_code == 0, r.output
+    assert ran == [True] and "automatic round" not in r.output
 
 
 TUNE_FILE = "# search parameters\nlmr_base 75 0 200\nlmr 0 0 1\nasp_window 25 5 100  # width\n"
