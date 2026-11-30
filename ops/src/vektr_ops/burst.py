@@ -34,7 +34,13 @@ BYE = (
 
 
 class BurstFailed(Exception):
-    """No pod could be started, or none within the price cap."""
+    """No pod could be started, or none within the price cap.
+
+    `pod_may_exist` is True when a pod may be running anyway (an unanswered create call, a pod
+    that could not be deleted); the spend of such a burst is not known to be zero.
+    """
+
+    pod_may_exist: bool = False
 
 
 def hard_limit(minutes: float) -> int:
@@ -115,10 +121,12 @@ def _ambiguous(key: str, body: dict, gpu: str, error: Exception, api) -> BurstFa
     except Exception:
         pass  # the guidance below covers a cleanup that did not work
     done = f"; deleted {', '.join(removed)}" if removed else ""
-    return BurstFailed(
+    failed = BurstFailed(
         f"{gpu}: the create call failed ({type(error).__name__}: {error}) and a pod may be running{done}; "
         "run `vektr-ops burst --kill` and check the RunPod console"
     )
+    failed.pod_may_exist = True
+    return failed
 
 
 def launch(key: str, bodies: list[dict], *, max_rate: float = MAX_RATE, api=runpod) -> dict:
@@ -148,10 +156,12 @@ def launch(key: str, bodies: list[dict], *, max_rate: float = MAX_RATE, api=runp
         try:
             api.delete_pod(key, pod_id)
         except Exception as error:
-            raise BurstFailed(
+            failed = BurstFailed(
                 f"pod {pod_id} costs {cost} USD/h, above the cap, and could not be deleted ({error}); "
                 "run `vektr-ops burst --kill`"
-            ) from error
+            )
+            failed.pod_may_exist = True
+            raise failed from error
         notes.append(f"{gpu}: rate {cost} USD/h is above the cap of {max_rate}")
     raise BurstFailed("no pod started:\n" + "\n".join(notes))
 

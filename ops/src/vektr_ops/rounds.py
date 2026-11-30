@@ -35,8 +35,9 @@ def load_rounds(store: Store) -> list[dict]:
     return sorted((r for r in found if r), key=lambda r: r["id"])
 
 
-def save_round(store: Store, r: dict) -> None:
-    write_json(store, "nets", f"{PREFIX}{r['id']}.json", r, overwrite=True)
+def save_round(store: Store, r: dict, *, new: bool = False) -> None:
+    """Write the round file; a new round never replaces an existing file."""
+    write_json(store, "nets", f"{PREFIX}{r['id']}.json", r, overwrite=not new)
 
 
 def new_round_id(store: Store, now: str) -> str:
@@ -68,10 +69,22 @@ def not_due(
         last = max(datetime.strptime(r["started"], TIME) for r in rounds)
         if (datetime.strptime(now, TIME) - last).total_seconds() < MIN_GAP_S:
             return "the last round started less than a day ago"
-    seen = max((r.get("newest_shard") or "" for r in rounds if r.get("net_parent") == champion.net), default="")
+    seen = max(
+        (
+            r.get("newest_shard") or ""
+            for r in rounds
+            if r.get("net_parent") == champion.net and r.get("net")  # a round that never trained used no data
+        ),
+        default="",
+    )
     new = [p for p in shards_for(store, champion.net) if p > seen]
     if len(new) < NEW_SHARDS:
         return f"{len(new)} of {NEW_SHARDS} new shards"
+    return over_cap(store, now, cap)
+
+
+def over_cap(store: Store, now: str, cap: float) -> str | None:
+    """The sentence for a month that has no room for one more burst, or None."""
     total = spend.month_total(store, spend.month_of(now))
     if total + worst_case() > cap:
         return f"the month's spend ${total:.2f} plus ${worst_case():.2f} would pass the cap of ${cap:.2f}"
@@ -111,7 +124,9 @@ def train_with_pod(store: Store, root: Path, env: dict, round: dict, *, api, now
         result = burst.run_pod(
             key, bodies, hard_s, max_rate=burst.MAX_RATE, api=api, finished=burst.run_state(store, run)
         )
-    except burst.BurstFailed:
+    except burst.BurstFailed as error:
+        if error.pod_may_exist:
+            return  # the entry stays open, at its reserve; the next step looks for the pod before any retry
         spend.close_entry(store, entry, pod="", gpu="", rate=0.0, seconds=0, ended=now)
         return
     spend.close_entry(
@@ -177,6 +192,20 @@ def why_not(store: Store, m: manifest.Manifest, rounds: list[dict], env: dict, n
     return reason
 
 
+def retry_blocked(store: Store, env: dict, now: str) -> str | None:
+    """Why a second pod may not start: the switch, the cap, the keys, or the month's room for another burst."""
+    cap = spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD"))
+    if env.get("VEKTR_AUTO_ROUNDS") != "1":
+        return "automatic rounds are off"
+    if cap is None:
+        return "no monthly cap is set"
+    if not env.get("RUNPOD_API_KEY"):
+        return "RUNPOD_API_KEY is not set"
+    if not (env.get("HF_BURST_TOKEN") or env.get("HF_TOKEN")):
+        return "HF_TOKEN is not set"
+    return over_cap(store, now, cap)
+
+
 def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=None, running=None) -> str:
     """Advance the newest open round by one stage, or start one when due; returns a line for the journal.
 
@@ -195,7 +224,7 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
         if reason is not None:
             return f"no round: {reason}"
         r = _start(store, m, now)
-        save_round(store, r)
+        save_round(store, r, new=True)
         train(r)
         return f"round {r['id']}: started, training (attempt 1)"
     r = open_rounds[-1]
@@ -208,6 +237,10 @@ def step(store: Store, root: Path, env: dict, now: str, *, train=None, register=
         if running(r):
             return f"round {r['id']}: training, the pod is still running"
         if r["attempts"] < MAX_ATTEMPTS:
+            reason = retry_blocked(store, env, now)
+            if reason is not None:
+                _close(store, r, "failed", now, reason)
+                return f"round {r['id']}: failed, {reason}"
             r["attempts"] += 1
             save_round(store, r)
             train(r)

@@ -109,7 +109,7 @@ def test_due_when_120_new_shards_and_room_under_the_cap(tmp_path):
 def test_a_rejected_round_needs_120_shards_newer_than_its_newest(tmp_path):
     s = champion_store(tmp_path)
     paths = add_shards(s, 130)
-    put_round(s, newest_shard=paths[124])
+    put_round(s, newest_shard=paths[124], net="f" * 16)
     assert due(s) == "5 of 120 new shards"
     # 120 newer ones: due again
     for i in range(130, 245):
@@ -413,3 +413,68 @@ def test_register_candidate_with_a_failed_check_adds_nothing(tmp_path, monkeypat
     with pytest.raises(BuildFailed):
         rounds.register_candidate(s, tmp_path, {**saved_round(s), "net": "f" * 16}, NOW)
     assert manifest.load(s).candidates() == []
+
+
+def test_an_uncertain_launch_leaves_the_entry_at_its_reserve(tmp_path, monkeypatch):
+    s = start(tmp_path)
+    root = pod_root(tmp_path, monkeypatch)
+
+    def maybe(*a, **k):
+        error = burst.BurstFailed("a pod may be running")
+        error.pod_may_exist = True
+        raise error
+
+    monkeypatch.setattr(rounds.burst, "run_pod", maybe)
+    rounds.train_with_pod(s, root, ENV, saved_round(s), api=PodApi(), now=NOW)
+    (path,) = s.list("nets", "spend/")
+    assert "cost" not in json.loads(s.read_bytes("nets", path))
+    assert spend.month_total(s, "2026-12") == pytest.approx(0.65)
+
+
+@pytest.mark.parametrize(
+    "change,reason",
+    [
+        ({"VEKTR_AUTO_ROUNDS": "0"}, "automatic rounds are off"),
+        ({"VEKTR_MONTHLY_CAP_USD": "nope"}, "no monthly cap is set"),
+        ({"RUNPOD_API_KEY": ""}, "RUNPOD_API_KEY is not set"),
+        ({"HF_TOKEN": ""}, "HF_TOKEN is not set"),
+        ({"VEKTR_MONTHLY_CAP_USD": "0.5"}, "the month's spend $0.00 plus $0.65 would pass the cap of $0.50"),
+    ],
+)
+def test_the_second_attempt_obeys_the_switch_the_cap_and_the_keys(tmp_path, change, reason):
+    s = start(tmp_path)
+    calls = Calls()
+    step(s, tmp_path, calls, env={**ENV, **change})
+    r = saved_round(s)
+    assert r["status"] == "failed" and r["reason"] == reason and r["ended"] == NOW and r["attempts"] == 1
+    assert calls.trained == []
+
+
+def test_a_switched_off_round_still_follows_a_running_pod_and_a_network(tmp_path):
+    off = {**ENV, "VEKTR_AUTO_ROUNDS": "0"}
+    s = start(tmp_path)
+    assert "still running" in step(s, tmp_path, Calls(), env=off, running=lambda r: True)
+    assert saved_round(s)["status"] == "training"
+    s.write_bytes("nets", "runs/auto-20261201-1/net.vknn", b"n")
+    step(s, tmp_path, Calls(), env=off)
+    assert saved_round(s)["status"] == "trained"
+
+
+def test_a_new_round_never_overwrites_an_existing_file(tmp_path, monkeypatch):
+    s = champion_store(tmp_path)
+    add_shards(s, 120)
+    monkeypatch.setattr(rounds, "new_round_id", lambda store, now: "auto-20261201-1")
+    put_round(s, id="auto-20261201-1", started="2026-11-01T00:00:00Z", net="f" * 16, newest_shard="")
+    # the id is taken by a round that is not open (another step just made and ended it)
+    with pytest.raises(FileExistsError):
+        step(s, tmp_path, Calls())
+
+
+def test_a_failed_round_without_a_network_leaves_the_data_available(tmp_path):
+    s = champion_store(tmp_path)
+    paths = add_shards(s, 130)
+    put_round(s, status="failed", newest_shard=paths[-1], net=None, reason="no network after 2 attempts")
+    assert due(s) is None
+    put_round(s, id="auto-20261128-1", status="rejected", newest_shard=paths[-1], net="f" * 16,
+              started="2026-11-28T00:00:00Z")
+    assert due(s) == "0 of 120 new shards"

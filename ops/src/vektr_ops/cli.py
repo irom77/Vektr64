@@ -409,6 +409,10 @@ def burst(
             say=lambda text, err=False: typer.echo(text, err=err),
         )
     except burst_mod.BurstFailed as error:
+        if error.pod_may_exist:
+            typer.echo(f"error: {error}")
+            typer.echo(f"the spend entry stays at its reserve ({entry}) because a pod may still be running")
+            raise typer.Exit(1)
         settle(pod="", gpu="", rate=0.0, seconds=0)
         typer.echo(f"error: {error}")
         raise typer.Exit(1)

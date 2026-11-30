@@ -744,3 +744,40 @@ def test_list_kill_and_local_write_no_ledger_entry(isolated, monkeypatch):
     CliRunner().invoke(app, ["burst", "--list"])
     CliRunner().invoke(app, ["burst", "--kill"])
     assert ledger(isolated)[0] == []
+
+
+@pytest.mark.parametrize(
+    "failure", [TimeoutError("timed out"), runpod.RunpodError(500, "oops"), {"cost": 0.2}]
+)
+def test_an_ambiguous_create_says_a_pod_may_exist(failure):
+    with pytest.raises(BurstFailed) as e:
+        launch("k", bodies(), api=FakeApi(creates=[failure]))
+    assert e.value.pod_may_exist is True
+
+
+def test_a_pod_that_could_not_be_deleted_says_a_pod_may_exist():
+    api = FakeApi(creates=[{"id": "p1", "cost": 0.9}], delete_fails=["p1"])
+    with pytest.raises(BurstFailed, match="could not be deleted") as e:
+        launch("k", bodies(1), api=api)
+    assert e.value.pod_may_exist is True
+
+
+@pytest.mark.parametrize(
+    "creates", [[runpod.RunpodError(400, "none")], [runpod.RunpodError(402, "balance")], [{"id": "p1", "cost": 0.9}]]
+)
+def test_a_clean_failure_says_no_pod_exists(creates):
+    with pytest.raises(BurstFailed) as e:
+        launch("k", bodies(1), api=FakeApi(creates=creates))
+    assert e.value.pod_may_exist is False
+
+
+def test_an_uncertain_manual_burst_leaves_its_entry_at_the_reserve(isolated, monkeypatch):
+    import json
+
+    api = FakeApi(creates=[TimeoutError("timed out")])
+    configured(monkeypatch, isolated, api)
+    r = CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1", "--yes"])
+    paths, store = ledger(isolated)
+    entry = json.loads(store.read_bytes("nets", paths[0]))
+    assert r.exit_code == 1 and "cost" not in entry and "burst --kill" in r.output
+    assert "spend entry stays at its reserve" in r.output and "spent:" not in r.output
