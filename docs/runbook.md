@@ -94,10 +94,124 @@ shard is finished.
   `sudo systemctl restart vektr64-worker`.
 - `vektr-ops datagen --shards N` adds shards from the laptop. The 120 limit applies only to the
   worker, so `status` can show more than 120.
-- One round by hand: `vektr-ops burst` (trains on the Lichess data and the newest 120 self-play
+- One round by hand (or let the box do it: see "Automatic rounds"): `vektr-ops burst` (trains on the Lichess data and the newest 120 self-play
   shards), `vektr-ops install-net`, then branch, commit and push, then `vektr-ops gate`, exactly as
   in "Training a network".
 - `vektr-ops train --selfplay 0` trains on the Lichess data alone.
+
+## Automatic rounds
+
+The box can run a training round by itself: rent a pod for 45 minutes, train a network on the
+Lichess data and the newest 120 self-play shards, register it as a candidate on the champion's
+engine, and follow its gate test to the end. Only the gate promotes. It is off until you turn it on.
+
+**Turn it on** with three lines in `.env` on the box only (the values are yours; only names are
+shown here). The timer reads `.env` on every run, so no restart is needed. Do not put them on the
+laptop or on a second machine: the lock that keeps two steps apart is per machine, so two machines
+with the switch on could both start a round. Add `VEKTR_AUTO_ROUNDS=1` last, after the update steps
+in `docs/box.md` (enabling the timer may fire a step at once).
+
+```
+RUNPOD_API_KEY=...
+VEKTR_MONTHLY_CAP_USD=5
+VEKTR_AUTO_ROUNDS=1
+```
+
+A Hugging Face token must be there too: `HF_BURST_TOKEN`, else `HF_TOKEN`. Without both the key and
+the token, no round starts. There is no default cap: with no positive number in
+`VEKTR_MONTHLY_CAP_USD`, nothing spends, even with the switch on.
+
+**Turn it off** with `VEKTR_AUTO_ROUNDS=0` (or by removing the line). An open round still follows
+its running pod and its gate test to the end; it only never launches a pod. A round that waits for
+its second attempt while the switch is off, no cap is set, or the cap has no room is closed as
+`failed` with that reason.
+
+**The timer** `vektr64-round.timer` runs `vektr-ops round` ten minutes after boot and then every
+30 minutes. Each run moves the newest open round by one step (training, trained, gating, then
+accepted, rejected or failed), or starts a round when one is due. Watch it with
+`journalctl -u vektr64-round`. `uv run --project ops vektr-ops round --dry-run` says what the next
+step would do, and starts and writes nothing.
+
+**What holds a round back**, checked in this order. The step prints the first one that applies as
+`no round: <reason>`:
+
+1. `automatic rounds are off`: `VEKTR_AUTO_ROUNDS` is not `1`.
+2. `no monthly cap is set`.
+3. `there is no champion`, or `the champion has no network`.
+4. `a test is open`: a candidate is being gated, from a round or by hand.
+5. `the last round started less than a day ago`: every round counts, failed ones too.
+6. `<n> of 120 new shards`: fewer than 120 self-play shards for the champion's network are newer
+   than the ones the last round used. A round that failed without producing a network does not use
+   up the shards. A round whose network was trained (accepted, rejected, or failed at
+   registration) does. The worker's self-play counts the same way (only shards newer than the
+   last such round), so it makes the 120 newer shards by itself; after a rejected round `status`
+   reads e.g. `self-play: 5 of 120 shards for network <net>` and the count climbs to 120.
+7. `the month's spend $X plus $0.65 would pass the cap of $Y`.
+8. `RUNPOD_API_KEY is not set`, or `HF_TOKEN is not set`.
+
+While a pod named for the run is still listed at RunPod, an open round waits (`training, the pod is
+still running`). A pod that is still listed ten minutes after its hard limit (65 minutes after
+launch, so 75 in all) is deleted by the next step (`deleted a pod that outlived its limit`); if
+that delete fails the step prints `round failed: ...` and exits 1 every 30 minutes. To do it by
+hand, `vektr-ops burst --list` shows the pods and `vektr-ops burst --kill` deletes every pod this
+tool started. A launch that started no pod prints `no pod started (attempt n): <why>` and keeps
+the text as the round's reason; the round then tries again once.
+
+**What a round costs.** Before a pod starts, the round reserves its worst case, $0.65 (the rate
+cap of $0.60 an hour over the 65-minute hard limit). When the pod is gone the entry is closed at
+what it really cost, about $0.21 to $0.40. The reserve is not a hard ceiling: the watcher allows
+five minutes past the hard limit, so the real bill can pass $0.65 by a few cents (about $0.71 at
+the rate cap), as in "Training a network" above. A launch that failed before any pod existed is
+closed at zero, and a round gets at most two attempts.
+
+**The ledger** is one JSON file per burst under `spend/<month>/` in the nets repo
+(`nets:spend/2026-11/`). A closed entry has a `cost`. An entry with no `cost` is open: a burst is
+running, a step was killed, a close failed, a manual burst was stopped with Ctrl-C, or a launch
+may have left a pod behind. An open entry counts at its reserve for the rest of that month: $0.65
+for an automatic burst; a manual one reserves its own rate cap times its hard limit. First check
+`vektr-ops burst --list` and delete any stray pod with `--kill`. To close the entry by hand, add
+the real `cost` to that file: a plain number of dollars, 0 or more. Anything else (`NaN`, a
+negative number, text, null) makes it a broken entry, which counts as an hour at the rate cap
+($0.60) or its reserve if that is larger, and a total that is not a finite number counts as over
+the cap. Entries are never deleted.
+
+**`vektr-ops status`** shows three more lines:
+
+```
+spend this month: $0.31 of $5.00
+round: auto-20261201-1 gating
+automatic rounds: on
+```
+
+The switch and the cap are read from the local `.env`, so these two lines mean something only on
+the box; on the laptop they read `off`.
+
+The last line reads `off` when the switch is not `1`, and `off (no monthly cap is set)` when the
+switch is on but the cap is missing. `round:` reads `none yet` before the first round, and
+`(no cap set)` replaces `of $5.00` when there is no cap. A failed round shows its reason, cut to
+120 characters: `round: auto-20261201-1 failed (no network after 2 attempts)`. The status page
+shows two more tiles, spend this month and the last round (with the same reason).
+
+**A `failed` round.** `status` shows the round's reason (cut to 120 characters); the whole reason
+(the last 500 characters) is in `nets:rounds/<id>.json`, and the journal (`journalctl -u
+vektr64-round`) has every step's line. `nets:runs/<run>/burst.log` tells what went wrong in the
+pod, but it exists only when a pod started; for a launch that failed, the text is in the round's
+reason and the journal. Nothing else is needed. The next round starts when it is due: once a
+day after the last round started (failed rounds count), when 120 self-play shards newer than the
+last trained round's exist (a round that failed before a network came out does not use the
+shards up, so the next one may start on the same data), no test is open, and the cap allows.
+
+**A round by hand** (`burst`, `install-net`, branch, `gate`) still works. Its burst writes its own
+ledger entry, so it counts against the month's cap too. An open test, by hand or automatic, holds
+automatic rounds back. A by-hand `gate` while an automatic round is open prints
+`note: automatic round <id> is open; ...`: the round's candidate keeps the engine the champion
+had when it registered, and everything is still gated.
+
+**`main`'s committed network can fall behind the champion's.** An accepted automatic round
+promotes a network that lives only in the store; no commit carries it. A code-only branch is then
+gated with the champion's network (`gate <ref>` prints `testing with the champion's network
+<net>`). To bring the committed files up to date, run `vektr-ops install-net <run>` on a branch
+and open a pull request.
 
 ## Changing the engine: every change goes through the gate
 
@@ -140,6 +254,7 @@ of each version on the anchor scale, and every gate decision.
 | `vektr64-sync.timer` | Every 10 minutes: follow the champion, upload finished game records, rebuild the page |
 | `vektr64-worker.service` | Gate and anchor games, 2 at a time at the lowest priority; self-play data when it has nothing else to do |
 | `vektr64-page.service` | Serves the page |
+| `vektr64-round.timer` | Every 30 minutes: one step of the automatic training round (off unless `.env` turns it on; see "Automatic rounds") |
 
 To stop background games (for example if rated games start losing on time):
 `sudo systemctl stop vektr64-worker`.

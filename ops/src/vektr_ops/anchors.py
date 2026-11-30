@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from vektr_ops import gate, tools
-from vektr_ops.builds import bench_nps, ensure_build
+from vektr_ops.builds import bench_nps, build_version
 from vektr_ops.manifest import Version, load, update
 from vektr_ops.match import Engine, Interrupted, run_batch
 from vektr_ops.stats import expected_score
@@ -96,7 +96,7 @@ def anchor_step(store: Store, root: Path, version: Version, runner=None) -> dict
     totals = tally(store, version.id)
     anchor = min(ANCHORS, key=lambda a: sum(totals[a]))
     if sum(totals[anchor]) < GAMES_PER_ANCHOR:
-        binary = ensure_build(root, version.engine_commit)
+        binary = build_version(store, root, version)
         here_nps = bench_nps(binary)
         name = f"{anchor}-{gate.new_batch_name()}"
         ours = Engine("vektr", binary, dict(gate.ENGINE_OPTIONS))

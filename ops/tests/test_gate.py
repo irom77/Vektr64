@@ -13,7 +13,7 @@ from vektr_ops.store import LocalStore
 
 @pytest.fixture(autouse=True)
 def no_real_tools(monkeypatch):
-    monkeypatch.setattr(gate, "ensure_build", lambda root, commit: Path(root) / commit[:12])
+    monkeypatch.setattr(gate, "build_version", lambda store, root, version: Path(root) / version.id)
     monkeypatch.setattr(gate, "bench_nps", lambda binary: 2_850_000)
     monkeypatch.setattr(gate.tools, "ensure", lambda tool, tools_dir: Path(tools_dir) / tool.member)
     monkeypatch.setattr(gate, "bot_here", lambda: False)
@@ -192,12 +192,12 @@ def test_worker_survives_a_candidate_that_does_not_build(tmp_path, monkeypatch):
     s, _ = store_with_champion_and_candidate(tmp_path)
     add(s, C)
 
-    def build(root, commit):
-        if commit == B:
+    def build(store, root, version):
+        if version.engine_commit == B:
             raise BuildFailed("error[E0425]: cannot find value")
-        return Path(root) / commit[:12]
+        return Path(root) / version.id
 
-    monkeypatch.setattr(gate, "ensure_build", build)
+    monkeypatch.setattr(gate, "build_version", build)
     monkeypatch.setattr("vektr_ops.anchors.anchor_step", lambda store, root, v: None)
     monkeypatch.setattr(gate, "run_batch", lambda *a, **k: (result((5, 20, 50, 20, 5)), "pgn"))
     work(s, tmp_path, once=True, idle_s=0)
@@ -303,3 +303,22 @@ def test_a_datagen_fault_does_not_stop_the_worker(tmp_path, monkeypatch, capsys)
 
     work(s, tmp_path, once=True, idle_s=0, datagen=broken)
     assert "RuntimeError: engine exploded" in capsys.readouterr().err
+
+
+def test_step_builds_a_store_network_candidate_through_build_version(tmp_path, monkeypatch):
+    from vektr_ops.manifest import add_candidate
+
+    s, _ = store_with_champion_and_candidate(tmp_path)
+    m = load(s)
+    add_candidate(m, B, "2026-11-29T00:00:00Z", "0123456789abcdef", "store")
+    save(s, m)
+    built = []
+
+    def build(store, root, version):
+        built.append((version.id, version.net_source))
+        return Path(root) / version.id
+
+    monkeypatch.setattr(gate, "build_version", build)
+    runner = lambda *a, **k: (result((5, 20, 50, 20, 5)), "pgn")
+    step(s, tmp_path, load(s).get(f"{B[:12]}-01234567"), runner=runner)
+    assert (f"{B[:12]}-01234567", "store") in built

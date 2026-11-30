@@ -179,8 +179,11 @@ def _generate(store, root, folder, commit, threads, positions, build, run) -> st
     return path
 
 
-def step(store: Store, root: Path, env: dict, *, commit: str, generate=generate) -> bool:
-    """Generate one shard if self-play is wanted and affordable now; True when one was generated."""
+def step(store: Store, root: Path, env: dict, *, commit: str, generate=generate, after: str = "") -> bool:
+    """Generate one shard if self-play is wanted and affordable now; True when one was generated.
+
+    Only shards newer than `after` count towards the target (a round has already used the others).
+    """
     if env.get("VEKTR_DATAGEN") == "0":
         return False
     threads = concurrency(*machine(), bot_here())
@@ -189,7 +192,7 @@ def step(store: Store, root: Path, env: dict, *, commit: str, generate=generate)
     champion = manifest.load(store).champion_version()
     if champion is None:
         return False
-    if len(shards_for(store, champion.net or "none")) >= PER_NET:
+    if len([p for p in shards_for(store, champion.net or "none") if p > after]) >= PER_NET:
         return False
     generate(store, root, commit=commit, threads=threads)
     return True

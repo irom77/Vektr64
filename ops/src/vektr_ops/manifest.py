@@ -1,6 +1,6 @@
 """The version manifest: which engine builds exist, and which one plays."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 
 import json
 
@@ -25,6 +25,7 @@ class Version:
     gate: dict | None = None
     anchor: dict | None = None
     box_nps: int | None = None
+    net_source: str | None = None  # None: the network committed at engine_commit; "store": nets:nets/<net>.vknn
 
 
 @dataclass
@@ -47,19 +48,28 @@ class Manifest:
         return [v for v in self.versions if v.status == "candidate"]
 
 
+def saved(v: Version) -> dict:
+    """A version as saved; `net_source` is left out when None so older code can still read it."""
+    d = asdict(v)
+    if d["net_source"] is None:
+        del d["net_source"]
+    return d
+
+
 def load(store: Store) -> Manifest:
     """Read the newest manifest; an empty one when the store has none yet."""
     raw, revision = store.read_versioned("nets", PATH)
     if raw is None:
         return Manifest(revision=revision)
     body = json.loads(raw)
-    versions = [Version(**v) for v in body.get("versions", [])]
+    known = {f.name for f in fields(Version)}  # a key from newer code is ignored, not an error
+    versions = [Version(**{k: x for k, x in v.items() if k in known}) for v in body.get("versions", [])]
     return Manifest(body.get("champion"), versions, revision)
 
 
 def save(store: Store, m: Manifest) -> None:
     """Write the manifest; `StoreConflict` if someone else wrote it since `m` was loaded."""
-    body = {"schema": SCHEMA, "champion": m.champion, "versions": [asdict(v) for v in m.versions]}
+    body = {"schema": SCHEMA, "champion": m.champion, "versions": [saved(v) for v in m.versions]}
     data = json.dumps(body, indent=1, sort_keys=True).encode()
     store.write_bytes("nets", PATH, data, overwrite=True, expect=m.revision)
 
@@ -71,9 +81,9 @@ def update(store: Store, change, attempts: int = 5):
     """
     for attempt in range(attempts):
         m = load(store)
-        before = (m.champion, [asdict(v) for v in m.versions])
+        before = (m.champion, [saved(v) for v in m.versions])
         result = change(m)
-        if before == (m.champion, [asdict(v) for v in m.versions]):
+        if before == (m.champion, [saved(v) for v in m.versions]):
             return result
         try:
             save(store, m)
@@ -84,18 +94,24 @@ def update(store: Store, change, attempts: int = 5):
         return result
 
 
-def version_id(engine_commit: str, net: str | None = None) -> str:
-    """A version is named by its engine commit (a network hash joins it in stage 3)."""
+def version_id(engine_commit: str, net: str | None = None, net_source: str | None = None) -> str:
+    """A version is named by its engine commit; a network from the store joins it."""
+    if net_source == "store":
+        if not net:
+            raise ValueError("a store version needs a network")
+        return f"{engine_commit[:12]}-{net[:8]}"
     return engine_commit[:12]
 
 
-def add_candidate(m: Manifest, engine_commit: str, now: str, net: str | None = None) -> Version:
+def add_candidate(
+    m: Manifest, engine_commit: str, now: str, net: str | None = None, net_source: str | None = None
+) -> Version:
     """Register a commit as a candidate; returns the existing version if already known."""
-    id = version_id(engine_commit)
+    id = version_id(engine_commit, net, net_source)
     try:
         return m.get(id)
     except KeyError:
-        version = Version(id=id, engine_commit=engine_commit, net=net, created=now)
+        version = Version(id=id, engine_commit=engine_commit, net=net, created=now, net_source=net_source)
         m.versions.append(version)
         return version
 

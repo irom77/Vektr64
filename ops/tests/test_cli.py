@@ -371,3 +371,354 @@ def test_a_broken_experience_import_does_not_fail_the_sync(monkeypatch, tmp_path
     monkeypatch.setitem(sys.modules, "vektr_ops.experience", None)
     r = CliRunner().invoke(app, ["sync"])
     assert r.exit_code == 0 and "lost games not added:" in r.output
+
+
+# --- vektr-ops round, and spend and rounds in status ---
+
+import pytest
+
+ROUND_ENV = {"RUNPOD_API_KEY": "rk_SECRET", "HF_TOKEN": "hf_SECRET", "VEKTR_AUTO_ROUNDS": "1", "VEKTR_MONTHLY_CAP_USD": "10"}
+
+
+@pytest.fixture
+def cli(monkeypatch, tmp_path):
+    """Invoke the app with the repo root and the store inside tmp_path and a clean environment."""
+    for name in ("RUNPOD_API_KEY", "HF_TOKEN", "HF_BURST_TOKEN", "VEKTR_AUTO_ROUNDS", "VEKTR_MONTHLY_CAP_USD"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.cli.utc_now", lambda: "2026-12-01T04:00:00Z")
+    monkeypatch.setattr("vektr_ops.cli.urllib.request.urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("down")))
+    return lambda *args: CliRunner().invoke(app, list(args))
+
+
+def snapshot(path):
+    return sorted((str(p.relative_to(path)), p.read_bytes()) for p in path.rglob("*") if p.is_file())
+
+
+def test_round_dry_run_says_why_not_and_writes_nothing(cli, store, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    before = snapshot(tmp_path / "store")
+    r = cli("round", "--dry-run")
+    assert r.exit_code == 0 and r.output.strip() == "no round: automatic rounds are off"
+    assert snapshot(tmp_path / "store") == before
+
+
+def test_round_dry_run_would_start_and_names_missing_keys(cli, monkeypatch, tmp_path):
+    from helpers import A, store_with_champion
+    from vektr_ops import manifest
+    from test_rounds import add_shards, NET
+
+    s = store_with_champion(tmp_path / "store", A)
+    manifest.update(s, lambda m: setattr(m.get(A[:12]), "net", NET))
+    add_shards(s, 120)
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "10")
+    assert cli("round", "--dry-run").output.strip() == "no round: RUNPOD_API_KEY is not set"
+    monkeypatch.setenv("RUNPOD_API_KEY", "rk_SECRET")
+    assert cli("round", "--dry-run").output.strip() == "no round: HF_TOKEN is not set"
+    monkeypatch.setenv("HF_TOKEN", "hf_SECRET")
+    before = snapshot(tmp_path / "store")
+    r = cli("round", "--dry-run")
+    assert r.exit_code == 0 and r.output.strip() == "would start a round"
+    assert snapshot(tmp_path / "store") == before
+
+
+def test_round_dry_run_reports_an_open_round(cli, tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+
+    s = store_with_champion(tmp_path / "store")
+    put_round(s, status="gating")
+    assert cli("round", "--dry-run").output.strip() == "round auto-20261129-1: gating"
+
+
+def test_round_is_off_without_the_flag(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "10")
+    r = cli("round")
+    assert r.exit_code == 0 and r.output.strip() == "no round: automatic rounds are off"
+
+
+@pytest.mark.parametrize("cap", ["", "abc", "0", "-1", "nan"])
+def test_round_is_off_with_a_bad_cap(cli, monkeypatch, tmp_path, cap):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", cap)
+    r = cli("round")
+    assert r.exit_code == 0 and r.output.strip() == "no round: no monthly cap is set"
+
+
+def test_round_prints_the_step_line(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    seen = {}
+
+    def fake(store, root, env, now, **kw):
+        seen.update(root=root, env=env, now=now)
+        return "round x: started, training (attempt 1)"
+
+    monkeypatch.setattr("vektr_ops.rounds.step", fake)
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    r = cli("round")
+    assert r.exit_code == 0 and r.output.strip() == "round x: started, training (attempt 1)"
+    assert seen["root"] == tmp_path and seen["now"] == "2026-12-01T04:00:00Z"
+    assert seen["env"]["VEKTR_AUTO_ROUNDS"] == "1"
+
+
+def test_round_failure_exits_one_and_hides_secrets(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+
+    def boom(*a, **k):
+        raise RuntimeError("bad key rk_SECRET here")
+
+    monkeypatch.setattr("vektr_ops.rounds.step", boom)
+    monkeypatch.setenv("RUNPOD_API_KEY", "rk_SECRET")
+    r = cli("round")
+    assert r.exit_code == 1 and "round failed: RuntimeError: bad key *** here" in r.output
+    assert "rk_SECRET" not in r.output
+
+
+def test_round_exits_zero_when_another_step_holds_the_lock(cli, tmp_path):
+    import fcntl
+
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    (tmp_path / "state").mkdir()
+    with open(tmp_path / "state" / "round.lock", "w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        r = cli("round")
+        assert r.exit_code == 0 and r.output.strip() == "another round step is running"
+        # a dry run takes no lock: it reads the state even while a step holds it
+        assert cli("round", "--dry-run").output.strip() == "no round: automatic rounds are off"
+    assert cli("round", "--dry-run").output.strip() == "no round: automatic rounds are off"
+
+
+def test_round_dry_run_reports_an_open_round_while_a_step_holds_the_lock(cli, tmp_path):
+    import fcntl
+
+    from helpers import store_with_champion
+    from test_rounds import put_round
+
+    s = store_with_champion(tmp_path / "store")
+    put_round(s, status="training")
+    (tmp_path / "state").mkdir()
+    with open(tmp_path / "state" / "round.lock", "w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        r = cli("round", "--dry-run")
+    assert r.exit_code == 0 and r.output.strip() == "round auto-20261129-1: training"
+
+
+def test_status_shows_spend_round_and_switch(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+    from vektr_ops import spend
+
+    s = store_with_champion(tmp_path / "store")
+    entry = spend.open_entry(s, "r1", "2026-12-01T01:00:00Z", 0.65)
+    spend.close_entry(s, entry, pod="p", gpu="g", rate=0.42, seconds=1800, ended="2026-12-01T01:30:00Z")
+    out = cli("status").output
+    assert "spend this month: $0.21 (no cap set)" in out
+    assert "round: none yet" in out and "automatic rounds: off" in out
+    put_round(s, status="gating")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "5")
+    out = cli("status").output
+    assert "spend this month: $0.21 of $5.00" in out
+    assert "round: auto-20261129-1 gating" in out and "automatic rounds: on" in out
+
+
+@pytest.mark.parametrize("cap", ["", "abc", "0", "-1", "nan"])
+def test_status_says_off_when_the_flag_is_on_without_a_cap(cli, monkeypatch, tmp_path, cap):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", cap)
+    out = cli("status").output
+    assert "automatic rounds: off (no monthly cap is set)" in out and "automatic rounds: on" not in out
+
+
+def test_status_says_on_with_a_valid_cap(cli, monkeypatch, tmp_path):
+    from helpers import store_with_champion
+
+    store_with_champion(tmp_path / "store")
+    monkeypatch.setenv("VEKTR_AUTO_ROUNDS", "1")
+    monkeypatch.setenv("VEKTR_MONTHLY_CAP_USD", "5")
+    assert "automatic rounds: on" in cli("status").output
+
+
+def test_round_reports_a_fault_before_the_lock_as_round_failed(cli, monkeypatch):
+    def boom(root):
+        raise OSError("cannot read .env")
+
+    monkeypatch.setattr("vektr_ops.cli.load_env", boom)
+    r = cli("round")
+    assert r.exit_code == 1 and "round failed: OSError: cannot read .env" in r.output
+
+
+def test_round_keeps_the_store_message_and_exit_code(cli, monkeypatch):
+    monkeypatch.delenv("VEKTR_STORE")
+    r = cli("round")
+    assert r.exit_code == 2 and "set HF_TOKEN or VEKTR_STORE" in r.output and "round failed" not in r.output
+
+
+def test_status_survives_a_broken_round_file(cli, tmp_path):
+    from helpers import store_with_champion
+
+    s = store_with_champion(tmp_path / "store")
+    s.write_bytes("nets", "rounds/broken.json", b"{not json")
+    r = cli("status")
+    assert r.exit_code == 0 and "rounds: unavailable (" in r.output and "champion: aaaaaaaaaaaa" in r.output
+
+
+NET = "0123456789abcdef"
+
+
+def paired_setup(monkeypatch, tmp_path, *, champion_store, changes, own_net="fedcba9876543210", passes=True, builds_ok=True):
+    """A store whose champion has a (store or committed) network, with the build steps faked."""
+    from helpers import A
+
+    from vektr_ops import builds
+    from vektr_ops.manifest import Manifest, add_candidate, promote, save
+    from vektr_ops.store import LocalStore
+
+    s = LocalStore(tmp_path / "store")
+    m = Manifest(None, [])
+    add_candidate(m, A, "2026-11-27T00:00:00Z", NET if champion_store else None, "store" if champion_store else None)
+    promote(m, m.versions[0].id, bootstrap=True)
+    save(s, m)
+    built = []
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "b" * 40)
+    monkeypatch.setattr("vektr_ops.cli.is_pushed", lambda root, commit: True)
+    monkeypatch.setattr("vektr_ops.builds.net_hash", lambda root, commit: own_net)
+    monkeypatch.setattr("vektr_ops.builds.changes_net", lambda root, commit: changes)
+
+    def build_version(store, root, version):
+        built.append(("store", version.id))
+        if not builds_ok:
+            raise builds.BuildFailed("boom")
+        return tmp_path / "vektr"
+
+    def ensure_build(root, commit):
+        built.append(("commit", commit[:12]))
+        return tmp_path / "vektr"
+
+    monkeypatch.setattr("vektr_ops.builds.build_version", build_version)
+    monkeypatch.setattr("vektr_ops.builds.ensure_build", ensure_build)
+    monkeypatch.setattr("vektr_ops.builds.netcheck", lambda binary: passes)
+    monkeypatch.setattr("vektr_ops.gate.step", lambda *a, **k: {"decision": "continue", "games": 0, "llr": 0.0, "elo": 0.0, "margin": 0.0})
+    return s, built
+
+
+def test_gate_pairs_a_code_only_commit_with_the_champions_store_network(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    _, built = paired_setup(monkeypatch, tmp_path, champion_store=True, changes=False)
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert f"testing with the champion's network {NET}" in r.output
+    assert built == [("store", "b" * 12 + "-" + NET[:8])]
+    v = load(store).get("b" * 12 + "-" + NET[:8])
+    assert (v.net, v.net_source, v.engine_commit) == (NET, "store", "b" * 40)
+
+
+def test_gate_keeps_the_commits_own_network_when_the_commit_changes_it(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    _, built = paired_setup(monkeypatch, tmp_path, champion_store=True, changes=True)
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "champion's network" not in r.output
+    assert built == [("commit", "b" * 12)]
+    v = load(store).get("b" * 12)
+    assert (v.net, v.net_source) == ("fedcba9876543210", None)
+
+
+def test_gate_is_unchanged_when_the_champions_network_is_committed(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    _, built = paired_setup(monkeypatch, tmp_path, champion_store=False, changes=False)
+    monkeypatch.setattr("vektr_ops.builds.changes_net", lambda root, commit: 1 / 0)  # must not be asked
+    r = cli("gate", "HEAD", "--max-batches", "1")
+    assert r.exit_code == 0, r.output
+    assert "champion's network" not in r.output
+    assert built == [("commit", "b" * 12)]
+    assert load(store).get("b" * 12).net_source is None
+
+
+def test_a_paired_candidate_that_fails_to_build_or_check_registers_nothing(cli, store, monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+
+    paired_setup(monkeypatch, tmp_path, champion_store=True, changes=False, builds_ok=False)
+    r = cli("gate", "HEAD")
+    assert r.exit_code == 2 and "does not build" in r.output
+    assert [v.id for v in load(store).versions] == ["a" * 12 + "-" + NET[:8]]
+    paired_setup(monkeypatch, tmp_path, champion_store=True, changes=False, passes=False)
+    r = cli("gate", "HEAD")
+    assert r.exit_code == 2 and "engine and trainer disagree on the network" in r.output
+    assert [v.id for v in load(store).versions] == ["a" * 12 + "-" + NET[:8]]
+
+
+def test_status_shows_a_failed_round_s_reason(cli, tmp_path):
+    from helpers import store_with_champion
+    from test_rounds import put_round
+
+    s = store_with_champion(tmp_path / "store")
+    put_round(s, status="failed", reason="no network after 2 attempts")
+    assert "round: auto-20261129-1 failed (no network after 2 attempts)" in cli("status").output
+    put_round(s, status="failed", reason="y" * 300)
+    assert "round: auto-20261129-1 failed (" + "y" * 120 + ")" in cli("status").output
+    assert "y" * 121 not in cli("status").output
+    put_round(s, status="rejected", reason="ignored")
+    assert "round: auto-20261129-1 rejected\n" in cli("status").output
+
+
+def test_status_selfplay_line_counts_only_shards_after_the_last_round(cli, tmp_path):
+    from test_rounds import NET, add_shards, champion_store, put_round
+
+    s = champion_store(tmp_path)
+    paths = add_shards(s, 125)
+    put_round(s, status="rejected", newest_shard=paths[119], net="f" * 16)
+    assert f"self-play: 5 of 120 shards for network {NET}" in cli("status").output
+
+
+def test_the_datagen_lambda_passes_the_shards_a_round_used(cli, monkeypatch, tmp_path):
+    from test_rounds import NET, add_shards, champion_store, put_round
+
+    s = champion_store(tmp_path)
+    paths = add_shards(s, 120)
+    put_round(s, status="rejected", newest_shard=paths[-1], net="f" * 16)
+    seen = {}
+    monkeypatch.setattr("vektr_ops.cli.selfplay.step", lambda *a, **k: seen.update(k) or False)
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "a" * 40)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.work", lambda store, root, datagen=None: datagen())
+    assert cli("gate", "--work").exit_code == 0
+    assert seen["after"] == paths[-1]
+
+
+def test_a_by_hand_gate_notes_an_open_round(cli, monkeypatch, tmp_path):
+    from test_rounds import champion_store, put_round
+
+    s = champion_store(tmp_path)
+    put_round(s, status="gating")
+    monkeypatch.setattr("vektr_ops.cli.resolve_commit", lambda root, ref: "b" * 40)
+    monkeypatch.setattr("vektr_ops.cli.is_pushed", lambda root, commit: True)
+    monkeypatch.setattr("vektr_ops.cli.builds.changes_net", lambda root, commit: True)
+    monkeypatch.setattr("vektr_ops.cli.builds.net_hash", lambda root, commit: None)
+    monkeypatch.setattr("vektr_ops.cli.manifest.update", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("stop")))
+    out = cli("gate", "HEAD").output
+    note = "note: automatic round auto-20261129-1 is open; its candidate was built on the champion's engine at that time"
+    assert note in out
+    put_round(s, status="rejected")
+    assert "note: automatic round" not in cli("gate", "HEAD").output

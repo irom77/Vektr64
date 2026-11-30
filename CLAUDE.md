@@ -23,9 +23,9 @@ Never leave the model out of a dispatch; an omitted model inherits the session's
 
 ## Rules
 
-- Secrets (`LICHESS_TOKEN`, `HF_TOKEN`, `RUNPOD_API_KEY`) live only in the git-ignored `.env`.
-  Never print, log, commit or upload them.
+- Secrets (`LICHESS_TOKEN`, `HF_TOKEN`, `HF_BURST_TOKEN`, `RUNPOD_API_KEY`) live only in the
+  git-ignored `.env`. Never print, log, commit or upload them.
 - Work on a feature branch; never commit to `main`. Commit and push only when asked. Never merge
   pull requests.
 - Spending money (RunPod) and changing what the bot plays need the owner's explicit go-ahead
-  each time.
+  each time. The one exception is the automatic round on the box, which spends within the monthly cap the owner set in the box's `.env`.

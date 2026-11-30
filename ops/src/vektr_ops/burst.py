@@ -9,6 +9,7 @@ import shlex
 import time
 
 from vektr_ops import runpod
+from vektr_ops.store import Store, StoreUnavailable
 
 IMAGE = "runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404"
 GPUS = ["NVIDIA RTX A4000", "NVIDIA GeForce RTX 3090", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4090"]
@@ -33,7 +34,13 @@ BYE = (
 
 
 class BurstFailed(Exception):
-    """No pod could be started, or none within the price cap."""
+    """No pod could be started, or none within the price cap.
+
+    `pod_may_exist` is True when a pod may be running anyway (an unanswered create call, a pod
+    that could not be deleted); the spend of such a burst is not known to be zero.
+    """
+
+    pod_may_exist: bool = False
 
 
 def hard_limit(minutes: float) -> int:
@@ -114,10 +121,12 @@ def _ambiguous(key: str, body: dict, gpu: str, error: Exception, api) -> BurstFa
     except Exception:
         pass  # the guidance below covers a cleanup that did not work
     done = f"; deleted {', '.join(removed)}" if removed else ""
-    return BurstFailed(
+    failed = BurstFailed(
         f"{gpu}: the create call failed ({type(error).__name__}: {error}) and a pod may be running{done}; "
         "run `vektr-ops burst --kill` and check the RunPod console"
     )
+    failed.pod_may_exist = True
+    return failed
 
 
 def launch(key: str, bodies: list[dict], *, max_rate: float = MAX_RATE, api=runpod) -> dict:
@@ -147,10 +156,12 @@ def launch(key: str, bodies: list[dict], *, max_rate: float = MAX_RATE, api=runp
         try:
             api.delete_pod(key, pod_id)
         except Exception as error:
-            raise BurstFailed(
+            failed = BurstFailed(
                 f"pod {pod_id} costs {cost} USD/h, above the cap, and could not be deleted ({error}); "
                 "run `vektr-ops burst --kill`"
-            ) from error
+            )
+            failed.pod_may_exist = True
+            raise failed from error
         notes.append(f"{gpu}: rate {cost} USD/h is above the cap of {max_rate}")
     raise BurstFailed("no pod started:\n" + "\n".join(notes))
 
@@ -208,6 +219,75 @@ def watch(
             api.delete_pod(key, pod_id)
             return f"deleted: {why}"
         sleep(poll_s)
+
+
+def _quiet(text: str, err: bool = False) -> None:
+    """The default `say`: nothing."""
+
+
+def run_pod(
+    key: str,
+    bodies: list[dict],
+    hard_s: int,
+    *,
+    max_rate: float = MAX_RATE,
+    api=runpod,
+    finished=None,
+    confirm=None,
+    clock=time.monotonic,
+    say=_quiet,
+) -> dict:
+    """Launch a pod, wait for it, and make sure it is gone; returns what happened.
+
+    The result has `pod`, `gpu`, `rate`, `outcome` (what `watch` returned, or "cancelled" when
+    `confirm(pod, rate)` said no) and `seconds` (creation until the pod was gone). `say(text, err=False)`
+    gets the progress lines. `BurstFailed` propagates when no pod started. Whatever goes wrong after
+    the pod exists, a pod that is not known to be gone is deleted before the error leaves.
+    """
+    pod = launch(key, bodies, max_rate=max_rate, api=api)
+    started = clock()
+    pod_id = pod["id"]
+    gone = False
+    try:
+        rate = float(pod["cost"])
+        gpu = pod.get("gpu", {}).get("id") or bodies[0]["gpu"]["id"]
+        say(f"pod {pod_id}: {gpu}, ${rate:.2f}/h, {bodies[0].get('cloud', '')} cloud")
+        say(f"worst case ${rate * hard_s / 3600:.2f} (the pod removes itself after {hard_s // 60} minutes)")
+        if confirm is not None and not confirm(pod_id, rate):
+            say("cancelled; deleting the pod")
+            outcome = "cancelled"
+        else:
+            outcome = watch(key, pod_id, hard_s, api=api, finished=finished, clock=clock)
+            gone = outcome == "gone" or outcome.startswith("deleted")
+            say(f"pod {outcome}")
+    finally:
+        if not gone:
+            try:
+                api.delete_pod(key, pod_id)
+            except Exception as error:
+                say(f"WARNING: could not delete pod {pod_id} ({error}); run `vektr-ops burst --kill`", True)
+    return {"pod": pod_id, "gpu": gpu, "rate": rate, "outcome": outcome, "seconds": clock() - started}
+
+
+def run_state(store: Store, run: str):
+    """A check for `watch`: has the run's record or its failure log changed in the store since now?
+
+    None when the store cannot be read now.
+    """
+    paths = {f"runs/{run}/run.json": "the network is in the store", f"runs/{run}/burst.log": "the pod's script failed"}
+    try:
+        before = {path: store.read_bytes("nets", path) for path in paths}
+    except StoreUnavailable:
+        return None
+
+    def finished() -> str | None:
+        for path, reason in paths.items():
+            now = store.read_bytes("nets", path)
+            if now is not None and now != before[path]:
+                return reason
+        return None
+
+    return finished
 
 
 def kill_all(key: str, *, api=runpod) -> tuple[list[str], list[str]]:

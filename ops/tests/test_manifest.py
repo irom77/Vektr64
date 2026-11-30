@@ -1,4 +1,5 @@
 import copy
+import json
 
 import pytest
 
@@ -11,6 +12,7 @@ from vektr_ops.manifest import (
     reject,
     rollback,
     save,
+    version_id,
 )
 from vektr_ops.store import LocalStore
 
@@ -150,3 +152,74 @@ def test_add_candidate_records_the_network():
     v = add_candidate(m, B, "t1", net="0123456789abcdef")
     assert v.net == "0123456789abcdef" and m.get(B[:12]).net == "0123456789abcdef"
     assert add_candidate(m, C, "t2").net is None
+
+
+def test_version_id_is_the_commit_for_a_committed_network():
+    assert version_id("5ba3789a5954aaaa", "d68bb16d42047a19") == "5ba3789a5954"
+
+
+def test_version_id_joins_a_store_network():
+    assert version_id("5ba3789a5954aaaa", "0123456789abcdef", "store") == "5ba3789a5954-01234567"
+
+
+def test_store_candidate_and_commit_candidate_are_different_versions():
+    m = Manifest()
+    a = add_candidate(m, "5ba3789a5954aaaa", "t", "d68bb16d42047a19")
+    b = add_candidate(m, "5ba3789a5954aaaa", "t", "0123456789abcdef", "store")
+    assert (a.id, b.id, b.net_source) == ("5ba3789a5954", "5ba3789a5954-01234567", "store")
+    assert add_candidate(m, "5ba3789a5954aaaa", "t", "0123456789abcdef", "store") is b
+
+
+def test_a_manifest_saved_before_net_source_still_loads(tmp_path):
+    store = LocalStore(tmp_path)
+    body = {
+        "schema": 1,
+        "champion": "5ba3789a5954",
+        "versions": [
+            {"id": "5ba3789a5954", "engine_commit": "5ba3789a5954aaaa", "net": "d68bb16d42047a19",
+             "parent": None, "status": "champion", "created": "t", "gate": None, "anchor": None,
+             "box_nps": None}
+        ],
+    }
+    store.write_bytes("nets", "manifest.json", json.dumps(body).encode(), overwrite=True)
+    m = load(store)
+    assert m.get("5ba3789a5954").net_source is None
+
+
+def saved_versions(store):
+    raw, _ = store.read_versioned("nets", "manifest.json")
+    return json.loads(raw)["versions"]
+
+
+def test_committed_network_versions_are_saved_without_net_source(tmp_path):
+    store = LocalStore(tmp_path)
+    save(store, boot())
+    assert all("net_source" not in v for v in saved_versions(store))
+
+
+def test_a_store_version_is_saved_with_net_source_and_loads_back(tmp_path):
+    store = LocalStore(tmp_path)
+    m = Manifest()
+    add_candidate(m, "5ba3789a5954aaaa", "t", "0123456789abcdef", "store")
+    save(store, m)
+    assert saved_versions(store)[0]["net_source"] == "store"
+    back = load(store).get("5ba3789a5954-01234567")
+    assert back.net_source == "store"
+
+
+def test_version_id_of_a_store_version_needs_a_network():
+    with pytest.raises(ValueError):
+        version_id("5ba3789a5954aaaa", None, "store")
+
+
+def test_a_version_with_an_unknown_key_loads(tmp_path):
+    import json
+
+    from helpers import store_with_champion
+
+    s = store_with_champion(tmp_path / "s")
+    raw = json.loads(s.read_bytes("nets", "manifest.json"))
+    raw["versions"][0]["from_the_future"] = 1
+    s.write_bytes("nets", "manifest.json", json.dumps(raw).encode(), overwrite=True)
+    m = load(s)
+    assert m.champion_version().id == raw["champion"]

@@ -43,10 +43,30 @@ one costs time. How to operate the bot is in `docs/runbook.md`; this file is onl
   Starting a gate is therefore a decision to change what plays if the candidate wins.
 - `sudo systemctl restart vektr64` abandons the game in progress.
 
+## Automatic rounds
+
+- The box's `.env` now holds `RUNPOD_API_KEY` (and a Hugging Face token) so the box can rent a
+  pod. Treat it like `LICHESS_TOKEN`. Nothing spends unless it also has `VEKTR_AUTO_ROUNDS=1`
+  and a positive `VEKTR_MONTHLY_CAP_USD`.
+- `vektr64-round.timer` steps the round every 30 minutes. Its log is `journalctl -u vektr64-round`.
+  The unit has `Nice=19` and `MemoryMax=700M`, like the worker.
+- Updating the box for it, in this order: `git pull` (the laptop must pull too: older code fails with
+  a `TypeError` once a store version is in the manifest), `sudo cp deploy/vektr64-round.*
+  /etc/systemd/system/`, `sudo systemctl daemon-reload`, `sudo systemctl enable --now
+  vektr64-round.timer`, and `sudo systemctl restart vektr64-worker` (not the bot), all with
+  `VEKTR_AUTO_ROUNDS` still absent (enabling the timer may fire a step at once). Then run
+  `vektr-ops round --dry-run` and read the reason it prints. Only then add `VEKTR_AUTO_ROUNDS=1`.
+- Only the box gets these `.env` lines. The round lock is per machine; two machines with the switch
+  on could both start a round.
+- A version made from a network alone has an id like `5ba3789a5954-01234567`: the engine commit,
+  then the first 8 characters of the network's hash. Older ids are unchanged.
+- A pod that stays listed at RunPod holds the round until the step deletes it, ten minutes after its
+  hard limit (75 minutes after launch); `vektr-ops burst --list`, then `--kill`, does it by hand.
+
 ## Checking health without changing anything
 
 ```bash
-systemctl is-active vektr64 vektr64-worker vektr64-page vektr64-sync.timer
+systemctl is-active vektr64 vektr64-worker vektr64-page vektr64-sync.timer vektr64-round.timer
 free -m; cat /proc/pressure/cpu /proc/pressure/memory
 grep -l "Time forfeit" bot/game_records/*.pgn      # should print nothing
 uv run --project ops vektr-ops status

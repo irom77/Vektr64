@@ -13,7 +13,8 @@ import yaml
 
 from vektr_ops import builds
 from vektr_ops import gate as gate_mod
-from vektr_ops import manifest, selfplay
+from vektr_ops import burst as burst_mod
+from vektr_ops import manifest, rounds, selfplay, spend
 from vektr_ops.selfplay import PER_NET
 from vektr_ops.botconfig import load_env, render
 from vektr_ops.sizing import hash_mb
@@ -85,6 +86,12 @@ def progress_line(v: dict) -> str:
     return f"games={v['games']} llr={v['llr']:+.2f} elo={v['elo']:+.1f} ±{v['margin']:.1f}"
 
 
+def shards_used(store: Store) -> str:
+    """The newest self-play shard a finished round already trained on, for the champion's network."""
+    champion = manifest.load(store).champion_version()
+    return rounds.used_up_to(rounds.load_rounds(store), champion.net if champion else None)
+
+
 @app.command()
 def gate(
     ref: str = typer.Argument(None, help="Git ref of the candidate engine."),
@@ -98,7 +105,9 @@ def gate(
         gate_mod.work(
             store,
             root,
-            datagen=lambda: selfplay.step(store, root, load_env(root), commit=resolve_commit(root, "HEAD")),
+            datagen=lambda: selfplay.step(
+                store, root, load_env(root), commit=resolve_commit(root, "HEAD"), after=shards_used(store)
+            ),
         )
         return
     if ref is None:
@@ -108,20 +117,44 @@ def gate(
     if not is_pushed(root, commit):
         typer.echo(f"error: {commit[:12]} is not on origin; push it first so every machine can build it")
         raise typer.Exit(2)
-    if manifest.load(store).champion is None:
+    m0 = manifest.load(store)
+    if m0.champion is None:
         typer.echo("error: there is no champion yet; run `vektr-ops promote <ref> --bootstrap`")
         raise typer.Exit(2)
-    net = builds.net_hash(root, commit)
-    if net is not None:
+    champion = m0.get(m0.champion)
+    try:
+        open_round = rounds.newest_open(rounds.load_rounds(store))
+    except Exception:  # the note is a courtesy; a fault reading rounds never stops a gate
+        open_round = None
+    if open_round is not None:
+        typer.echo(
+            f"note: automatic round {open_round['id']} is open; "
+            "its candidate was built on the champion's engine at that time"
+        )
+    paired = False
+    if champion.net_source == "store":
         try:
-            binary = builds.ensure_build(root, commit)
+            paired = not builds.changes_net(root, commit)
+        except RuntimeError as error:
+            typer.echo(f"error: cannot tell whether {commit[:12]} changes the network\n{str(error)[-500:]}")
+            raise typer.Exit(2)
+    net, net_source = (champion.net, "store") if paired else (builds.net_hash(root, commit), None)
+    if paired:
+        probe = manifest.Version(
+            id=manifest.version_id(commit, net, "store"), engine_commit=commit, net=net, created=utc_now(), net_source="store"
+        )
+    if paired or net is not None:
+        try:
+            binary = builds.build_version(store, root, probe) if paired else builds.ensure_build(root, commit)
         except builds.BuildFailed as error:
             typer.echo(f"error: {commit[:12]} does not build\n{str(error)[-500:]}")
             raise typer.Exit(2)
         if not builds.netcheck(binary):
             typer.echo("error: engine and trainer disagree on the network")
             raise typer.Exit(2)
-    candidate = manifest.update(store, lambda m: manifest.add_candidate(m, commit, utc_now(), net))
+    candidate = manifest.update(store, lambda m: manifest.add_candidate(m, commit, utc_now(), net, net_source))
+    if paired:
+        typer.echo(f"testing with the champion's network {net}")
     if candidate.status == "champion":
         typer.echo(f"{candidate.id} is already the champion")
         return
@@ -378,30 +411,46 @@ def burst(
             "limited to the two vektr64-* repos"
         )
     bodies = [burst_mod.pod_body(run, commit, minutes, token, gpu, cloud) for gpu in burst_mod.GPUS]
+    now = utc_now()
     try:
-        pod = burst_mod.launch(key, bodies, max_rate=rate_cap, api=api)
-    except burst_mod.BurstFailed as error:
-        typer.echo(f"error: {error}")
+        ledger = open_store(env)
+        entry = spend.open_entry(ledger, run, now, rate_cap * hard_s / 3600)
+    except Exception:
+        typer.echo("error: could not record the spend; not starting a pod")
         raise typer.Exit(1)
 
-    pod_id = pod["id"]
-    gone = False
+    def settle(**fields) -> None:
+        """Close the ledger entry and say what the burst cost; a failure here only warns."""
+        try:
+            cost = spend.close_entry(ledger, entry, ended=utc_now(), **fields)
+            total = spend.month_total(ledger, spend.month_of(now))
+        except Exception as error:
+            typer.echo(f"WARNING: could not close the spend entry {entry} ({error}); it counts at its reserve", err=True)
+            return
+        typer.echo(f"spent: ${cost:.2f} (this month: ${total:.2f})")
+
     try:
-        rate = float(pod["cost"])
-        typer.echo(f"pod {pod_id}: {pod.get('gpu', {}).get('id') or bodies[0]['gpu']['id']}, ${rate:.2f}/h, {cloud} cloud")
-        typer.echo(f"worst case ${rate * hard_s / 3600:.2f} (the pod removes itself after {hard_s // 60} minutes)")
-        if not yes and not typer.confirm("continue?", default=False):
-            typer.echo("cancelled; deleting the pod")
+        result = burst_mod.run_pod(
+            key,
+            bodies,
+            hard_s,
+            max_rate=rate_cap,
+            api=api,
+            finished=_run_state(root, run),
+            confirm=None if yes else (lambda pod, rate: typer.confirm("continue?", default=False)),
+            say=lambda text, err=False: typer.echo(text, err=err),
+        )
+    except burst_mod.BurstFailed as error:
+        if error.pod_may_exist:
+            typer.echo(f"error: {error}")
+            typer.echo(f"the spend entry stays at its reserve ({entry}) because a pod may still be running")
             raise typer.Exit(1)
-        outcome = burst_mod.watch(key, pod_id, hard_s, api=api, finished=_run_state(root, run))
-        gone = outcome == "gone" or outcome.startswith("deleted")
-        typer.echo(f"pod {outcome}")
-    finally:
-        if not gone:
-            try:
-                api.delete_pod(key, pod_id)
-            except Exception as error:
-                typer.echo(f"WARNING: could not delete pod {pod_id} ({error}); run `vektr-ops burst --kill`", err=True)
+        settle(pod="", gpu="", rate=0.0, seconds=0)
+        typer.echo(f"error: {error}")
+        raise typer.Exit(1)
+    settle(pod=result["pod"], gpu=result["gpu"], rate=result["rate"], seconds=result["seconds"])
+    if result["outcome"] == "cancelled":
+        raise typer.Exit(1)
     try:
         finished = the_store(root).read_bytes("nets", f"runs/{run}/net.vknn") is not None
     except typer.Exit:
@@ -415,21 +464,13 @@ def burst(
 
 def _run_state(root: Path, run: str):
     """A check for `watch`: has the run's record or its failure log changed in the store since now?"""
-    paths = {f"runs/{run}/run.json": "the network is in the store", f"runs/{run}/burst.log": "the pod's script failed"}
+    from vektr_ops import burst as burst_mod
+
     try:
         store = the_store(root)
-        before = {path: store.read_bytes("nets", path) for path in paths}
-    except (typer.Exit, StoreUnavailable):
+    except typer.Exit:
         return None
-
-    def finished() -> str | None:
-        for path, reason in paths.items():
-            now = store.read_bytes("nets", path)
-            if now is not None and now != before[path]:
-                return reason
-        return None
-
-    return finished
+    return burst_mod.run_state(store, run)
 
 
 def _show_burst_log(root: Path, run: str) -> None:
@@ -527,6 +568,43 @@ def sync() -> None:
         refresh_page(root)
 
 
+@app.command("round")
+def round_command(
+    dry_run: bool = typer.Option(False, "--dry-run", help="Say what a step would do; write and start nothing."),
+) -> None:
+    """Advance the training round by one step, or start one when due. Run by a timer."""
+    import fcntl
+
+    env: dict = {}
+    try:
+        root = repo_root()
+        env = load_env(root)
+        store = the_store(root)
+        if dry_run:  # reads only, so it takes no lock and works while a step runs
+            found = rounds.load_rounds(store)
+            current = rounds.newest_open(found)
+            if current:
+                typer.echo(f"round {current['id']}: {current['status']}")
+                return
+            reason = rounds.why_not(store, manifest.load(store), found, env, utc_now())
+            typer.echo("would start a round" if reason is None else f"no round: {reason}")
+            return
+        lock_path = root / "state" / "round.lock"
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(lock_path, "a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                typer.echo("another round step is running")
+                return
+            typer.echo(rounds.step(store, root, env, utc_now()))
+    except typer.Exit:
+        raise
+    except Exception as error:
+        typer.echo(f"round failed: {type(error).__name__}: {burst_mod.redact(str(error), env)}")
+        raise typer.Exit(1)
+
+
 def refresh_page(root: Path) -> None:
     """Regenerate the page after a sync; a page problem never fails the sync."""
     try:
@@ -587,11 +665,42 @@ def selfplay_line(store: Store, champion) -> None:
         return
     net = champion.net or "none"
     try:
-        shards = len(selfplay.shards_for(store, net))
+        try:
+            after = shards_used(store)
+        except StoreUnavailable:
+            raise
+        except Exception:  # a broken round file: show the plain count
+            after = ""
+        shards = len([p for p in selfplay.shards_for(store, net) if p > after])
         lost = sum(path.endswith(".fens") for path in store.list("data", "experience/"))
     except StoreUnavailable:
         return
     typer.echo(f"self-play: {shards} of {PER_NET} shards for network {net}, lost games: {lost}")
+
+
+def round_lines(store: Store, env: dict) -> None:
+    """The spend and round lines; left out when the store fails, one line when they cannot be built."""
+    try:
+        total = spend.month_total(store, spend.month_of(utc_now()))
+        found = rounds.load_rounds(store)
+        cap = spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD"))
+        lines = [
+            f"spend this month: ${total:.2f} " + (f"of ${cap:.2f}" if cap else "(no cap set)"),
+            f"round: {rounds.describe(found[-1])}" if found else "round: none yet",
+        ]
+    except StoreUnavailable:
+        return
+    except Exception as error:  # a broken file must not break `status`
+        typer.echo(f"rounds: unavailable ({type(error).__name__})")
+        return
+    if env.get("VEKTR_AUTO_ROUNDS") != "1":
+        lines.append("automatic rounds: off")
+    elif cap is None:
+        lines.append("automatic rounds: off (no monthly cap is set)")
+    else:
+        lines.append("automatic rounds: on")
+    for line in lines:
+        typer.echo(line)
 
 
 def store_lines(root: Path) -> None:
@@ -625,6 +734,7 @@ def store_lines(root: Path) -> None:
         if open_tests:
             typer.echo(f"open tests: {open_tests}")
         selfplay_line(store, champion)
+        round_lines(store, load_env(root))
     if note.is_file():
         typer.echo(f"sync error: {note.read_text().strip()}")
 
