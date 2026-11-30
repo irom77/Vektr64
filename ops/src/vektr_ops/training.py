@@ -7,16 +7,9 @@ import sys
 import time
 from pathlib import Path
 
+from vektr_ops.builds import HIDDEN_ERROR, valid_hidden  # noqa: F401  (the one check, re-exported)
 from vektr_ops.selfplay import PER_NET, PREFIX, SUFFIX
 from vektr_ops.store import Store, StoreUnavailable
-
-
-HIDDEN_ERROR = "--hidden must be a multiple of 16 from 16 to 1024"
-
-
-def valid_hidden(hidden: int) -> bool:
-    """True for a hidden width the trainer accepts: a multiple of 16 from 16 to 1024."""
-    return 16 <= hidden <= 1024 and hidden % 16 == 0
 
 
 def trainer_cmd(env: dict, module: str, *args: str) -> list[str]:

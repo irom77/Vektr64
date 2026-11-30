@@ -777,10 +777,20 @@ def test_the_unreadable_network_reason_comes_after_the_cap_and_the_keys(tmp_path
     s = champion_store(tmp_path)
     assert step(s, tmp_path, Calls()) == "no round: 0 of 120 new shards"
     add_shards(s, 120)
+    no_key = {k: v for k, v in ENV.items() if k != "RUNPOD_API_KEY"}
+    assert step(s, tmp_path, Calls(), env=no_key) == "no round: RUNPOD_API_KEY is not set"
     spend.open_entry(s, "x", "2026-12-01T01:00:00Z", 9.8)
     assert step(s, tmp_path, Calls()).startswith("no round: the month's spend")
-    no_key = {k: v for k, v in ENV.items() if k != "RUNPOD_API_KEY"}
-    assert step(champion_store(tmp_path / "b"), tmp_path, Calls(), env=no_key) == "no round: 0 of 120 new shards"
+
+
+def test_a_width_that_turns_unreadable_between_the_two_reads_starts_nothing(tmp_path, monkeypatch):
+    answers = iter([128, None])
+    monkeypatch.setattr(rounds.builds, "version_hidden", lambda store, root, version: next(answers))
+    s = champion_store(tmp_path)
+    add_shards(s, 120)
+    calls = Calls()
+    assert step(s, tmp_path, calls) == "no round: the champion's network cannot be read"
+    assert s.list("nets", "rounds/") == [] and s.list("nets", "spend/") == [] and calls.trained == []
 
 
 def test_a_round_written_before_this_change_still_trains(tmp_path, monkeypatch):

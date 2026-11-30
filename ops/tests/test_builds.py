@@ -298,6 +298,8 @@ def test_net_hidden_reads_the_header():
 
     assert net_hidden(vknn(256)) == 256
     assert net_hidden(b"XXXX" + b"\0" * 20) is None and net_hidden(b"VKNN") is None
+    assert [net_hidden(vknn(w)) for w in (0, 100, 1040)] == [None, None, None]
+    assert net_hidden(vknn(16)) == 16 and net_hidden(vknn(1024)) == 1024
 
 
 def test_version_hidden_for_a_store_network_and_a_committed_one(tmp_path):

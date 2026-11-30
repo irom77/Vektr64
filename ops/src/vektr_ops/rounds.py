@@ -277,6 +277,8 @@ def step(
         if reason is not None:
             return f"no round: {reason}"
         r = _start(store, root, m, now)
+        if r["hidden"] is None:  # why_not read it a moment ago; never train a wide champion's successor at 128
+            return "no round: the champion's network cannot be read"
         if running(r):  # nothing is written: a listing fault must not use up an attempt
             return f"round {r['id']}: a pod named {burst.NAME_PREFIX}{r['run']} is already listed; nothing started"
         r["launched"] = now

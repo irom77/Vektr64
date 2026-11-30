@@ -13,6 +13,7 @@ from vektr_ops.manifest import Version, version_id
 from vektr_ops.store import Store
 
 RETRY_AFTER_S = 3600
+HIDDEN_ERROR = "--hidden must be a multiple of 16 from 16 to 1024"
 BENCH = re.compile(r"^(\d+) nodes (\d+) nps\s*$")
 
 
@@ -60,11 +61,17 @@ def net_hash(root: Path, commit: str) -> str | None:
     return hashlib.sha256(shown.stdout).hexdigest()[:16]
 
 
+def valid_hidden(hidden: int) -> bool:
+    """True for a hidden width the trainer accepts: a multiple of 16 from 16 to 1024."""
+    return 16 <= hidden <= 1024 and hidden % 16 == 0
+
+
 def net_hidden(data: bytes) -> int | None:
-    """The hidden width in a VKNN header (bytes 8..12), or None when it is not a VKNN file."""
+    """The hidden width in a VKNN header (bytes 8..12); None when it is not a VKNN file or the width is not allowed."""
     if len(data) < 12 or data[:4] != b"VKNN":
         return None
-    return int.from_bytes(data[8:12], "little")
+    hidden = int.from_bytes(data[8:12], "little")
+    return hidden if valid_hidden(hidden) else None
 
 
 def version_hidden(store: Store, root: Path, version: Version) -> int | None:
