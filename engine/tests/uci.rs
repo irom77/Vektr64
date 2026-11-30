@@ -219,6 +219,10 @@ fn the_loaded_network_survives_a_hash_change() {
 #[test]
 fn parameters_are_listed_as_options() {
     let (out, _) = session("uci\nquit\n", 0);
-    assert!(out.contains("option name tm_divisor type spin default 30 min 10 max 60"));
-    assert!(out.contains("option name history_max type spin default 70000 min 10000 max 79000"));
+    let spec = vektr::params::spec();
+    assert!(!spec.is_empty());
+    for (name, default, lo, hi) in spec {
+        let line = format!("option name {name} type spin default {default} min {lo} max {hi}");
+        assert!(out.contains(&line), "missing: {line}");
+    }
 }

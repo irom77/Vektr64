@@ -23,7 +23,7 @@ fn attackers(board: &Board, target: Square, side: cozy_chess::Color, occ: BitBoa
 
 /// Material won (positive) or lost by the capture `mv`, followed by the best run of
 /// recaptures on its destination square, each side free to stop. Pins are ignored
-/// after the first move.
+/// after the first move. A pawn that recaptures on the last rank is counted as a pawn.
 pub fn see(board: &Board, mv: Move) -> i32 {
     let target = mv.to;
     let mover = board.piece_on(mv.from).unwrap_or(Piece::Pawn);

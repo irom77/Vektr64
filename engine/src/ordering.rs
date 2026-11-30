@@ -67,12 +67,12 @@ impl History {
         self.history[board.side_to_move() as usize][mv.from as usize][mv.to as usize]
     }
 
-    /// Records a move that caused a beta cutoff. Only quiet moves are remembered.
     /// Whether `mv` is one of the killers stored for `ply`.
     pub fn is_killer(&self, ply: usize, mv: Move) -> bool {
         ply < MAX_PLY && self.killers[ply].contains(&Some(mv))
     }
 
+    /// Records a move that caused a beta cutoff. Only quiet moves are remembered.
     pub fn on_cutoff(&mut self, board: &Board, mv: Move, ply: usize, depth: u32, p: &Params) {
         if is_capture(board, mv) || mv.promotion.is_some() {
             return;

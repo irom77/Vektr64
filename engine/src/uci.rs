@@ -348,9 +348,13 @@ mod tests {
     #[test]
     fn a_parameter_survives_a_hash_rebuild() {
         let mut e = engine();
+        e.set_option(&["name", "tm_soft_pct", "value", "50"]);
+        e.set_option(&["name", "tm_hard_pct", "value", "200"]);
         e.set_option(&["name", "tm_divisor", "value", "20"]);
         e.set_option(&["name", "Hash", "value", "8"]);
         let mut p = Params::default();
+        p.tm_soft_pct = 50;
+        p.tm_hard_pct = 200;
         p.tm_divisor = 20;
         let (soft, hard) = time::allocate(
             &Clock { remaining_ms: 60_000, inc_ms: 0, moves_to_go: None },
@@ -368,6 +372,7 @@ mod tests {
         e.set_option(&["name", "tm_divisor", "value", "abc"]);
         e.set_option(&["name", "Hash", "value", "8"]);
         assert_eq!(go_limits(&e), before);
-        assert_eq!(e.searcher.as_ref().unwrap().params().tm_divisor, 30);
+        let default = params::spec().iter().find(|s| s.0 == "tm_divisor").unwrap().1;
+        assert_eq!(e.searcher.as_ref().unwrap().params().tm_divisor, default);
     }
 }

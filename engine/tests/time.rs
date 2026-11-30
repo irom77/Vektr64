@@ -1,8 +1,17 @@
 use vektr::params::Params;
 use vektr::time::{allocate as alloc, fixed, Clock};
 
+/// The time parameters this plan shipped, set explicitly so the tests do not follow the file.
+fn shipped() -> Params {
+    let mut p = Params::default();
+    p.tm_divisor = 30;
+    p.tm_soft_pct = 50;
+    p.tm_hard_pct = 200;
+    p
+}
+
 fn allocate(clock: &Clock, overhead_ms: i64) -> (u64, u64) {
-    alloc(clock, overhead_ms, &Params::default())
+    alloc(clock, overhead_ms, &shipped())
 }
 
 fn c(r: i64, i: i64, m: Option<u32>) -> Clock {
@@ -49,7 +58,7 @@ fn movetime() {
 
 #[test]
 fn divisor_parameter_is_used() {
-    let mut p = Params::default();
+    let mut p = shipped();
     p.tm_divisor = 20;
     // target 60000 / 20 = 3000; soft half, hard double
     assert_eq!(alloc(&c(60_000, 0, None), 0, &p), (1_500, 6_000));

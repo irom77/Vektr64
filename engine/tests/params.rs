@@ -16,13 +16,17 @@ fn nodes(s: &mut Searcher) -> Vec<u64> {
 #[test]
 fn defaults_come_from_the_file() {
     let p = Params::default();
-    assert_eq!((p.tm_divisor, p.tm_soft_pct, p.tm_hard_pct, p.history_max), (30, 50, 200, 70000));
+    let spec = vektr::params::spec();
+    assert!(!spec.is_empty());
+    for (name, default, ..) in spec {
+        assert_eq!(p.get(name), Some(default), "{name}");
+    }
 }
 
 #[test]
 fn spec_lists_every_parameter_once_with_its_range() {
     let s = vektr::params::spec();
-    assert_eq!(s[0], ("tm_divisor", 30, 10, 60));
+    assert_eq!(s[0].0, "tm_divisor");
     let mut names: Vec<_> = s.iter().map(|x| x.0).collect();
     names.sort();
     names.dedup();
@@ -33,10 +37,11 @@ fn spec_lists_every_parameter_once_with_its_range() {
 #[test]
 fn set_clamps_and_rejects_unknown_names() {
     let mut p = Params::default();
-    assert!(p.set("tm_divisor", 999));
-    assert_eq!(p.tm_divisor, 60);
-    assert!(p.set("TM_Divisor", -5));
-    assert_eq!(p.get("tm_divisor"), Some(10));
+    let &(_, _, lo, hi) = vektr::params::spec().iter().find(|s| s.0 == "tm_divisor").unwrap();
+    assert!(p.set("tm_divisor", hi + 999));
+    assert_eq!(p.tm_divisor, hi);
+    assert!(p.set("TM_Divisor", lo - 5));
+    assert_eq!(p.get("tm_divisor"), Some(lo));
     assert!(!p.set("no_such_thing", 1));
     assert_eq!(p.get("no_such_thing"), None);
 }
