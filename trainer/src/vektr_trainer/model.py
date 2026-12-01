@@ -4,18 +4,18 @@ import numpy as np
 import torch
 from torch import nn
 
-from .features import EMPTY, HIDDEN, INPUTS, flip
+from .features import DEFAULT_HIDDEN, EMPTY, INPUTS, flip
 from .vknn import QA, QB, QNet
 
 LIMIT = 1.98  # 1.98 * 255 = 504.9 <= 505 and 1.98 * 64 = 126.7 <= 127
 
 
 class Net(nn.Module):
-    def __init__(self) -> None:
+    def __init__(self, hidden: int = DEFAULT_HIDDEN) -> None:
         super().__init__()
-        self.ft = nn.EmbeddingBag(INPUTS + 1, HIDDEN, mode="sum", padding_idx=EMPTY)
-        self.ft_bias = nn.Parameter(torch.zeros(HIDDEN))
-        self.out = nn.Linear(2 * HIDDEN, 1)
+        self.ft = nn.EmbeddingBag(INPUTS + 1, hidden, mode="sum", padding_idx=EMPTY)
+        self.ft_bias = nn.Parameter(torch.zeros(hidden))
+        self.out = nn.Linear(2 * hidden, 1)
         with torch.no_grad():
             self.ft.weight.normal_(0.0, 0.05)
             self.ft.weight[EMPTY].zero_()

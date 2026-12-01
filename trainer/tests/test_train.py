@@ -9,6 +9,7 @@ from vektr_trainer import vknn
 from vektr_trainer.features import EMPTY, fen_features
 from vektr_trainer.prep import NO_RESULT, read_shard, write_shard
 from vektr_trainer.records import write_records
+from vektr_trainer import train as train_module
 from vektr_trainer.train import Config, split, train
 
 VALUES = {"p": 100, "n": 300, "b": 300, "r": 500, "q": 900}
@@ -148,3 +149,31 @@ def test_a_corrupt_shard_stops_before_training(tmp_path):
     with pytest.raises(ValueError, match="b.vkd"):
         train(tmp_path / "d", tmp_path / "out", cfg(0.1), device="cpu", clock=fake_clock())
     assert not (tmp_path / "out" / "checkpoint.pt").exists()
+
+
+def test_training_at_another_width_writes_that_width(shards, tmp_path):
+    info = train(shards, tmp_path, cfg(0.1, hidden=32), device="cpu", clock=fake_clock())
+    net = vknn.read(tmp_path / "net.vknn")
+    assert net.hidden == 32 and info["config"]["hidden"] == 32
+    assert all(vknn.evaluate(net, fen) == cp for fen, cp in vknn.read_check(tmp_path / "net.check"))
+
+
+def test_resuming_with_another_width_is_refused(shards, tmp_path):
+    train(shards, tmp_path, cfg(0.1, hidden=32), device="cpu", clock=fake_clock())
+    with pytest.raises(ValueError, match="has hidden size 32, this run asks for 64"):
+        train(shards, tmp_path, cfg(0.2, hidden=64), device="cpu", clock=fake_clock())
+
+
+def test_the_command_line_takes_the_width(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(train_module, "train", lambda shards, out, config, **kw: seen.append(config) or {})
+    train_module.main(["--shards", str(tmp_path), "--out", str(tmp_path / "o"), "--minutes", "1", "--hidden", "256"])
+    assert seen[0].hidden == 256
+    train_module.main(["--shards", str(tmp_path), "--out", str(tmp_path / "o"), "--minutes", "1"])
+    assert seen[1].hidden == 128
+
+
+def test_a_width_that_is_not_allowed_is_refused_before_training(shards, tmp_path):
+    with pytest.raises(ValueError, match="unsupported hidden size 100"):
+        train(shards, tmp_path, cfg(0.1, hidden=100), device="cpu", clock=fake_clock())
+    assert not tmp_path.exists() or not any(tmp_path.iterdir())

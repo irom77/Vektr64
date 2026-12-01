@@ -9,7 +9,7 @@ set -euo pipefail
 
 if [ "${VEKTR_LOCAL:-}" = "1" ]; then
     cd "$(dirname "$0")/.."
-    exec uv run --project ops vektr-ops train --run "$VEKTR_RUN" --minutes "$VEKTR_MINUTES"
+    exec uv run --project ops vektr-ops train --run "$VEKTR_RUN" --minutes "$VEKTR_MINUTES" ${VEKTR_HIDDEN:+--hidden "$VEKTR_HIDDEN"}
 fi
 
 : "${VEKTR_COMMIT:?VEKTR_COMMIT is not set}"
@@ -27,4 +27,4 @@ python3 -m pip install -q --no-deps -e trainer
 python3 -m pip install -q numpy zstandard
 export VEKTR_TRAINER_PYTHON=python3
 
-vektr-ops train --run "$VEKTR_RUN" --minutes "$VEKTR_MINUTES"
+vektr-ops train --run "$VEKTR_RUN" --minutes "$VEKTR_MINUTES" ${VEKTR_HIDDEN:+--hidden "$VEKTR_HIDDEN"}

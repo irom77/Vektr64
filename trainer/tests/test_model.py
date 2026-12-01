@@ -30,3 +30,15 @@ def test_quantised_values_are_inside_the_valid_ranges():
 def test_targets_blend_score_and_result_and_ignore_unknown_results():
     t = targets(torch.tensor([0.0, 400.0, 400.0]), torch.tensor([255, 2, 0]), 0.75)
     assert t.tolist() == pytest.approx([0.5, 0.75 * 0.7311 + 0.25, 0.75 * 0.7311], abs=1e-3)
+
+
+def test_a_wider_model_quantises_to_a_wider_network():
+    torch.manual_seed(0)
+    net = Net(256)
+    net.clip_()
+    q = quantise(net)
+    assert q.hidden == 256 and q.ft_w.shape == (768, 256) and q.out_w.shape == (512,)
+    fen = check_fens()[0]
+    idx, stm = fen_features(fen)
+    x = torch.tensor([idx + [EMPTY] * (32 - len(idx))])
+    assert abs(net(x, torch.tensor([stm])).item() * 400 - evaluate(q, fen)) <= 8

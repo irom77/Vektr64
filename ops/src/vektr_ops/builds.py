@@ -13,6 +13,7 @@ from vektr_ops.manifest import Version, version_id
 from vektr_ops.store import Store
 
 RETRY_AFTER_S = 3600
+HIDDEN_ERROR = "--hidden must be a multiple of 16 from 16 to 1024"
 BENCH = re.compile(r"^(\d+) nodes (\d+) nps\s*$")
 
 
@@ -58,6 +59,39 @@ def net_hash(root: Path, commit: str) -> str | None:
     if shown.returncode != 0:
         return None
     return hashlib.sha256(shown.stdout).hexdigest()[:16]
+
+
+def valid_hidden(hidden: int) -> bool:
+    """True for a hidden width the trainer accepts: a multiple of 16 from 16 to 1024."""
+    return 16 <= hidden <= 1024 and hidden % 16 == 0
+
+
+def net_hidden(data: bytes) -> int | None:
+    """The hidden width in a VKNN header (bytes 8..12); None when it is not a VKNN file or the width is not allowed."""
+    if len(data) < 12 or data[:4] != b"VKNN":
+        return None
+    hidden = int.from_bytes(data[8:12], "little")
+    return hidden if valid_hidden(hidden) else None
+
+
+def version_hidden(store: Store, root: Path, version: Version) -> int | None:
+    """The hidden width of a version's network; None when the file is absent or unreadable."""
+    if version.net_source == "store":
+        data = store.read_bytes("nets", f"nets/{version.net}.vknn")
+    else:
+        shown = subprocess.run(
+            ["git", "show", f"{version.engine_commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
+        )
+        data = shown.stdout if shown.returncode == 0 else None
+    return None if data is None else net_hidden(data)
+
+
+def commit_hidden(root: Path, commit: str) -> int | None:
+    """The hidden width of the default network committed at `commit`; None when absent or unreadable."""
+    shown = subprocess.run(
+        ["git", "show", f"{commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
+    )
+    return net_hidden(shown.stdout) if shown.returncode == 0 else None
 
 
 def changes_net(root: Path, commit: str) -> bool:

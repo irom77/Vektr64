@@ -1,11 +1,12 @@
 import gzip
+import hashlib
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
-from vektr_ops import selfplay
+from vektr_ops import builds, selfplay
 from vektr_ops.manifest import load, save
 from vektr_ops.selfplay import DatagenFailed, RECORD_BYTES, generate
 from vektr_ops.store import LocalStore, StoreUnavailable
@@ -13,14 +14,25 @@ from vektr_ops.store import LocalStore, StoreUnavailable
 NET = "4a10db9d9f3f084c"
 
 
-def champion_store(tmp_path, net=NET, net_bytes=b"netbytes"):
+def vknn(hidden):
+    return b"VKNN" + bytes(4) + hidden.to_bytes(4, "little") + b"rest"
+
+
+@pytest.fixture(autouse=True)
+def checkout_builds_128(monkeypatch):
+    """The checkout's committed network is 128 wide unless a test says otherwise."""
+    monkeypatch.setattr(builds, "commit_hidden", lambda root, commit: 128)
+
+
+def champion_store(tmp_path, net=NET, net_bytes=None):
+    net_bytes = vknn(128) if net_bytes is None else net_bytes
     from helpers import store_with_champion
 
     store = store_with_champion(tmp_path / "store")
     m = load(store)
     m.champion_version().net = net
     save(store, m)
-    if net and net_bytes is not None:
+    if net and net_bytes is not False:
         store.write_bytes("nets", f"nets/{net}.vknn", net_bytes)
     return store
 
@@ -38,7 +50,7 @@ def fake_run(commands=None, size=None, status=0, stderr="", write=True):
     return run
 
 
-def build(root, commit):
+def build(root, commit, **kw):
     return Path("/fake/vektr")
 
 
@@ -76,7 +88,7 @@ def test_the_champions_network_is_given_to_the_engine(tmp_path):
 
     go(store, tmp_path, run)
     c = commands[0]
-    assert seen["net"] == b"netbytes"
+    assert seen["net"] == vknn(128)
     assert c[1] == "datagen"
     for flag, value in [("--nodes", "5000"), ("--positions", "10"), ("--threads", "2")]:
         assert c[c.index(flag) + 1] == value
@@ -91,7 +103,7 @@ def test_a_champion_without_a_network_uses_the_built_in_one(tmp_path):
 
 
 def test_a_network_missing_from_the_store_refuses(tmp_path):
-    store = champion_store(tmp_path, net_bytes=None)
+    store = champion_store(tmp_path, net_bytes=False)
     commands = []
     with pytest.raises(DatagenFailed):
         go(store, tmp_path, fake_run(commands))
@@ -255,3 +267,65 @@ def test_a_held_lock_refuses_and_touches_nothing(tmp_path):
     assert len(go(store, tmp_path, fake_run(commands)).split("-")) >= 4
     assert len(commands) == 1
     assert selfplay.flush(store, tmp_path) == 0
+
+
+def recording_build(calls):
+    def record(root, commit, **kw):
+        calls.append((commit, kw))
+        return Path("/fake/vektr")
+
+    return record
+
+
+def test_the_same_width_builds_the_checkout_as_before(tmp_path):
+    store = champion_store(tmp_path)
+    calls = []
+    go(store, tmp_path, fake_run(), build=recording_build(calls))
+    assert calls == [("a" * 40, {})]
+
+
+def named(data):
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def test_a_different_width_builds_with_the_champions_network_compiled_in(tmp_path):
+    net = named(vknn(256))
+    store = champion_store(tmp_path, net=net, net_bytes=vknn(256))
+    store.write_bytes("nets", f"nets/{net}.check", b"checkbytes")
+    calls, commands = [], []
+    path = go(store, tmp_path, fake_run(commands), build=recording_build(calls))
+    [(commit, kw)] = calls
+    assert commit == "a" * 40
+    assert kw["overlay"] == (vknn(256), b"checkbytes")
+    assert kw["id"] == f"{'a' * 12}-{net[:8]}"
+    assert store.list("data", selfplay.PREFIX) == [path]
+
+
+def test_a_damaged_local_copy_is_removed_and_never_compiled_in(tmp_path):
+    good = vknn(256)
+    net = named(good)
+    store = champion_store(tmp_path, net=net, net_bytes=good)
+    store.write_bytes("nets", f"nets/{net}.check", b"checkbytes")
+    local = tmp_path / "state" / "nets" / f"{net}.vknn"
+    local.parent.mkdir(parents=True)
+    local.write_bytes(good[:-1] + b"X")
+    calls = []
+    with pytest.raises(DatagenFailed, match="does not match its name; it was removed and will be fetched again"):
+        go(store, tmp_path, fake_run(), build=recording_build(calls))
+    assert calls == [] and not local.exists()
+    assert store.list("data", selfplay.PREFIX) == []
+
+
+def test_a_different_width_without_a_check_file_names_both_widths(tmp_path):
+    store = champion_store(tmp_path, net_bytes=vknn(256))
+    commands = []
+    with pytest.raises(DatagenFailed, match=r"256.*128|128.*256"):
+        go(store, tmp_path, fake_run(commands))
+    assert commands == [] and store.list("data", selfplay.PREFIX) == []
+
+
+def test_an_unreadable_network_header_refuses_naming_the_checkout_width(tmp_path):
+    store = champion_store(tmp_path, net_bytes=b"netbytes")
+    with pytest.raises(DatagenFailed, match="128"):
+        go(store, tmp_path, fake_run())
+    assert store.list("data", selfplay.PREFIX) == []

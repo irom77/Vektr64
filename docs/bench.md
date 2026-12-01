@@ -5,7 +5,7 @@ The node count is a fingerprint of the search: it must be identical on every mac
 and changes only when search or evaluation changes. Speed (nps) depends on the machine.
 
 A row is added each time a technique switch or a parameter set is promoted, with the node count
-of that commit.
+of that commit. Rows name the hidden width when it is not 128.
 
 | Version | Change | Nodes | Laptop nps | Box nps |
 |---|---|---|---|---|

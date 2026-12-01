@@ -781,3 +781,36 @@ def test_an_uncertain_manual_burst_leaves_its_entry_at_the_reserve(isolated, mon
     entry = json.loads(store.read_bytes("nets", paths[0]))
     assert r.exit_code == 1 and "cost" not in entry and "burst --kill" in r.output
     assert "spend entry stays at its reserve" in r.output and "spent:" not in r.output
+
+
+def test_pod_body_carries_the_width_only_when_given():
+    assert pod_body("r1", "abc", 45, "t", GPUS[0], hidden=256)["env"]["VEKTR_HIDDEN"] == "256"
+    assert "VEKTR_HIDDEN" not in pod_body("r1", "abc", 45, "t", GPUS[0])["env"]
+
+
+def test_burst_script_passes_the_width():
+    text = (Path(__file__).resolve().parents[2] / "deploy" / "burst.sh").read_text()
+    assert text.count('${VEKTR_HIDDEN:+--hidden "$VEKTR_HIDDEN"}') == 2
+
+
+def test_burst_refuses_a_width_that_is_not_allowed(isolated, monkeypatch):
+    api = FakeApi()
+    configured(monkeypatch, isolated, api)
+    r = CliRunner().invoke(app, ["burst", "--minutes", "1", "--hidden", "100"])
+    assert r.exit_code == 2 and "error: --hidden must be a multiple of 16 from 16 to 1024" in r.output
+    assert api.calls == []
+
+
+def test_burst_sends_the_width_to_the_pod(isolated, monkeypatch):
+    api = FakeApi(creates=[GOOD], states=[{"status": "RUNNING"}, None])
+    configured(monkeypatch, isolated, api)
+    CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1", "--yes", "--hidden", "256"])
+    assert api.bodies and all(b["env"]["VEKTR_HIDDEN"] == "256" for b in api.bodies)
+
+
+def test_the_local_burst_passes_the_width_in_the_environment(isolated, monkeypatch):
+    seen = []
+    monkeypatch.setattr("vektr_ops.cli.subprocess.run", lambda cmd, **kw: seen.append(kw["env"]) or subprocess.CompletedProcess(cmd, 0))
+    CliRunner().invoke(app, ["burst", "--local", "--minutes", "1", "--run", "r1", "--hidden", "256"])
+    CliRunner().invoke(app, ["burst", "--local", "--minutes", "1", "--run", "r1"])
+    assert seen[0]["VEKTR_HIDDEN"] == "256" and "VEKTR_HIDDEN" not in seen[1]

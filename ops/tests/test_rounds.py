@@ -13,6 +13,12 @@ NET = "0123456789abcdef"
 ENV = {"RUNPOD_API_KEY": "rk_SECRET", "HF_TOKEN": "hf_SECRET", "VEKTR_AUTO_ROUNDS": "1", "VEKTR_MONTHLY_CAP_USD": "10"}
 
 
+@pytest.fixture(autouse=True)
+def champion_width(monkeypatch):
+    """The champion's network is 128 wide unless a test says otherwise; no store or git read."""
+    monkeypatch.setattr(rounds.builds, "version_hidden", lambda store, root, version: 128)
+
+
 def shard(i: int, net: str = NET) -> str:
     return f"selfplay/20261128T{i // 60:02d}{i % 60:02d}00Z-{net}-host-ab{i:03d}.vkd.gz"
 
@@ -734,3 +740,72 @@ def test_a_listed_pod_for_a_fresh_round_starts_nothing(tmp_path):
     calls = Calls()
     line = step(s, tmp_path, calls, running=lambda r: True)
     assert "already listed" in line and s.list("nets", "rounds/") == [] and calls.trained == []
+
+
+def test_a_new_round_records_and_trains_the_champion_s_width(tmp_path, monkeypatch):
+    monkeypatch.setattr(rounds.builds, "version_hidden", lambda store, root, version: 256)
+    s = champion_store(tmp_path)
+    add_shards(s, 120)
+    step(s, tmp_path, Calls())
+    assert saved_round(s)["hidden"] == 256
+    root = pod_root(tmp_path, monkeypatch)
+    seen = {}
+
+    def fake_run_pod(key, bodies, hard_s, **kw):
+        seen["bodies"] = bodies
+        return {"pod": "p9", "gpu": "g", "rate": 0.25, "outcome": "gone", "seconds": 3000}
+
+    monkeypatch.setattr(rounds.burst, "run_pod", fake_run_pod)
+    rounds.train_with_pod(s, root, ENV, saved_round(s), api=PodApi(), now=NOW)
+    assert all(b["env"]["VEKTR_HIDDEN"] == "256" for b in seen["bodies"])
+
+
+def test_no_round_when_the_champion_s_network_cannot_be_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(rounds.builds, "version_hidden", lambda store, root, version: None)
+    s = champion_store(tmp_path)
+    add_shards(s, 120)
+    calls = Calls()
+    assert step(s, tmp_path, calls) == "no round: the champion's network cannot be read"
+    assert s.list("nets", "rounds/") == [] and s.list("nets", "spend/") == [] and calls.trained == []
+
+
+def test_the_unreadable_network_reason_comes_after_the_cap_and_the_keys(tmp_path, monkeypatch):
+    def unread(store, root, version):
+        pytest.fail("the store was read although a round was not due")
+
+    monkeypatch.setattr(rounds.builds, "version_hidden", unread)
+    s = champion_store(tmp_path)
+    assert step(s, tmp_path, Calls()) == "no round: 0 of 120 new shards"
+    add_shards(s, 120)
+    no_key = {k: v for k, v in ENV.items() if k != "RUNPOD_API_KEY"}
+    assert step(s, tmp_path, Calls(), env=no_key) == "no round: RUNPOD_API_KEY is not set"
+    spend.open_entry(s, "x", "2026-12-01T01:00:00Z", 9.8)
+    assert step(s, tmp_path, Calls()).startswith("no round: the month's spend")
+
+
+def test_a_width_that_turns_unreadable_between_the_two_reads_starts_nothing(tmp_path, monkeypatch):
+    answers = iter([128, None])
+    monkeypatch.setattr(rounds.builds, "version_hidden", lambda store, root, version: next(answers))
+    s = champion_store(tmp_path)
+    add_shards(s, 120)
+    calls = Calls()
+    assert step(s, tmp_path, calls) == "no round: the champion's network cannot be read"
+    assert s.list("nets", "rounds/") == [] and s.list("nets", "spend/") == [] and calls.trained == []
+
+
+def test_a_round_written_before_this_change_still_trains(tmp_path, monkeypatch):
+    s = start(tmp_path, launched="2026-12-01T00:00:00Z")
+    assert "hidden" not in saved_round(s)
+    root = pod_root(tmp_path, monkeypatch)
+    seen = {}
+
+    def fake_run_pod(key, bodies, hard_s, **kw):
+        seen["bodies"] = bodies
+        return {"pod": "p9", "gpu": "g", "rate": 0.25, "outcome": "gone", "seconds": 3000}
+
+    monkeypatch.setattr(rounds.burst, "run_pod", fake_run_pod)
+    monkeypatch.setattr(rounds, "origin_main", lambda r: "c" * 40)
+    line = rounds.step(s, root, ENV, NOW, running=lambda r: False, register=None,
+                       train=lambda r: rounds.train_with_pod(s, root, ENV, r, api=PodApi(), now=NOW))
+    assert "attempt 2" in line
+    assert seen["bodies"] and all("VEKTR_HIDDEN" not in b["env"] for b in seen["bodies"])

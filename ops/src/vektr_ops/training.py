@@ -7,6 +7,7 @@ import sys
 import time
 from pathlib import Path
 
+from vektr_ops.builds import HIDDEN_ERROR, valid_hidden  # noqa: F401  (the one check, re-exported)
 from vektr_ops.selfplay import PER_NET, PREFIX, SUFFIX
 from vektr_ops.store import Store, StoreUnavailable
 
@@ -85,6 +86,7 @@ def run_training(
     minutes: float,
     shards: int | None = None,
     selfplay: int = PER_NET,
+    hidden: int | None = None,
     env: dict,
     start=subprocess.Popen,
     poll_s: float = 15,
@@ -132,6 +134,7 @@ def run_training(
     cmd = trainer_cmd(
         env, "vektr_trainer.train",
         "--shards", str(work / "shards"), "--out", str(out), "--minutes", str(minutes),
+        *(["--hidden", str(hidden)] if hidden is not None else []),
     )
     log_path = work / "trainer.log"
     with open(log_path, "wb") as log:

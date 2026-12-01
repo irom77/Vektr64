@@ -143,7 +143,7 @@ def train_with_pod(store: Store, root: Path, env: dict, round: dict, *, api, now
     token = env.get("HF_BURST_TOKEN") or env["HF_TOKEN"]
     commit = origin_main(root)
     hard_s = burst.hard_limit(ROUND_MINUTES)
-    bodies = [burst.pod_body(run, commit, ROUND_MINUTES, token, gpu) for gpu in burst.GPUS]
+    bodies = [burst.pod_body(run, commit, ROUND_MINUTES, token, gpu, hidden=round.get("hidden")) for gpu in burst.GPUS]
     entry = spend.open_entry(store, run, now, burst.MAX_RATE * hard_s / 3600)
     try:
         result = burst.run_pod(
@@ -193,7 +193,7 @@ def _close(store: Store, r: dict, status: str, now: str, reason: str | None = No
     save_round(store, r)
 
 
-def _start(store: Store, m: manifest.Manifest, now: str) -> dict:
+def _start(store: Store, root: Path, m: manifest.Manifest, now: str) -> dict:
     champion = m.champion_version()
     r = {
         "id": new_round_id(store, now),
@@ -201,6 +201,7 @@ def _start(store: Store, m: manifest.Manifest, now: str) -> dict:
         "parent": champion.id,
         "net_parent": champion.net,
         "newest_shard": max(shards_for(store, champion.net)),
+        "hidden": builds.version_hidden(store, root, champion),
         "started": now,
         "attempts": 1,
         "net": None,
@@ -228,7 +229,7 @@ def newest_open(existing: list[dict]) -> dict | None:
     return open_rounds[-1] if open_rounds else None
 
 
-def why_not(store: Store, m: manifest.Manifest, existing: list[dict], env: dict, now: str) -> str | None:
+def why_not(store: Store, root: Path, m: manifest.Manifest, existing: list[dict], env: dict, now: str) -> str | None:
     """Why no round starts now (the switch, the cap, the schedule, the keys), or None when one will."""
     enabled = env.get("VEKTR_AUTO_ROUNDS") == "1"
     reason = not_due(store, m, existing, now, spend.parse_cap(env.get("VEKTR_MONTHLY_CAP_USD")), enabled)
@@ -236,6 +237,8 @@ def why_not(store: Store, m: manifest.Manifest, existing: list[dict], env: dict,
         reason = "RUNPOD_API_KEY is not set"
     if reason is None and not (env.get("HF_BURST_TOKEN") or env.get("HF_TOKEN")):
         reason = "HF_TOKEN is not set"
+    if reason is None and builds.version_hidden(store, root, m.champion_version()) is None:
+        reason = "the champion's network cannot be read"  # last: it reads the store
     return reason
 
 
@@ -270,10 +273,12 @@ def step(
     r = newest_open(existing)
     if r is None:
         m = manifest.load(store)
-        reason = why_not(store, m, existing, env, now)
+        reason = why_not(store, root, m, existing, env, now)
         if reason is not None:
             return f"no round: {reason}"
-        r = _start(store, m, now)
+        r = _start(store, root, m, now)
+        if r["hidden"] is None:  # why_not read it a moment ago; never train a wide champion's successor at 128
+            return "no round: the champion's network cannot be read"
         if running(r):  # nothing is written: a listing fault must not use up an attempt
             return f"round {r['id']}: a pod named {burst.NAME_PREFIX}{r['run']} is already listed; nothing started"
         r["launched"] = now

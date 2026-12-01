@@ -6,7 +6,9 @@
 use cozy_chess::{BitBoard, Board, Color, Piece};
 use std::sync::{Arc, OnceLock};
 
-pub const HIDDEN: usize = 128;
+include!(concat!(env!("OUT_DIR"), "/net_shape.rs"));
+// The AVX2 loop's 32-bit lanes hold at most 2 * 255 * 255 * 127 * (HIDDEN / 8), below 2^31 up to 1024.
+const _: () = assert!(HIDDEN % 16 == 0 && HIDDEN >= 16 && HIDDEN <= 1024);
 pub const INPUTS: usize = 768;
 const QA: i32 = 255;
 const QB: i64 = 64;
@@ -108,18 +110,18 @@ impl Network {
         }
     }
 
-    fn finish(&self, sum: i32) -> i32 {
-        let cp = ((sum as i64 / QA as i64 + self.out_b as i64) * SCALE) / (QA as i64 * QB);
+    fn finish(&self, sum: i64) -> i32 {
+        let cp = ((sum / QA as i64 + self.out_b as i64) * SCALE) / (QA as i64 * QB);
         cp.clamp(-20000, 20000) as i32
     }
 
     pub fn evaluate_scalar(&self, acc: &Accumulator, stm: Color) -> i32 {
         let (us, them) = Self::halves(acc, stm);
-        let mut sum = 0i32;
+        let mut sum = 0i64;
         for j in 0..HIDDEN {
             let u = (us[j] as i32).clamp(0, QA);
             let t = (them[j] as i32).clamp(0, QA);
-            sum += u * u * self.out_w[j] as i32 + t * t * self.out_w[HIDDEN + j] as i32;
+            sum += (u * u * self.out_w[j] as i32 + t * t * self.out_w[HIDDEN + j] as i32) as i64;
         }
         self.finish(sum)
     }
@@ -143,7 +145,7 @@ impl Network {
         }
         let mut lanes = [0i32; 8];
         _mm256_storeu_si256(lanes.as_mut_ptr() as *mut __m256i, total);
-        self.finish(lanes.iter().sum())
+        self.finish(lanes.iter().map(|&l| l as i64).sum())
     }
 
     pub fn evaluate_board(&self, board: &Board) -> i32 {

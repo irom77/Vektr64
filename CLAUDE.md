@@ -5,7 +5,8 @@ measures and promotes new versions. Design: `docs/superpowers/specs/2026-11-27-v
 Plans: `docs/superpowers/plans/`.
 
 - `engine/` – the engine (Rust). Test with `(cd engine && cargo test --release)`. Search constants and
-  technique switches: `engine/params/search.txt`.
+  technique switches: `engine/params/search.txt`. The hidden width of the
+  network is read from `engine/nets/default.vknn` at build time.
 - `ops/` – gate, anchors, sync, page (Python, uv). Test with `uv run --project ops pytest ops/tests`.
 - `deploy/` – scripts and units for the play machine.
 - `docs/runbook.md` – how to operate the bot. `docs/box.md` – gotchas about the play machine:

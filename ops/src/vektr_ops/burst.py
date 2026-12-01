@@ -92,20 +92,24 @@ def redact(text: str, env: dict[str, str]) -> str:
     return text
 
 
-def pod_body(run: str, commit: str, minutes: float, hf_token: str, gpu: str, cloud: str = "SECURE") -> dict:
+def pod_body(run: str, commit: str, minutes: float, hf_token: str, gpu: str, cloud: str = "SECURE", hidden: int | None = None
+) -> dict:
     """The create request. The token travels only in `env`, never in the name or the command."""
+    env = {
+        "HF_TOKEN": hf_token,
+        "VEKTR_RUN": run,
+        "VEKTR_MINUTES": str(minutes),
+        "VEKTR_COMMIT": commit,
+    }
+    if hidden is not None:
+        env["VEKTR_HIDDEN"] = str(hidden)
     return {
         "name": f"{NAME_PREFIX}{run}",
         "image": IMAGE,
         "gpu": {"id": gpu, "count": 1},
         "cloud": cloud,
         "disk": 20,
-        "env": {
-            "HF_TOKEN": hf_token,
-            "VEKTR_RUN": run,
-            "VEKTR_MINUTES": str(minutes),
-            "VEKTR_COMMIT": commit,
-        },
+        "env": env,
         "cmd": start_cmd(commit, hard_limit(minutes)),
     }
 
