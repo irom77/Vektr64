@@ -19,7 +19,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5b) | `see` switched on as well, same network | 333,798 | 3.1M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5b) | `aspiration` switched on as well, same network | 357,364 | 3.2M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5b) | values from the tuning run `first` (10,000 games), same network | 384,416 | 2.9M (too short a run to time well) | not measured |
-| 0.2.0 (stage 5c) | network 22cafe2caea3c04c, width 256 (run h256-20261130: 45 minutes, 90M positions, 40 passes over the data against 57 at width 128, validation loss 0.00803), not gated yet | 304,960 | 2.7–2.9M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | network 22cafe2caea3c04c, width 256 (run h256-20261130: 45 minutes, 90M positions, 40 passes over the data against 57 at width 128, validation loss 0.00803); gate: accepted after 800 games, +51 ±18 Elo | 304,960 | 2.7–2.9M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
