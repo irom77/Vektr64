@@ -20,6 +20,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5b) | `aspiration` switched on as well, same network | 357,364 | 3.2M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5b) | values from the tuning run `first` (10,000 games), same network | 384,416 | 2.9M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | network 22cafe2caea3c04c, width 256 (run h256-20261130: 45 minutes, 90M positions, 40 passes over the data against 57 at width 128, validation loss 0.00803); gate: accepted after 800 games, +51 ±18 Elo | 304,960 | 2.7–2.9M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | network 95827163ddccf708, width 512 (run h512-20261201: 45 minutes on a faster GPU, 90M positions, 43 passes over the data, validation loss 0.00769); gate: rejected after 22,500 games, +0.6 ±3.5 Elo against the width-256 network; branch `net-h512`, not merged | 416,609 | 2.6–2.7M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
@@ -49,6 +50,11 @@ this time control.
 
 | Version | Engine | Anchor rating | Games | vs 2100 (W/D/L) | vs 2400 | vs 2700 | vs 3000 |
 |---|---|---|---|---|---|---|---|
+| 1cffe3433e7c | 0.2.0 (stage 5b), tuned values, network d68bb16d42047a19 | 2838 ±34 | 700 | 191/3/6 | 170/14/16 | 129/39/32 | 13/35/52 |
+| 7fe7c6ad5bf2 | 0.2.0 (stage 5c), network 22cafe2caea3c04c (width 256) | 2893 ±30 | 800 | 199/1/0 | 176/12/12 | 137/31/32 | 34/79/87 |
+
+`1cffe3433e7c` has 100 games against 3000 instead of 200: it was replaced as champion before its
+measurement finished.
 
 ## Self-play speed
 
