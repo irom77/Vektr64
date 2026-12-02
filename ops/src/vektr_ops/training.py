@@ -199,4 +199,8 @@ def install_net(store: Store, root: Path, run: str, check=None) -> str:
                 path.unlink(missing_ok=True) if data is None else path.write_bytes(data)
     if problems:
         raise NetCheckFailed("\n".join(problems))
-    return hashlib.sha256(net).hexdigest()[:16]
+    name = hashlib.sha256(net).hexdigest()[:16]
+    # Self-play on a checkout of another width builds the champion from these, as rounds do.
+    store.write_bytes("nets", f"nets/{name}.vknn", net, overwrite=True)
+    store.write_bytes("nets", f"nets/{name}.check", netcheck, overwrite=True)
+    return name

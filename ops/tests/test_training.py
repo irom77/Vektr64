@@ -214,6 +214,24 @@ def test_install_net_writes_both_files_and_returns_the_hash(tmp_path):
     assert (tmp_path / "engine/nets/default.check").read_bytes() == b"check"
 
 
+def test_install_net_stores_the_network_and_its_check_file_by_hash(tmp_path):
+    # A box whose checkout has another width builds the champion from these two files.
+    store = LocalStore(tmp_path / "store")
+    store.write_bytes("nets", "runs/r1/net.vknn", b"network")
+    store.write_bytes("nets", "runs/r1/net.check", b"check")
+    net = install_net(store, tmp_path, "r1")
+    assert store.read_bytes("nets", f"nets/{net}.vknn") == b"network"
+    assert store.read_bytes("nets", f"nets/{net}.check") == b"check"
+
+
+def test_a_failed_install_stores_nothing(tmp_path):
+    store, _ = seeded_engine(tmp_path)
+    with pytest.raises(NetCheckFailed):
+        install_net(store, tmp_path, "r1", check=lambda root: ["bad"])
+    net = hashlib.sha256(b"network").hexdigest()[:16]
+    assert store.read_bytes("nets", f"nets/{net}.check") is None
+
+
 def test_install_net_for_an_unknown_run_is_an_error(tmp_path):
     with pytest.raises(KeyError):
         install_net(LocalStore(tmp_path / "store"), tmp_path, "nope")

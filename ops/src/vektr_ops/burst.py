@@ -41,6 +41,7 @@ class BurstFailed(Exception):
     """
 
     pod_may_exist: bool = False
+    no_capacity: bool = False  # some GPU had no capacity: trying again later may succeed
 
 
 def hard_limit(minutes: float) -> int:
@@ -140,6 +141,7 @@ def launch(key: str, bodies: list[dict], *, max_rate: float = MAX_RATE, api=runp
     (no balance, a bad request) stops at once. A pod above `max_rate` is deleted, not used.
     """
     notes: list[str] = []
+    capacity = False
     for body in bodies:
         gpu = body["gpu"]["id"]
         try:
@@ -148,6 +150,7 @@ def launch(key: str, bodies: list[dict], *, max_rate: float = MAX_RATE, api=runp
         except runpod.RunpodError as error:
             if error.status in (400, 403):
                 notes.append(f"{gpu}: {error.message}")
+                capacity = True
                 continue
             if isinstance(error.status, int) and 400 <= error.status < 500:
                 raise BurstFailed(f"{gpu}: {error}") from error
@@ -167,7 +170,9 @@ def launch(key: str, bodies: list[dict], *, max_rate: float = MAX_RATE, api=runp
             failed.pod_may_exist = True
             raise failed from error
         notes.append(f"{gpu}: rate {cost} USD/h is above the cap of {max_rate}")
-    raise BurstFailed("no pod started:\n" + "\n".join(notes))
+    failed = BurstFailed("no pod started:\n" + "\n".join(notes))
+    failed.no_capacity = capacity
+    raise failed
 
 
 def watch(
@@ -240,6 +245,8 @@ def run_pod(
     confirm=None,
     clock=time.monotonic,
     say=_quiet,
+    wait_s: float = 0,
+    retry_s: float = 300,
 ) -> dict:
     """Launch a pod, wait for it, and make sure it is gone; returns what happened.
 
@@ -247,8 +254,19 @@ def run_pod(
     `confirm(pod, rate)` said no) and `seconds` (creation until the pod was gone). `say(text, err=False)`
     gets the progress lines. `BurstFailed` propagates when no pod started. Whatever goes wrong after
     the pod exists, a pod that is not known to be gone is deleted before the error leaves.
+
+    While no GPU has capacity, the launch is tried again every `retry_s` seconds for up to `wait_s`.
     """
-    pod = launch(key, bodies, max_rate=max_rate, api=api)
+    waited_from = clock()
+    while True:
+        try:
+            pod = launch(key, bodies, max_rate=max_rate, api=api)
+            break
+        except BurstFailed as error:
+            if not error.no_capacity or clock() - waited_from + retry_s > wait_s:
+                raise
+            say(f"no GPU free; trying again in {retry_s / 60:g} minutes")
+            time.sleep(retry_s)
     started = clock()
     pod_id = pod["id"]
     gone = False

@@ -14,13 +14,10 @@ The box's cap is $5.00 a month, so automatic rounds have $1.76 left this month (
 
 ## Open right now
 
-- [ ] Run `git pull` on the box once the branch `net-h512-180` is merged, so its checkout carries
-      the champion's network. Until then self-play fails (see the first item under Fixes).
-- [ ] Check that self-play runs on the box: `vektr-ops status` should show more than 0 of 120
-      shards for network `3fad99202ea0ef13` within a few hours of the pull. It failed from the
-      width-256 promotion until the box was pulled on 2026-12-01, and no shard has been seen since.
-- [ ] Add the anchor rating of `c1051d2eabe1` to the new-ladder table in `docs/bench.md` once
-      `vektr-ops status` shows it.
+- [x] Box pulled to `5243306` on 2026-12-01; self-play runs again for network `3fad99202ea0ef13`.
+- [ ] Confirm that shards arrive: `vektr-ops status` showed 0 of 120 on 2026-12-02, a few hours
+      after the pull, with the first shard still being played.
+- [x] Anchor rating of `c1051d2eabe1`: 2926 ±28, in `docs/bench.md`.
 - [ ] Automatic rounds train 45 minutes, and at width 512 that was not enough: the 45-minute
       network was level with width 256, the 180-minute one beat it. Their candidates will probably
       be rejected, at up to $0.65 each. Either raise `ROUND_MINUTES` in `rounds.py` (and the cost per
@@ -38,14 +35,11 @@ The box's cap is $5.00 a month, so automatic rounds have $1.76 left this month (
 
 ## Fixes
 
-- [ ] A network promoted from a by-hand burst has no check file in the store, so self-play on a
-      box whose checkout has another width fails every five minutes (`DatagenFailed: ... the store
-      has no check file for it; pull the commit that carries it`) until the box is pulled. Upload
-      the check file at `install-net` or at promotion, or at least add a line to the runbook.
-- [ ] `vektr-ops burst` gives up at once when RunPod has no GPU free. Add a retry, or a runbook
-      line; `--max-rate 0.90` lets the RTX 4090 qualify.
-- [ ] `vektr-ops status` shows an unhelpful fragment of the error when an engine build fails.
-- [ ] `builds.version_hidden` does not catch an `OSError` from git.
+- [x] `install-net` now stores the network and its check file under `nets/<hash>`, so a by-hand
+      promotion no longer breaks self-play on a checkout of another width.
+- [x] `vektr-ops burst --wait M` keeps trying every five minutes while no GPU is free.
+- [x] A failed engine build now records cargo's error lines instead of the head of its output.
+- [x] The network-width lookups in `builds.py` return None when git cannot be run.
 - [ ] Minor findings left from the stage 5a review, and test polish from stage 5c.
 - [ ] Set `HF_BURST_TOKEN` in `.env`: a fine-grained Hugging Face token limited to the two
       `vektr64-*` repos, so pods stop receiving the full `HF_TOKEN`.
