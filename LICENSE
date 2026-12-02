@@ -1,0 +1,21 @@
+Vektr64
+Copyright (C) 2026 Irek Romaniuk
+
+This repository is licensed in parts.
+
+1. The chess engine: everything under engine/, including its source code and its neural
+   network files (engine/nets/), is free software: you can redistribute it and/or modify it
+   under the terms of the GNU General Public License, version 3, as published by the Free
+   Software Foundation. The full text is in engine/LICENSE.
+
+   The engine is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+   without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+   See the GNU General Public License for more details.
+
+2. Everything else written for this project (ops/, trainer/, deploy/, docs/ and the other
+   files outside engine/) is Copyright (C) 2026 Irek Romaniuk, all rights reserved. It is not
+   licensed for copying, modification or redistribution without written permission.
+
+3. Third-party software keeps its own licence and is not covered by this file:
+   - bot/lichess-bot is a git submodule of https://github.com/lichess-bot-devs/lichess-bot,
+     licensed under the GNU Affero General Public License, version 3.
