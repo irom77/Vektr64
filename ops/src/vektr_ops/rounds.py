@@ -16,7 +16,7 @@ from vektr_ops.gate import pooled, test_id
 from vektr_ops.selfplay import PER_NET, shards_for
 from vektr_ops.store import Store, read_json, write_json
 
-ROUND_MINUTES = 45
+ROUND_MINUTES = 180  # 45 was not enough at width 512 (docs/bench.md)
 NEW_SHARDS = PER_NET
 MIN_GAP_S = 86400
 MAX_ATTEMPTS = 2

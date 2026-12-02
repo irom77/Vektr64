@@ -107,7 +107,7 @@ shard is finished.
 
 ## Automatic rounds
 
-The box can run a training round by itself: rent a pod for 45 minutes, train a network on the
+The box can run a training round by itself: rent a pod for 180 minutes, train a network on the
 Lichess data and the newest 120 self-play shards, register it as a candidate on the champion's
 engine, and follow its gate test to the end. Only the gate promotes. It is off until you turn it on.
 
@@ -152,7 +152,7 @@ step would do, and starts and writes nothing.
    registration) does. The worker's self-play counts the same way (only shards newer than the
    last such round), so it makes the 120 newer shards by itself; after a rejected round `status`
    reads e.g. `self-play: 5 of 120 shards for network <net>` and the count climbs to 120.
-7. `the month's spend $X plus $0.65 would pass the cap of $Y`.
+7. `the month's spend $X plus $2.00 would pass the cap of $Y`.
 8. `RUNPOD_API_KEY is not set`, or `HF_TOKEN is not set`.
 
 While a pod named for the run is still listed at RunPod, an open round waits (`training, the pod is
@@ -163,17 +163,18 @@ hand, `vektr-ops burst --list` shows the pods and `vektr-ops burst --kill` delet
 tool started. A launch that started no pod prints `no pod started (attempt n): <why>` and keeps
 the text as the round's reason; the round then tries again once.
 
-**What a round costs.** Before a pod starts, the round reserves its worst case, $0.65 (the rate
-cap of $0.60 an hour over the 65-minute hard limit). When the pod is gone the entry is closed at
-what it really cost, about $0.21 to $0.40. The reserve is not a hard ceiling: the watcher allows
-five minutes past the hard limit, so the real bill can pass $0.65 by a few cents (about $0.71 at
+**What a round costs.** Before a pod starts, the round reserves its worst case, $2.00 (the rate
+cap of $0.60 an hour over the 200-minute hard limit). When the pod is gone the entry is closed at
+what it really cost, about $0.90 to $1.50 on the GPUs under the rate cap (estimated; the 4090 is
+above it). The reserve is not a hard ceiling: the watcher allows
+five minutes past the hard limit, so the real bill can pass $2.00 by a few cents (about $2.05 at
 the rate cap), as in "Training a network" above. A launch that failed before any pod existed is
 closed at zero, and a round gets at most two attempts.
 
 **The ledger** is one JSON file per burst under `spend/<month>/` in the nets repo
 (`nets:spend/2026-11/`). A closed entry has a `cost`. An entry with no `cost` is open: a burst is
 running, a step was killed, a close failed, a manual burst was stopped with Ctrl-C, or a launch
-may have left a pod behind. An open entry counts at its reserve for the rest of that month: $0.65
+may have left a pod behind. An open entry counts at its reserve for the rest of that month: $2.00
 for an automatic burst; a manual one reserves its own rate cap times its hard limit. First check
 `vektr-ops burst --list` and delete any stray pod with `--kill`. To close the entry by hand, add
 the real `cost` to that file: a plain number of dollars, 0 or more. Anything else (`NaN`, a
@@ -398,8 +399,9 @@ their ops code and engine checkout have this change. Once the champion's network
 other engine branches onto `main` before gating them: an engine commit without `engine/build.rs`
 cannot hold a wide network, and the gate reports "engine and trainer disagree on the network".
 
-After a promotion, automatic rounds train the champion's width by themselves. They always train 45
-minutes (`ROUND_MINUTES` in `rounds.py`). If the promoted network needed 90 minutes, watch the
+After a promotion, automatic rounds train the champion's width by themselves. They always train 180
+minutes (`ROUND_MINUTES` in `rounds.py`; 45 until 2026-12-02, which was not enough at width 512).
+If the promoted network needed longer, watch the
 first automatic rounds after the promotion, and if their candidates keep being rejected, switch
 automatic rounds off with `VEKTR_AUTO_ROUNDS=0` in `.env` on the box. The self-play count starts
 again for the new network, as for any new network.
