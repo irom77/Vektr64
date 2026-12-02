@@ -1,0 +1,18 @@
+# TODO archive
+
+Completed items from [TODO.md](TODO.md), newest first.
+
+## 2026-12-02
+
+- [x] Automatic rounds train 180 minutes instead of 45 (PR #22); the box's cap was raised to
+      $10.00 a month.
+- [x] Anchor rating of `c1051d2eabe1`: 2926 ±28, in `docs/bench.md` (PR #21).
+- [x] `install-net` stores the network and its check file under `nets/<hash>`, so a by-hand
+      promotion no longer breaks self-play on a checkout of another width (PR #21).
+- [x] `vektr-ops burst --wait M` keeps trying every five minutes while no GPU is free (PR #21).
+- [x] A failed engine build records cargo's error lines instead of the head of its output (PR #21).
+- [x] The network-width lookups in `builds.py` return None when git cannot be run (PR #21).
+
+## 2026-12-01
+
+- [x] Box pulled to `5243306`; self-play runs again for network `3fad99202ea0ef13`.

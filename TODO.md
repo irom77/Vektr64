@@ -1,26 +1,21 @@
 # TODO
 
-- [ ] Add a simple, high-level architecture diagram at the top of the README showing the laptop,
-      the Ubuntu box, Hugging Face, RunPod and the Lichess server, with an auto-updating chart of
-      the bot's ranking right below it.
-- [ ] Integrate the Hermes personal agent running on the Ubuntu box, so I can ask it for bot
-      status updates based on where the project files live.
+Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
-## State on 2026-12-01
+## State on 2026-12-02
 
 Stages 1 to 5 of the design are built and merged. The champion is `c1051d2eabe1`: network
-`3fad99202ea0ef13`, width 512, trained for 180 minutes. Rented compute in December so far: $3.24.
-The box's cap is $10.00 a month (raised from $5.00 on 2026-12-02).
+`3fad99202ea0ef13`, width 512, trained for 180 minutes, anchor rating 2926 ±28. Rented compute in
+December so far: $3.24. The box's cap is $10.00 a month (raised from $5.00 on 2026-12-02), and
+automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Open right now
 
-- [x] Box pulled to `5243306` on 2026-12-01; self-play runs again for network `3fad99202ea0ef13`.
-- [ ] Confirm that shards arrive: `vektr-ops status` showed 0 of 120 on 2026-12-02, a few hours
-      after the pull, with the first shard still being played.
-- [x] Anchor rating of `c1051d2eabe1`: 2926 ±28, in `docs/bench.md`.
-- [x] Automatic rounds now train 180 minutes (worst case $2.00 each); the box's cap was raised to
-      $10.00 a month on 2026-12-02. Watch the first rounds: they run on GPUs under $0.60/h, slower
-      than the RTX 4090 that trained the champion, so they see the data fewer times.
+- [ ] Confirm that shards arrive: `vektr-ops status` should count them for network
+      `3fad99202ea0ef13`. The first shard was nearly written at 06:38 box time on 2026-12-02; one
+      takes about 20 minutes, so 120 take about 40 hours.
+- [ ] Watch the first automatic rounds (due around 2026-12-04): they run on GPUs under $0.60/h,
+      slower than the RTX 4090 that trained the champion, so they see the data fewer times.
 - [ ] Rebase other engine branches onto `main` before gating them.
 
 ## What the width experiments showed
@@ -34,11 +29,6 @@ The box's cap is $10.00 a month (raised from $5.00 on 2026-12-02).
 
 ## Fixes
 
-- [x] `install-net` now stores the network and its check file under `nets/<hash>`, so a by-hand
-      promotion no longer breaks self-play on a checkout of another width.
-- [x] `vektr-ops burst --wait M` keeps trying every five minutes while no GPU is free.
-- [x] A failed engine build now records cargo's error lines instead of the head of its output.
-- [x] The network-width lookups in `builds.py` return None when git cannot be run.
 - [ ] Minor findings left from the stage 5a review, and test polish from stage 5c.
 - [ ] Set `HF_BURST_TOKEN` in `.env`: a fine-grained Hugging Face token limited to the two
       `vektr64-*` repos, so pods stop receiving the full `HF_TOKEN`.
@@ -48,3 +38,11 @@ The box's cap is $10.00 a month (raised from $5.00 on 2026-12-02).
 - [ ] Branch `bot-accept-humans` (local only): open a PR, then restart the bot, which abandons
       the game in progress.
 - [ ] A second tuning run on the time-management parameters (`tm_*`); optional.
+
+## Owner's items
+
+- [ ] Add a simple, high-level architecture diagram at the top of the README showing the laptop,
+      the Ubuntu box, Hugging Face, RunPod and the Lichess server, with an auto-updating chart of
+      the bot's ranking right below it.
+- [ ] Integrate the Hermes personal agent running on the Ubuntu box, so I can ask it for bot
+      status updates based on where the project files live.
