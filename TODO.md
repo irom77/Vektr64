@@ -8,32 +8,33 @@
 
 ## State on 2026-12-01
 
-Stages 1 to 5 of the design are built and merged. The champion is `7fe7c6ad5bf2`: network
-`22cafe2caea3c04c`, width 256, anchor rating 2893 ±30. Rented compute in December so far: $3.24.
+Stages 1 to 5 of the design are built and merged. The champion is `c1051d2eabe1`: network
+`3fad99202ea0ef13`, width 512, trained for 180 minutes. Rented compute in December so far: $3.24.
 The box's cap is $5.00 a month, so automatic rounds have $1.76 left this month (a round costs up to $0.65).
 
 ## Open right now
 
-- [ ] **The gate of `net-h512-180` is running** (candidate `c1051d2eabe1`, network
-      `3fad99202ea0ef13`, width 512, 180 minutes of training, $2.62). The box finishes it by itself;
-      no laptop session is needed. Read the result with `vektr-ops status` (`last gate`).
-  - On accept, the bot switches by itself within ten minutes. Then: replace "not gated yet" in the
-    branch's `docs/bench.md` row with the result, open a PR for `net-h512-180`, and after the merge
-    run `git pull` on the box (see the self-play item below). Rebase other engine branches onto `main`.
-  - On reject, add the row with the result to `docs/bench.md` on a new branch off `main` (docs
-    only), and leave `net-h512-180` unmerged, like `net-h512`.
-- [ ] After the gate, check that self-play runs again on the box: `vektr-ops status` should show
-      more than 0 of 120 shards for network `22cafe2caea3c04c` within a few hours. It failed from the
+- [ ] Run `git pull` on the box once the branch `net-h512-180` is merged, so its checkout carries
+      the champion's network. Until then self-play fails (see the first item under Fixes).
+- [ ] Check that self-play runs on the box: `vektr-ops status` should show more than 0 of 120
+      shards for network `3fad99202ea0ef13` within a few hours of the pull. It failed from the
       width-256 promotion until the box was pulled on 2026-12-01, and no shard has been seen since.
+- [ ] Add the anchor rating of `c1051d2eabe1` to the new-ladder table in `docs/bench.md` once
+      `vektr-ops status` shows it.
+- [ ] Automatic rounds train 45 minutes, and at width 512 that was not enough: the 45-minute
+      network was level with width 256, the 180-minute one beat it. Their candidates will probably
+      be rejected, at up to $0.65 each. Either raise `ROUND_MINUTES` in `rounds.py` (and the cost per
+      round with it) or switch rounds off with `VEKTR_AUTO_ROUNDS=0` in the box's `.env`.
+- [ ] Rebase other engine branches onto `main` before gating them.
 
 ## What the width experiments showed
 
 - 256 against 128: accepted, +51 ±18 Elo (45 minutes, $0.21).
 - 512 against 256 at 45 minutes: rejected after 22,500 games, +0.6 ±3.5 Elo ($0.41).
-- 512 at 180 minutes: validation loss 0.00762 against 0.00769 at 45 minutes. Four times the
-  training changed almost nothing, so the 90M positions are the limit, not the training time.
-- Next gain is more likely from more and fresher self-play data at the champion's width (what
-  automatic rounds do) than from a wider network or a longer burst.
+- 512 against 256 at 180 minutes: accepted after 1,900 games, +24 ±11 Elo ($2.62, RTX 4090).
+  Validation loss hardly moved (0.00762 against 0.00769), so validation loss is a poor guide to
+  strength at this level; only the gate tells.
+- The wide network searches about 4% slower than the width-256 one (speed ratio 0.959).
 
 ## Fixes
 
