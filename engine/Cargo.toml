@@ -3,6 +3,7 @@ name = "vektr"
 version = "0.1.0"
 edition = "2021"
 description = "Vektr64 chess engine"
+license = "GPL-3.0-only"
 
 [lib]
 name = "vektr"

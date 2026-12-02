@@ -83,3 +83,9 @@ uv run --project trainer pytest trainer/tests
 uv run --project ops pytest ops/tests
 uv run --project ops pytest ops/tests -m slow   # the burst dry run (trains for a few seconds on CPU)
 ```
+
+## License
+
+The chess engine (`engine/`, including its network) is licensed under the GNU General Public
+License, version 3: see `engine/LICENSE`. The rest of the project's own code is all rights
+reserved, and the `bot/lichess-bot` submodule keeps its AGPL-3.0 licence. Details in `LICENSE`.
