@@ -50,6 +50,9 @@ laptop, and some credit in the RunPod account.
    of setup plus the training time, 65 minutes for `--minutes 45`) and asks to continue; `--yes`
    skips the question and answering no deletes the pod. The launcher then waits until the pod is
    gone and checks that the network is in the store.
+   When none of the four has a GPU free, the launcher stops with `no pod started`. `--wait 60`
+   keeps trying every five minutes for up to an hour; a price above `--max-rate` is not waited
+   out. `--max-rate 0.90` lets the RTX 4090 qualify.
    The "worst case" figure excludes the time RunPod spends pulling the image and the shutdown
    grace, so the real bill can be a little higher. **The launcher is the only guard until the
    container starts** (the in-pod watchdog does not exist yet): keep it running and never close
@@ -66,7 +69,9 @@ laptop, and some credit in the RunPod account.
    (the normal end); `pod deleted: ...` means the launcher deleted it (it stopped, overstayed,
    or was interrupted), and the reason follows.
 5. **Install the network:** `vektr-ops install-net first-<date>` writes it into `engine/nets/`,
-   builds the engine and runs the network check; on failure the old network stays.
+   builds the engine and runs the network check; on failure the old network stays. On success it
+   also copies the network and its check file to `nets/<hash>` in the store, so self-play on a
+   checkout of another width can build the champion once this network is promoted.
 6. **Commit it on a branch** (for example `net-first`) with the two network files and a
    `docs/bench.md` row, push, and run the gate as in the next section.
 7. **A burst that dies half-way** (pod lost, launcher interrupted, no network in the store):
@@ -404,7 +409,9 @@ width of the network committed in the worker's checkout (a wide network promoted
 while the worker is on `main`, or a rollback across widths), the worker builds the engine once
 more for that commit with the champion's network compiled in, and keeps it for later shards. The
 first shard after the change waits for that build. If the store has no check file for the network,
-self-play stops with an error that names both widths.
+self-play stops with an error that names both widths. `install-net` and automatic rounds both
+store it; a network installed by an older version of the tool may lack it, and then `git pull` on
+the box fixes it.
 
 To go back, `vektr-ops rollback` returns to the previous champion and its width. Self-play
 follows it as described above.

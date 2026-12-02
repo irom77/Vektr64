@@ -509,6 +509,7 @@ def burst(
     local: bool = typer.Option(False, "--local", help="Run the burst script on this machine; no RunPod."),
     cloud: str = typer.Option("secure", "--cloud", help="RunPod cloud: secure (default) or community."),
     hidden: int = typer.Option(None, "--hidden", help="Hidden width of the network (default 128)."),
+    wait: float = typer.Option(0, "--wait", help="Minutes to keep trying, every 5, while no GPU is free."),
 ) -> None:
     """Rent a GPU pod that trains a network, uploads it and always deletes itself."""
     from vektr_ops import burst as burst_mod
@@ -611,6 +612,7 @@ def burst(
             finished=_run_state(root, run),
             confirm=None if yes else (lambda pod, rate: typer.confirm("continue?", default=False)),
             say=lambda text, err=False: typer.echo(text, err=err),
+            wait_s=wait * 60,
         )
     except burst_mod.BurstFailed as error:
         if error.pod_may_exist:

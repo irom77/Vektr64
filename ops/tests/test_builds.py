@@ -339,3 +339,34 @@ def test_version_hidden_for_a_store_network_and_a_committed_one(tmp_path):
     after = git("rev-parse", "HEAD")
     assert version_hidden(store, repo, Version(id="v4", engine_commit=after)) == 128
     assert version_hidden(store, repo, Version(id="v5", engine_commit=before)) is None
+
+
+def test_cargo_failure_is_summarised_by_its_error_lines():
+    output = "\n".join(
+        ["   Compiling vektr v0.2.0"] * 50
+        + [
+            "error[E0308]: mismatched types",
+            "  --> src/search.rs:12:5",
+            "   |",
+            "12 |     x",
+            "warning: unused variable",
+            "error: could not compile `vektr` (bin \"vektr\") due to 1 previous error",
+        ]
+    )
+    summary = builds.cargo_errors(output)
+    assert summary.splitlines() == [
+        "error[E0308]: mismatched types",
+        "  --> src/search.rs:12:5",
+        "error: could not compile `vektr` (bin \"vektr\") due to 1 previous error",
+    ]
+
+
+def test_cargo_failure_without_error_lines_keeps_the_tail():
+    output = "\n".join(f"line {i}" for i in range(100))
+    assert builds.cargo_errors(output).splitlines() == [f"line {i}" for i in range(80, 100)]
+
+
+def test_network_width_lookups_survive_a_missing_checkout(tmp_path):
+    gone = tmp_path / "no-such-checkout"
+    assert builds.commit_hidden(gone, "abc") is None
+    assert builds.net_hash(gone, "abc") is None

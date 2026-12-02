@@ -53,6 +53,7 @@ this time control.
 |---|---|---|---|---|---|---|---|
 | 1cffe3433e7c | 0.2.0 (stage 5b), tuned values, network d68bb16d42047a19 | 2838 ±34 | 700 | 191/3/6 | 170/14/16 | 129/39/32 | 13/35/52 |
 | 7fe7c6ad5bf2 | 0.2.0 (stage 5c), network 22cafe2caea3c04c (width 256) | 2893 ±30 | 800 | 199/1/0 | 176/12/12 | 137/31/32 | 34/79/87 |
+| c1051d2eabe1 | 0.2.0 (stage 5c), network 3fad99202ea0ef13 (width 512, 180 minutes) | 2926 ±28 | 800 | 195/3/2 | 188/7/5 | 144/36/20 | 35/80/85 |
 
 `1cffe3433e7c` has 100 games against 3000 instead of 200: it was replaced as champion before its
 measurement finished.

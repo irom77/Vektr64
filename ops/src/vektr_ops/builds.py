@@ -51,14 +51,21 @@ def netcheck(binary: Path) -> bool:
     return done.returncode == 0 and ok is not None and int(ok.group(1)) > 0
 
 
+def committed_net(root: Path, commit: str) -> bytes | None:
+    """The default network committed at `commit`; None when absent or git cannot be run there."""
+    try:
+        shown = subprocess.run(
+            ["git", "show", f"{commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
+        )
+    except OSError:
+        return None
+    return shown.stdout if shown.returncode == 0 else None
+
+
 def net_hash(root: Path, commit: str) -> str | None:
     """First 16 hex of the SHA-256 of the default network at `commit`; None if it has none."""
-    shown = subprocess.run(
-        ["git", "show", f"{commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
-    )
-    if shown.returncode != 0:
-        return None
-    return hashlib.sha256(shown.stdout).hexdigest()[:16]
+    data = committed_net(root, commit)
+    return None if data is None else hashlib.sha256(data).hexdigest()[:16]
 
 
 def valid_hidden(hidden: int) -> bool:
@@ -79,19 +86,14 @@ def version_hidden(store: Store, root: Path, version: Version) -> int | None:
     if version.net_source == "store":
         data = store.read_bytes("nets", f"nets/{version.net}.vknn")
     else:
-        shown = subprocess.run(
-            ["git", "show", f"{version.engine_commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
-        )
-        data = shown.stdout if shown.returncode == 0 else None
+        data = committed_net(root, version.engine_commit)
     return None if data is None else net_hidden(data)
 
 
 def commit_hidden(root: Path, commit: str) -> int | None:
     """The hidden width of the default network committed at `commit`; None when absent or unreadable."""
-    shown = subprocess.run(
-        ["git", "show", f"{commit}:engine/nets/default.vknn"], cwd=root, capture_output=True
-    )
-    return net_hidden(shown.stdout) if shown.returncode == 0 else None
+    data = committed_net(root, commit)
+    return None if data is None else net_hidden(data)
 
 
 def changes_net(root: Path, commit: str) -> bool:
@@ -103,6 +105,21 @@ def changes_net(root: Path, commit: str) -> bool:
     if done.returncode not in (0, 1):
         raise RuntimeError(f"git diff failed ({done.returncode}): {done.stderr.strip()}")
     return done.returncode == 1
+
+
+def cargo_errors(output: str, tail: int = 20) -> str:
+    """The lines of a failed cargo build worth showing: each error with its location line.
+
+    Without any error line, the last `tail` lines.
+    """
+    lines = output.splitlines()
+    kept = []
+    for i, line in enumerate(lines):
+        if line.startswith("error"):
+            kept.append(line)
+            if i + 1 < len(lines) and lines[i + 1].lstrip().startswith("-->"):
+                kept.append(lines[i + 1])
+    return "\n".join(kept or lines[-tail:])
 
 
 def ensure_build(
@@ -172,7 +189,7 @@ def compile_into(
         ["cargo", "build", "--release"], cwd=scratch / "engine", capture_output=True, text=True
     )
     if built.returncode != 0:
-        raise BuildFailed(built.stdout + built.stderr)
+        raise BuildFailed(cargo_errors(built.stdout + built.stderr))
 
 
 def build_version(store: Store, root: Path, version: Version) -> Path:

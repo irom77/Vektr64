@@ -435,6 +435,36 @@ def test_run_pod_raises_when_no_pod_started(clock):
     assert api.deleted() == ["p0"]
 
 
+def test_run_pod_waits_for_capacity_when_asked(clock):
+    api = FakeApi(creates=[runpod.RunpodError(400, "none"), RUN_POD], states=[{"status": "RUNNING"}, None])
+    lines = []
+    got = run_pod("k", bodies(1), 3900, api=api, clock=clock, wait_s=600, retry_s=300,
+                  say=lambda text, err=False: lines.append(text))
+    assert got["pod"] == "p1" and clock.t >= 300
+    assert lines[0].startswith("no GPU free; trying again in 5 minutes")
+
+
+def test_run_pod_stops_waiting_when_the_wait_is_over(clock):
+    api = FakeApi(creates=[runpod.RunpodError(400, "none")] * 3)
+    with pytest.raises(BurstFailed, match="no pod started"):
+        run_pod("k", bodies(1), 3900, api=api, clock=clock, wait_s=600, retry_s=300)
+    assert [c for c in api.calls if c[0] == "create"] == [("create", GPUS[0])] * 3
+
+
+def test_run_pod_does_not_wait_out_a_refusal_other_than_capacity(clock):
+    api = FakeApi(creates=[runpod.RunpodError(402, "balance")])
+    with pytest.raises(BurstFailed):
+        run_pod("k", bodies(1), 3900, api=api, clock=clock, wait_s=3600, retry_s=300)
+    assert clock.t == 0
+
+
+def test_a_price_above_the_cap_is_not_waited_out(clock):
+    api = FakeApi(creates=[{"id": "p0", "cost": 0.9}])
+    with pytest.raises(BurstFailed):
+        run_pod("k", bodies(1), 3900, api=api, clock=clock, wait_s=3600, retry_s=300)
+    assert clock.t == 0
+
+
 # --- the command ---------------------------------------------------------------------------
 
 @pytest.fixture
@@ -814,3 +844,17 @@ def test_the_local_burst_passes_the_width_in_the_environment(isolated, monkeypat
     CliRunner().invoke(app, ["burst", "--local", "--minutes", "1", "--run", "r1", "--hidden", "256"])
     CliRunner().invoke(app, ["burst", "--local", "--minutes", "1", "--run", "r1"])
     assert seen[0]["VEKTR_HIDDEN"] == "256" and "VEKTR_HIDDEN" not in seen[1]
+
+
+def test_the_burst_command_passes_its_wait_on_in_seconds(isolated, monkeypatch):
+    api = FakeApi(creates=[runpod.RunpodError(400, "none")] * 4)
+    configured(monkeypatch, isolated, api)
+    seen = {}
+
+    def fake_run_pod(*a, **k):
+        seen.update(k)
+        raise BurstFailed("no pod started")
+
+    monkeypatch.setattr("vektr_ops.burst.run_pod", fake_run_pod)
+    CliRunner().invoke(app, ["burst", "--minutes", "45", "--run", "r1", "--yes", "--wait", "30"])
+    assert seen["wait_s"] == 1800
