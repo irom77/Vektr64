@@ -51,3 +51,6 @@ automatic rounds train 180 minutes (worst case $2.00 each).
       account as a computer account: FICS requires that for engine play.
 - [ ] Build a portal at chess.romaniuk.us to watch Vektr64's games live, with the position
       evaluated continuously to show who is winning.
+- [ ] Join bot teams so Vektr64 enters scheduled multi-bot Swiss and Arena tournaments, and track
+      its qualification for the bot leaderboards (`libot-lb` / bot boards).
+- [ ] Maintain the bot leaderboard's Top 100 in the repository.
