@@ -21,6 +21,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5b) | values from the tuning run `first` (10,000 games), same network | 384,416 | 2.9M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | network 22cafe2caea3c04c, width 256 (run h256-20261130: 45 minutes, 90M positions, 40 passes over the data against 57 at width 128, validation loss 0.00803); gate: accepted after 800 games, +51 ±18 Elo | 304,960 | 2.7–2.9M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | network 95827163ddccf708, width 512 (run h512-20261201: 45 minutes on a faster GPU, 90M positions, 43 passes over the data, validation loss 0.00769); gate: rejected after 22,500 games, +0.6 ±3.5 Elo against the width-256 network; branch `net-h512`, not merged | 416,609 | 2.6–2.7M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | network 3fad99202ea0ef13, width 512 (run h512-180-20261201: 180 minutes on an RTX 4090, 90M positions, 259 passes over the data, validation loss 0.00762 against 0.00769 after 45 minutes), not gated yet | 333,770 | 2.6M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
