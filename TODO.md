@@ -46,3 +46,11 @@ automatic rounds train 180 minutes (worst case $2.00 each).
       the bot's ranking right below it.
 - [ ] Integrate the Hermes personal agent running on the Ubuntu box, so I can ask it for bot
       status updates based on where the project files live.
+- [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account
+      `Vektrir` is registered, so it plays there too. First, ask the FICS admins to mark the
+      account as a computer account: FICS requires that for engine play.
+- [ ] Build a portal at chess.romaniuk.us to watch Vektr64's games live, with the position
+      evaluated continuously to show who is winning.
+- [ ] Join bot teams so Vektr64 enters scheduled multi-bot Swiss and Arena tournaments, and track
+      its qualification for the bot leaderboards (`libot-lb` / bot boards).
+- [ ] Maintain the bot leaderboard's Top 100 in the repository.
