@@ -10,7 +10,7 @@
 
 Stages 1 to 5 of the design are built and merged. The champion is `c1051d2eabe1`: network
 `3fad99202ea0ef13`, width 512, trained for 180 minutes. Rented compute in December so far: $3.24.
-The box's cap is $5.00 a month, so automatic rounds have $1.76 left this month (a round costs up to $0.65).
+The box's cap is $10.00 a month (raised from $5.00 on 2026-12-02).
 
 ## Open right now
 
@@ -18,10 +18,9 @@ The box's cap is $5.00 a month, so automatic rounds have $1.76 left this month (
 - [ ] Confirm that shards arrive: `vektr-ops status` showed 0 of 120 on 2026-12-02, a few hours
       after the pull, with the first shard still being played.
 - [x] Anchor rating of `c1051d2eabe1`: 2926 ±28, in `docs/bench.md`.
-- [ ] Automatic rounds train 45 minutes, and at width 512 that was not enough: the 45-minute
-      network was level with width 256, the 180-minute one beat it. Their candidates will probably
-      be rejected, at up to $0.65 each. Either raise `ROUND_MINUTES` in `rounds.py` (and the cost per
-      round with it) or switch rounds off with `VEKTR_AUTO_ROUNDS=0` in the box's `.env`.
+- [x] Automatic rounds now train 180 minutes (worst case $2.00 each); the box's cap was raised to
+      $10.00 a month on 2026-12-02. Watch the first rounds: they run on GPUs under $0.60/h, slower
+      than the RTX 4090 that trained the champion, so they see the data fewer times.
 - [ ] Rebase other engine branches onto `main` before gating them.
 
 ## What the width experiments showed

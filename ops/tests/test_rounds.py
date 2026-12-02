@@ -104,13 +104,13 @@ def test_later_not_due_reasons(tmp_path):
     s3 = champion_store(tmp_path / "three")
     add_shards(s3, 120)
     spend.open_entry(s3, "x", "2026-12-01T01:00:00Z", 9.8)
-    assert due(s3) == "the month's spend $9.80 plus $0.65 would pass the cap of $10.00"
+    assert due(s3) == "the month's spend $9.80 plus $2.00 would pass the cap of $10.00"
 
 
 def test_due_when_120_new_shards_and_room_under_the_cap(tmp_path):
     s = champion_store(tmp_path)
     add_shards(s, 120)
-    spend.open_entry(s, "x", "2026-12-01T01:00:00Z", 9.35)
+    spend.open_entry(s, "x", "2026-12-01T01:00:00Z", 7.95)
     assert due(s) is None
     assert due(s, enabled=True, cap=10.0, now="2026-12-01T04:00:00Z") is None
 
@@ -342,7 +342,7 @@ def test_train_with_pod_records_the_spend_and_survives_no_capacity(tmp_path, mon
     rounds.train_with_pod(s, root, ENV, saved_round(s), api=api, now=NOW)
     (path,) = s.list("nets", "spend/")
     entry = json.loads(s.read_bytes("nets", path))
-    assert entry["cost"] == 0.0 and entry["reserved"] == pytest.approx(0.65)
+    assert entry["cost"] == 0.0 and entry["reserved"] == pytest.approx(2.00)
     assert "SECRET" not in json.dumps(entry)
 
 
@@ -360,8 +360,8 @@ def test_train_with_pod_launches_with_the_burst_token_and_the_main_commit(tmp_pa
     rounds.train_with_pod(s, root, env, saved_round(s), api=PodApi(), now=NOW)
     body = seen["body"]
     assert body["env"]["HF_TOKEN"] == "hfb_SECRET" and body["env"]["VEKTR_COMMIT"] == "c" * 40
-    assert body["name"] == "vektr64-auto-20261201-1" and body["env"]["VEKTR_MINUTES"] == "45"
-    assert seen["hard_s"] == burst.hard_limit(45) and callable(seen["finished"])
+    assert body["name"] == "vektr64-auto-20261201-1" and body["env"]["VEKTR_MINUTES"] == "180"
+    assert seen["hard_s"] == burst.hard_limit(180) and callable(seen["finished"])
     (path,) = s.list("nets", "spend/")
     assert json.loads(s.read_bytes("nets", path))["cost"] == 0.21
 
@@ -392,7 +392,7 @@ def test_an_unexpected_error_leaves_the_entry_open_at_its_reserve(tmp_path, monk
         rounds.train_with_pod(s, root, ENV, saved_round(s), api=PodApi(), now=NOW)
     (path,) = s.list("nets", "spend/")
     assert "cost" not in json.loads(s.read_bytes("nets", path))
-    assert spend.month_total(s, "2026-12") == pytest.approx(0.65)
+    assert spend.month_total(s, "2026-12") == pytest.approx(2.00)
 
 
 def put_run_net(s, data=b"netbytes"):
@@ -445,7 +445,7 @@ def test_an_uncertain_launch_leaves_the_entry_at_its_reserve(tmp_path, monkeypat
     rounds.train_with_pod(s, root, ENV, saved_round(s), api=PodApi(), now=NOW)
     (path,) = s.list("nets", "spend/")
     assert "cost" not in json.loads(s.read_bytes("nets", path))
-    assert spend.month_total(s, "2026-12") == pytest.approx(0.65)
+    assert spend.month_total(s, "2026-12") == pytest.approx(2.00)
 
 
 @pytest.mark.parametrize(
@@ -455,7 +455,7 @@ def test_an_uncertain_launch_leaves_the_entry_at_its_reserve(tmp_path, monkeypat
         ({"VEKTR_MONTHLY_CAP_USD": "nope"}, "no monthly cap is set"),
         ({"RUNPOD_API_KEY": ""}, "RUNPOD_API_KEY is not set"),
         ({"HF_TOKEN": ""}, "HF_TOKEN is not set"),
-        ({"VEKTR_MONTHLY_CAP_USD": "0.5"}, "the month's spend $0.00 plus $0.65 would pass the cap of $0.50"),
+        ({"VEKTR_MONTHLY_CAP_USD": "0.5"}, "the month's spend $0.00 plus $2.00 would pass the cap of $0.50"),
     ],
 )
 def test_the_second_attempt_obeys_the_switch_the_cap_and_the_keys(tmp_path, change, reason):
@@ -557,8 +557,8 @@ def test_a_pod_under_its_limit_is_waited_for(tmp_path):
 
 
 def test_a_pod_over_its_limit_is_deleted(tmp_path):
-    s = start(tmp_path, launched="2026-12-01T02:30:00Z")  # 5400 s ago, more than 4500
-    assert 5400 > LIMIT
+    s = start(tmp_path, launched="2026-12-01T00:00:00Z")  # 14400 s ago, more than 13200
+    assert 14400 > LIMIT
     line = step(s, tmp_path, Calls(), running=lambda r: True)
     assert line == "round auto-20261201-1: deleted a pod that outlived its limit"
     assert step.reaped == ["auto-20261201-1"] and saved_round(s)["status"] == "training"
