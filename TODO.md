@@ -54,3 +54,7 @@ automatic rounds train 180 minutes (worst case $2.00 each).
 - [ ] Join bot teams so Vektr64 enters scheduled multi-bot Swiss and Arena tournaments, and track
       its qualification for the bot leaderboards (`libot-lb` / bot boards).
 - [ ] Maintain the bot leaderboard's Top 100 in the repository.
+- [ ] Get a public engine rating: submit Vektr64 to a rating list such as CCRL (testers play it
+      against many engines) or enter engine tournaments, so its strength is comparable with other
+      engines. The anchor rating in `docs/bench.md` is on a private scale against limited
+      Stockfish, and the gate only compares versions with each other.
