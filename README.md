@@ -4,10 +4,35 @@ A chess engine written from scratch that plays rated blitz on Lichess as the BOT
 [Vektr64](https://lichess.org/@/Vektr64), and is meant to get measurably stronger over time
 on a minimal budget.
 
+```mermaid
+flowchart LR
+    laptop["💻 Laptop<br/>write code, start runs by hand"]
+    github[("GitHub<br/>source code")]
+    box["🖥️ The box (home server)<br/>plays on Lichess · tests versions<br/>plays itself for training data"]
+    hf[("🤗 Hugging Face<br/>training shards · networks<br/>match results · champion")]
+    runpod["☁️ RunPod<br/>rented GPU trains<br/>a new network"]
+    lichess["♟️ Lichess<br/>rated blitz games"]
+    stockfish["Stockfish 19<br/>fixed-strength opponents"]
+
+    laptop -- push --> github
+    github -- code --> box
+    github -- code --> runpod
+    box <-- "moves" --> lichess
+    box -- "self-play shards,<br/>game records" --> hf
+    hf -- "shards" --> runpod
+    runpod -- "new network" --> hf
+    hf -- "candidate vs champion,<br/>new champion" --> box
+    box -. "anchor games" .-> stockfish
+    lichess -. "analysed positions<br/>(once, for the first shards)" .-> hf
+```
+
+How the loop works, in plain English: [docs/how-it-works.md](docs/how-it-works.md).
+
 - **Design:** [docs/superpowers/specs/2026-11-27-vektr64-design.md](docs/superpowers/specs/2026-11-27-vektr64-design.md)
 - **Stage 1 plan (the engine plays):** [docs/superpowers/plans/2026-11-27-stage1-engine-plays.md](docs/superpowers/plans/2026-11-27-stage1-engine-plays.md)
 - **Stage 2 plan (measuring tools):** [docs/superpowers/plans/2026-11-27-stage2-measuring-tools.md](docs/superpowers/plans/2026-11-27-stage2-measuring-tools.md)
 - **Stage 3 plan (the first network):** [docs/superpowers/plans/2026-11-28-stage3-first-network.md](docs/superpowers/plans/2026-11-28-stage3-first-network.md)
+- **How it works (plain English):** [docs/how-it-works.md](docs/how-it-works.md)
 - **Runbook:** [docs/runbook.md](docs/runbook.md)
 - **Bench baselines:** [docs/bench.md](docs/bench.md)
 
