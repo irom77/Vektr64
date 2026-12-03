@@ -41,9 +41,8 @@ automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Owner's items
 
-- [ ] Add a simple, high-level architecture diagram at the top of the README showing the laptop,
-      the Ubuntu box, Hugging Face, RunPod and the Lichess server, with an auto-updating chart of
-      the bot's ranking right below it.
+- [ ] Add an auto-updating chart of the bot's ranking below the README's architecture diagram.
+      (The diagram itself and its explanation in `docs/how-it-works.md` are done.)
 - [ ] Integrate the Hermes personal agent running on the Ubuntu box, so I can ask it for bot
       status updates based on where the project files live.
 - [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account

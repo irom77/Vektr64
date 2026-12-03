@@ -2,6 +2,10 @@
 
 Completed items from [TODO.md](TODO.md), newest first.
 
+## 2026-12-03
+
+- [x] Architecture diagram at the top of the README, explained in `docs/how-it-works.md`.
+
 ## 2026-12-02
 
 - [x] Automatic rounds train 180 minutes instead of 45 (PR #22); the box's cap was raised to
