@@ -4,6 +4,16 @@ A chess engine written from scratch that plays rated blitz on Lichess as the BOT
 [Vektr64](https://lichess.org/@/Vektr64), and is meant to get measurably stronger over time
 on a minimal budget.
 
+Vektr64 plays rated chess on Lichess from an Ubuntu box. On the same box, a background worker
+has the engine play practice games against itself, some of them starting from positions where it
+lost on Lichess, and uploads them to Hugging Face in batches called shards. Once 120 new shards
+are ready, the box rents a GPU on RunPod for about three hours (around $1.60) to train a new
+"brain" from that practice. The new brain then plays hundreds of games against the current one,
+and only if it proves stronger does the bot switch to it, by itself. Each new champion also plays
+800 games against weakened Stockfish at four fixed levels, as a measuring tape to track progress
+over time. Then practice starts again with the new brain, and the whole cycle repeats about every
+two days with no one touching it.
+
 ```mermaid
 flowchart LR
     laptop["💻 Laptop<br/>write code, start runs by hand"]
