@@ -6,6 +6,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 - [x] The first automatic round, `auto-20261204-1`, was accepted: network `c9ee099b76bb0f48`,
       +55 ±18 Elo after 800 games. The bot switched to it by itself; `main` now carries it.
+- [x] The Hermes personal agent on the box can answer bot status questions: `docs/hermes.md`
+      lists its read-only commands and rules and ends with the prompt to paste into it (PR #31).
+- [x] `vektr-ops status` shows each open gate's games, Elo and LLR against its bounds (PR #31).
 - [x] The bot accepts challenges from humans as well as bots (`only_bot: false`, PR #29); the
       box was pulled and the bot restarted between games.
 - [x] Self-play shards arrived for network `3fad99202ea0ef13`: the first automatic round
