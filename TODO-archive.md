@@ -4,6 +4,8 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-04
 
+- [x] The bot accepts challenges from humans as well as bots (`only_bot: false`, PR #29); the
+      box was pulled and the bot restarted between games.
 - [x] Self-play shards arrived for network `3fad99202ea0ef13`: the first automatic round
       (`auto-20261204-1`) started at 08:17 UTC on 120 of them.
 - [x] No engine branch needed a rebase: `net-h512` is the rejected 45-minute network, and

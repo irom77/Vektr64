@@ -34,8 +34,6 @@ automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Waiting for a decision
 
-- [ ] Branch `bot-accept-humans` (local only): open a PR, then restart the bot, which abandons
-      the game in progress.
 - [ ] A second tuning run on the time-management parameters (`tm_*`); optional.
 
 ## Owner's items
