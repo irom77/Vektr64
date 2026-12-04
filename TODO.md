@@ -40,9 +40,6 @@ automatic rounds train 180 minutes (worst case $2.00 each).
 
 - [ ] Add an auto-updating chart of the bot's ranking below the README's architecture diagram.
       (The diagram itself and its explanation in `docs/how-it-works.md` are done.)
-- [ ] Integrate the Hermes personal agent running on the Ubuntu box, so I can ask it for bot
-      status updates based on where the project files live. `docs/hermes.md` lists the commands
-      and rules and ends with a prompt to paste into Hermes; left: paste it and try a question.
 - [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account
       `Vektrir` is registered, so it plays there too. First, ask the FICS admins to mark the
       account as a computer account: FICS requires that for engine play.

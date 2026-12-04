@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-04
 
+- [x] The Hermes personal agent on the box can answer bot status questions: `docs/hermes.md`
+      lists its read-only commands and rules and ends with the prompt to paste into it (PR #31).
+- [x] `vektr-ops status` shows each open gate's games, Elo and LLR against its bounds (PR #31).
 - [x] The bot accepts challenges from humans as well as bots (`only_bot: false`, PR #29); the
       box was pulled and the bot restarted between games.
 - [x] Self-play shards arrived for network `3fad99202ea0ef13`: the first automatic round
