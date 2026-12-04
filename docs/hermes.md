@@ -1,0 +1,117 @@
+# Asking Hermes about Vektr64
+
+The Hermes personal agent runs on the same machine as the bot (`irom-sei`), so it can answer
+"how is the bot doing?" from the project's own commands and logs. This page lists what to give it
+and the rules it must keep. The prompt at the end can be pasted into Hermes as it is.
+
+Hermes only reads. Everything that changes what the bot plays, spends money, or restarts a service
+stays with the owner (see `CLAUDE.md` and `docs/box.md`).
+
+## Before you start
+
+- Hermes must run as `irom`, or as a user that can read `/home/irom/Vektr64` and the system journal
+  (the `systemd-journal` group). Check by asking it to run
+  `journalctl -u vektr64-round -n 5 --no-pager`: an empty answer or "No journal files were
+  opened" means it lacks the journal.
+- `uv` is at `/home/irom/.local/bin/uv`. A non-interactive shell does not have it on its `PATH`.
+
+## The commands
+
+All are read-only. Run them in `/home/irom/Vektr64`.
+
+| Question | Command |
+|---|---|
+| Overall state: champion, gate, shards, spend, round, rating | `/home/irom/.local/bin/uv run --project ops vektr-ops status` |
+| What the next training round waits for | `/home/irom/.local/bin/uv run --project ops vektr-ops round --dry-run` |
+| Are the services running? | `systemctl is-active vektr64 vektr64-worker vektr64-page vektr64-sync.timer vektr64-round.timer` |
+| Round steps (every 30 minutes) | `journalctl -u vektr64-round --since today --no-pager` |
+| Worker: gate games, self-play, errors | `journalctl -u vektr64-worker --since "-2 hours" --no-pager` |
+| The bot: challenges, games | `journalctl -u vektr64 --since "-1 hour" --no-pager` |
+| Champion sync (every ten minutes) | `journalctl -u vektr64-sync --since "-1 hour" --no-pager` |
+| Machine health | `free -m; cat /proc/pressure/cpu /proc/pressure/memory` |
+| Recent games | `ls -t bot/game_records/ \| head` (file names contain spaces; quote them) |
+
+`vektr-ops status` takes a few seconds and reads the Hugging Face store. Run it when asked, not on
+a short timer: the machine is shared and has little memory to spare.
+
+## Reading `vektr-ops status`
+
+```
+service: active
+champion: c1051d2eabe1
+playing: c1051d2eabe1
+anchor rating: 2926 ±28
+last gate: c1051d2eabe1 accept (1900 games)
+open tests: 1
+gate: c1051d2eabe1-c9ee099b 700 games, +51.0 ±19.5 Elo, LLR +2.56 (accept at +2.94, reject at -2.94)
+self-play: 2 of 120 shards for network 3fad99202ea0ef13, lost games: 72
+spend this month: $5.24 of $10.00
+round: auto-20261204-1 gating
+automatic rounds: on
+title: BOT
+blitz: 2383 (deviation 45, 241 games)
+rated games: 245
+in a game now: no
+```
+
+- `service`: whether the bot (`vektr64`) runs. `playing` should equal `champion`; for up to ten
+  minutes after a promotion it may still show the previous one.
+- `anchor rating`: strength on the project's own scale against limited Stockfish. It is not a
+  Lichess rating.
+- `gate`: a new version is being tested against the champion. It passes when LLR reaches the
+  accept value and fails at the reject value. The Elo figure is how much stronger the new version
+  looks, with its margin of error. A pass makes the new version the champion by itself.
+- `self-play`: practice-game files (shards) made since the last training round used them. A new
+  round needs 120. The count grows slowly while a gate test runs, because testing comes first,
+  and starts again from 0 after a round and after a new champion.
+- `spend this month`: money spent on rented GPUs against the monthly cap.
+- `round`: the newest automatic training round and its stage: `training`, `trained`, `gating`,
+  then `accepted`, `rejected` or `failed` (with a reason).
+- `blitz`, `rated games`, `in a game now`: from Lichess.
+- `rounds: unavailable`, `gate: ... unavailable`, `store: unreachable` or `lichess: unreachable`
+  mean that part could not be read; the rest is still valid.
+
+The runbook (`docs/runbook.md`) explains every line in more depth; "What holds a round back"
+explains each `round --dry-run` answer.
+
+## What is normal and what is not
+
+- Normal: 2 GB or more of swap in use; a `no round: ...` line in the round journal most of the
+  time; the self-play count standing still during a gate test.
+- Worth telling the owner: a service that is not `active`; `round: ... failed`; `sync error:`
+  in `status`; `datagen:` errors repeating in the worker journal; `available` memory under about
+  500 MB in `free -m`; a game the bot lost on time (a PGN with `[Termination "Time forfeit"]` in
+  which Vektr64 has the losing result). A time forfeit that Vektr64 won is normal: the opponent
+  ran out of time.
+
+## Prompt to paste into Hermes
+
+```text
+You can answer questions about Vektr64, my chess bot on Lichess, which runs on this machine.
+The project is in /home/irom/Vektr64. Background reading, in this order: docs/hermes.md,
+docs/how-it-works.md, TODO.md, docs/runbook.md, docs/box.md.
+
+To answer, run these read-only commands in /home/irom/Vektr64 (uv is at /home/irom/.local/bin/uv):
+- /home/irom/.local/bin/uv run --project ops vektr-ops status
+- /home/irom/.local/bin/uv run --project ops vektr-ops round --dry-run
+- systemctl is-active vektr64 vektr64-worker vektr64-page vektr64-sync.timer vektr64-round.timer
+- journalctl -u vektr64-round (or vektr64-worker, vektr64, vektr64-sync) --since <time> --no-pager
+- free -m; cat /proc/pressure/cpu /proc/pressure/memory
+- ls -t bot/game_records/ | head   (file names contain spaces; quote them)
+docs/hermes.md explains every line of `vektr-ops status` and what is normal.
+
+Rules, with no exceptions:
+1. Never open, print, copy, source or summarise /home/irom/Vektr64/.env or any file of tokens.
+   Never show a value that looks like a token or key.
+2. Only read. Never run systemctl start/stop/restart/enable/disable, git pull/commit/push/checkout,
+   or any vektr-ops command other than `status` and `round --dry-run`. Never edit a file in the
+   project. Restarting the bot abandons a game; other commands can change what the bot plays
+   or spend money.
+3. Do not touch the other services on this machine (Kasm, Home Assistant, CouchDB, yourself).
+4. Run `vektr-ops status` only when I ask; do not poll it.
+5. Answer in plain words: is the bot running and playing, its Lichess blitz rating, whether a
+   new version is being tested and how close it is to passing or failing, the self-play count,
+   this month's spend, and anything from the "worth telling the owner" list in docs/hermes.md.
+   Quote numbers as the commands print them. If a command fails, say which one and what it
+   printed; do not try to fix it.
+```

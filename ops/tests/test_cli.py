@@ -135,6 +135,46 @@ def test_status_shows_champion_gate_and_sync_error(monkeypatch, tmp_path):
     assert "last gate: bbbbbbbbbbbb reject" in out and "sync error: SyncRefused: boom" in out
 
 
+def test_status_shows_each_open_gate_s_progress(monkeypatch, tmp_path):
+    from helpers import store_with_champion_and_candidate
+
+    offline(monkeypatch)
+    store_with_champion_and_candidate(tmp_path)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.pooled", lambda store, test: ((15, 58, 86, 105, 36), 600))
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    out = CliRunner().invoke(app, ["status"]).output
+    assert "open tests: 1" in out
+    assert "gate: bbbbbbbbbbbb 600 games, +51.9 ±21.4 Elo, LLR +2.15 (accept at +2.94, reject at -2.94)" in out
+
+
+def test_status_shows_a_gate_with_no_games_yet(monkeypatch, tmp_path):
+    from helpers import store_with_champion_and_candidate
+
+    offline(monkeypatch)
+    store_with_champion_and_candidate(tmp_path)
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    out = CliRunner().invoke(app, ["status"]).output
+    assert "gate: bbbbbbbbbbbb 0 games, LLR +0.00 (accept at +2.94, reject at -2.94)" in out
+
+
+def test_status_survives_a_gate_that_cannot_be_read(monkeypatch, tmp_path):
+    from helpers import store_with_champion_and_candidate
+
+    def broken(store, test):
+        raise ValueError("bad batch")
+
+    offline(monkeypatch)
+    store_with_champion_and_candidate(tmp_path)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.pooled", broken)
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    r = CliRunner().invoke(app, ["status"])
+    assert r.exit_code == 0 and "gate: bbbbbbbbbbbb unavailable (ValueError)" in r.output
+    assert "self-play:" in r.output
+
+
 def test_status_shows_selfplay_progress(monkeypatch, tmp_path):
     from helpers import store_with_champion_only
 

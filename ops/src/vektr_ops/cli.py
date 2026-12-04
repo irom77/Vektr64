@@ -877,6 +877,29 @@ def round_lines(store: Store, env: dict) -> None:
         typer.echo(line)
 
 
+def gate_lines(store: Store, m: manifest.Manifest) -> None:
+    """One progress line per open test: games, Elo and the log-likelihood ratio against its bounds."""
+    from vektr_ops.stats import bounds
+
+    champion = m.champion_version()
+    if champion is None:
+        return
+    reject_at, accept_at = bounds()
+    for candidate in m.candidates():
+        try:
+            v = gate_mod.verdict(*gate_mod.pooled(store, gate_mod.test_id(champion.id, candidate.id)))
+        except StoreUnavailable:
+            return
+        except Exception as error:  # a broken batch file must not break `status`
+            typer.echo(f"gate: {candidate.id} unavailable ({type(error).__name__})")
+            continue
+        elo = f"{v['elo']:+.1f} ±{v['margin']:.1f} Elo, " if v["games"] else ""
+        typer.echo(
+            f"gate: {candidate.id} {v['games']} games, {elo}LLR {v['llr']:+.2f} "
+            f"(accept at {accept_at:+.2f}, reject at {reject_at:+.2f})"
+        )
+
+
 def store_lines(root: Path) -> None:
     """Status lines that come from the store and from this machine's sync state."""
     from vektr_ops.sync import current_id
@@ -907,6 +930,7 @@ def store_lines(root: Path) -> None:
         open_tests = len(m.candidates())
         if open_tests:
             typer.echo(f"open tests: {open_tests}")
+            gate_lines(store, m)
         selfplay_line(store, champion)
         round_lines(store, load_env(root))
     if note.is_file():

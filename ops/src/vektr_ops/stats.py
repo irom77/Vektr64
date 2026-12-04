@@ -38,11 +38,17 @@ def llr(penta: Penta, elo0: float = 0.0, elo1: float = 5.0) -> float:
     return n * (s1 - s0) * (2.0 * mean - s0 - s1) / (2.0 * var)
 
 
+def bounds(alpha: float = 0.05, beta: float = 0.05) -> tuple[float, float]:
+    """The log-likelihood ratios at which a test is rejected and accepted."""
+    return math.log(beta / (1.0 - alpha)), math.log((1.0 - beta) / alpha)
+
+
 def decide(llr_value: float, alpha: float = 0.05, beta: float = 0.05) -> str:
     """`accept`, `reject` or `continue` for a running log-likelihood ratio."""
-    if llr_value >= math.log((1.0 - beta) / alpha):
+    reject_at, accept_at = bounds(alpha, beta)
+    if llr_value >= accept_at:
         return "accept"
-    if llr_value <= math.log(beta / (1.0 - alpha)):
+    if llr_value <= reject_at:
         return "reject"
     return "continue"
 
