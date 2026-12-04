@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-04
 
+- [x] Anchor rating of `c1051d2eabe1-c9ee099b`: 2925 ±30, in `docs/bench.md`.
+- [x] The round unit's timeout is 4h, installed on the box (PR #33).
+- [x] The ledger entry of `auto-20261204-1` closed by hand at $1.57, from RunPod's billing.
 - [x] The first automatic round, `auto-20261204-1`, was accepted: network `c9ee099b76bb0f48`,
       +55 ±18 Elo after 800 games. The bot switched to it by itself; `main` now carries it.
 - [x] The Hermes personal agent on the box can answer bot status questions: `docs/hermes.md`
