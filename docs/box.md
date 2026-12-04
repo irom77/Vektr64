@@ -60,6 +60,11 @@ one costs time. How to operate the bot is in `docs/runbook.md`; this file is onl
   on could both start a round.
 - A version made from a network alone has an id like `5ba3789a5954-01234567`: the engine commit,
   then the first 8 characters of the network's hash. Older ids are unchanged.
+- The step that launches a pod waits for the whole burst, so `TimeoutStartSec` in
+  `vektr64-round.service` must outlast it (4h for 180-minute rounds). At 2h, systemd killed the
+  step of `auto-20261204-1` mid-burst: the round went on, but its ledger entry stayed open at the
+  $2.00 reserve. After changing the unit: `sudo cp deploy/vektr64-round.service
+  /etc/systemd/system/` and `sudo systemctl daemon-reload`.
 - A pod that stays listed at RunPod holds the round until the step deletes it, ten minutes after its
   hard limit (75 minutes after launch); `vektr-ops burst --list`, then `--kill`, does it by hand.
 
