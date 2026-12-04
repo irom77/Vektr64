@@ -2,19 +2,23 @@
 
 Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
-## State on 2026-12-02
+## State on 2026-12-04
 
-Stages 1 to 5 of the design are built and merged. The champion is `c1051d2eabe1`: network
-`3fad99202ea0ef13`, width 512, trained for 180 minutes, anchor rating 2926 ±28. Rented compute in
-December so far: $3.24. The box's cap is $10.00 a month (raised from $5.00 on 2026-12-02), and
-automatic rounds train 180 minutes (worst case $2.00 each).
+Stages 1 to 5 of the design are built and merged. The champion is `c1051d2eabe1-c9ee099b`:
+network `c9ee099b76bb0f48`, width 512, from the first automatic round (`auto-20261204-1`), accepted
+after 800 games at +55 ±18 Elo over `3fad99202ea0ef13`. Its anchor rating is not measured yet.
+Rented compute in December: $5.24 as booked, of which $2.00 is the round's unclosed reserve (its
+step was killed before it booked the real cost; see `docs/box.md`). The box's cap is $10.00 a
+month, and automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Open right now
 
-- [ ] Watch the first automatic round, `auto-20261204-1` (network `c9ee099b76bb0f48`, trained
-      180 minutes). At 14:05 UTC on 2026-12-04 its gate stood at +51 ±24 Elo after 500 games
-      (LLR +1.74). On accept the bot switches by itself; then update `docs/bench.md` and check
-      that self-play counts shards for the new network.
+- [ ] After merging the round-unit fix: on the box, `git pull`, `sudo cp
+      deploy/vektr64-round.service /etc/systemd/system/`, `sudo systemctl daemon-reload`. Needed
+      before the next round launches (it waits for 120 new shards, about 40 hours).
+- [ ] Record the anchor rating of `c1051d2eabe1-c9ee099b` in `docs/bench.md` once it is measured.
+- [ ] Optional: close the ledger entry `nets:spend/2026-12/auto-20261204-1-20261204T081729Z.json`
+      with the real cost from RunPod's billing (runbook, "What a round costs").
 - [ ] Rebase other engine branches onto `main` before gating them (none open on 2026-12-04).
 
 ## What the width experiments showed

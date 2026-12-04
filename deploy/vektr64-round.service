@@ -12,4 +12,5 @@ Environment=PATH=/home/irom/.cargo/bin:/home/irom/.local/bin:/usr/local/bin:/usr
 ExecStart=/home/irom/.local/bin/uv run --project ops vektr-ops round
 Nice=19
 MemoryMax=700M
-TimeoutStartSec=2h
+# The step that launches a pod waits for the whole burst (180 minutes plus setup); stay above it.
+TimeoutStartSec=4h

@@ -852,3 +852,14 @@ def test_a_second_attempt_whose_pod_ran_does_not_report_the_first_launch_error(t
     assert saved_round(s)["reason"] is None
     step(s, tmp_path, Once(), now="2026-12-01T08:00:00Z")
     assert saved_round(s)["reason"] == "no network after 2 attempts"
+
+
+def test_the_round_unit_outlasts_a_whole_burst():
+    # the step that launches a pod waits for it; a unit timeout shorter than that kills the step
+    # before it books the cost (auto-20261204-1 was killed at 2h and left its entry at the reserve)
+    from pathlib import Path
+
+    unit = (Path(__file__).parents[2] / "deploy" / "vektr64-round.service").read_text()
+    value = next(line.split("=", 1)[1].strip() for line in unit.splitlines() if line.startswith("TimeoutStartSec="))
+    assert value.endswith("h"), "state the timeout in whole hours"
+    assert int(value[:-1]) * 3600 >= burst.hard_limit(rounds.ROUND_MINUTES) + 1800
