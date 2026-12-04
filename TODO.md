@@ -11,12 +11,11 @@ automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Open right now
 
-- [ ] Confirm that shards arrive: `vektr-ops status` should count them for network
-      `3fad99202ea0ef13`. The first shard was nearly written at 06:38 box time on 2026-12-02; one
-      takes about 20 minutes, so 120 take about 40 hours.
-- [ ] Watch the first automatic rounds (due around 2026-12-04): they run on GPUs under $0.60/h,
-      slower than the RTX 4090 that trained the champion, so they see the data fewer times.
-- [ ] Rebase other engine branches onto `main` before gating them.
+- [ ] Watch the first automatic round, `auto-20261204-1` (network `c9ee099b76bb0f48`, trained
+      180 minutes). At 14:05 UTC on 2026-12-04 its gate stood at +51 ±24 Elo after 500 games
+      (LLR +1.74). On accept the bot switches by itself; then update `docs/bench.md` and check
+      that self-play counts shards for the new network.
+- [ ] Rebase other engine branches onto `main` before gating them (none open on 2026-12-04).
 
 ## What the width experiments showed
 
@@ -29,7 +28,7 @@ automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Fixes
 
-- [ ] Minor findings left from the stage 5a review, and test polish from stage 5c.
+- [ ] Test polish from stage 5c (no list of what was meant was recorded; drop it if nothing comes to mind).
 - [ ] Set `HF_BURST_TOKEN` in `.env`: a fine-grained Hugging Face token limited to the two
       `vektr64-*` repos, so pods stop receiving the full `HF_TOKEN`.
 

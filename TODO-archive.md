@@ -2,6 +2,17 @@
 
 Completed items from [TODO.md](TODO.md), newest first.
 
+## 2026-12-04
+
+- [x] Self-play shards arrived for network `3fad99202ea0ef13`: the first automatic round
+      (`auto-20261204-1`) started at 08:17 UTC on 120 of them.
+- [x] No engine branch needed a rebase: `net-h512` is the rejected 45-minute network, and
+      `bot-accept-humans` changes only the bot's configuration.
+- [x] Stage 5a review leftovers: self-play skips an unreadable round file; a round that fails
+      after two launches keeps the last launch error in its reason; a closed ledger entry with a
+      valid `cost` counts that cost whatever its `reserved`, and a huge integer `cost` no longer
+      stops the step; tests refuse network connections; `CLAUDE.md` wrapped.
+
 ## 2026-12-03
 
 - [x] Architecture diagram at the top of the README, explained in `docs/how-it-works.md`.

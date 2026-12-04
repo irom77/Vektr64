@@ -90,7 +90,7 @@ def progress_line(v: dict) -> str:
 def shards_used(store: Store) -> str:
     """The newest self-play shard a finished round already trained on, for the champion's network."""
     champion = manifest.load(store).champion_version()
-    return rounds.used_up_to(rounds.load_rounds(store), champion.net if champion else None)
+    return rounds.used_up_to(rounds.load_rounds(store, skip_broken=True), champion.net if champion else None)
 
 
 @app.command()

@@ -986,3 +986,24 @@ def test_train_refuses_a_width_that_is_not_allowed(monkeypatch, tmp_path):
     monkeypatch.setattr("vektr_ops.training.run_training", lambda *a, **k: pytest.fail("trained"))
     r = CliRunner().invoke(app, ["train", "--run", "r1", "--minutes", "1", "--hidden", "2000"])
     assert r.exit_code == 2 and "error: --hidden must be a multiple of 16 from 16 to 1024" in r.output
+
+
+def test_self_play_survives_a_broken_round_file(tmp_path):
+    from helpers import store_with_champion
+
+    from vektr_ops import cli as cli_mod
+    from vektr_ops.manifest import update
+    from vektr_ops.store import write_json
+
+    s = store_with_champion(tmp_path / "store")
+    net = "0123456789abcdef"
+
+    def change(m):
+        m.get(m.champion).net = net
+
+    update(s, change)
+    write_json(s, "nets", "rounds/auto-20261129-1.json",
+               {"id": "auto-20261129-1", "status": "rejected", "net_parent": net, "net": "f" * 16,
+                "newest_shard": "selfplay/x"})
+    s.write_bytes("nets", "rounds/broken.json", b"{not json")
+    assert cli_mod.shards_used(s) == "selfplay/x"

@@ -100,3 +100,18 @@ def test_over_cap_treats_a_non_finite_total_as_over(store, monkeypatch):
 
     monkeypatch.setattr(rounds.spend, "month_total", lambda s, m: float("nan"))
     assert rounds.over_cap(store, T, 10.0) is not None
+
+
+def test_a_closed_entry_with_a_good_cost_counts_its_cost_whatever_its_reserve(store):
+    write_json(store, "nets", "spend/2026-11/a.json", {"run": "a", "reserved": float("nan"), "cost": 0.25})
+    write_json(store, "nets", "spend/2026-11/b.json", {"run": "b", "reserved": "x", "cost": 1.5})
+    assert spend.month_total(store, "2026-11") == 1.75
+
+
+def test_a_huge_integer_cost_makes_the_total_over_any_cap(store):
+    from vektr_ops import rounds
+
+    store.write_bytes("nets", "spend/2026-11/a.json", b'{"run": "a", "reserved": 0.1, "cost": 1' + b"0" * 400 + b"}")
+    total = spend.month_total(store, "2026-11")
+    assert total == float("inf")
+    assert rounds.over_cap(store, "2026-11-30T00:00:00Z", 10.0) is not None

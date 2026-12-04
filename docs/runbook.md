@@ -203,7 +203,10 @@ shows two more tiles, spend this month and the last round (with the same reason)
 (the last 500 characters) is in `nets:rounds/<id>.json`, and the journal (`journalctl -u
 vektr64-round`) has every step's line. `nets:runs/<run>/burst.log` tells what went wrong in the
 pod, but it exists only when a pod started; for a launch that failed, the text is in the round's
-reason and the journal. Nothing else is needed. The next round starts when it is due: once a
+reason and the journal (after the last attempt as `no network after 2 attempts; last: <text>`).
+Nothing else is needed. A round file that cannot be read stops the round step (`round failed:
+...` every 30 minutes) and `status` shows `rounds: unavailable`; self-play leaves it out and goes
+on. Repair or delete the file in the store. The next round starts when it is due: once a
 day after the last round started (failed rounds count), when 120 self-play shards newer than the
 last trained round's exist (a round that failed before a network came out does not use the
 shards up, so the next one may start on the same data), no test is open, and the cap allows.
