@@ -62,7 +62,7 @@ challenge:
   sort_by: "best"
   preference: "none"
   accept_bot: true
-  only_bot: true
+  only_bot: false
   max_increment: 3
   min_increment: 2
   max_base: 300
