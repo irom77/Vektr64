@@ -44,15 +44,28 @@ def close_entry(
 
 
 def _amount(value) -> bool:
-    """True for a plain finite number of at least zero (a bool is not a number here)."""
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
+    """True for a plain finite number of at least zero (a bool is not a number here).
+
+    An integer too large for a float is an amount: it counts as infinity, which no cap allows.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return value >= 0 and (isinstance(value, int) or math.isfinite(value))
+
+
+def _usd(value) -> float:
+    try:
+        return float(value)
+    except OverflowError:
+        return math.inf
 
 
 def month_total(store: Store, month: str) -> float:
     """What the month's bursts cost: `cost` where closed, else `reserved`.
 
-    An entry whose `cost` or `reserved` is not a finite number >= 0 is broken; it counts as the larger
-    of an hour at the rate cap and its `reserved` when that is valid, so it can never lower the total.
+    A closed entry with a valid `cost` counts that cost, whatever its `reserved`. Any other entry whose
+    `cost` or `reserved` is not a number >= 0 is broken; it counts as the larger of an hour at the rate
+    cap and its `reserved` when that is valid, so it can never lower the total.
     """
     total = 0.0
     for path in store.list(REPO, f"spend/{month}/"):
@@ -63,13 +76,14 @@ def month_total(store: Store, month: str) -> float:
         if not isinstance(entry, dict):
             total += burst.MAX_RATE
             continue
-        given = [entry[k] for k in ("cost", "reserved") if k in entry]
-        if given and all(_amount(v) for v in given):
-            total += float(entry["cost"] if "cost" in entry else entry["reserved"])
+        cost, reserved = entry.get("cost"), entry.get("reserved")
+        if _amount(cost):
+            total += _usd(cost)
+        elif "cost" not in entry and _amount(reserved):
+            total += _usd(reserved)
         else:
-            reserved = entry.get("reserved")
-            total += max(burst.MAX_RATE, reserved if _amount(reserved) else 0.0)
-    return round(total, 2)
+            total += max(burst.MAX_RATE, _usd(reserved) if _amount(reserved) else 0.0)
+    return total if math.isinf(total) else round(total, 2)
 
 
 def parse_cap(text: str | None) -> float | None:

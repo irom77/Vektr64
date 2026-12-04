@@ -809,3 +809,46 @@ def test_a_round_written_before_this_change_still_trains(tmp_path, monkeypatch):
                        train=lambda r: rounds.train_with_pod(s, root, ENV, r, api=PodApi(), now=NOW))
     assert "attempt 2" in line
     assert seen["bodies"] and all("VEKTR_HIDDEN" not in b["env"] for b in seen["bodies"])
+
+
+def test_the_final_failure_keeps_the_last_launch_error(tmp_path):
+    s = champion_store(tmp_path)
+    add_shards(s, 120)
+
+    class Fail(Calls):
+        def train(self, r):
+            return "no pod started: A: no capacity"
+
+    step(s, tmp_path, Fail())
+    step(s, tmp_path, Fail(), now="2026-12-01T04:30:00Z")
+    line = step(s, tmp_path, Fail(), now="2026-12-01T05:00:00Z")
+    r = saved_round(s)
+    assert r["status"] == "failed"
+    assert r["reason"] == "no network after 2 attempts; last: no pod started: A: no capacity"
+    assert line == f"round auto-20261201-1: failed, {r['reason']}"
+
+
+def test_load_rounds_can_skip_broken_files(store):
+    put_round(store)
+    store.write_bytes("nets", "rounds/a.json", b"{not json")
+    store.write_bytes("nets", "rounds/b.json", b"[1, 2]")
+    store.write_bytes("nets", "rounds/c.json", b'{"status": "failed"}')
+    with pytest.raises(Exception):
+        rounds.load_rounds(store)
+    assert [r["id"] for r in rounds.load_rounds(store, skip_broken=True)] == ["auto-20261129-1"]
+
+
+def test_a_second_attempt_whose_pod_ran_does_not_report_the_first_launch_error(tmp_path):
+    s = champion_store(tmp_path)
+    add_shards(s, 120)
+    outcomes = iter(["no pod started: A: no capacity", None])
+
+    class Once(Calls):
+        def train(self, r):
+            return next(outcomes)
+
+    step(s, tmp_path, Once())
+    step(s, tmp_path, Once(), now="2026-12-01T04:30:00Z")
+    assert saved_round(s)["reason"] is None
+    step(s, tmp_path, Once(), now="2026-12-01T08:00:00Z")
+    assert saved_round(s)["reason"] == "no network after 2 attempts"

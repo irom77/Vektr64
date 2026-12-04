@@ -146,3 +146,10 @@ def test_hub_versioned_write_names_its_parent_and_reports_a_conflict():
         hub(FakeApi(fail=http_error(HfHubHTTPError, 500))).write_bytes(
             "nets", "manifest.json", b"x", overwrite=True, expect="c0ffee"
         )
+
+
+def test_tests_cannot_reach_the_network():
+    import socket
+
+    with pytest.raises(RuntimeError, match="network"):
+        socket.create_connection(("example.com", 443), timeout=1)

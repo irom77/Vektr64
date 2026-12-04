@@ -30,10 +30,26 @@ def worst_case() -> float:
     return burst.MAX_RATE * burst.hard_limit(ROUND_MINUTES) / 3600
 
 
-def load_rounds(store: Store) -> list[dict]:
-    """Every round, sorted by id."""
-    found = [read_json(store, "nets", p) for p in store.list("nets", PREFIX) if p.endswith(".json")]
-    return sorted((r for r in found if r), key=lambda r: r["id"])
+def load_rounds(store: Store, *, skip_broken: bool = False) -> list[dict]:
+    """Every round, sorted by id.
+
+    A file that is not a round (bad JSON, not an object, no string id) raises, unless `skip_broken`:
+    then it is left out, for readers such as self-play that must not stop over one bad file.
+    """
+    found = []
+    for p in store.list("nets", PREFIX):
+        if not p.endswith(".json"):
+            continue
+        try:
+            r = read_json(store, "nets", p)
+            if not (isinstance(r, dict) and isinstance(r.get("id"), str)):
+                raise ValueError(f"nets:{p} is not a round")
+        except ValueError:
+            if skip_broken:
+                continue
+            raise
+        found.append(r)
+    return sorted(found, key=lambda r: r["id"])
 
 
 def save_round(store: Store, r: dict, *, new: bool = False) -> None:
@@ -303,9 +319,11 @@ def step(
                 return f"round {r['id']}: failed, {reason}"
             r["attempts"] += 1
             r["launched"] = now
+            r["reason"] = None  # the reason, if any, is now this attempt's
             save_round(store, r)
             return _trained(store, r, train(r), f"training again (attempt {r['attempts']})")
-        _close(store, r, "failed", now, f"no network after {MAX_ATTEMPTS} attempts")
+        last = f"; last: {r['reason']}" if r.get("reason") else ""  # a launch that started no pod said why
+        _close(store, r, "failed", now, f"no network after {MAX_ATTEMPTS} attempts{last}")
         return f"round {r['id']}: failed, {r['reason']}"
     if r["status"] == "trained":
         try:
