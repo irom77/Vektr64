@@ -55,6 +55,13 @@ this time control.
 | 1cffe3433e7c | 0.2.0 (stage 5b), tuned values, network d68bb16d42047a19 | 2838 ±34 | 700 | 191/3/6 | 170/14/16 | 129/39/32 | 13/35/52 |
 | 7fe7c6ad5bf2 | 0.2.0 (stage 5c), network 22cafe2caea3c04c (width 256) | 2893 ±30 | 800 | 199/1/0 | 176/12/12 | 137/31/32 | 34/79/87 |
 | c1051d2eabe1 | 0.2.0 (stage 5c), network 3fad99202ea0ef13 (width 512, 180 minutes) | 2926 ±28 | 800 | 195/3/2 | 188/7/5 | 144/36/20 | 35/80/85 |
+| c1051d2eabe1-c9ee099b | 0.2.0 (stage 5c), network c9ee099b76bb0f48 (width 512, first automatic round) | 2925 ±30 | 800 | 195/2/3 | 187/10/3 | 141/28/31 | 41/81/78 |
+
+`c1051d2eabe1-c9ee099b` beat `c1051d2eabe1` by +55 ±18 Elo in the gate but rates the same here
+(2925 ±30 against 2926 ±28). The two measure different things: the gate plays the versions against
+each other, while this ladder plays each against limited Stockfish, which scores more wins and
+fewer losses against the 3000 setting but more losses against 2700. With 800 games the margin is
+about ±30, so a gain smaller than that cannot show on this scale.
 
 `1cffe3433e7c` has 100 games against 3000 instead of 200: it was replaced as champion before its
 measurement finished.

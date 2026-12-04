@@ -6,19 +6,12 @@ Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
 Stages 1 to 5 of the design are built and merged. The champion is `c1051d2eabe1-c9ee099b`:
 network `c9ee099b76bb0f48`, width 512, from the first automatic round (`auto-20261204-1`), accepted
-after 800 games at +55 ±18 Elo over `3fad99202ea0ef13`. Its anchor rating is not measured yet.
-Rented compute in December: $5.24 as booked, of which $2.00 is the round's unclosed reserve (its
-step was killed before it booked the real cost; see `docs/box.md`). The box's cap is $10.00 a
+after 800 games at +55 ±18 Elo over `3fad99202ea0ef13`; anchor rating 2925 ±30. Rented compute
+in December: $4.81. The first automatic round cost $1.57 (180 minutes). The box's cap is $10.00 a
 month, and automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Open right now
 
-- [ ] After merging the round-unit fix: on the box, `git pull`, `sudo cp
-      deploy/vektr64-round.service /etc/systemd/system/`, `sudo systemctl daemon-reload`. Needed
-      before the next round launches (it waits for 120 new shards, about 40 hours).
-- [ ] Record the anchor rating of `c1051d2eabe1-c9ee099b` in `docs/bench.md` once it is measured.
-- [ ] Optional: close the ledger entry `nets:spend/2026-12/auto-20261204-1-20261204T081729Z.json`
-      with the real cost from RunPod's billing (runbook, "What a round costs").
 - [ ] Rebase other engine branches onto `main` before gating them (none open on 2026-12-04).
 
 ## What the width experiments showed
