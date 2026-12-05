@@ -1,0 +1,115 @@
+"""The README chart and the bot leaderboard: parse the public board, render Markdown and SVG."""
+
+import html
+import re
+from dataclasses import dataclass
+
+from vektr_ops import page
+
+BOARD_URL = "https://raw.githubusercontent.com/TheYoBots/libot-lb/main/bot_leaderboard/blitz.md"
+SOURCE = "[libot-lb](https://github.com/TheYoBots/libot-lb)"
+HEADING = "# Bot leaderboard: blitz"
+ROW = re.compile(r"^#(\d+)\|@?([\w-]+)\|(\d+)\s*$")
+TOP = 10
+ACCOUNT = "Vektr64"
+
+
+@dataclass(frozen=True)
+class BoardRow:
+    rank: int
+    name: str
+    rating: int
+
+
+def parse_board(text: str) -> list[BoardRow]:
+    rows = []
+    for line in text.splitlines():
+        match = ROW.match(line)
+        if match:
+            rows.append(BoardRow(int(match[1]), match[2], int(match[3])))
+    return rows
+
+
+def find(rows: list[BoardRow], account: str) -> BoardRow | None:
+    return next((r for r in rows if r.name.lower() == account.lower()), None)
+
+
+def _line(row: BoardRow, bold: bool) -> str:
+    cells = [f"#{row.rank}", f"[{row.name}](https://lichess.org/@/{row.name})", str(row.rating)]
+    if bold:
+        cells = [f"**{c}**" for c in cells]
+    return "| " + " | ".join(cells) + " |"
+
+
+def leaderboard_md(rows: list[BoardRow], account: str, today: str) -> str:
+    mine = find(rows, account)
+    out = [
+        HEADING,
+        "",
+        f"Source: {SOURCE}, {today}, of {len(rows)} bots.",
+        "",
+        "| Rank | Bot | Blitz |",
+        "|---|---|---:|",
+    ]
+    top = rows[:TOP]
+    out += [_line(r, r is mine) for r in top]
+    if mine is not None and mine not in top:
+        out += ["| … | | |", _line(mine, True)]
+    if mine is None:
+        out += [
+            "",
+            f"{account} is not on the bot leaderboard today.",
+            "The board lists bots with a rated blitz game this week, at least 50 games and a rating "
+            "deviation under 75.",
+        ]
+    return "\n".join(out) + "\n"
+
+
+def unavailable_md(today: str) -> str:
+    return f"{HEADING}\n\nThe bot leaderboard could not be read on {today}.\n"
+
+
+def _css() -> str:
+    # Colours come from the status page's tokens so the chart matches it.
+    root = re.search(r":root\{[^}]*\}", page.STYLE).group(0)
+    dark = re.search(r"@media \(prefers-color-scheme:dark\)\{:root\{[^}]*\}\}", page.STYLE).group(0)
+    return (
+        f"{root}\n{dark}\n"
+        ".grid{stroke:var(--rule);stroke-width:1}.tick{fill:var(--muted);font-size:12px}\n"
+        ".series{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}\n"
+        ".value{fill:var(--text);font-size:13px;font-weight:600}.title{fill:var(--text);font-size:15px;font-weight:600}\n"
+        "text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}"
+    )
+
+
+def rating_svg(history: list[tuple[str, int]], row: BoardRow | None, total: int) -> str:
+    width, height = 720, 260
+    left, right, top, bottom = 48, 56, 44, 28
+    plot_w, plot_h = width - left - right, height - top - bottom
+    values = [v for _, v in history]
+    where = f"#{row.rank} of {total} bots" if row else "not on the bot leaderboard today"
+    title = html.escape(f"{ACCOUNT} · Blitz {values[-1]} · {where}")
+    grid = page.ticks(min(values), max(values))
+    low, high = grid[0], grid[-1]
+    fractions = page.positions([d for d, _ in history]) if len(history) > 1 else [1.0]
+    xs = [left + f * plot_w for f in fractions]
+    ys = [top + (high - v) / (high - low) * plot_h for v in values]
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
+        f'height="{height}" role="img" aria-label="{title}">',
+        f"<style>{_css()}</style>",
+        f'<text class="title" x="{left}" y="24">{title}</text>',
+    ]
+    for value in grid:
+        y = top + (high - value) / (high - low) * plot_h
+        out.append(f'<line class="grid" x1="{left}" x2="{left + plot_w}" y1="{y:.1f}" y2="{y:.1f}"/>')
+        out.append(f'<text class="tick" x="{left - 8}" y="{y + 4:.1f}" text-anchor="end">{value:.0f}</text>')
+    path = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f},{y:.1f}" for i, (x, y) in enumerate(zip(xs, ys)))
+    out.append(f'<path class="series" d="{path}"/>')
+    out.append(f'<text class="value" x="{xs[-1] + 8:.1f}" y="{ys[-1] + 4:.1f}">{values[-1]}</text>')
+    first, last = html.escape(history[0][0]), html.escape(history[-1][0])
+    out.append(f'<text class="tick" x="{left}" y="{height - 6}">{first}</text>')
+    out.append(f'<text class="tick" x="{left + plot_w}" y="{height - 6}" text-anchor="end">{last}</text>')
+    out.append("</svg>")
+    return "".join(out)
