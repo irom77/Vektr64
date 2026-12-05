@@ -10,6 +10,10 @@ Plans: `docs/superpowers/plans/`.
 - `ops/` – gate, anchors, sync, page (Python, uv). Test with
   `uv run --project ops pytest ops/tests`.
 - `deploy/` – scripts and units for the play machine.
+- `docs/hermes.md` – what the Hermes agent on the box reads and runs to answer questions about
+  the bot. Keep it current: a change that adds, renames or removes a command, a `status` line, a
+  log, a published file or another source of facts the owner may ask about updates its commands
+  table, its explanations and its paste-in prompt in the same branch.
 - `docs/runbook.md` – how to operate the bot. `docs/box.md` – gotchas about the play machine:
   read it before touching the box, and add to it when something there costs time.
 

@@ -30,6 +30,9 @@ All are read-only. Run them in `/home/irom/Vektr64`.
 | Champion sync (every ten minutes) | `journalctl -u vektr64-sync --since "-1 hour" --no-pager` |
 | Machine health | `free -m; cat /proc/pressure/cpu /proc/pressure/memory` |
 | Recent games | `ls -t bot/game_records/ \| head` (file names contain spaces; quote them) |
+| Place among all bots: top 10 of the bot blitz leaderboard and Vektr64's row | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/LEADERBOARD.md` |
+| Rating and place in one line (the README chart's title) | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/rating.svg \| grep -o 'Vektr64 · Blitz[^<"]*' \| head -1` |
+| Strength history of every champion (anchor ratings) | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/main/docs/bench.md` (the "Anchor ratings" tables) |
 
 `vektr-ops status` takes a few seconds and reads the Hugging Face store. Run it when asked, not on
 a short timer: the machine is shared and has little memory to spare.
@@ -74,6 +77,28 @@ in a game now: no
 The runbook (`docs/runbook.md`) explains every line in more depth; "What holds a round back"
 explains each `round --dry-run` answer.
 
+## The bot leaderboard and the rating chart
+
+Lichess's own leaderboards leave bots out. The place among bots comes from the community board
+[libot-lb](https://github.com/TheYoBots/libot-lb), which refreshes about once a day. A GitHub
+workflow copies it every day at 17:30 UTC into two files on the repository's `stats` branch; the
+README shows the chart and links the leaderboard. The `curl` commands above read them; the box's
+own checkout does not have them.
+
+- `LEADERBOARD.md`: a `Source: ... fetched <date> (<n> bots listed)` line, then the top 10
+  (rank, bot, blitz rating), a `…` row and Vektr64's row in bold, or Vektr64 bold in place when it
+  is in the top 10.
+- The chart's title, e.g. `Vektr64 · Blitz 2418 · #212 of 515 bots`. The rating is Lichess's
+  newest daily point and can differ from the board's by a point or two.
+- `not on the bot leaderboard today`: the board was read but does not list Vektr64. The board
+  drops a bot with no rated blitz game that week, fewer than 50 games, or a deviation of 75 or
+  more.
+- `leaderboard unavailable today`: the board could not be read that day; `LEADERBOARD.md` then
+  keeps the previous day's table with its older `fetched` date.
+
+The box's checkout of the project may be behind GitHub, so read `docs/bench.md` from GitHub (the
+command above) for the newest anchor ratings.
+
 ## What is normal and what is not
 
 - Normal: 2 GB or more of swap in use; a `no round: ...` line in the round journal most of the
@@ -82,7 +107,8 @@ explains each `round --dry-run` answer.
   in `status`; `datagen:` errors repeating in the worker journal; `available` memory under about
   500 MB in `free -m`; a game the bot lost on time (a PGN with `[Termination "Time forfeit"]` in
   which Vektr64 has the losing result). A time forfeit that Vektr64 won is normal: the opponent
-  ran out of time.
+  ran out of time. Also: a `fetched` date in `LEADERBOARD.md` more than two days old (the daily
+  workflow is failing), and `not on the bot leaderboard today` (the bot has stopped qualifying).
 
 ## Prompt to paste into Hermes
 
@@ -98,7 +124,10 @@ To answer, run these read-only commands in /home/irom/Vektr64 (uv is at /home/ir
 - journalctl -u vektr64-round (or vektr64-worker, vektr64, vektr64-sync) --since <time> --no-pager
 - free -m; cat /proc/pressure/cpu /proc/pressure/memory
 - ls -t bot/game_records/ | head   (file names contain spaces; quote them)
-docs/hermes.md explains every line of `vektr-ops status` and what is normal.
+- curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/LEADERBOARD.md   (place among bots)
+- curl -s https://raw.githubusercontent.com/irom77/Vektr64/main/docs/bench.md   (anchor ratings)
+docs/hermes.md explains every line of `vektr-ops status`, the leaderboard, and what is normal.
+Re-read docs/hermes.md when it changes: it is kept up to date with the project.
 
 Rules, with no exceptions:
 1. Never open, print, copy, source or summarise /home/irom/Vektr64/.env or any file of tokens.
@@ -111,7 +140,8 @@ Rules, with no exceptions:
 4. Run `vektr-ops status` only when I ask; do not poll it.
 5. Answer in plain words: is the bot running and playing, its Lichess blitz rating, whether a
    new version is being tested and how close it is to passing or failing, the self-play count,
-   this month's spend, and anything from the "worth telling the owner" list in docs/hermes.md.
+   this month's spend, its place on the bot leaderboard, and anything from the "worth telling
+   the owner" list in docs/hermes.md.
    Quote numbers as the commands print them. If a command fails, say which one and what it
    printed; do not try to fix it.
 ```
