@@ -80,12 +80,52 @@ There are two kinds of shards in the `vektr64-data` repository on Hugging Face:
   first network the basics.
 - **Self-play shards (made all the time).** The box plays the champion against itself at about
   5,000 searched positions per move. Each quiet position is saved with Vektr64's own score and,
-  once the game ends, its result. One shard holds 500,000 positions (about 34 MB) and takes the
+  once the game ends, its result. One shard holds 500,000 positions (34 MB, about 4 MB compressed) and takes the
   box roughly 20 minutes at low priority, so it never disturbs the rated games. After 120 shards
   (60 million positions) for the current champion, the box stops and a training round can begin.
 
 A training round uses both kinds: the Lichess shards keep the network grounded in Stockfish's
 judgement, and the newest self-play shards teach it about the positions it actually reaches.
+With the 30 Lichess shards and the newest 120 self-play shards, that makes 90 million positions.
+
+### The files themselves
+
+Both kinds hold the same four fields per position; only the container differs.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `features` | 32 × u16 | One number per piece on the board, `colour × 384 + piece × 64 + square` (colour 0 white, 1 black; piece 0–5 pawn, knight, bishop, rook, queen, king; square a1 = 0 … h8 = 63), always from White's side, in ascending order, padded with 768 ("no piece") up to 32 |
+| `score` | i16 | The search's score in centipawns for the side to move, clipped to ±3000 |
+| `stm` | u8 | Side to move: 0 white, 1 black |
+| `result` | u8 | The game's result for the side to move: 0 loss, 1 draw, 2 win; 255 means unknown |
+
+- **Lichess shards:** `bootstrap/lichess-eval-YYYYMMDD/shard-NNNNN.npz`, NumPy's compressed
+  `.npz` with one array per field, 1,000,000 positions each. The date is when Lichess last updated the
+  database. The score is Stockfish's; forced mates and positions whose best move is a capture are
+  left out. The database has no game results, so `result` is always 255 and training uses the
+  score alone for them.
+- **Self-play shards:** `selfplay/<UTC time>-<network hash>-<host>-<random>.vkd.gz`, for example
+  `selfplay/20261205T210711Z-c9ee099b76bb0f48-irom-SEi-80e8.vkd.gz`. The engine's `datagen` writes
+  raw 68-byte records, little-endian, with no header (the four fields above, in that order), and
+  the box gzips the file before uploading it. 500,000 records make 34,000,000 bytes, about 4 MB
+  once compressed. The name sorts by time and says which network played the games, which is how the
+  box counts "120 shards for the current champion".
+
+How the self-play games are played (`engine/src/datagen.rs`): each game starts from the normal
+position plus 8 or 9 random moves (an opening scored above ±600 at the first search is thrown
+away), or, in 10% of games, from a position of a game the bot lost on Lichess plus 2 random moves
+(the `experience/*.fens` files, one per lost game). Every move is searched to 5,000 nodes. A
+position is saved only when it is quiet: not in check, the best move is not a capture or a
+promotion, and the score is not a forced mate. A game ends at checkmate, a draw, 400 plies (a
+draw), or when five searches in a row agree one side is ahead by 2000 or more (a win for that
+side).
+
+Reading one in Python: `np.frombuffer(gzip.open(path).read(), dtype=[("features", "<u2", (32,)),
+("score", "<i2"), ("stm", "u1"), ("result", "u1")])`, or `read_records` in
+`trainer/src/vektr_trainer/records.py`.
+
+The same repository also holds the gate's games and results (`gate/`), the anchor matches
+(`anchor/`), the bot's Lichess games (`games/`) and the lost-game positions (`experience/`).
 
 ## Money and safety
 
