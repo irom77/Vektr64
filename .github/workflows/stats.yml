@@ -16,8 +16,8 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Check out the stats branch into out/
         run: |
           git config user.name "github-actions[bot]"
