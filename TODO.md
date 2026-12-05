@@ -13,6 +13,10 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
 ## Open right now
 
 - [ ] Rebase other engine branches onto `main` before gating them (none open on 2026-12-04).
+- [ ] Tuning run `tm2` (branch `tune-tm`): the three `tm_*` values only, at the full gate time
+      control (new `tune --full-tc`), 10,000 games on the laptop, finished 2026-12-04:
+      `tm_divisor` 29→26, `tm_soft_pct` 52→53, `tm_hard_pct` 213→223 (divisor and hard limit
+      drifted the same way in both runs). Written to `engine/params/search.txt`; gate open.
 
 ## What the width experiments showed
 
@@ -28,10 +32,6 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
 - [ ] Test polish from stage 5c (no list of what was meant was recorded; drop it if nothing comes to mind).
 - [ ] Set `HF_BURST_TOKEN` in `.env`: a fine-grained Hugging Face token limited to the two
       `vektr64-*` repos, so pods stop receiving the full `HF_TOKEN`.
-
-## Waiting for a decision
-
-- [ ] A second tuning run on the time-management parameters (`tm_*`); optional.
 
 ## Owner's items
 
