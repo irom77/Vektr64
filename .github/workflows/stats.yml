@@ -1,0 +1,38 @@
+name: stats
+
+on:
+  schedule:
+    - cron: "30 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Check out the stats branch into out/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin stats >/dev/null; then
+            git fetch origin stats
+            git worktree add -B stats out origin/stats
+          else
+            git worktree add --orphan -b stats out
+          fi
+      - name: Write the chart and the leaderboard
+        env:
+          LICHESS_READ_TOKEN: ${{ secrets.LICHESS_READ_TOKEN }}
+        run: uv run --project ops vektr-ops readme-stats --out out
+      - name: Commit and push if anything changed
+        working-directory: out
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "stats: $(date -u +%Y-%m-%d)"
+            git push origin stats
+          fi

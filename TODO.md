@@ -26,14 +26,15 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Fixes
 
-- [ ] Test polish from stage 5c (no list of what was meant was recorded; drop it if nothing comes to mind).
 - [ ] Set `HF_BURST_TOKEN` in `.env`: a fine-grained Hugging Face token limited to the two
       `vektr64-*` repos, so pods stop receiving the full `HF_TOKEN`.
 
 ## Owner's items
 
-- [ ] Add an auto-updating chart of the bot's ranking below the README's architecture diagram.
-      (The diagram itself and its explanation in `docs/how-it-works.md` are done.)
+- [ ] README chart and LEADERBOARD.md (daily workflow to the stats branch): the secret
+      `LICHESS_READ_TOKEN` must be set in the repository's Actions secrets first; after merging,
+      run the workflow once by hand (Actions, stats, Run workflow); archive this item when the
+      README shows the chart.
 - [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account
       `Vektrir` is registered, so it plays there too. First, ask the FICS admins to mark the
       account as a computer account: FICS requires that for engine play.
@@ -41,7 +42,6 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       evaluated continuously to show who is winning.
 - [ ] Join bot teams so Vektr64 enters scheduled multi-bot Swiss and Arena tournaments, and track
       its qualification for the bot leaderboards (`libot-lb` / bot boards).
-- [ ] Maintain the bot leaderboard's Top 100 in the repository.
 - [ ] Get a public engine rating: submit Vektr64 to a rating list such as CCRL (testers play it
       against many engines) or enter engine tournaments, so its strength is comparable with other
       engines. The anchor rating in `docs/bench.md` is on a private scale against limited

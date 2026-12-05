@@ -444,6 +444,25 @@ uv run --project ops pytest ops/tests/test_wide_build.py -m slow
 minutes. It shows the Lichess blitz rating over time, leaderboard eligibility, the strength
 of each version on the anchor scale, and every gate decision.
 
+## README chart and leaderboard
+
+The workflow `.github/workflows/stats.yml` runs daily at 17:30 UTC. It runs
+`vektr-ops readme-stats`, which writes `rating.svg` (the README's rating chart) and
+`LEADERBOARD.md` (the top 10 of the Lichess bot leaderboard), and commits them to the `stats`
+branch, only when they changed. It writes nothing to any other branch.
+
+Run it by hand: GitHub, Actions, stats, Run workflow. Or locally:
+`uv run --project ops vektr-ops readme-stats --out DIR`.
+
+The rating history needs a Lichess token. It is a token with no scopes, kept as the Actions
+secret `LICHESS_READ_TOKEN`. Locally the command uses `LICHESS_READ_TOKEN` from the
+environment, else `LICHESS_TOKEN` from `.env`. If the secret is missing or revoked, the run
+fails on the rating history and commits nothing. The status page reads the rating history with
+`LICHESS_TOKEN` from `.env` for the same reason.
+
+The board comes from libot-lb, the public bot leaderboard, and follows its rules for who is
+listed.
+
 ## Background units on the box
 
 | Unit | What it does |
