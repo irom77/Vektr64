@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-05
 
+- [x] Box pulled to `bc52c63` (README stats, tm2 values, Hermes docs); the status page's rating
+      chart reads the history with the token from the next sync on. The owner pastes the updated
+      Hermes prompt.
 - [x] README rating chart and `LEADERBOARD.md` (bot blitz top 10 plus Vektr64's row), published
       daily by `.github/workflows/stats.yml` to the `stats` branch (PR #38); first run
       2026-12-05: Vektr64 #212 of 515 bots. This also covers the old item "Maintain the bot
