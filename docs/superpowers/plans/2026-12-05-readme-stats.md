@@ -19,11 +19,11 @@ Actions with `astral-sh/setup-uv`.
 ## Global Constraints
 
 - Account: `Vektr64` (`page.ACCOUNT`); match board names case-insensitively.
-- Board URL: `https://raw.githubusercontent.com/TheYoBots/libot-lb/main/bot_leaderboard/blitz.md`.
+- Board URL: `https://raw.githubusercontent.com/TheYoBots/libot-lb/master/bot_leaderboard/blitz.md`.
 - Rating history: `page.LICHESS + "/rating-history"` through `page.fetch_json`, the `Blitz` entry,
   points `[y, m (0-based), d, rating]` (as `page.collect` reads them).
 - Not-on-board wording, exactly: `not on the bot leaderboard today`.
-- No secrets anywhere in the workflow; permissions `contents: write` only.
+- The workflow's only secret is `LICHESS_READ_TOKEN` (a no-scope Lichess token), sent as `Authorization: Bearer` to lichess.org only and never printed; permissions `contents: write` only.
 - The workflow never touches `main`; it commits only to `stats`, and only when a file changed.
 - No new dependencies in `ops/pyproject.toml`.
 

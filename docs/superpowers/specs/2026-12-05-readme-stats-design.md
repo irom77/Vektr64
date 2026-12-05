@@ -26,15 +26,27 @@ and the top of the bot blitz leaderboard with Vektr64's own row next to it.
 ## Anti-goals
 
 - A daily bot commit on `main`.
-- Secrets in the workflow: both sources are public.
+- Any secret with power in the workflow: its one secret is a Lichess token with no scopes
+  (amended 2026-12-05, see below), and the bot's play token never leaves the box.
 - A failed fetch wiping yesterday's good files.
+
+## Amendment (2026-12-05, approved by the owner)
+
+Lichess stopped serving rating history to anonymous requests (an empty list, for any account) and
+renamed the perf in it from `Blitz` to `blitz`. The workflow therefore sends a Lichess token
+with **no scopes** (it can only read public data), stored as the GitHub Actions secret
+`LICHESS_READ_TOKEN`, as `Authorization: Bearer` to lichess.org only. Locally the command uses
+`LICHESS_READ_TOKEN` from the environment, else `LICHESS_TOKEN` from `.env`. The status page and
+`vektr-ops status`, which read the same history anonymously and look for `Blitz`, get the same
+fix (they run on the box, with `LICHESS_TOKEN` from `.env`). Perf names are matched
+case-insensitively. libot-lb's default branch is `master`, so the board URL uses `master`.
 
 ## Constraints
 
 - Lichess's own leaderboards exclude bots. The bot board comes from the community project
   [libot-lb](https://github.com/TheYoBots/libot-lb), which refreshes about once a day and
   publishes each board as Markdown at
-  `https://raw.githubusercontent.com/TheYoBots/libot-lb/main/bot_leaderboard/blitz.md`
+  `https://raw.githubusercontent.com/TheYoBots/libot-lb/master/bot_leaderboard/blitz.md`
   (rows `#212|@Vektr64|2420` under a `Rank|Bot|Rating` header). Its rules drop a bot with no
   rated game that week, a provisional rating, fewer than 50 games, or a deviation of 75 or more.
 - The rating history comes from `https://lichess.org/api/user/Vektr64/rating-history` (the same
