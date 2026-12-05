@@ -1,6 +1,6 @@
 # Bot leaderboard: blitz
 
-Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-05 (515 bots listed).
+Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-05 (519 bots listed).
 
 | Rank | Bot | Blitz |
 |---|---|---:|
@@ -15,4 +15,4 @@ Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-05 (5
 | #9 | [Space_BOT](https://lichess.org/@/Space_BOT) | 3004 |
 | #10 | [ToromBot](https://lichess.org/@/ToromBot) | 2999 |
 | … | | |
-| **#212** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2420** |
+| **#210** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2417** |
