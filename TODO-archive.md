@@ -2,6 +2,13 @@
 
 Completed items from [TODO.md](TODO.md), newest first.
 
+## 2026-12-05
+
+- [x] Second tuning run, `tm2`: the three `tm_*` values only, at the full gate time control (new
+      `tune --full-tc`), 10,000 games on the laptop. `tm_divisor` 29→26, `tm_soft_pct` 52→53,
+      `tm_hard_pct` 213→223; gate accepted after 1,500 games, +20 ±11 Elo (PR #36). Champion
+      `1c64675e7386-c9ee099b`, anchor rating 2943 ±30, in `docs/bench.md`.
+
 ## 2026-12-04
 
 - [x] Anchor rating of `c1051d2eabe1-c9ee099b`: 2925 ±30, in `docs/bench.md`.

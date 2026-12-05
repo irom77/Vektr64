@@ -2,23 +2,18 @@
 
 Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
-## State on 2026-12-04
+## State on 2026-12-05
 
-Stages 1 to 5 of the design are built and merged. The champion is `c1051d2eabe1-c9ee099b`:
-network `c9ee099b76bb0f48`, width 512, from the first automatic round (`auto-20261204-1`), accepted
-after 800 games at +55 ±18 Elo over `3fad99202ea0ef13`; anchor rating 2925 ±30. Rented compute
+Stages 1 to 5 of the design are built and merged. The champion is `1c64675e7386-c9ee099b`:
+network `c9ee099b76bb0f48`, width 512, from the first automatic round (`auto-20261204-1`), with
+the time-management values from the tuning run `tm2` (+20 ±11 Elo over the old values after
+1,500 games); anchor rating 2943 ±30. Rented compute
 in December: $4.81. The first automatic round cost $1.57 (180 minutes). The box's cap is $10.00 a
 month, and automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Open right now
 
 - [ ] Rebase other engine branches onto `main` before gating them (none open on 2026-12-04).
-- [ ] Tuning run `tm2` (branch `tune-tm`): the three `tm_*` values only, at the full gate time
-      control (new `tune --full-tc`), 10,000 games on the laptop, finished 2026-12-04:
-      `tm_divisor` 29→26, `tm_soft_pct` 52→53, `tm_hard_pct` 213→223 (divisor and hard limit
-      drifted the same way in both runs). Gate: accepted after 1,500 games, +20 ±11 Elo;
-      champion `1c64675e7386-c9ee099b`. Left: merge the pull request; add the anchor rating
-      to `docs/bench.md` once the box has measured it.
 
 ## What the width experiments showed
 
