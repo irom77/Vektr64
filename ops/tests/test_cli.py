@@ -1077,13 +1077,13 @@ def test_self_play_survives_a_broken_round_file(tmp_path):
     assert cli_mod.shards_used(s) == "selfplay/x"
 
 
-HISTORY = [{"name": "Blitz", "points": [[2026, 10, 28, 2000], [2026, 11, 5, 2420]]}]
+HISTORY = [{"name": "blitz", "points": [[2026, 10, 28, 2000], [2026, 11, 5, 2420]]}]
 
 
 def readme_sources(monkeypatch, history=HISTORY, board=None):
     from test_readme import BOARD
 
-    def fetch_json(url):
+    def fetch_json(url, token=None):
         if isinstance(history, Exception):
             raise history
         return history
@@ -1114,7 +1114,7 @@ def test_readme_stats_writes_both_files(cli, monkeypatch, tmp_path):
 @pytest.mark.parametrize(
     "history",
     [OSError("down"), [{"name": "Bullet", "points": [[2026, 10, 28, 2000], [2026, 11, 5, 2400]]}],
-     [{"name": "Blitz", "points": [[2026, 10, 28, 2000]]}]],
+     [{"name": "blitz", "points": [[2026, 10, 28, 2000]]}]],
 )
 def test_readme_stats_fails_and_writes_nothing_without_rating_history(cli, monkeypatch, tmp_path, history):
     readme_sources(monkeypatch, history=history)
@@ -1143,3 +1143,34 @@ def test_readme_stats_writes_unavailable_when_there_is_no_old_leaderboard(cli, m
     r = cli("readme-stats", "--out", str(out))
     assert r.exit_code == 0
     assert (out / "LEADERBOARD.md").read_text() == readme.unavailable_md(today_utc())
+
+
+def test_readme_stats_sends_the_read_token_to_the_rating_history(cli, monkeypatch, tmp_path):
+    readme_sources(monkeypatch)
+    seen = []
+
+    def fetch_json(url, token=None):
+        seen.append((url, token))
+        return HISTORY
+
+    monkeypatch.setattr("vektr_ops.page.fetch_json", fetch_json)
+    monkeypatch.setenv("LICHESS_READ_TOKEN", "read-tok")
+    monkeypatch.setenv("LICHESS_TOKEN", "bot-tok")
+    r = cli("readme-stats", "--out", str(tmp_path / "out"))
+    assert r.exit_code == 0 and seen == [("https://lichess.org/api/user/Vektr64/rating-history", "read-tok")]
+    assert "read-tok" not in r.output
+
+
+def test_readme_stats_falls_back_to_the_bot_token(cli, monkeypatch, tmp_path):
+    seen = []
+
+    def fetch_json(url, token=None):
+        seen.append(token)
+        return HISTORY
+
+    readme_sources(monkeypatch)
+    monkeypatch.setattr("vektr_ops.page.fetch_json", fetch_json)
+    monkeypatch.delenv("LICHESS_READ_TOKEN", raising=False)
+    monkeypatch.setenv("LICHESS_TOKEN", "bot-tok")
+    assert cli("readme-stats", "--out", str(tmp_path / "out")).exit_code == 0
+    assert seen == ["bot-tok"]

@@ -942,6 +942,11 @@ def store_lines(root: Path) -> None:
         typer.echo(f"sync error: {note.read_text().strip()}")
 
 
+def read_token(env: dict) -> str | None:
+    """The Lichess token for reading public data: the read-only one if set, else the bot's."""
+    return env.get("LICHESS_READ_TOKEN") or env.get("LICHESS_TOKEN") or None
+
+
 def write_page(root: Path, out: Path) -> Path:
     """Generate the status page into `out/index.html`."""
     from vektr_ops import page as page_mod
@@ -953,7 +958,7 @@ def write_page(root: Path, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     target = out / "index.html"
     temp = out / "index.html.part"
-    temp.write_text(page_mod.render(page_mod.collect(store, root)))
+    temp.write_text(page_mod.render(page_mod.collect(store, root, token=read_token(load_env(root)))))
     temp.replace(target)
     return target
 
@@ -978,10 +983,11 @@ def readme_stats(
     from vektr_ops import readme
 
     today = datetime.now(timezone.utc).date().isoformat()
+    token = read_token(load_env(repo_root()))
     history: list[tuple[str, int]] = []
     try:
-        for perf in page_mod.fetch_json(page_mod.LICHESS + "/rating-history"):
-            if perf.get("name") == "Blitz":
+        for perf in page_mod.fetch_json(page_mod.LICHESS + "/rating-history", token):
+            if perf.get("name", "").lower() == "blitz":
                 history = [(f"{y:04d}-{m + 1:02d}-{d:02d}", r) for y, m, d, r in perf["points"]]
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         history = []
