@@ -71,10 +71,10 @@ def test_line_chart_survives_a_flat_series():
 def test_collect_reads_lichess_and_the_manifest(tmp_path):
     s = store_with_champion(tmp_path / "store", A)
 
-    def fetch_json(url):
+    def fetch_json(url, token=None):
         if url.endswith("/rating-history"):
             return [{"name": "Bullet", "points": []},
-                    {"name": "Blitz", "points": [[2026, 10, 27, 3000], [2026, 10, 28, 1900]]}]
+                    {"name": "blitz", "points": [[2026, 10, 27, 3000], [2026, 10, 28, 1900]]}]
         return {"perfs": {"blitz": {"rating": 1900, "rd": 80, "games": 40}}}
 
     d = collect(s, tmp_path, fetch_json)
@@ -84,7 +84,7 @@ def test_collect_reads_lichess_and_the_manifest(tmp_path):
 
 
 def test_collect_survives_lichess_and_store_being_down(tmp_path):
-    def fetch_json(url):
+    def fetch_json(url, token=None):
         raise OSError("offline")
 
     d = collect(None, tmp_path, fetch_json)
@@ -107,7 +107,7 @@ def test_page_shows_spend_and_last_round(store, tmp_path):
     entry = spend.open_entry(s, "r1", "2026-12-01T01:00:00Z", 0.65)
     spend.close_entry(s, entry, pod="p", gpu="g", rate=0.42, seconds=1800, ended="2026-12-01T01:30:00Z")
     put_round(s, status="rejected")
-    d = collect(s, tmp_path, fetch_json=lambda url: {}, now="2026-12-01T04:00:00Z")
+    d = collect(s, tmp_path, fetch_json=lambda url, token=None: {}, now="2026-12-01T04:00:00Z")
     assert d.spend == "$0.21" and d.last_round == "auto-20261129-1 rejected"
     html = render(d)
     assert "Spend this month" in html and "$0.21" in html and "Last round" in html and "auto-20261129-1 rejected" in html
@@ -126,7 +126,7 @@ def test_page_survives_a_store_failure_in_spend(tmp_path):
                 raise StoreUnavailable("down")
             return super().list(repo, prefix)
 
-    d = collect(Down(tmp_path / "s"), tmp_path, fetch_json=lambda url: {})
+    d = collect(Down(tmp_path / "s"), tmp_path, fetch_json=lambda url, token=None: {})
     assert d.spend is None and d.last_round is None
     render(d)
 
@@ -136,7 +136,7 @@ def test_page_leaves_the_tiles_out_when_a_round_file_is_broken(tmp_path):
 
     s = store_with_champion(tmp_path / "s")
     s.write_bytes("nets", "rounds/broken.json", b"{not json")
-    d = collect(s, tmp_path, fetch_json=lambda url: {}, now="2026-12-01T04:00:00Z")
+    d = collect(s, tmp_path, fetch_json=lambda url, token=None: {}, now="2026-12-01T04:00:00Z")
     assert d.spend is None and d.last_round is None
     render(d)
 
@@ -147,5 +147,36 @@ def test_page_tile_shows_a_failed_round_s_reason(tmp_path):
 
     s = store_with_champion(tmp_path / "s")
     put_round(s, status="failed", reason="no network after 2 attempts")
-    d = collect(s, tmp_path, fetch_json=lambda url: {}, now="2026-12-01T04:00:00Z")
+    d = collect(s, tmp_path, fetch_json=lambda url, token=None: {}, now="2026-12-01T04:00:00Z")
     assert d.last_round == "auto-20261129-1 failed (no network after 2 attempts)"
+
+
+def test_fetch_json_sends_the_token_only_when_given(monkeypatch):
+    import io
+    from vektr_ops import page
+
+    seen = []
+
+    def urlopen(request, timeout):
+        seen.append(request)
+        return io.StringIO("[]")
+
+    monkeypatch.setattr("vektr_ops.page.urllib.request.urlopen", urlopen)
+    page.fetch_json("https://x", "sekret")
+    page.fetch_json("https://x")
+    assert seen[0].get_header("Authorization") == "Bearer sekret"
+    assert seen[1].get_header("Authorization") is None
+
+
+def test_collect_matches_the_perf_name_case_insensitively_and_passes_the_token(tmp_path):
+    seen = []
+
+    def fetch_json(url, token=None):
+        seen.append((url, token))
+        if url.endswith("/rating-history"):
+            return [{"name": "Blitz", "points": [[2026, 10, 27, 3000], [2026, 10, 28, 1900]]}]
+        return {}
+
+    d = collect(None, tmp_path, fetch_json, token="t")
+    assert d.history == [("2026-11-27", 3000), ("2026-11-28", 1900)]
+    assert ("https://lichess.org/api/user/Vektr64/rating-history", "t") in seen

@@ -36,6 +36,10 @@ flowchart LR
     lichess -. "analysed positions<br/>(once, for the first shards)" .-> hf
 ```
 
+[![Vektr64's blitz rating on Lichess](https://raw.githubusercontent.com/irom77/Vektr64/stats/rating.svg)](https://lichess.org/@/Vektr64)
+
+Where it stands among bots: [bot leaderboard, top 10](https://github.com/irom77/Vektr64/blob/stats/LEADERBOARD.md) (updated daily).
+
 How the loop works, in plain English: [docs/how-it-works.md](docs/how-it-works.md).
 
 - **Design:** [docs/superpowers/specs/2026-11-27-vektr64-design.md](docs/superpowers/specs/2026-11-27-vektr64-design.md)

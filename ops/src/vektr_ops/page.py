@@ -34,13 +34,17 @@ class PageData:
     last_round: str | None = None
 
 
-def fetch_json(url: str):
-    request = urllib.request.Request(url, headers={"Accept": "application/json"})
+def fetch_json(url: str, token: str | None = None):
+    headers = {"Accept": "application/json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=10) as response:
         return json.load(response)
 
 
-def collect(store: Store | None, root: Path, fetch_json=fetch_json, now: str | None = None) -> PageData:
+def collect(store: Store | None, root: Path, fetch_json=fetch_json, now: str | None = None,
+            token: str | None = None) -> PageData:
     """Gather everything the page shows; anything unreachable is simply left empty."""
     rating = rd = None
     games = 0
@@ -48,8 +52,8 @@ def collect(store: Store | None, root: Path, fetch_json=fetch_json, now: str | N
     try:
         blitz = fetch_json(LICHESS).get("perfs", {}).get("blitz", {})
         rating, rd, games = blitz.get("rating"), blitz.get("rd"), blitz.get("games", 0)
-        for perf in fetch_json(LICHESS + "/rating-history"):
-            if perf.get("name") == "Blitz":
+        for perf in fetch_json(LICHESS + "/rating-history", token):
+            if perf.get("name", "").lower() == "blitz":
                 history = [(f"{y:04d}-{m + 1:02d}-{d:02d}", r) for y, m, d, r in perf["points"]]
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass

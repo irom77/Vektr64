@@ -4,6 +4,7 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-05
 
+- [x] Dropped: "Test polish from stage 5c" (nothing was recorded about what it meant).
 - [x] Second tuning run, `tm2`: the three `tm_*` values only, at the full gate time control (new
       `tune --full-tc`), 10,000 games on the laptop. `tm_divisor` 29→26, `tm_soft_pct` 52→53,
       `tm_hard_pct` 213→223; gate accepted after 1,500 games, +20 ±11 Elo (PR #36). Champion
