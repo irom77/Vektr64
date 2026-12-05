@@ -16,8 +16,8 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Check out the stats branch into out/
         run: |
           git config user.name "github-actions[bot]"
@@ -45,5 +45,7 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "stats: $(date -u +%Y-%m-%d)"
-            git push origin stats
+            # Push from the main checkout: checkout@v6+ keeps its credentials in a file that
+            # only the main checkout's git directory includes, not this worktree's.
+            git -C "$GITHUB_WORKSPACE" push origin stats
           fi
