@@ -57,6 +57,7 @@ this time control.
 | 7fe7c6ad5bf2 | 0.2.0 (stage 5c), network 22cafe2caea3c04c (width 256) | 2893 ±30 | 800 | 199/1/0 | 176/12/12 | 137/31/32 | 34/79/87 |
 | c1051d2eabe1 | 0.2.0 (stage 5c), network 3fad99202ea0ef13 (width 512, 180 minutes) | 2926 ±28 | 800 | 195/3/2 | 188/7/5 | 144/36/20 | 35/80/85 |
 | c1051d2eabe1-c9ee099b | 0.2.0 (stage 5c), network c9ee099b76bb0f48 (width 512, first automatic round) | 2925 ±30 | 800 | 195/2/3 | 187/10/3 | 141/28/31 | 41/81/78 |
+| 1c64675e7386-c9ee099b | 0.2.0 (stage 5c), time-management values from `tm2`, same network | 2943 ±30 | 800 | 197/1/2 | 186/6/8 | 141/34/25 | 47/85/68 |
 
 `c1051d2eabe1-c9ee099b` beat `c1051d2eabe1` by +55 ±18 Elo in the gate but rates the same here
 (2925 ±30 against 2926 ±28). The two measure different things: the gate plays the versions against
