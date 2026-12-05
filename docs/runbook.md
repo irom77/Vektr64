@@ -407,6 +407,11 @@ A wider network has more to learn. If 256 is rejected after 45 minutes, the next
 `--minutes 90` on the same data before giving up on the width. Record every try in
 `docs/bench.md`, rejected ones too.
 
+Validation loss is a poor guide to strength at this level: the 180-minute width-512 network
+improved it only from 0.00769 to 0.00762 over the 45-minute one, yet the gate accepted it at
++24 ±11 Elo, where the 45-minute one had been rejected. Only the gate tells. The width-512 network
+searches about 4% slower than the width-256 one (speed ratio 0.959).
+
 Before gating the first wide network, run `git pull` on the box and on any other worker, so that
 their ops code and engine checkout have this change. Once the champion's network is wide, rebase
 other engine branches onto `main` before gating them: an engine commit without `engine/build.rs`
