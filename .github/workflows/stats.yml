@@ -45,7 +45,5 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "stats: $(date -u +%Y-%m-%d)"
-            # Push from the main checkout: checkout@v6+ keeps its credentials in a file that
-            # only the main checkout's git directory includes, not this worktree's.
-            git -C "$GITHUB_WORKSPACE" push origin stats
+            git push origin stats
           fi
