@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-05
 
+- [x] `HF_BURST_TOKEN` set in the laptop's and the box's `.env`: the fine-grained token
+      `vektr64-burst`, read and write on `vektr64-nets` and `vektr64-data` only, no user-wide
+      permissions. Pods (by hand and automatic rounds) now get it instead of the full `HF_TOKEN`.
 - [x] Box pulled to `bc52c63` (README stats, tm2 values, Hermes docs); the status page's rating
       chart reads the history with the token from the next sync on. The owner pastes the updated
       Hermes prompt.

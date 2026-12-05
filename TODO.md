@@ -24,11 +24,6 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
   strength at this level; only the gate tells.
 - The wide network searches about 4% slower than the width-256 one (speed ratio 0.959).
 
-## Fixes
-
-- [ ] Set `HF_BURST_TOKEN` in `.env`: a fine-grained Hugging Face token limited to the two
-      `vektr64-*` repos, so pods stop receiving the full `HF_TOKEN`.
-
 ## Owner's items
 
 - [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account
