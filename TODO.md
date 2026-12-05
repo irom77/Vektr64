@@ -31,10 +31,6 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
 
 ## Owner's items
 
-- [ ] README chart and LEADERBOARD.md (daily workflow to the stats branch): the secret
-      `LICHESS_READ_TOKEN` must be set in the repository's Actions secrets first; after merging,
-      run the workflow once by hand (Actions, stats, Run workflow); archive this item when the
-      README shows the chart.
 - [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account
       `Vektrir` is registered, so it plays there too. First, ask the FICS admins to mark the
       account as a computer account: FICS requires that for engine play.

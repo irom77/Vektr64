@@ -4,6 +4,11 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-05
 
+- [x] README rating chart and `LEADERBOARD.md` (bot blitz top 10 plus Vektr64's row), published
+      daily by `.github/workflows/stats.yml` to the `stats` branch (PR #38); first run
+      2026-12-05: Vektr64 #212 of 515 bots. This also covers the old item "Maintain the bot
+      leaderboard's Top 100 in the repository" (the owner chose a top 10). The status page's
+      rating chart reads the history with `LICHESS_TOKEN` again.
 - [x] Dropped: "Test polish from stage 5c" (nothing was recorded about what it meant).
 - [x] Second tuning run, `tm2`: the three `tm_*` values only, at the full gate time control (new
       `tune --full-tc`), 10,000 games on the laptop. `tm_divisor` 29→26, `tm_soft_pct` 52→53,
