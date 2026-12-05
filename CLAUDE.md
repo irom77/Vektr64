@@ -20,7 +20,8 @@ explicitly on every dispatch:
 
 - Implementer subagents: `model: sonnet`.
 - Per-task reviewer subagents: `model: sonnet`.
-- The final whole-branch review: `model: fable`.
+- The final whole-branch review: `model: opus` (the most capable model available; Fable is
+  unavailable for now).
 
 Never leave the model out of a dispatch; an omitted model inherits the session's.
 
