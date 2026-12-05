@@ -11,19 +11,6 @@ the time-management values from the tuning run `tm2` (+20 ±11 Elo over the old 
 in December: $4.81. The first automatic round cost $1.57 (180 minutes). The box's cap is $10.00 a
 month, and automatic rounds train 180 minutes (worst case $2.00 each).
 
-## Open right now
-
-- [ ] Rebase other engine branches onto `main` before gating them (none open on 2026-12-04).
-
-## What the width experiments showed
-
-- 256 against 128: accepted, +51 ±18 Elo (45 minutes, $0.21).
-- 512 against 256 at 45 minutes: rejected after 22,500 games, +0.6 ±3.5 Elo ($0.41).
-- 512 against 256 at 180 minutes: accepted after 1,900 games, +24 ±11 Elo ($2.62, RTX 4090).
-  Validation loss hardly moved (0.00762 against 0.00769), so validation loss is a poor guide to
-  strength at this level; only the gate tells.
-- The wide network searches about 4% slower than the width-256 one (speed ratio 0.959).
-
 ## Owner's items
 
 - [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account
