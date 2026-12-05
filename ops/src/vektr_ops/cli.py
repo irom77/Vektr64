@@ -1002,7 +1002,7 @@ def readme_stats(
 
     out.mkdir(parents=True, exist_ok=True)
     mine = readme.find(rows, readme.ACCOUNT) if rows else None
-    (out / "rating.svg").write_text(readme.rating_svg(history, mine, len(rows)))
+    (out / "rating.svg").write_text(readme.rating_svg(history, mine, len(rows), board_read=bool(rows)))
     typer.echo(f"wrote {out / 'rating.svg'}")
     board = out / "LEADERBOARD.md"
     if rows:

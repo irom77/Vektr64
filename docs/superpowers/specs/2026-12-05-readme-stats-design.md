@@ -36,9 +36,9 @@ Lichess stopped serving rating history to anonymous requests (an empty list, for
 renamed the perf in it from `Blitz` to `blitz`. The workflow therefore sends a Lichess token
 with **no scopes** (it can only read public data), stored as the GitHub Actions secret
 `LICHESS_READ_TOKEN`, as `Authorization: Bearer` to lichess.org only. Locally the command uses
-`LICHESS_READ_TOKEN` from the environment, else `LICHESS_TOKEN` from `.env`. The status page and
-`vektr-ops status`, which read the same history anonymously and look for `Blitz`, get the same
-fix (they run on the box, with `LICHESS_TOKEN` from `.env`). Perf names are matched
+`LICHESS_READ_TOKEN` from the environment, else `LICHESS_TOKEN` from `.env`. The status page
+(`page.collect`), which reads the same history anonymously and looks for `Blitz`, gets the same
+fix (it runs on the box, with `LICHESS_TOKEN` from `.env`). Perf names are matched
 case-insensitively. libot-lb's default branch is `master`, so the board URL uses `master`.
 
 ## Constraints
@@ -71,9 +71,10 @@ case-insensitively. libot-lb's default branch is `master`, so the board URL uses
   a title line carrying the rating and the leaderboard position.
 - If the rating history cannot be fetched, the command fails (non-zero) and writes nothing, so the
   workflow commits nothing and yesterday's files stay.
-- If the board cannot be fetched, or Vektr64 is not on it, the chart's title reads `not on the bot
-  leaderboard today` and `LEADERBOARD.md` says so; if the board cannot be fetched at all, the
-  command keeps the previous `LEADERBOARD.md` when one is in `DIR`.
+- The chart's title reads `not on the bot leaderboard today` when Vektr64 is not on the board and
+  `leaderboard unavailable today` when the board cannot be read; `LEADERBOARD.md` says so too. If
+  the board cannot be fetched at all, the command keeps the previous `LEADERBOARD.md` when one is
+  in `DIR` (changed after the final review).
 - `.github/workflows/stats.yml`: daily schedule plus a manual start. It checks out `stats`
   (creating it as an orphan branch on the first run), runs the command into that checkout,
   commits only when a file changed, and pushes. Permissions: `contents: write`.

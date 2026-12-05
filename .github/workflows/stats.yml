@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
 jobs:
   stats:
     runs-on: ubuntu-latest
@@ -18,11 +22,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin stats >/dev/null; then
-            git fetch origin stats
+          set +e
+          git ls-remote --exit-code --heads origin stats >/dev/null
+          rc=$?
+          set -e
+          if [ $rc -eq 0 ]; then
+            git fetch origin +refs/heads/stats:refs/remotes/origin/stats
             git worktree add -B stats out origin/stats
-          else
+          elif [ $rc -eq 2 ]; then
             git worktree add --orphan -b stats out
+          else
+            echo "error: could not check for the stats branch"
+            exit 1
           fi
       - name: Write the chart and the leaderboard
         env:

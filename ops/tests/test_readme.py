@@ -27,7 +27,7 @@ def test_leaderboard_has_top_10_a_gap_and_the_bots_row():
     assert lines[12] == "| … | | |"
     assert lines[13] == "| **#212** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2420** |"
     assert "Bot11" not in md
-    assert "2026-12-05" in md and "13 bots listed" in md and "TheYoBots/libot-lb" in md
+    assert "fetched 2026-12-05 (13 bots listed)" in md and "TheYoBots/libot-lb" in md
 
 def test_leaderboard_marks_the_bot_in_place_when_in_top_10():
     board = BOARD.replace("#3|@styx_reckless|2980", "#3|@Vektr64|2980").replace("#212|@Vektr64|2420\n", "")
@@ -50,6 +50,11 @@ def test_rating_svg_is_standalone_and_titled_with_the_position():
     assert svg.startswith('<svg xmlns="http://www.w3.org/2000/svg"')
     assert "Vektr64 · Blitz 2420 · #212 of 515 bots" in svg
     assert "prefers-color-scheme:dark" in svg and "<path" in svg and svg.rstrip().endswith("</svg>")
+
+def test_rating_svg_when_the_board_could_not_be_read():
+    svg = readme.rating_svg(HISTORY, None, 0, board_read=False)
+    assert "Vektr64 · Blitz 2420 · leaderboard unavailable today" in svg
+    assert "not on the bot leaderboard" not in svg
 
 def test_rating_svg_without_a_position():
     svg = readme.rating_svg(HISTORY, None, 0)

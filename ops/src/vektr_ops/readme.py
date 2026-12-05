@@ -52,7 +52,7 @@ def leaderboard_md(rows: list[BoardRow], account: str, today: str) -> str:
     out = [
         HEADING,
         "",
-        f"Source: {SOURCE}, {today} ({len(rows)} bots listed).",
+        f"Source: {SOURCE}, fetched {today} ({len(rows)} bots listed).",
         "",
         "| Rank | Bot | Blitz |",
         "|---|---|---:|",
@@ -88,12 +88,17 @@ def _css() -> str:
     )
 
 
-def rating_svg(history: list[tuple[str, int]], row: BoardRow | None, total: int) -> str:
+def rating_svg(history: list[tuple[str, int]], row: BoardRow | None, total: int, *, board_read: bool = True) -> str:
     width, height = 720, 260
     left, right, top, bottom = 48, 56, 44, 28
     plot_w, plot_h = width - left - right, height - top - bottom
     values = [v for _, v in history]
-    where = f"#{row.rank} of {total} bots" if row else "not on the bot leaderboard today"
+    if row:
+        where = f"#{row.rank} of {total} bots"
+    elif board_read:
+        where = "not on the bot leaderboard today"
+    else:
+        where = "leaderboard unavailable today"
     title = html.escape(f"{ACCOUNT} · Blitz {values[-1]} · {where}")
     grid = page.ticks(min(values), max(values))
     low, high = grid[0], grid[-1]

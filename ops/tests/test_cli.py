@@ -1131,7 +1131,7 @@ def test_readme_stats_keeps_the_old_leaderboard_when_the_board_is_unreadable(cli
     r = cli("readme-stats", "--out", str(out))
     assert r.exit_code == 0
     assert (out / "LEADERBOARD.md").read_text() == "old"
-    assert "not on the bot leaderboard today" in (out / "rating.svg").read_text()
+    assert "leaderboard unavailable today" in (out / "rating.svg").read_text()
 
 
 def test_readme_stats_writes_unavailable_when_there_is_no_old_leaderboard(cli, monkeypatch, tmp_path):
