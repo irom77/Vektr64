@@ -333,13 +333,15 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
   to scale the time per game. If it cannot, it prints `note: could not read the box's speed
   from the store; using this machine's` and goes on with the laptop's own speed.
 - Flags: `--games` (default 10000), `--pairs` (opening pairs per iteration, default 8; an
-  iteration plays `2 * pairs` games), `--only a,b` (tune just those numbers), `--ref`.
+  iteration plays `2 * pairs` games), `--only a,b` (tune just those numbers), `--ref`,
+  `--full-tc` (play at the gate's time control instead of half of it, for the `tm_*` values,
+  whose best setting depends on the clock; games take twice as long).
 - Time: about 4,100 games an hour on the laptop at 10 games at a time, so 10,000 games is
   about two and a half hours (measured on the run `first`, 2026-11-30).
 - It prints a line every 25 iterations and, at the end, a table of `name  start  tuned`.
 - State is saved after every iteration in `state/tune/<name>.json`. Ctrl-C (exit 130) drops
   the unfinished batch; run the same command again to resume (`resuming from k/N`). Changing
-  `--ref`, `--games`, `--pairs` or `--only` against a saved run is an error that names the
+  `--ref`, `--games`, `--pairs`, `--only` or `--full-tc` against a saved run is an error that names the
   difference; use a new name for a new run.
 - `--write` rewrites only the value column of `engine/params/search.txt` in the working tree.
   On a saved run it never plays: it prints the table and writes the values as they stand,
@@ -352,8 +354,14 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
 - Exit codes: 0 done, 1 three batches in a row played no games, 2 refused or bad arguments,
   130 interrupted.
 
-A second run restricted with `--only` to the time-management values (`tm_*`) is worth it only
-if the first run shows them moving.
+The time-management values (`tm_*`) get a run of their own at the full gate time control:
+
+```bash
+uv run --project ops vektr-ops tune tm2 --only tm_divisor,tm_soft_pct,tm_hard_pct --full-tc
+```
+
+The run `first` moved them less than its own final step sizes (30→29, 50→52, 200→213) while
+playing at half the gate's time control, so it said little about them either way.
 
 What to expect: in the final review's measurements, aspiration windows at window 25 did not
 save any nodes on top of the other four techniques, so the `aspiration` gate may well reject.

@@ -856,6 +856,34 @@ def test_tune_plays_saves_and_prints_a_table(cli, monkeypatch, tmp_path):
     assert (tmp_path / "engine" / "params" / "search.txt").read_text() == TUNE_FILE
 
 
+def test_tune_full_tc_plays_at_the_gate_time_control(cli, monkeypatch, tmp_path):
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "16", "--pairs", "8", "--full-tc")
+    assert r.exit_code == 0, r.output
+    assert calls[0][2]["tc"] == "8.00+0.080"
+    assert json.loads((tmp_path / "state" / "tune" / "t1.json").read_text())["full_tc"] is True
+
+
+def test_tune_refuses_a_changed_full_tc(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path, batches=1)
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8").exit_code == 130
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8", "--full-tc")
+    assert r.exit_code == 2 and "--full-tc" in r.output
+
+
+def test_tune_resumes_a_run_saved_before_full_tc_existed(cli, monkeypatch, tmp_path):
+    tune_setup(monkeypatch, tmp_path, batches=1)
+    assert cli("tune", "t1", "--games", "32", "--pairs", "8").exit_code == 130
+    state_file = tmp_path / "state" / "tune" / "t1.json"
+    saved = json.loads(state_file.read_text())
+    del saved["full_tc"]
+    state_file.write_text(json.dumps(saved))
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "32", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    assert calls[0][2]["tc"] == "4.00+0.040"
+
+
 def test_tune_resumes_from_the_saved_state(cli, monkeypatch, tmp_path):
     tune_setup(monkeypatch, tmp_path, batches=2)
     r = cli("tune", "t1", "--games", "64", "--pairs", "8")

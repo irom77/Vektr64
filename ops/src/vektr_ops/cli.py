@@ -192,6 +192,9 @@ def tune(
     pairs: int = typer.Option(8, "--pairs", help="Opening pairs per iteration."),
     only: str = typer.Option(None, "--only", help="Comma-separated parameters to tune."),
     write: bool = typer.Option(False, "--write", help="Write the tuned values to engine/params/search.txt."),
+    full_tc: bool = typer.Option(
+        False, "--full-tc", help="Play at the gate's time control instead of half of it (for the tm_* values)."
+    ),
 ) -> None:
     """Propose search parameters by self-play (SPSA); commits nothing and starts no gate."""
     from vektr_ops import match, tools, tune as tune_mod
@@ -218,6 +221,7 @@ def tune(
             ("--games", state["games_total"], games),
             ("--pairs", state["pairs"], pairs),
             ("--only", state["only"], names),
+            ("--full-tc", state.get("full_tc", False), full_tc),
         ):
             if saved != given:
                 typer.echo(f"error: {name} was started with {flag} {saved}, not {given}")
@@ -234,7 +238,7 @@ def tune(
             if left:
                 typer.echo(f"left out, technique is off: {', '.join(left)}; name them with --only to tune them")
         state = tune_mod.new_state(chosen, iterations, zlib.crc32(name.encode()))
-        state.update(name=name, ref=commit, only=names, games_total=games, pairs=pairs)
+        state.update(name=name, ref=commit, only=names, games_total=games, pairs=pairs, full_tc=full_tc)
     resumed = path.exists()
     if resumed and write:
         _tune_report(state, params_file, write)
@@ -255,7 +259,8 @@ def tune(
         except Exception:  # without a store the box's speed is unknown: assume this machine's
             typer.echo("note: could not read the box's speed from the store; using this machine's")
         base, inc = match.scaled_tc(box_nps, here_nps).split("+")
-        tc = f"{float(base) / 2:.2f}+{float(inc) / 2:.3f}"
+        share = 1 if full_tc else 2
+        tc = f"{float(base) / share:.2f}+{float(inc) / share:.3f}"
         jobs = match.concurrency(*gate_mod.machine(), False)
         fastchess = tools.ensure(tools.FASTCHESS, root / "tools")
         book = tools.ensure(tools.BOOK, root / "tools")
