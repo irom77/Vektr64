@@ -1075,3 +1075,71 @@ def test_self_play_survives_a_broken_round_file(tmp_path):
                 "newest_shard": "selfplay/x"})
     s.write_bytes("nets", "rounds/broken.json", b"{not json")
     assert cli_mod.shards_used(s) == "selfplay/x"
+
+
+HISTORY = [{"name": "Blitz", "points": [[2026, 10, 28, 2000], [2026, 11, 5, 2420]]}]
+
+
+def readme_sources(monkeypatch, history=HISTORY, board=None):
+    from test_readme import BOARD
+
+    def fetch_json(url):
+        if isinstance(history, Exception):
+            raise history
+        return history
+
+    def fetch_text(url):
+        if isinstance(board, Exception):
+            raise board
+        return BOARD if board is None else board
+
+    monkeypatch.setattr("vektr_ops.page.fetch_json", fetch_json)
+    monkeypatch.setattr("vektr_ops.readme.fetch_text", fetch_text)
+
+
+def today_utc():
+    from datetime import datetime, timezone
+
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def test_readme_stats_writes_both_files(cli, monkeypatch, tmp_path):
+    readme_sources(monkeypatch)
+    r = cli("readme-stats", "--out", str(tmp_path / "out"))
+    assert r.exit_code == 0 and "rating.svg" in r.output and "LEADERBOARD.md" in r.output
+    assert "#212 of 13 bots" in (tmp_path / "out" / "rating.svg").read_text()
+    assert "**#212**" in (tmp_path / "out" / "LEADERBOARD.md").read_text()
+
+
+@pytest.mark.parametrize(
+    "history",
+    [OSError("down"), [{"name": "Bullet", "points": [[2026, 10, 28, 2000], [2026, 11, 5, 2400]]}],
+     [{"name": "Blitz", "points": [[2026, 10, 28, 2000]]}]],
+)
+def test_readme_stats_fails_and_writes_nothing_without_rating_history(cli, monkeypatch, tmp_path, history):
+    readme_sources(monkeypatch, history=history)
+    r = cli("readme-stats", "--out", str(tmp_path / "out"))
+    assert r.exit_code == 1 and "rating history" in r.output
+    assert not (tmp_path / "out").exists() or not list((tmp_path / "out").iterdir())
+
+
+def test_readme_stats_keeps_the_old_leaderboard_when_the_board_is_unreadable(cli, monkeypatch, tmp_path):
+    readme_sources(monkeypatch, board="<html>")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "LEADERBOARD.md").write_text("old")
+    r = cli("readme-stats", "--out", str(out))
+    assert r.exit_code == 0
+    assert (out / "LEADERBOARD.md").read_text() == "old"
+    assert "not on the bot leaderboard today" in (out / "rating.svg").read_text()
+
+
+def test_readme_stats_writes_unavailable_when_there_is_no_old_leaderboard(cli, monkeypatch, tmp_path):
+    from vektr_ops import readme
+
+    readme_sources(monkeypatch, board=OSError("down"))
+    out = tmp_path / "out"
+    out.mkdir()
+    r = cli("readme-stats", "--out", str(out))
+    assert r.exit_code == 0
+    assert (out / "LEADERBOARD.md").read_text() == readme.unavailable_md(today_utc())

@@ -27,7 +27,7 @@ def test_leaderboard_has_top_10_a_gap_and_the_bots_row():
     assert lines[12] == "| … | | |"
     assert lines[13] == "| **#212** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2420** |"
     assert "Bot11" not in md
-    assert "2026-12-05" in md and "of 13 bots" in md and "TheYoBots/libot-lb" in md
+    assert "2026-12-05" in md and "13 bots listed" in md and "TheYoBots/libot-lb" in md
 
 def test_leaderboard_marks_the_bot_in_place_when_in_top_10():
     board = BOARD.replace("#3|@styx_reckless|2980", "#3|@Vektr64|2980").replace("#212|@Vektr64|2420\n", "")

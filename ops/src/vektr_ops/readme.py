@@ -2,11 +2,12 @@
 
 import html
 import re
+import urllib.request
 from dataclasses import dataclass
 
 from vektr_ops import page
 
-BOARD_URL = "https://raw.githubusercontent.com/TheYoBots/libot-lb/main/bot_leaderboard/blitz.md"
+BOARD_URL = "https://raw.githubusercontent.com/TheYoBots/libot-lb/master/bot_leaderboard/blitz.md"
 SOURCE = "[libot-lb](https://github.com/TheYoBots/libot-lb)"
 HEADING = "# Bot leaderboard: blitz"
 ROW = re.compile(r"^#(\d+)\|@?([\w-]+)\|(\d+)\s*$")
@@ -19,6 +20,11 @@ class BoardRow:
     rank: int
     name: str
     rating: int
+
+
+def fetch_text(url: str) -> str:
+    with urllib.request.urlopen(url, timeout=10) as response:
+        return response.read().decode("utf-8")
 
 
 def parse_board(text: str) -> list[BoardRow]:
@@ -46,7 +52,7 @@ def leaderboard_md(rows: list[BoardRow], account: str, today: str) -> str:
     out = [
         HEADING,
         "",
-        f"Source: {SOURCE}, {today}, of {len(rows)} bots.",
+        f"Source: {SOURCE}, {today} ({len(rows)} bots listed).",
         "",
         "| Rank | Bot | Blitz |",
         "|---|---|---:|",

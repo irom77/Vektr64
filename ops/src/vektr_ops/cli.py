@@ -967,6 +967,48 @@ def page(
     typer.echo(write_page(root, out or root / "site"))
 
 
+@app.command("readme-stats")
+def readme_stats(
+    out: Path = typer.Option(..., "--out", help="Directory to write rating.svg and LEADERBOARD.md into."),
+) -> None:
+    """Render the README rating chart and the bot leaderboard."""
+    from datetime import datetime, timezone
+
+    from vektr_ops import page as page_mod
+    from vektr_ops import readme
+
+    today = datetime.now(timezone.utc).date().isoformat()
+    history: list[tuple[str, int]] = []
+    try:
+        for perf in page_mod.fetch_json(page_mod.LICHESS + "/rating-history"):
+            if perf.get("name") == "Blitz":
+                history = [(f"{y:04d}-{m + 1:02d}-{d:02d}", r) for y, m, d, r in perf["points"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        history = []
+    if len(history) < 2:
+        typer.echo("error: could not read the rating history")
+        raise typer.Exit(1)
+
+    try:
+        rows = readme.parse_board(readme.fetch_text(readme.BOARD_URL))
+    except Exception:  # an unreachable or changed board only leaves the leaderboard out
+        rows = []
+
+    out.mkdir(parents=True, exist_ok=True)
+    mine = readme.find(rows, readme.ACCOUNT) if rows else None
+    (out / "rating.svg").write_text(readme.rating_svg(history, mine, len(rows)))
+    typer.echo(f"wrote {out / 'rating.svg'}")
+    board = out / "LEADERBOARD.md"
+    if rows:
+        board.write_text(readme.leaderboard_md(rows, readme.ACCOUNT, today))
+        typer.echo(f"wrote {board}")
+    elif board.exists():
+        typer.echo(f"kept {board} (the board could not be read)")
+    else:
+        board.write_text(readme.unavailable_md(today))
+        typer.echo(f"wrote {board} (the board could not be read)")
+
+
 @app.command()
 def status() -> None:
     """Show whether the service is running and how the account stands on Lichess."""
