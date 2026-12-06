@@ -983,7 +983,8 @@ def readme_stats(
     from vektr_ops import readme
 
     today = datetime.now(timezone.utc).date().isoformat()
-    token = read_token(load_env(repo_root()))
+    env = load_env(repo_root())
+    token = read_token(env)
     history: list[tuple[str, int]] = []
     try:
         for perf in page_mod.fetch_json(page_mod.LICHESS + "/rating-history", token):
@@ -1000,9 +1001,16 @@ def readme_stats(
     except Exception:  # an unreachable or changed board only leaves the leaderboard out
         rows = []
 
+    try:  # without the store the chart is still drawn, only without the training runs
+        trainings = readme.training_dates(open_store(env))
+    except StoreUnavailable as error:
+        trainings = []
+        typer.echo(f"no training runs on the chart: {error}")
+
     out.mkdir(parents=True, exist_ok=True)
     mine = readme.find(rows, readme.ACCOUNT) if rows else None
-    (out / "rating.svg").write_text(readme.rating_svg(history, mine, len(rows), board_read=bool(rows)))
+    svg = readme.rating_svg(history, mine, len(rows), board_read=bool(rows), trainings=trainings)
+    (out / "rating.svg").write_text(svg)
     typer.echo(f"wrote {out / 'rating.svg'}")
     board = out / "LEADERBOARD.md"
     if rows:

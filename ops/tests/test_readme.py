@@ -59,3 +59,38 @@ def test_rating_svg_when_the_board_could_not_be_read():
 def test_rating_svg_without_a_position():
     svg = readme.rating_svg(HISTORY, None, 0)
     assert "Vektr64 · Blitz 2420 · not on the bot leaderboard today" in svg
+
+def put_run(store, run, elapsed_s):
+    import json
+
+    store.write_bytes("nets", f"runs/{run}/run.json", json.dumps({"elapsed_s": elapsed_s}).encode())
+
+def test_training_dates_are_the_days_of_runs_of_ten_minutes_or_more(store):
+    put_run(store, "smoke-20261128", 60.0)
+    put_run(store, "first-20261128", 2700.0)
+    put_run(store, "h512-180-20261201", 10800.0)
+    put_run(store, "h512-20261201", 2700.0)
+    put_run(store, "auto-20261204-1", 10800.0)
+    put_run(store, "nodate", 2700.0)
+    store.write_bytes("nets", "runs/auto-20261206-1/net.vknn", b"training, no run.json yet")
+    assert readme.training_dates(store) == ["2026-11-28", "2026-12-01", "2026-12-04"]
+
+def test_training_dates_skip_a_broken_run_file(store):
+    store.write_bytes("nets", "runs/bad-20261129/run.json", b"not json")
+    store.write_bytes("nets", "runs/list-20261130/run.json", b"[1, 2]")
+    put_run(store, "gen2-20261129", 2700.0)
+    assert readme.training_dates(store) == ["2026-11-29"]
+
+def test_rating_svg_marks_training_days_inside_the_history():
+    svg = readme.rating_svg(HISTORY, None, 0, trainings=["2026-11-20", "2026-11-28", "2026-12-03"])
+    assert svg.count('<title>training run ') == 2
+    assert "<title>training run 2026-12-03</title>" in svg and "2026-11-20" not in svg
+    assert "training run</text>" in svg  # the legend
+    # 12-03 is 5 of the 7 days from 11-28 to 12-05
+    x = 48 + (720 - 48 - 56) * 5 / 7
+    assert f'x1="{x:.1f}"' in svg
+    assert svg.index('class="training"') < svg.index('class="series"')  # drawn under the series
+
+def test_rating_svg_without_trainings_has_no_legend():
+    svg = readme.rating_svg(HISTORY, None, 0)
+    assert 'class="training"' not in svg and "training run" not in svg
