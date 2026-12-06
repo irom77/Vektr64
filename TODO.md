@@ -11,6 +11,20 @@ the time-management values from the tuning run `tm2` (+20 ±11 Elo over the old 
 in December: $4.81. The first automatic round cost $1.57 (180 minutes). The box's cap is $10.00 a
 month, and automatic rounds train 180 minutes (worst case $2.00 each).
 
+## Open
+
+- [ ] Add in-game Lichess chat command support to Vektr64 by parsing incoming `chatLine` events
+      from `/api/bot/game/stream/{gameId}` (ignoring `vektr64` self-messages) and posting
+      non-blocking replies to `POST /api/bot/game/{gameId}/chat` in the originating room
+      (`player` or `spectator`) with a ~3-second per-game rate-limit cooldown, implementing
+      `!help`/`!commands`, `!eval` (latest score, depth, NPS), `!name`/`!info` (engine, width-512
+      architecture, hardware), and `!queue` (active games and challenge acceptance status), plus
+      unit tests for parsing, self-filtering, room routing, and cooldowns.
+      Note: lichess-bot (`bot/lichess-bot/lib/conversation.py`) already answers `!help`/`!commands`,
+      `!name`, `!eval` (to spectators only; the opponent is refused), `!queue` (queued challengers)
+      and `!wait`, in the room the message came from. What is new here: `!info`, the cooldown,
+      hardware and the network in `!name`/`!info`, and active games in `!queue`.
+
 ## Owner's items
 
 - [ ] Onboard Vektr64 to the Free Internet Chess Server (freechess.org), where the account
