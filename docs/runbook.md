@@ -465,6 +465,14 @@ environment, else `LICHESS_TOKEN` from `.env`. If the secret is missing or revok
 fails on the rating history and commits nothing. The status page reads the rating history with
 `LICHESS_TOKEN` from `.env` for the same reason.
 
+The chart's dashed vertical lines mark the days of training runs: every `nets:runs/<run>/run.json`
+with `elapsed_s` of 600 or more (shorter runs are smoke tests), dated by the `YYYYMMDD` in the
+run's name. The workflow reads them from the store with the Actions secret `HF_READ_TOKEN`, a
+Hugging Face token that can only read `vektr64-nets` (Hugging Face, Settings, Access Tokens, a
+fine-grained token with read access to that repo). Locally the command uses `HF_TOKEN` from
+`.env`. Without the secret, or with the store down, the chart is drawn without the lines and the
+log says `no training runs on the chart`.
+
 The board comes from libot-lb, the public bot leaderboard, and follows its rules for who is
 listed.
 

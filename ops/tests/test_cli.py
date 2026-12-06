@@ -1174,3 +1174,21 @@ def test_readme_stats_falls_back_to_the_bot_token(cli, monkeypatch, tmp_path):
     monkeypatch.setenv("LICHESS_TOKEN", "bot-tok")
     assert cli("readme-stats", "--out", str(tmp_path / "out")).exit_code == 0
     assert seen == ["bot-tok"]
+
+
+def test_readme_stats_draws_training_runs_from_the_store(cli, monkeypatch, store, tmp_path):
+    import json
+
+    readme_sources(monkeypatch)
+    store.write_bytes("nets", "runs/gen2-20261201/run.json", json.dumps({"elapsed_s": 2700.0}).encode())
+    r = cli("readme-stats", "--out", str(tmp_path / "out"))
+    assert r.exit_code == 0
+    assert "<title>training run 2026-12-01</title>" in (tmp_path / "out" / "rating.svg").read_text()
+
+
+def test_readme_stats_draws_the_chart_without_a_store(cli, monkeypatch, tmp_path):
+    readme_sources(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE")
+    r = cli("readme-stats", "--out", str(tmp_path / "out"))
+    assert r.exit_code == 0 and "no training runs" in r.output
+    assert 'class="training"' not in (tmp_path / "out" / "rating.svg").read_text()

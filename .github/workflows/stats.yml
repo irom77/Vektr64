@@ -38,6 +38,7 @@ jobs:
       - name: Write the chart and the leaderboard
         env:
           LICHESS_READ_TOKEN: ${{ secrets.LICHESS_READ_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_READ_TOKEN }}
         run: uv run --project ops vektr-ops readme-stats --out out
       - name: Commit and push if anything changed
         working-directory: out
