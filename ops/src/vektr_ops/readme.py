@@ -6,6 +6,7 @@ import re
 import urllib.request
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from vektr_ops import manifest, page, rounds, selfplay
 
@@ -17,6 +18,7 @@ TOP = 10
 ACCOUNT = "Vektr64"
 MIN_TRAINING_S = 600  # shorter runs are smoke tests
 RUN_DAY = re.compile(r"-(\d{4})(\d{2})(\d{2})(?:-\d+)?$")
+EASTERN = ZoneInfo("America/New_York")  # the badge's times, as the box's clock shows them
 SHARD_TIME = re.compile(r"^(\d{8}T\d{6}Z)-")
 STAGES = {
     "training": "training a network on a rented GPU",
@@ -204,7 +206,8 @@ def _started(r: dict) -> datetime | None:
 
 
 def _minute(t: datetime) -> str:
-    return t.strftime("%Y-%m-%d %H:%M")
+    """`t` in US Eastern time, e.g. `2026-12-09 18:00 EST` (EDT in summer)."""
+    return t.astimezone(EASTERN).strftime("%Y-%m-%d %H:%M %Z")
 
 
 def _half_hour_up(t: datetime) -> datetime:
@@ -220,14 +223,14 @@ def next_round(store, now: datetime) -> tuple[str, str]:
     rate shards arrived at over the last 24 hours, and the day that must pass after a round starts.
     The box's switch and monthly cap are not in the store, so the estimate assumes both allow a round.
     """
-    as_of = f"as of {_minute(now)} UTC"
+    as_of = f"as of {_minute(now)}"
     found = rounds.load_rounds(store, skip_broken=True)
     current = next((r for r in reversed(found) if r.get("status") in rounds.OPEN), None)
     if current is not None:
         started = _started(current)
         return (
             f"Training round {current['id']}: {STAGES[current['status']]}",
-            f"started {_minute(started)} UTC · {as_of}" if started else as_of,
+            f"started {_minute(started)} · {as_of}" if started else as_of,
         )
 
     m = manifest.load(store)
@@ -249,7 +252,7 @@ def next_round(store, now: datetime) -> tuple[str, str]:
         starts = [t for r in found if (t := _started(r)) is not None]
         if starts:
             ready = max(ready, max(starts) + timedelta(seconds=rounds.MIN_GAP_S))
-        head += "due now" if ready <= now else f"expected about {_minute(_half_hour_up(ready))} UTC"
+        head += "due now" if ready <= now else f"expected about {_minute(_half_hour_up(ready))}"
 
     detail = f"{rate:.1f} shards an hour over the last day" if rate > 0 else "no self-play shards in the last day"
     detail += f" · {as_of}"

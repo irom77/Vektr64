@@ -479,7 +479,7 @@ The next-training badge counts the new self-play shards for the champion's netwo
 `round --dry-run` does, and estimates when the 120th arrives from how many shards arrived in the
 24 hours before the run. The time is rounded up to the box's half-hourly round check and is
 never earlier than a day after the last round started. While a round is open the badge shows its
-stage instead. The switch `VEKTR_AUTO_ROUNDS` and the monthly cap live only in the box's `.env`,
+stage instead. Its times are US Eastern (`EST`, or `EDT` in summer), the box's clock. The switch `VEKTR_AUTO_ROUNDS` and the monthly cap live only in the box's `.env`,
 so the badge assumes both allow a round. The shards are in `vektr64-data`, which
 `HF_READ_TOKEN` reads too. When the store cannot be read, the badge is not redrawn: the old
 one stays and the log says `no next-training badge` (or `no training runs on the chart` when the

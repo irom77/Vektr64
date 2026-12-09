@@ -142,9 +142,9 @@ def test_next_round_counts_new_shards_and_estimates_from_the_last_day(tmp_path):
     hourly(s, 12, 36, day="20261208", n0=100)  # new; 19 of them (17:40 on) inside the last day
     hourly(s, 0, 52, n0=200)  # today 00:00 to 17:00
     head, detail = readme.next_round(s, NOW)
-    # 88 new; 71 in the last day is 2.96 an hour (3.0 shown); 32 more take 10.8 hours: 04:19, up to the half hour
-    assert head == "Next training: 88 / 120 self-play shards · expected about 2026-12-10 04:30 UTC"
-    assert detail == "3.0 shards an hour over the last day · as of 2026-12-09 17:30 UTC"
+    # 88 new; 71 in the last day is 2.96 an hour (3.0 shown); 32 more take 10.8 hours: 04:19 UTC, up to the half hour, in Eastern time
+    assert head == "Next training: 88 / 120 self-play shards · expected about 2026-12-09 23:30 EST"
+    assert detail == "3.0 shards an hour over the last day · as of 2026-12-09 12:30 EST"
 
 
 def test_next_round_waits_a_day_after_the_last_round_started(tmp_path):
@@ -153,7 +153,7 @@ def test_next_round_waits_a_day_after_the_last_round_started(tmp_path):
     hourly(s, 0, 52)
     hourly(s, 0, 72, day="20261208", n0=100)
     head, _ = readme.next_round(s, NOW)
-    assert head == "Next training: 124 / 120 self-play shards · expected about 2026-12-10 12:00 UTC"
+    assert head == "Next training: 124 / 120 self-play shards · expected about 2026-12-10 07:00 EST"
 
 
 def test_next_round_is_due_now_with_enough_shards(tmp_path):
@@ -169,7 +169,7 @@ def test_next_round_has_no_estimate_without_recent_shards(tmp_path):
     hourly(s, 0, 5, day="20261201")
     head, detail = readme.next_round(s, NOW)
     assert head == "Next training: 5 / 120 self-play shards · no estimate"
-    assert detail == "no self-play shards in the last day · as of 2026-12-09 17:30 UTC"
+    assert detail == "no self-play shards in the last day · as of 2026-12-09 12:30 EST"
 
 
 def test_next_round_notes_an_open_gate_test(tmp_path):
@@ -192,7 +192,7 @@ def test_next_round_shows_the_stage_of_an_open_round(tmp_path):
         put_round(s, "auto-20261209-1", status, "2026-12-09T12:00:00Z")
         head, detail = readme.next_round(s, NOW)
         assert head == f"Training round auto-20261209-1: {words}"
-        assert detail == "started 2026-12-09 12:00 UTC · as of 2026-12-09 17:30 UTC"
+        assert detail == "started 2026-12-09 07:00 EST · as of 2026-12-09 12:30 EST"
 
 
 def test_next_round_without_a_champion_network(tmp_path):
@@ -212,8 +212,14 @@ def test_next_round_survives_a_round_with_a_bad_start_time(tmp_path):
     s = champion_store(tmp_path)
     put_round(s, "auto-20261209-1", "gating", "yesterday")
     assert readme.next_round(s, NOW) == ("Training round auto-20261209-1: in its gate test against the champion",
-                                         "as of 2026-12-09 17:30 UTC")
+                                         "as of 2026-12-09 12:30 EST")
     put_round(s, "auto-20261209-1", "rejected", "yesterday")
     hourly(s, 0, 52)
     # the bad start time is skipped, not a crash: 68 more at 2.17 an hour is 31.4 hours
-    assert readme.next_round(s, NOW)[0].endswith("expected about 2026-12-11 01:00 UTC")
+    assert readme.next_round(s, NOW)[0].endswith("expected about 2026-12-10 20:00 EST")
+
+
+def test_next_round_times_are_eastern_daylight_time_in_summer(tmp_path):
+    s = champion_store(tmp_path)
+    _, detail = readme.next_round(s, datetime(2026, 7, 1, 16, 0, tzinfo=timezone.utc))
+    assert detail == "no self-play shards in the last day · as of 2026-07-01 12:00 EDT"

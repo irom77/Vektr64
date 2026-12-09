@@ -98,11 +98,12 @@ own checkout does not have them.
   the store that day (its log says `no training runs on the chart`); the rest of the chart is
   still valid.
 - The next-training badge (`next-round.svg`), two lines, as of the daily update:
-  - `Next training: 112 / 120 self-play shards · expected about 2026-12-09 23:00 UTC`: the new
+  - `Next training: 112 / 120 self-play shards · expected about 2026-12-09 18:00 EST`: the new
     shards for the champion's network and when the 120th should arrive, at the rate shards arrived
     over the last day, rounded up to the box's half-hourly check and never earlier than a day
     after the last round started. `due now` means enough shards are there; `no estimate` means no
-    shards arrived in the last day. The second line gives that rate and the time of the update,
+    shards arrived in the last day. Times are US Eastern (`EST`, or `EDT` in summer), as the box's
+    clock shows them. The second line gives that rate and the time of the update,
     and ends `a gate test is open, which slows self-play` while one is.
   - `Training round <id>: training a network on a rented GPU` (or `trained, its gate test starts
     next`, or `in its gate test against the champion`): a round is under way; the second line
