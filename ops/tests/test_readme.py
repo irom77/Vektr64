@@ -94,3 +94,126 @@ def test_rating_svg_marks_training_days_inside_the_history():
 def test_rating_svg_without_trainings_has_no_legend():
     svg = readme.rating_svg(HISTORY, None, 0)
     assert 'class="training"' not in svg and "training run" not in svg
+
+
+# The next-training badge
+
+from datetime import datetime, timezone  # noqa: E402
+
+from helpers import A, B, store_with_champion  # noqa: E402
+from vektr_ops import manifest  # noqa: E402
+from vektr_ops.store import write_json  # noqa: E402
+
+NET = "0123456789abcdef"
+NOW = datetime(2026, 12, 9, 17, 30, tzinfo=timezone.utc)
+
+
+def champion_store(tmp_path, net=NET):
+    s = store_with_champion(tmp_path / "store", A)
+
+    def change(m):
+        m.get(A[:12]).net = net
+
+    manifest.update(s, change)
+    return s
+
+
+def add_shard(store, when: str, net=NET, n=0):
+    store.write_bytes("data", f"selfplay/{when}-{net}-irom-SEi-{n:04x}.vkd.gz", b"x")
+
+
+def put_round(store, rid, status, started, net_parent=NET, newest_shard="", net="trained-net"):
+    write_json(store, "nets", f"rounds/{rid}.json", {"id": rid, "status": status, "started": started,
+               "net_parent": net_parent, "newest_shard": newest_shard, "net": net}, overwrite=True)
+
+
+def hourly(store, start_hour, count, day="20261209", n0=0):
+    """`count` shards, one every 20 minutes from `start_hour` on `day`."""
+    for i in range(count):
+        minutes = start_hour * 60 + i * 20
+        add_shard(store, f"{day}T{minutes // 60:02d}{minutes % 60:02d}00Z", n=n0 + i)
+
+
+def test_next_round_counts_new_shards_and_estimates_from_the_last_day(tmp_path):
+    s = champion_store(tmp_path)
+    put_round(s, "auto-20261206-1", "rejected", "2026-12-06T10:00:00Z",
+              newest_shard=f"selfplay/20261207T004000Z-{NET}-irom-SEi-0002.vkd.gz")
+    hourly(s, 0, 3, day="20261207")  # the round trained on these: not new
+    hourly(s, 12, 36, day="20261208", n0=100)  # new; 19 of them (17:40 on) inside the last day
+    hourly(s, 0, 52, n0=200)  # today 00:00 to 17:00
+    head, detail = readme.next_round(s, NOW)
+    # 88 new; 71 in the last day is 2.96 an hour (3.0 shown); 32 more take 10.8 hours: 04:19, up to the half hour
+    assert head == "Next training: 88 / 120 self-play shards · expected about 2026-12-10 04:30 UTC"
+    assert detail == "3.0 shards an hour over the last day · as of 2026-12-09 17:30 UTC"
+
+
+def test_next_round_waits_a_day_after_the_last_round_started(tmp_path):
+    s = champion_store(tmp_path)
+    put_round(s, "auto-20261209-1", "failed", "2026-12-09T12:00:00Z", net=None)
+    hourly(s, 0, 52)
+    hourly(s, 0, 72, day="20261208", n0=100)
+    head, _ = readme.next_round(s, NOW)
+    assert head == "Next training: 124 / 120 self-play shards · expected about 2026-12-10 12:00 UTC"
+
+
+def test_next_round_is_due_now_with_enough_shards(tmp_path):
+    s = champion_store(tmp_path)
+    hourly(s, 0, 52)
+    hourly(s, 0, 72, day="20261208", n0=100)
+    head, _ = readme.next_round(s, NOW)
+    assert head == "Next training: 124 / 120 self-play shards · due now"
+
+
+def test_next_round_has_no_estimate_without_recent_shards(tmp_path):
+    s = champion_store(tmp_path)
+    hourly(s, 0, 5, day="20261201")
+    head, detail = readme.next_round(s, NOW)
+    assert head == "Next training: 5 / 120 self-play shards · no estimate"
+    assert detail == "no self-play shards in the last day · as of 2026-12-09 17:30 UTC"
+
+
+def test_next_round_notes_an_open_gate_test(tmp_path):
+    s = champion_store(tmp_path)
+    hourly(s, 0, 52)
+    m = manifest.load(s)
+    manifest.add_candidate(m, B, "2026-12-09T00:00:00Z")
+    manifest.save(s, m)
+    _, detail = readme.next_round(s, NOW)
+    assert detail.endswith(" · a gate test is open, which slows self-play")
+
+
+def test_next_round_shows_the_stage_of_an_open_round(tmp_path):
+    s = champion_store(tmp_path)
+    for status, words in [
+        ("training", "training a network on a rented GPU"),
+        ("trained", "trained, its gate test starts next"),
+        ("gating", "in its gate test against the champion"),
+    ]:
+        put_round(s, "auto-20261209-1", status, "2026-12-09T12:00:00Z")
+        head, detail = readme.next_round(s, NOW)
+        assert head == f"Training round auto-20261209-1: {words}"
+        assert detail == "started 2026-12-09 12:00 UTC · as of 2026-12-09 17:30 UTC"
+
+
+def test_next_round_without_a_champion_network(tmp_path):
+    s = champion_store(tmp_path, net=None)
+    head, _ = readme.next_round(s, NOW)
+    assert head == "Next training: waits for a champion with a network"
+
+
+def test_next_round_svg_is_standalone_with_both_lines():
+    svg = readme.next_round_svg(("Next training: 5 / 120 self-play shards · a<b", "as of now"))
+    assert svg.startswith("<svg") and svg.endswith("</svg>")
+    assert "a&lt;b" in svg and "as of now" in svg
+    assert 'aria-label="Next training: 5 / 120 self-play shards · a&lt;b"' in svg
+
+
+def test_next_round_survives_a_round_with_a_bad_start_time(tmp_path):
+    s = champion_store(tmp_path)
+    put_round(s, "auto-20261209-1", "gating", "yesterday")
+    assert readme.next_round(s, NOW) == ("Training round auto-20261209-1: in its gate test against the champion",
+                                         "as of 2026-12-09 17:30 UTC")
+    put_round(s, "auto-20261209-1", "rejected", "yesterday")
+    hourly(s, 0, 52)
+    # the bad start time is skipped, not a crash: 68 more at 2.17 an hour is 31.4 hours
+    assert readme.next_round(s, NOW)[0].endswith("expected about 2026-12-11 01:00 UTC")

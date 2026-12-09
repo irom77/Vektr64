@@ -1192,3 +1192,21 @@ def test_readme_stats_draws_the_chart_without_a_store(cli, monkeypatch, tmp_path
     r = cli("readme-stats", "--out", str(tmp_path / "out"))
     assert r.exit_code == 0 and "no training runs" in r.output
     assert 'class="training"' not in (tmp_path / "out" / "rating.svg").read_text()
+
+
+def test_readme_stats_writes_the_next_round_badge(cli, monkeypatch, store, tmp_path):
+    readme_sources(monkeypatch)
+    r = cli("readme-stats", "--out", str(tmp_path / "out"))
+    assert r.exit_code == 0 and "next-round.svg" in r.output
+    assert "Next training: " in (tmp_path / "out" / "next-round.svg").read_text()
+
+
+def test_readme_stats_keeps_the_old_badge_without_a_store(cli, monkeypatch, tmp_path):
+    readme_sources(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "next-round.svg").write_text("old")
+    r = cli("readme-stats", "--out", str(out))
+    assert r.exit_code == 0 and "kept" in r.output
+    assert (out / "next-round.svg").read_text() == "old"

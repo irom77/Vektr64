@@ -1,13 +1,13 @@
-"""The README chart and the bot leaderboard: parse the public board, render Markdown and SVG."""
+"""The README chart, the next-training badge and the bot leaderboard: render Markdown and SVG."""
 
 import html
 import json
 import re
 import urllib.request
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
-from vektr_ops import page
+from vektr_ops import manifest, page, rounds, selfplay
 
 BOARD_URL = "https://raw.githubusercontent.com/TheYoBots/libot-lb/master/bot_leaderboard/blitz.md"
 SOURCE = "[libot-lb](https://github.com/TheYoBots/libot-lb)"
@@ -17,6 +17,12 @@ TOP = 10
 ACCOUNT = "Vektr64"
 MIN_TRAINING_S = 600  # shorter runs are smoke tests
 RUN_DAY = re.compile(r"-(\d{4})(\d{2})(\d{2})(?:-\d+)?$")
+SHARD_TIME = re.compile(r"^(\d{8}T\d{6}Z)-")
+STAGES = {
+    "training": "training a network on a rented GPU",
+    "trained": "trained, its gate test starts next",
+    "gating": "in its gate test against the champion",
+}
 
 
 @dataclass(frozen=True)
@@ -181,3 +187,88 @@ def rating_svg(
     out.append(f'<text class="tick" x="{left + plot_w}" y="{height - 6}" text-anchor="end">{last}</text>')
     out.append("</svg>")
     return "".join(out)
+
+
+def _shard_time(path: str) -> datetime | None:
+    match = SHARD_TIME.match(path.removeprefix(selfplay.PREFIX))
+    if not match:
+        return None
+    return datetime.strptime(match[1], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+
+
+def _started(r: dict) -> datetime | None:
+    try:
+        return datetime.strptime(r["started"], rounds.TIME).replace(tzinfo=timezone.utc)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _minute(t: datetime) -> str:
+    return t.strftime("%Y-%m-%d %H:%M")
+
+
+def _half_hour_up(t: datetime) -> datetime:
+    """`t` rounded up to the next :00 or :30, the times the box checks whether a round is due."""
+    floor = t.replace(minute=t.minute - t.minute % 30, second=0, microsecond=0)
+    return floor if floor == t else floor + timedelta(minutes=30)
+
+
+def next_round(store, now: datetime) -> tuple[str, str]:
+    """The badge's two lines: when the next training round is expected, or the stage of an open one.
+
+    The estimate is what the store shows: the new self-play shards for the champion's network, the
+    rate shards arrived at over the last 24 hours, and the day that must pass after a round starts.
+    The box's switch and monthly cap are not in the store, so the estimate assumes both allow a round.
+    """
+    as_of = f"as of {_minute(now)} UTC"
+    found = rounds.load_rounds(store, skip_broken=True)
+    current = next((r for r in reversed(found) if r.get("status") in rounds.OPEN), None)
+    if current is not None:
+        started = _started(current)
+        return (
+            f"Training round {current['id']}: {STAGES[current['status']]}",
+            f"started {_minute(started)} UTC · {as_of}" if started else as_of,
+        )
+
+    m = manifest.load(store)
+    champion = m.champion_version()
+    if champion is None or not champion.net:
+        return "Next training: waits for a champion with a network", as_of
+    seen = rounds.used_up_to(found, champion.net)
+    count = len([p for p in selfplay.shards_for(store, champion.net) if p > seen])
+    times = [t for p in store.list("data", selfplay.PREFIX) if (t := _shard_time(p)) is not None]
+    rate = sum(now - timedelta(days=1) < t <= now for t in times) / 24
+    head = f"Next training: {count} / {rounds.NEW_SHARDS} self-play shards · "
+
+    ready = now if count >= rounds.NEW_SHARDS else None
+    if ready is None and rate > 0:
+        ready = now + timedelta(hours=(rounds.NEW_SHARDS - count) / rate)
+    if ready is None:
+        head += "no estimate"
+    else:
+        starts = [t for r in found if (t := _started(r)) is not None]
+        if starts:
+            ready = max(ready, max(starts) + timedelta(seconds=rounds.MIN_GAP_S))
+        head += "due now" if ready <= now else f"expected about {_minute(_half_hour_up(ready))} UTC"
+
+    detail = f"{rate:.1f} shards an hour over the last day" if rate > 0 else "no self-play shards in the last day"
+    detail += f" · {as_of}"
+    if m.candidates():
+        detail += " · a gate test is open, which slows self-play"
+    return head, detail
+
+
+def next_round_svg(lines: tuple[str, str]) -> str:
+    """A two-line badge in the chart's style, to sit above it in the README."""
+    width, height, left = 720, 52, 48
+    head, detail = (html.escape(line) for line in lines)
+    return "".join(
+        [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
+            f'height="{height}" role="img" aria-label="{head}">',
+            f"<style>{_css()}</style>",
+            f'<text class="title" x="{left}" y="20">{head}</text>',
+            f'<text class="tick" x="{left}" y="42">{detail}</text>',
+            "</svg>",
+        ]
+    )

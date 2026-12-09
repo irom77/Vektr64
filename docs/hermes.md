@@ -32,6 +32,7 @@ All are read-only. Run them in `/home/irom/Vektr64`.
 | Recent games | `ls -t bot/game_records/ \| head` (file names contain spaces; quote them) |
 | Place among all bots: top 10 of the bot blitz leaderboard and Vektr64's row | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/LEADERBOARD.md` |
 | Rating and place in one line (the README chart's title) | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/rating.svg \| grep -o 'Vektr64 · Blitz[^<"]*' \| head -1` |
+| When the next training round is expected (the badge above the chart, updated daily) | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/next-round.svg \| grep -o '<text[^>]*>[^<]*' \| sed 's/<[^>]*>//'` |
 | Days with a training run (the chart's dashed lines) | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/rating.svg \| grep -o 'training run [0-9-]*'` |
 | Strength history of every champion (anchor ratings) | `curl -s https://raw.githubusercontent.com/irom77/Vektr64/main/docs/bench.md` (the "Anchor ratings" tables) |
 
@@ -82,8 +83,8 @@ explains each `round --dry-run` answer.
 
 Lichess's own leaderboards leave bots out. The place among bots comes from the community board
 [libot-lb](https://github.com/TheYoBots/libot-lb), which refreshes about once a day. A GitHub
-workflow copies it every day at 17:30 UTC into two files on the repository's `stats` branch; the
-README shows the chart and links the leaderboard. The `curl` commands above read them; the box's
+workflow copies it every day at 17:30 UTC into files on the repository's `stats` branch; the
+README shows the next-training badge and the chart, and links the leaderboard. The `curl` commands above read them; the box's
 own checkout does not have them.
 
 - `LEADERBOARD.md`: a `Source: ... fetched <date> (<n> bots listed)` line, then the top 10
@@ -96,6 +97,20 @@ own checkout does not have them.
   training appears at the first daily update after it finishes. No lines at all means the workflow could not read
   the store that day (its log says `no training runs on the chart`); the rest of the chart is
   still valid.
+- The next-training badge (`next-round.svg`), two lines, as of the daily update:
+  - `Next training: 112 / 120 self-play shards · expected about 2026-12-09 23:00 UTC`: the new
+    shards for the champion's network and when the 120th should arrive, at the rate shards arrived
+    over the last day, rounded up to the box's half-hourly check and never earlier than a day
+    after the last round started. `due now` means enough shards are there; `no estimate` means no
+    shards arrived in the last day. The second line gives that rate and the time of the update,
+    and ends `a gate test is open, which slows self-play` while one is.
+  - `Training round <id>: training a network on a rented GPU` (or `trained, its gate test starts
+    next`, or `in its gate test against the champion`): a round is under way; the second line
+    says when it started.
+  - The estimate comes from the store alone. It assumes the box's automatic rounds are on and
+    the month's cap has room; `round --dry-run` on the box is the authority. A badge whose `as of`
+    is more than a day old means the workflow could not read the store (its log says
+    `no next-training badge` or `no training runs on the chart`).
 - `not on the bot leaderboard today`: the board was read but does not list Vektr64. The board
   drops a bot with no rated blitz game that week, fewer than 50 games, or a deviation of 75 or
   more.
@@ -131,6 +146,7 @@ To answer, run these read-only commands in /home/irom/Vektr64 (uv is at /home/ir
 - free -m; cat /proc/pressure/cpu /proc/pressure/memory
 - ls -t bot/game_records/ | head   (file names contain spaces; quote them)
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/LEADERBOARD.md   (place among bots)
+- curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/next-round.svg | grep -o '<text[^>]*>[^<]*' | sed 's/<[^>]*>//'   (next training, as of the daily update)
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/rating.svg | grep -o 'training run [0-9-]*'   (training days)
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/main/docs/bench.md   (anchor ratings)
 docs/hermes.md explains every line of `vektr-ops status`, the leaderboard, and what is normal.

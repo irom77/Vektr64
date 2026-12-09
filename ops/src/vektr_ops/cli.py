@@ -974,9 +974,11 @@ def page(
 
 @app.command("readme-stats")
 def readme_stats(
-    out: Path = typer.Option(..., "--out", help="Directory to write rating.svg and LEADERBOARD.md into."),
+    out: Path = typer.Option(
+        ..., "--out", help="Directory to write rating.svg, next-round.svg and LEADERBOARD.md into."
+    ),
 ) -> None:
-    """Render the README rating chart and the bot leaderboard."""
+    """Render the README rating chart, the next-training badge and the bot leaderboard."""
     from datetime import datetime, timezone
 
     from vektr_ops import page as page_mod
@@ -1002,16 +1004,28 @@ def readme_stats(
         rows = []
 
     try:  # without the store the chart is still drawn, only without the training runs
-        trainings = readme.training_dates(open_store(env))
+        store = open_store(env)
+        trainings = readme.training_dates(store)
     except StoreUnavailable as error:
-        trainings = []
+        store, trainings = None, []
         typer.echo(f"no training runs on the chart: {error}")
+    try:  # without the store the badge is not redrawn
+        next_round = readme.next_round(store, datetime.now(timezone.utc)) if store is not None else None
+    except Exception as error:  # a store that fails here, or a round file that does not parse
+        next_round = None
+        typer.echo(f"no next-training badge: {error}")
 
     out.mkdir(parents=True, exist_ok=True)
     mine = readme.find(rows, readme.ACCOUNT) if rows else None
     svg = readme.rating_svg(history, mine, len(rows), board_read=bool(rows), trainings=trainings)
     (out / "rating.svg").write_text(svg)
     typer.echo(f"wrote {out / 'rating.svg'}")
+    badge = out / "next-round.svg"
+    if next_round is not None:
+        badge.write_text(readme.next_round_svg(next_round))
+        typer.echo(f"wrote {badge}")
+    elif badge.exists():
+        typer.echo(f"kept {badge} (the store could not be read)")
     board = out / "LEADERBOARD.md"
     if rows:
         board.write_text(readme.leaderboard_md(rows, readme.ACCOUNT, today))
