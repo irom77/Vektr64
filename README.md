@@ -36,6 +36,8 @@ flowchart LR
     lichess -. "analysed positions<br/>(once, for the first shards)" .-> hf
 ```
 
+[![When the next training round is expected](https://raw.githubusercontent.com/irom77/Vektr64/stats/next-round.svg)](docs/runbook.md#readme-chart-and-leaderboard)
+
 [![Vektr64's blitz rating on Lichess](https://raw.githubusercontent.com/irom77/Vektr64/stats/rating.svg)](https://lichess.org/@/Vektr64)
 
 Where it stands among bots: [bot leaderboard, top 10](https://github.com/irom77/Vektr64/blob/stats/LEADERBOARD.md) (updated daily).

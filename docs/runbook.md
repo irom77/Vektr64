@@ -452,7 +452,8 @@ of each version on the anchor scale, and every gate decision.
 ## README chart and leaderboard
 
 The workflow `.github/workflows/stats.yml` runs daily at 17:30 UTC. It runs
-`vektr-ops readme-stats`, which writes `rating.svg` (the README's rating chart) and
+`vektr-ops readme-stats`, which writes `rating.svg` (the README's rating chart),
+`next-round.svg` (the badge above it: when the next training round is expected) and
 `LEADERBOARD.md` (the top 10 of the Lichess bot leaderboard), and commits them to the `stats`
 branch, only when they changed. It writes nothing to any other branch.
 
@@ -468,10 +469,21 @@ fails on the rating history and commits nothing. The status page reads the ratin
 The chart's dashed vertical lines mark the days of training runs: every `nets:runs/<run>/run.json`
 with `elapsed_s` of 600 or more (shorter runs are smoke tests), dated by the `YYYYMMDD` in the
 run's name. The workflow reads them from the store with the Actions secret `HF_READ_TOKEN`, a
-Hugging Face token that can only read `vektr64-nets` (Hugging Face, Settings, Access Tokens, a
-fine-grained token with read access to that repo). Locally the command uses `HF_TOKEN` from
+Hugging Face token that can only read (Hugging Face, Settings, Access Tokens, a
+fine-grained token with "Read contents of your repos" ticked, so it reads `vektr64-nets` and
+`vektr64-data`). Locally the command uses `HF_TOKEN` from
 `.env`. Without the secret, or with the store down, the chart is drawn without the lines and the
 log says `no training runs on the chart`.
+
+The next-training badge counts the new self-play shards for the champion's network, as
+`round --dry-run` does, and estimates when the 120th arrives from how many shards arrived in the
+24 hours before the run. The time is rounded up to the box's half-hourly round check and is
+never earlier than a day after the last round started. While a round is open the badge shows its
+stage instead. The switch `VEKTR_AUTO_ROUNDS` and the monthly cap live only in the box's `.env`,
+so the badge assumes both allow a round. The shards are in `vektr64-data`, which
+`HF_READ_TOKEN` reads too. When the store cannot be read, the badge is not redrawn: the old
+one stays and the log says `no next-training badge` (or `no training runs on the chart` when the
+store could not be opened at all).
 
 The board comes from libot-lb, the public bot leaderboard, and follows its rules for who is
 listed.
