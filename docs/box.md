@@ -24,8 +24,12 @@ one costs time. How to operate the bot is in `docs/runbook.md`; this file is onl
 - 4 physical cores, 8 threads, 7.8 GB of memory. Swap is normally in use (2 GB or more); that
   alone is not a fault. Look at `available` in `free -m` and at `/proc/pressure/`.
 - Background work is held down by `vektr64-worker.service`: `Nice=19`, `MemoryMax=700M`,
-  2 games at a time. Anything new that runs in the worker must fit in that memory limit,
+  2 games at a time (fewer when `VEKTR_BOT_THREADS` is above 1, see below). Anything new that runs in the worker must fit in that memory limit,
   including engine builds.
+- The cores are split by `VEKTR_BOT_THREADS`: the bot takes 3 and the worker 1 game (the worker
+  plays `min(2, cores - threads)` games). 4 would pause the worker while the bot runs. The setting
+  lives only in the box's `.env`, never in git; both `vektr64` and `vektr64-worker` need a restart
+  to see a change (systemd loads `.env` at start).
 - The engine is slower here than on the laptop: about 2.85M positions per second against
   4.4–5.5M. Timings measured on the laptop do not carry over.
 

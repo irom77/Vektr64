@@ -5,7 +5,17 @@ import os
 from pathlib import Path
 
 
-def render(template: dict, *, engine_dir: str, engine_name: str, hash_mb: int) -> dict:
+def bot_threads(env: dict[str, str]) -> int:
+    """`VEKTR_BOT_THREADS` as an int of at least 1; anything else means 1."""
+    try:
+        return max(1, int(env.get("VEKTR_BOT_THREADS", "1")))
+    except ValueError:
+        return 1
+
+
+def render(
+    template: dict, *, engine_dir: str, engine_name: str, hash_mb: int, threads: int = 1
+) -> dict:
     """Fill the machine-specific values into a copy of the template.
 
     The token is never written here; the bridge reads it from LICHESS_BOT_TOKEN.
@@ -14,6 +24,8 @@ def render(template: dict, *, engine_dir: str, engine_name: str, hash_mb: int) -
     config["engine"]["dir"] = engine_dir
     config["engine"]["name"] = engine_name
     config["engine"]["uci_options"]["Hash"] = hash_mb
+    config["engine"]["uci_options"]["Threads"] = threads
+    config["engine"]["ponder"] = threads > 1
     return config
 
 

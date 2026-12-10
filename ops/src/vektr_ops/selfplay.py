@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from vektr_ops import builds, manifest
+from vektr_ops.botconfig import bot_threads
 from vektr_ops.builds import ensure_build
 from vektr_ops.gate import machine
 from vektr_ops.manifest import version_id
@@ -215,7 +216,7 @@ def step(store: Store, root: Path, env: dict, *, commit: str, generate=generate,
     """
     if env.get("VEKTR_DATAGEN") == "0":
         return False
-    threads = concurrency(*machine(), bot_here())
+    threads = concurrency(*machine(), bot_here(), bot_threads(env))
     if threads == 0:
         return False
     champion = manifest.load(store).champion_version()

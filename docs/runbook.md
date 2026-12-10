@@ -609,6 +609,27 @@ Edit `bot/config.template.yml` (time controls, opponents, matchmaking pace) and 
 - `matchmaking.challenge_timeout`: minutes idle before the bot challenges someone.
 - `matchmaking.opponent_rating_difference`: how far from its own rating it looks for opponents.
 - `move_overhead` and `engine.uci_options.Move Overhead`: raise these if games are lost on time.
+- Threads and pondering are not set here but in `.env`; see
+  [Threads and pondering](#threads-and-pondering).
+
+## Threads and pondering
+
+`VEKTR_BOT_THREADS` in `.env` says how many threads the bot's engine uses. Missing, empty or
+below 1 means 1, which is how the bot played before. Above 1 the bridge also turns pondering on
+(the engine thinks on the opponent's time).
+
+- On the box (4 physical cores): `VEKTR_BOT_THREADS=3`, then `sudo systemctl restart vektr64`.
+  That abandons a game in progress, so restart between games. `bot/config.yml` is rebuilt on
+  every start.
+- A value above the machine's cores is cut to the cores, and `vektr-ops play` prints a
+  `warning:` line.
+- The worker (gate games, anchors, self-play) leaves the bot its cores: it plays
+  `min(2, cores - threads)` games at a time. With 3 threads on the box that is 1 game; with 4 it
+  pauses while the bot is running. The worker's unit loads `.env` when it starts, so run
+  `sudo systemctl restart vektr64-worker` after changing the setting.
+- `vektr-ops status` shows the setting as `bot threads: 3, ponder on` (or `bot threads: 1,
+  ponder off`).
+- `vektr-ops play --dry-run` prints the bridge config, including `Threads` and `ponder`.
 
 ## If something is wrong
 

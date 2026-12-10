@@ -1210,3 +1210,33 @@ def test_readme_stats_keeps_the_old_badge_without_a_store(cli, monkeypatch, tmp_
     r = cli("readme-stats", "--out", str(out))
     assert r.exit_code == 0 and "kept" in r.output
     assert (out / "next-round.svg").read_text() == "old"
+
+
+def threads_dry_run(monkeypatch, value, cores=4):
+    monkeypatch.setenv("LICHESS_TOKEN", "lip_secret_value")
+    monkeypatch.setenv("VEKTR_BOT_THREADS", value)
+    monkeypatch.setattr("vektr_ops.cli.build_engine", lambda root: None)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.machine", lambda: (cores, 8000))
+    return CliRunner().invoke(app, ["play", "--dry-run"])
+
+
+def test_bot_threads_above_cores_is_clamped(monkeypatch):
+    r = threads_dry_run(monkeypatch, "99")
+    assert r.exit_code == 0 and "Threads: 4" in r.output
+    assert any(line.startswith("warning:") for line in r.output.splitlines())
+
+
+def test_dry_run_shows_threads_and_ponder(monkeypatch):
+    r = threads_dry_run(monkeypatch, "3")
+    assert "Threads: 3" in r.output and "ponder: true" in r.output
+    assert "warning:" not in r.output
+
+
+def test_status_shows_bot_threads(monkeypatch, tmp_path):
+    offline(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE", raising=False)
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setenv("VEKTR_BOT_THREADS", "3")
+    assert "bot threads: 3, ponder on" in CliRunner().invoke(app, ["status"]).output
+    monkeypatch.delenv("VEKTR_BOT_THREADS")
+    assert "bot threads: 1, ponder off" in CliRunner().invoke(app, ["status"]).output

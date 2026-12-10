@@ -13,6 +13,7 @@ from pathlib import Path
 import psutil
 
 from vektr_ops import tools
+from vektr_ops.botconfig import bot_threads, load_env
 from vektr_ops.builds import bench_nps, build_version
 from vektr_ops.manifest import Version, load, promote, reject, update, usable_ratio
 from vektr_ops.match import (
@@ -176,7 +177,7 @@ def play(
     """Run one batch sized for this machine; returns (result, pgn, meta) or None if busy."""
     cores, available_mb = machine()
     with_bot = bot_here()
-    jobs = concurrency(cores, available_mb, with_bot)
+    jobs = concurrency(cores, available_mb, with_bot, bot_threads(load_env(root)))
     if jobs == 0:
         return None
     tc = scaled_tc(box_nps, here_nps)
