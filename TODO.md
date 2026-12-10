@@ -29,6 +29,19 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
+- [ ] Add the missing search techniques, one at a time, each behind its own switch in
+      `engine/params/search.txt` and proved by the gate, as the five switches were (`pvs`,
+      `null_move`, `lmr`, `see`, `aspiration`). Candidates: reverse futility (static null move)
+      pruning, futility pruning, late move pruning, razoring, check extensions, singular
+      extensions, internal iterative reductions, ProbCut, continuation history. Typically +5 to +50
+      Elo each; free, but slow (one gate per technique).
+- [ ] Opening book and tablebases for the Lichess bot (config only, free; Lichess allows both for
+      bots). A book saves clock time and avoids early mistakes; tablebases play endgames
+      perfectly. The switches are in `bot/config.template.yml` (all off now): `polyglot` (a local
+      book file), `online_moves` (`chessdb_book`, `lichess_opening_explorer`, `online_egtb`) and
+      `lichess_bot_tbs` (`syzygy`, `gaviota`, local files). Mind the box's disk and memory
+      (`docs/box.md`): 3–5-piece Syzygy is about 1 GB, 6-piece about 150 GB, so online tablebases
+      or 5-piece local files. Changes what the bot plays: needs the owner's go-ahead.
 
 ## Owner's items
 
