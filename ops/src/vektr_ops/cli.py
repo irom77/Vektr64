@@ -17,7 +17,7 @@ from vektr_ops import gate as gate_mod
 from vektr_ops import burst as burst_mod
 from vektr_ops import manifest, rounds, selfplay, spend
 from vektr_ops.selfplay import PER_NET
-from vektr_ops.botconfig import load_env, render
+from vektr_ops.botconfig import bot_threads, load_env, render
 from vektr_ops.sizing import hash_mb
 from vektr_ops.store import Store, StoreUnavailable, open_store
 from vektr_ops.sync import engine_dir
@@ -349,7 +349,7 @@ def datagen(
     root = repo_root()
     store = the_store(root)
     if threads is None:
-        threads = concurrency(*gate_mod.machine(), bot_here())
+        threads = concurrency(*gate_mod.machine(), bot_here(), bot_threads(load_env(root)))
     if threads < 1:
         typer.echo("error: this machine must not play right now")
         raise typer.Exit(1)
@@ -856,11 +856,19 @@ def play(
 
     template = yaml.safe_load((root / "bot" / "config.template.yml").read_text())
     available_mb = psutil.virtual_memory().available // 2**20
+    threads = bot_threads(env)
+    cores = gate_mod.machine()[0]
+    if threads > cores:
+        typer.echo(
+            f"warning: VEKTR_BOT_THREADS={threads} is above this machine's {cores} cores; using {cores}"
+        )
+        threads = cores
     config = render(
         template,
         engine_dir=str(directory),
         engine_name="vektr",
         hash_mb=hash_mb(available_mb),
+        threads=threads,
     )
     text = yaml.safe_dump(config, sort_keys=False)
     config_path = root / "bot" / "config.yml"
@@ -1130,6 +1138,8 @@ def status() -> None:
     except FileNotFoundError:
         active = "unknown (no systemctl)"
     typer.echo(f"service: {active or 'unknown'}")
+    threads = min(bot_threads(load_env(repo_root())), gate_mod.machine()[0])  # as `play` does
+    typer.echo(f"bot threads: {threads}, ponder {'on' if threads > 1 else 'off'}")
     store_lines(repo_root())
 
     try:

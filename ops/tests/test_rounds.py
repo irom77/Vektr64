@@ -528,7 +528,7 @@ def test_selfplay_generates_after_a_rejected_round_with_120_old_shards(tmp_path,
 
     monkeypatch.setattr(selfplay, "machine", lambda: (4, 4000))
     monkeypatch.setattr(selfplay, "bot_here", lambda: True)
-    monkeypatch.setattr(selfplay, "concurrency", lambda cores, mb, bot: 2)
+    monkeypatch.setattr(selfplay, "concurrency", lambda cores, mb, bot, threads=1: 2)
     s = champion_store(tmp_path)
     paths = add_shards(s, 120)
     put_round(s, newest_shard=paths[-1], net="f" * 16)

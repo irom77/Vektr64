@@ -200,7 +200,7 @@ def calls_of(store, tmp_path, env=None, jobs=2, after=""):
 def machine(monkeypatch):
     monkeypatch.setattr(selfplay, "machine", lambda: (4, 4000))
     monkeypatch.setattr(selfplay, "bot_here", lambda: True)
-    monkeypatch.setattr(selfplay, "concurrency", lambda cores, mb, bot: 2)
+    monkeypatch.setattr(selfplay, "concurrency", lambda cores, mb, bot, threads=1: 2)
 
 
 def test_step_generates_one_shard(tmp_path, machine):
@@ -236,7 +236,7 @@ def test_the_switch_turns_it_off(tmp_path, machine):
 
 
 def test_step_does_nothing_where_play_would_suffer(tmp_path, machine, monkeypatch):
-    monkeypatch.setattr(selfplay, "concurrency", lambda cores, mb, bot: 0)
+    monkeypatch.setattr(selfplay, "concurrency", lambda cores, mb, bot, threads=1: 0)
     done, seen = calls_of(champion_store(tmp_path), tmp_path)
     assert done is False and seen == []
 

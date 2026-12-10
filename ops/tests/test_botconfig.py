@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-from vektr_ops.botconfig import load_env, render
+from vektr_ops.botconfig import bot_threads, load_env, render
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -42,3 +42,18 @@ def test_env_overrides_dotenv(tmp_path, monkeypatch):
     monkeypatch.setenv("LICHESS_TOKEN", "from_env")
     e = load_env(tmp_path)
     assert e["LICHESS_TOKEN"] == "from_env" and e["OTHER"] == "1"
+
+
+def test_bot_threads_parses_and_defaults():
+    assert bot_threads({}) == 1
+    assert bot_threads({"VEKTR_BOT_THREADS": "3"}) == 3
+    assert bot_threads({"VEKTR_BOT_THREADS": "0"}) == 1
+    assert bot_threads({"VEKTR_BOT_THREADS": "x"}) == 1
+    assert bot_threads({"VEKTR_BOT_THREADS": ""}) == 1
+
+
+def test_render_sets_threads_and_ponder():
+    many = render(tpl(), engine_dir="/e", engine_name="vektr", hash_mb=64, threads=3)
+    assert many["engine"]["uci_options"]["Threads"] == 3 and many["engine"]["ponder"] is True
+    one = render(tpl(), engine_dir="/e", engine_name="vektr", hash_mb=64, threads=1)
+    assert one["engine"]["uci_options"]["Threads"] == 1 and one["engine"]["ponder"] is False

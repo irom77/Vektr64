@@ -69,7 +69,7 @@ fn winning_side_avoids_threefold() {
 #[test]
 fn hard_limit_of_one_ms_still_returns_a_legal_move() {
     let mut p = Position::startpos();
-    let l = Limits { depth: None, nodes: None, soft_ms: Some(0), hard_ms: Some(1) };
+    let l = Limits { depth: None, nodes: None, soft_ms: Some(0), hard_ms: Some(1), ponder: None };
     let r = searcher_with(&[]).search(&mut p, &l, &mut |_, _| {});
     assert!(p.legal_moves().contains(&r.best_move.unwrap()));
     assert!(r.depth >= 1);
@@ -78,7 +78,7 @@ fn hard_limit_of_one_ms_still_returns_a_legal_move() {
 #[test]
 fn node_limit_is_respected() {
     let mut p = Position::startpos();
-    let l = Limits { depth: None, nodes: Some(20_000), soft_ms: None, hard_ms: None };
+    let l = Limits { depth: None, nodes: Some(20_000), soft_ms: None, hard_ms: None, ponder: None };
     let r = searcher_with(&[]).search(&mut p, &l, &mut |_, _| {});
     assert!(r.nodes < 20_000 + 4096);
 }
@@ -153,7 +153,7 @@ fn first_threefold(fen: &str, plies: usize, nodes: u64, seed: u64) -> Option<usi
             return None;
         }
         let mv = if ply % 2 == 0 {
-            let l = Limits { depth: None, nodes: Some(nodes), soft_ms: None, hard_ms: None };
+            let l = Limits { depth: None, nodes: Some(nodes), soft_ms: None, hard_ms: None, ponder: None };
             s.search(&mut p, &l, &mut |_, _| {}).best_move.unwrap()
         } else {
             let count = |m: &cozy_chess::Move| {
@@ -384,7 +384,7 @@ fn pvs_pv_is_legal_and_starts_with_the_best_move() {
 fn pvs_cut_off_mid_search_returns_the_last_completed_iteration() {
     for limit in [5_000u64, 10_000, 20_000, 40_000] {
         let mut p = Position::from_fen(BENCH[1]).unwrap();
-        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None, ponder: None };
         let mut last = None;
         let r = searcher_with(&[("pvs", 1)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
         assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
@@ -448,7 +448,7 @@ fn null_move_accumulators_match_refresh() {
 fn null_move_cut_off_mid_search_returns_the_last_completed_iteration() {
     for limit in [5_000u64, 10_000, 20_000, 40_000] {
         let mut p = Position::from_fen(BENCH[1]).unwrap();
-        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None, ponder: None };
         let mut last = None;
         let r = searcher_with(&[("null_move", 1)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
         assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
@@ -508,7 +508,7 @@ fn lmr_cut_off_mid_search_returns_the_last_completed_iteration() {
     for limit in [5_000u64, 10_000, 20_000, 40_000] {
         for pvs in [0, 1] {
             let mut p = Position::from_fen(BENCH[1]).unwrap();
-            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None, ponder: None };
             let mut last = None;
             let r = searcher_with(&[("lmr", 1), ("pvs", pvs)]).search(&mut p, &l, &mut |r, _| last = r.best_move);
             assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
@@ -600,7 +600,7 @@ fn aspiration_cut_off_in_a_retry_keeps_the_last_completed_move() {
     for limit in [5_000u64, 10_000, 30_000, 60_000] {
         for fen in [BENCH[1], BENCH[3]] {
             let mut p = Position::from_fen(fen).unwrap();
-            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None };
+            let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None, ponder: None };
             let mut last = None;
             let r = searcher_with(&[("aspiration", 1), ("asp_window", 5)])
                 .search(&mut p, &l, &mut |r, _| last = r.best_move);

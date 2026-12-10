@@ -22,12 +22,16 @@ class Engine:
     options: dict[str, str] = field(default_factory=dict)
 
 
-def concurrency(physical_cores: int, available_mb: int, bot_here: bool) -> int:
+def concurrency(
+    physical_cores: int, available_mb: int, bot_here: bool, bot_threads: int = 1
+) -> int:
     """Parallel games for this machine; 0 means "do not play here now"."""
     if bot_here:
         if physical_cores < 4:
             return 0
-        jobs = 2
+        jobs = min(2, physical_cores - bot_threads)
+        if jobs <= 0:
+            return 0
     else:
         jobs = physical_cores - 1
     return max(1, min(jobs, available_mb // MB_PER_GAME))

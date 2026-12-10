@@ -1,6 +1,6 @@
 //! Iterative-deepening alpha-beta search with quiescence.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::Instant;
 
@@ -14,6 +14,46 @@ use crate::see::see;
 use crate::tt::{Bound, Entry, TT};
 use crate::{INF, MATE, MAX_PLY};
 
+/// Shared between the GUI side and a search that started on the opponent's time: the search
+/// ignores its clock until `hit`, then counts time from that moment.
+#[derive(Debug)]
+pub struct Ponder {
+    start: Instant,
+    pondering: AtomicBool,
+    hit_ms: AtomicU64,
+}
+
+impl Ponder {
+    pub fn new() -> Ponder {
+        Ponder { start: Instant::now(), pondering: AtomicBool::new(true), hit_ms: AtomicU64::new(0) }
+    }
+
+    /// The opponent played the expected move: records the time since `new` and ends pondering.
+    pub fn hit(&self) {
+        self.hit_ms.store(self.start.elapsed().as_millis() as u64, Ordering::Relaxed);
+        self.pondering.store(false, Ordering::Release);
+    }
+
+    pub fn is_pondering(&self) -> bool {
+        self.pondering.load(Ordering::Acquire)
+    }
+
+    /// Milliseconds since `new`: the clock `hit_ms` is measured on.
+    pub fn elapsed_ms(&self) -> u64 {
+        self.start.elapsed().as_millis() as u64
+    }
+
+    pub fn hit_ms(&self) -> u64 {
+        self.hit_ms.load(Ordering::Relaxed)
+    }
+}
+
+impl Default for Ponder {
+    fn default() -> Ponder {
+        Ponder::new()
+    }
+}
+
 /// What ends a search. Every field that is `None` places no limit.
 #[derive(Clone, Debug, Default)]
 pub struct Limits {
@@ -25,6 +65,8 @@ pub struct Limits {
     pub soft_ms: Option<u64>,
     /// Abort mid-search after this many milliseconds.
     pub hard_ms: Option<u64>,
+    /// Set for a `go ponder` search: the clock is ignored until it is hit.
+    pub ponder: Option<Arc<Ponder>>,
 }
 
 impl Limits {
@@ -120,14 +162,21 @@ fn lmr_table(p: &Params) -> Box<[[u8; 64]; 64]> {
 
 pub struct Searcher {
     stop: Arc<AtomicBool>,
+    /// A second stop flag owned by a pool, which uses it to end helpers without touching `stop`.
+    halt: Arc<AtomicBool>,
     nodes: u64,
+    /// `nodes` as seen from other threads: published every 2048 nodes and when a search ends.
+    published: Arc<AtomicU64>,
+    /// 0 for the main searcher; helpers in a pool diversify by id.
+    helper: usize,
     start: Instant,
     hard_ms: Option<u64>,
+    ponder: Option<Arc<Ponder>>,
     node_limit: Option<u64>,
     root_depth: u32,
     aborted: bool,
     pv: Vec<Vec<Move>>,
-    tt: TT,
+    tt: Arc<TT>,
     history: History,
     params: Params,
     /// Reductions indexed `[depth][move number]`, rebuilt when `lmr_base` or `lmr_div` changes.
@@ -139,24 +188,38 @@ pub struct Searcher {
 
 impl Searcher {
     pub fn new(hash_mb: usize) -> Searcher {
+        Searcher::with_table(Arc::new(TT::new(hash_mb)))
+    }
+
+    /// A searcher that shares `tt` with whoever else holds it.
+    pub fn with_table(tt: Arc<TT>) -> Searcher {
         let net = Network::embedded();
         let blank = Accumulator::refresh(&net, &Board::default());
         Searcher {
             stop: Arc::new(AtomicBool::new(false)),
+            halt: Arc::new(AtomicBool::new(false)),
             nodes: 0,
+            published: Arc::new(AtomicU64::new(0)),
+            helper: 0,
             start: Instant::now(),
             hard_ms: None,
+            ponder: None,
             node_limit: None,
             root_depth: 0,
             aborted: false,
             pv: (0..=MAX_PLY).map(|_| Vec::with_capacity(MAX_PLY)).collect(),
-            tt: TT::new(hash_mb),
+            tt,
             history: History::new(),
             lmr_table: lmr_table(&Params::default()),
             params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
             net,
         }
+    }
+
+    /// The transposition table this searcher reads and writes.
+    pub fn table(&self) -> Arc<TT> {
+        self.tt.clone()
     }
 
     /// The search parameters in force.
@@ -197,6 +260,27 @@ impl Searcher {
         self.stop.clone()
     }
 
+    /// Shares `flag` as this searcher's stop flag, so one store ends several searchers.
+    pub fn set_stop_flag(&mut self, flag: Arc<AtomicBool>) {
+        self.stop = flag;
+    }
+
+    /// Also ends the search when `flag` is set; the setter, not the searcher, clears it.
+    pub fn set_halt_flag(&mut self, flag: Arc<AtomicBool>) {
+        self.halt = flag;
+    }
+
+    /// Marks this searcher as helper `id` of a pool (0 = main). Odd helpers skip every
+    /// other iteration after the first, so helpers do not all search the same depths.
+    pub fn set_helper(&mut self, id: usize) {
+        self.helper = id;
+    }
+
+    /// This searcher's node count, published at least every 2048 nodes and at the end of `search`.
+    pub fn node_counter(&self) -> Arc<AtomicU64> {
+        self.published.clone()
+    }
+
     /// Forgets everything learned from earlier positions.
     pub fn new_game(&mut self) {
         self.tt.clear();
@@ -213,8 +297,10 @@ impl Searcher {
     ) -> SearchResult {
         self.start = Instant::now();
         self.nodes = 0;
+        self.published.store(0, Ordering::Relaxed);
         self.aborted = false;
         self.hard_ms = limits.hard_ms;
+        self.ponder = limits.ponder.clone();
         self.node_limit = limits.nodes;
 
         self.accs[0] = Accumulator::refresh(&self.net, &pos.board);
@@ -232,6 +318,9 @@ impl Searcher {
 
         let max_depth = limits.depth.unwrap_or(MAX_PLY as u32 - 1).clamp(1, MAX_PLY as u32 - 1);
         for depth in 1..=max_depth {
+            if self.helper % 2 == 1 && depth > 1 && depth % 2 == 0 {
+                continue;
+            }
             self.root_depth = depth;
             let score = if self.params.aspiration != 0
                 && depth as i32 >= self.params.asp_min_depth
@@ -253,11 +342,14 @@ impl Searcher {
             };
             let elapsed = self.start.elapsed().as_millis() as u64;
             on_iter(&result, elapsed);
-            if limits.soft_ms.is_some_and(|soft| elapsed >= soft) {
-                break;
+            if let (Some(soft), Some(counted)) = (limits.soft_ms, self.counted_ms()) {
+                if counted >= soft {
+                    break;
+                }
             }
         }
         result.nodes = self.nodes;
+        self.published.store(self.nodes, Ordering::Relaxed);
         result
     }
 
@@ -283,17 +375,32 @@ impl Searcher {
         }
     }
 
+    /// Milliseconds that count against the clock: none while pondering, then the time since
+    /// the ponder hit.
+    fn counted_ms(&self) -> Option<u64> {
+        match &self.ponder {
+            None => Some(self.start.elapsed().as_millis() as u64),
+            Some(p) if p.is_pondering() => None,
+            // Both times come from the Ponder's own start, so the hit and now share a clock.
+            Some(p) => Some(p.elapsed_ms().saturating_sub(p.hit_ms())),
+        }
+    }
+
     /// Polls the limits. The first iteration is never interrupted, so a search
     /// always has a move to return.
     fn should_abort(&mut self) -> bool {
+        if self.nodes & 2047 == 0 {
+            self.published.store(self.nodes, Ordering::Relaxed);
+        }
         if self.aborted {
             return true;
         }
         if self.root_depth > 1 && self.nodes & 2047 == 0 {
-            let out_of_time =
-                self.hard_ms.is_some_and(|hard| self.start.elapsed().as_millis() as u64 >= hard);
+            let out_of_time = self
+                .hard_ms
+                .is_some_and(|hard| self.counted_ms().is_some_and(|counted| counted >= hard));
             let out_of_nodes = self.node_limit.is_some_and(|limit| self.nodes >= limit);
-            if out_of_time || out_of_nodes || self.stop.load(Ordering::Relaxed) {
+            if out_of_time || out_of_nodes || self.stop.load(Ordering::Relaxed) || self.halt.load(Ordering::Relaxed) {
                 self.aborted = true;
             }
         }

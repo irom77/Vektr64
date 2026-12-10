@@ -63,3 +63,16 @@ def test_bot_counts_as_here_while_its_service_restarts(monkeypatch):
     assert bot_here() is True
     systemctl(monkeypatch, {"is-active": "inactive", "is-enabled": "disabled"})
     assert bot_here() is False
+
+
+def test_concurrency_leaves_the_bot_its_threads():
+    assert concurrency(4, 8000, True, 1) == 2
+    assert concurrency(4, 8000, True, 3) == 1
+    assert concurrency(8, 8000, True, 3) == 2
+    assert concurrency(22, 64000, False, 3) == 21
+
+
+def test_concurrency_pauses_when_bot_takes_all_cores():
+    assert concurrency(4, 8000, True, 4) == 0
+    assert concurrency(4, 100, True, 4) == 0
+    assert concurrency(3, 8000, True, 1) == 0

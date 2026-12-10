@@ -609,6 +609,27 @@ Edit `bot/config.template.yml` (time controls, opponents, matchmaking pace) and 
 - `matchmaking.challenge_timeout`: minutes idle before the bot challenges someone.
 - `matchmaking.opponent_rating_difference`: how far from its own rating it looks for opponents.
 - `move_overhead` and `engine.uci_options.Move Overhead`: raise these if games are lost on time.
+- Threads and pondering are not set here but in `.env`; see
+  [Threads and pondering](#threads-and-pondering).
+
+## Threads and pondering
+
+`VEKTR_BOT_THREADS` in `.env` says how many threads the bot's engine uses. Missing, empty or
+below 1 means 1, which is how the bot played before. Above 1 the bridge also turns pondering on
+(the engine thinks on the opponent's time).
+
+- On the box (4 physical cores): `VEKTR_BOT_THREADS=3`, then `sudo systemctl restart vektr64`.
+  That abandons a game in progress, so restart between games. `bot/config.yml` is rebuilt on
+  every start.
+- A value above the machine's cores is cut to the cores, and `vektr-ops play` prints a
+  `warning:` line.
+- The worker (gate games, anchors, self-play) leaves the bot its cores: it plays
+  `min(2, cores - threads)` games at a time. With 3 threads on the box that is 1 game; with 4 it
+  pauses while the bot is running. The worker's unit loads `.env` when it starts, so run
+  `sudo systemctl restart vektr64-worker` after changing the setting.
+- `vektr-ops status` shows the setting as `bot threads: 3, ponder on` (or `bot threads: 1,
+  ponder off`).
+- `vektr-ops play --dry-run` prints the bridge config, including `Threads` and `ponder`.
 
 ## If something is wrong
 
@@ -616,7 +637,7 @@ Edit `bot/config.template.yml` (time controls, opponents, matchmaking pace) and 
 |---|---|
 | Service keeps restarting | `journalctl -u vektr64 -n 80`. A bad or revoked token shows as an authorization error: fix `.env`, restart |
 | No games for hours | `vektr-ops status`; the bot only challenges after 35 idle minutes and only bots within 300 points |
-| Losses on time | `grep -l "Time forfeit" bot/game_records/*.pgn`; raise the overheads above |
+| Losses on time | `grep -l "Time forfeit" bot/game_records/*.pgn`; raise the overheads above, or lower `VEKTR_BOT_THREADS` to 1, which also turns pondering off |
 | `sync error:` in `vektr-ops status`, or a notice on the page | The box could not put the champion into play: the store was unreachable, the commit did not build, the build did not start, or it was too slow. The bot keeps playing the previous engine. The message says which; `journalctl -u vektr64-sync -n 40` has the detail. It clears itself on the next good sync |
 | Page says the engine in play is not the champion | Normal for up to ten minutes after a promotion; otherwise see `sync error` |
 | A candidate is never played on one machine | It failed to build there: the reason is in `builds/<id>.failed`, and the build is tried again an hour later (delete the file to retry now) |
