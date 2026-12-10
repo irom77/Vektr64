@@ -11,7 +11,8 @@ use cozy_chess::Color;
 use crate::nnue::Network;
 use crate::params::{self, Params};
 use crate::position::Position;
-use crate::search::{Limits, SearchResult, Searcher};
+use crate::search::{Limits, SearchResult};
+use crate::smp::Pool;
 use crate::time::{self, Clock};
 use crate::{MATE, MAX_PLY};
 
@@ -24,8 +25,8 @@ enum Msg {
     Line(String),
     /// Input closed.
     Eof,
-    /// The search thread finished and hands the searcher back.
-    Done(Box<Searcher>),
+    /// The search thread finished and hands the pool back.
+    Done(Box<Pool>),
 }
 
 type Out = Arc<Mutex<Box<dyn Write + Send>>>;
@@ -73,10 +74,10 @@ struct Engine {
     backlog: VecDeque<String>,
     pos: Position,
     /// `None` while the search thread has it.
-    searcher: Option<Box<Searcher>>,
+    searcher: Option<Box<Pool>>,
     stop: Arc<AtomicBool>,
     overhead_ms: i64,
-    /// Applied to every searcher, including one rebuilt by `Hash`.
+    /// Mirror of the pool's parameters, used for time allocation.
     params: Params,
     net: Arc<Network>,
     input_closed: bool,
@@ -84,7 +85,7 @@ struct Engine {
 
 impl Engine {
     fn new(output: Box<dyn Write + Send>, tx: Sender<Msg>, rx: Receiver<Msg>) -> Engine {
-        let searcher = Searcher::new(DEFAULT_HASH_MB);
+        let searcher = Pool::new(DEFAULT_HASH_MB);
         Engine {
             out: Arc::new(Mutex::new(output)),
             tx,
@@ -139,14 +140,15 @@ impl Engine {
         let value = args.get(value_at + 1..).unwrap_or(&[]).join(" ");
         match name.as_str() {
             "hash" => {
-                if let Ok(mb) = value.parse::<usize>() {
-                    let mut searcher = Searcher::new(mb.clamp(1, 4096));
-                    searcher.set_network(self.net.clone());
-                    for (name, ..) in params::spec() {
-                        searcher.set_param(name, self.params.get(name).unwrap_or_default());
-                    }
-                    self.stop = searcher.stop_flag();
-                    self.searcher = Some(Box::new(searcher));
+                if let (Ok(mb), Some(pool)) = (value.parse::<usize>(), self.searcher.as_mut()) {
+                    pool.set_hash(mb.clamp(1, 4096));
+                    self.stop = pool.stop_flag();
+                }
+            }
+            "threads" => {
+                if let (Ok(n), Some(pool)) = (value.parse::<usize>(), self.searcher.as_mut()) {
+                    pool.set_threads(n.clamp(1, 64));
+                    self.stop = pool.stop_flag();
                 }
             }
             "evalfile" => match Network::load(&value) {
@@ -252,7 +254,7 @@ impl Engine {
                     ),
                 );
                 say(&self.out, "option name EvalFile type string default <embedded>");
-                say(&self.out, "option name Threads type spin default 1 min 1 max 1");
+                say(&self.out, "option name Threads type spin default 1 min 1 max 64");
                 for (name, default, lo, hi) in params::spec() {
                     say(
                         &self.out,
@@ -363,6 +365,17 @@ mod tests {
         );
         assert_eq!(go_limits(&e), (Some(soft), Some(hard)));
         assert_eq!(e.searcher.as_ref().unwrap().params().tm_divisor, 20);
+    }
+
+    #[test]
+    fn threads_change_keeps_params() {
+        let mut e = engine();
+        e.set_option(&["name", "tm_divisor", "value", "20"]);
+        e.set_option(&["name", "Threads", "value", "3"]);
+        e.set_option(&["name", "Hash", "value", "8"]);
+        let pool = e.searcher.as_ref().unwrap();
+        assert_eq!(pool.params().tm_divisor, 20);
+        assert_eq!(pool.threads(), 3);
     }
 
     #[test]

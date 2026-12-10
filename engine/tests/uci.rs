@@ -226,3 +226,20 @@ fn parameters_are_listed_as_options() {
         assert!(out.contains(&line), "missing: {line}");
     }
 }
+
+#[test]
+fn threads_option_is_advertised_to_64() {
+    let (out, _) = session("uci\nquit\n", 0);
+    assert!(out.contains("option name Threads type spin default 1 min 1 max 64"));
+}
+
+#[test]
+fn three_threads_answer_once() {
+    let (out, _) =
+        session("setoption name Threads value 3\nposition startpos\ngo movetime 300\n", 1000);
+    let moves: Vec<&str> = out.lines().filter(|l| l.starts_with("bestmove ")).collect();
+    assert_eq!(moves.len(), 1, "{out}");
+    let mv = moves[0].split(' ').nth(1).unwrap();
+    let mut p = vektr::position::Position::startpos();
+    assert!(p.play_uci(mv).is_ok(), "illegal move {mv}");
+}
