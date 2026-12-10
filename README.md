@@ -1,8 +1,8 @@
 # Vektr64
 
-A chess engine written from scratch that plays rated blitz on Lichess as the BOT account
-[Vektr64](https://lichess.org/@/Vektr64), and is meant to get measurably stronger over time
-on a minimal budget.
+A chess engine written from scratch in Rust — alpha-beta search with an NNUE evaluation — that
+plays rated games on Lichess as the BOT account [Vektr64](https://lichess.org/@/Vektr64), and is
+meant to get measurably stronger over time on a minimal budget.
 
 Vektr64 plays rated chess on Lichess from an Ubuntu box. On the same box, a background worker
 has the engine play practice games against itself, some of them starting from positions where it
@@ -51,6 +51,34 @@ How the loop works, in plain English: [docs/how-it-works.md](docs/how-it-works.m
 - **How it works (plain English):** [docs/how-it-works.md](docs/how-it-works.md)
 - **Runbook:** [docs/runbook.md](docs/runbook.md)
 - **Bench baselines:** [docs/bench.md](docs/bench.md)
+
+## The engine
+
+- **Search:** alpha-beta (negamax) with iterative deepening, principal variation search,
+  aspiration windows, null-move pruning, late-move reductions, a transposition table, and a
+  quiescence search over captures, queen promotions and check evasions. Captures that lose
+  material by static exchange evaluation (SEE) are skipped in the quiescence search and tried
+  after the quiet moves in the main search. Moves are otherwise ordered: transposition-table
+  move, captures by most valuable victim / least valuable attacker, queen promotions, two
+  killer moves per ply, then a history table. Repetitions inside
+  the search count as draws. One search thread.
+- **Evaluation (NNUE):** 768 inputs (piece type × colour × square) feed a 512-wide hidden layer
+  for each side, the side to move's half first, with a squared clipped ReLU (SCReLU) and one
+  output. The hidden layer is updated incrementally as moves are made, and the integer inference
+  uses AVX2 when the CPU has it (the scalar path gives identical scores). The network is embedded
+  in the binary at build time; the hidden width is read from `engine/nets/default.vknn`.
+- **Training:** the first network learned from 30 million Stockfish-scored positions from the
+  Lichess evaluation database; every network since is trained on the engine's own self-play
+  games (75% search score, 25% game result) and only replaces the champion after winning a
+  statistical match against it.
+- **Time:** a share of the remaining clock plus half the increment per move, with a soft limit
+  (no new iteration) and a hard limit (stop now).
+- **Code:** search, evaluation, time management and the trainer are written for this project.
+  Board representation and legal move generation come from the
+  [cozy-chess](https://crates.io/crates/cozy-chess) crate, the engine's only dependency.
+
+Search constants and technique switches live in `engine/params/search.txt`; see
+[docs/how-it-works.md](docs/how-it-works.md#the-engine-itself) for a plain-English tour.
 
 ## Layout
 
