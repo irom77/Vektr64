@@ -73,7 +73,12 @@ impl TT {
             count *= 2;
         }
         let slots = (0..count).map(|_| Slot { check: AtomicU64::new(0), data: AtomicU64::new(0) }).collect();
-        TT { slots, mask: count - 1 }
+        let tt = TT { slots, mask: count - 1 };
+        // The allocation above comes back as untouched zero pages, which the OS would then map
+        // one by one during the first searches (about 10,000 page faults per 16 MiB inside the
+        // search clock). Writing every slot now moves that cost here, before any clock runs.
+        tt.clear();
+        tt
     }
 
     pub fn clear(&self) {
