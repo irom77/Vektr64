@@ -34,9 +34,10 @@ def play_game(engines: list[chess.engine.SimpleEngine], base_s: float, inc_s: fl
         )
         start = time.monotonic()
         result = engines[side].play(board, limit, ponder=True)
-        clocks[side] = next_clock(clocks[side], time.monotonic() - start, inc_s)
-        if forfeited(clocks[side]):
+        used = time.monotonic() - start
+        if forfeited(clocks[side] - used):  # lost before the increment is added
             return True
+        clocks[side] = next_clock(clocks[side], used, inc_s)
         board.push(result.move)
     return False
 
