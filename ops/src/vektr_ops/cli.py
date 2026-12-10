@@ -99,6 +99,12 @@ def gate(
     work: bool = typer.Option(False, "--work", help="Run as a worker on every open test."),
     max_batches: int = typer.Option(0, "--max-batches", help="Stop after this many batches."),
     anyway: bool = typer.Option(False, "--anyway", help="Start even while an automatic round is open."),
+    no_regression: bool = typer.Option(
+        False,
+        "--no-regression",
+        help="Accept a change that is not worse (bounds -3, +1), for a change that only helps outside "
+        "the 1-thread gate, such as more threads.",
+    ),
 ) -> None:
     """Test a candidate engine against the champion until the result is decided."""
     root = repo_root()
@@ -160,7 +166,10 @@ def gate(
         if not builds.netcheck(binary):
             typer.echo("error: engine and trainer disagree on the network")
             raise typer.Exit(2)
-    candidate = manifest.update(store, lambda m: manifest.add_candidate(m, commit, utc_now(), net, net_source))
+    asked = list(gate_mod.NO_REGRESSION) if no_regression else None
+    candidate = manifest.update(
+        store, lambda m: manifest.add_candidate(m, commit, utc_now(), net, net_source, asked)
+    )
     if paired:
         typer.echo(f"testing with the champion's network {net}")
     if candidate.status == "champion":
@@ -170,7 +179,15 @@ def gate(
         reason = (candidate.gate or {}).get("reason", "")
         typer.echo(f"{candidate.id} is already {candidate.status} ({reason})")
         return
-    typer.echo(f"testing {candidate.id} against champion {manifest.load(store).champion}")
+    if candidate.bounds != asked:
+        elo0, elo1 = gate_mod.bounds_of(candidate)
+        typer.echo(
+            f"error: {candidate.id} is already being tested with bounds {elo0:g}, {elo1:+g}; "
+            "reject it first to change them"
+        )
+        raise typer.Exit(2)
+    note = f" (no-regression, bounds {asked[0]:g}, {asked[1]:+g})" if asked else ""
+    typer.echo(f"testing {candidate.id} against champion {manifest.load(store).champion}{note}")
     played = 0
     while True:
         v = gate_mod.step(store, root, candidate)
@@ -946,15 +963,18 @@ def gate_lines(store: Store, m: manifest.Manifest) -> None:
     reject_at, accept_at = bounds()
     for candidate in m.candidates():
         try:
-            v = gate_mod.verdict(*gate_mod.pooled(store, gate_mod.test_id(champion.id, candidate.id)))
+            v = gate_mod.verdict(
+                *gate_mod.pooled(store, gate_mod.test_id(champion.id, candidate.id)), gate_mod.bounds_of(candidate)
+            )
         except StoreUnavailable:
             return
         except Exception as error:  # a broken batch file must not break `status`
             typer.echo(f"gate: {candidate.id} unavailable ({type(error).__name__})")
             continue
         elo = f"{v['elo']:+.1f} ±{v['margin']:.1f} Elo, " if v["games"] else ""
+        marker = " no-regression" if candidate.bounds is not None else ""
         typer.echo(
-            f"gate: {candidate.id} {v['games']} games, {elo}LLR {v['llr']:+.2f} "
+            f"gate: {candidate.id}{marker} {v['games']} games, {elo}LLR {v['llr']:+.2f} "
             f"(accept at {accept_at:+.2f}, reject at {reject_at:+.2f})"
         )
 

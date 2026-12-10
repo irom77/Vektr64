@@ -45,7 +45,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 | `round` | One step of the automatic training round, or starts one when due; run by a timer every 30 minutes. `--dry-run` says what it would do | **spends money** (within the monthly cap), **plays the bot** after a passed gate; `--dry-run` reads only | [Automatic rounds](#automatic-rounds) |
 | `play` | Builds the engine and plays on Lichess through lichess-bot; the `vektr64` service runs it. `--dry-run` prints the bridge settings | **plays the bot** | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64), [Changing how it plays](#changing-how-it-plays) |
 | `sync` | On the box: switches the bot to the manifest's champion, uploads finished game records; run by a timer every 10 minutes | **plays the bot**, writes the store | [Background units](#background-units-on-the-box) |
-| `gate <ref>` | Tests a candidate against the champion until the SPRT decides; an accepted candidate becomes champion | **plays the bot** on accept, writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `gate <ref>` | Tests a candidate against the champion until the SPRT decides; an accepted candidate becomes champion. `--no-regression` accepts a change that is not worse (bounds -3, +1) | **plays the bot** on accept, writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `reject <id>` | Withdraws an open candidate; its test stops on every machine | writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `rollback` | Puts the previous champion back; the box switches at its next sync | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `promote <id>` | Makes a version champion by hand; needs a passed gate. `--bootstrap <git-ref>` registers the very first champion | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
@@ -284,6 +284,16 @@ uv run --project ops vektr-ops gate my-branch  # on the laptop; plays until deci
   champion: `promote --bootstrap <git-ref>`.
 - `uv run --project ops vektr-ops anchors` measures the champion against fixed-strength
   opponents (the box does this by itself after a promotion).
+
+**A change that cannot gain at 1 thread** (more threads, pondering: the gate plays 1 thread per
+side, so such an engine plays exactly like the champion there and the default test, which needs a
+gain of about 5 Elo, would reject it) goes through `gate <ref> --no-regression`. First check that
+the change really is neutral at 1 thread (an unchanged `bench`). The test then accepts a change
+that is not worse: SPRT bounds -3 and +1 Elo instead of 0 and 5. The bounds are stored with the
+candidate in the manifest, so every machine judges the same test with the same bounds; running
+`gate` again on that candidate with the other setting exits 2 until you `reject` it. `status`
+marks the open test `no-regression`. The box's worker settles tests too, so before such a test
+starts, `git pull` on the box and restart `vektr64-worker` so it runs this ops code.
 
 Bridge or ops changes (anything outside `engine/`) do not need the gate:
 `git pull && git submodule update --init && sudo systemctl restart vektr64`.

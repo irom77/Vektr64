@@ -322,3 +322,43 @@ def test_step_builds_a_store_network_candidate_through_build_version(tmp_path, m
     runner = lambda *a, **k: (result((5, 20, 50, 20, 5)), "pgn")
     step(s, tmp_path, load(s).get(f"{B[:12]}-01234567"), runner=runner)
     assert (f"{B[:12]}-01234567", "store") in built
+
+
+FLAT = (950, 3800, 9500, 3800, 950)  # about 0 Elo, many pairs
+
+
+def test_no_regression_accepts_a_flat_result_the_default_bounds_reject():
+    assert verdict(FLAT, 38_000)["decision"] == "reject"
+    v = verdict(FLAT, 38_000, gate.NO_REGRESSION)
+    assert v["decision"] == "accept"
+    assert (v["elo0"], v["elo1"]) == (-3.0, 1.0)
+    assert (verdict(FLAT, 38_000)["elo0"], verdict(FLAT, 38_000)["elo1"]) == (0.0, 5.0)
+
+
+def test_bounds_of_a_version():
+    from vektr_ops.manifest import Version
+
+    assert gate.bounds_of(Version(id="x", engine_commit="x")) == (gate.ELO0, gate.ELO1)
+    assert gate.bounds_of(Version(id="x", engine_commit="x", bounds=[-3.0, 1.0])) == (-3.0, 1.0)
+
+
+def test_step_judges_a_candidate_with_its_own_bounds(tmp_path):
+    from vektr_ops.manifest import update
+
+    s, m = store_with_champion_and_candidate(tmp_path)
+    update(s, lambda m: setattr(m.get(B[:12]), "bounds", [-3.0, 1.0]))
+    upload_batch(s, gate.test_id(A[:12], B[:12]), "laptop-1", result(FLAT), "p", {})
+
+    def boom(*a, **k):
+        raise AssertionError("must not play")
+
+    v = step(s, tmp_path, load(s).get(B[:12]), runner=boom)
+    assert v["decision"] == "accept" and (v["elo0"], v["elo1"]) == (-3.0, 1.0)
+    assert load(s).champion == B[:12]
+
+
+def test_step_without_bounds_rejects_the_same_flat_result(tmp_path):
+    s, m = store_with_champion_and_candidate(tmp_path)
+    upload_batch(s, gate.test_id(A[:12], B[:12]), "laptop-1", result(FLAT), "p", {})
+    step(s, tmp_path, m.get(B[:12]), runner=None)
+    assert load(s).get(B[:12]).status == "rejected"

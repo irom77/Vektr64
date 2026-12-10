@@ -223,3 +223,18 @@ def test_a_version_with_an_unknown_key_loads(tmp_path):
     s.write_bytes("nets", "manifest.json", json.dumps(raw).encode(), overwrite=True)
     m = load(s)
     assert m.champion_version().id == raw["champion"]
+
+
+def test_bounds_are_left_out_when_unset_and_round_trip_when_set(tmp_path):
+    from vektr_ops.manifest import Version, saved
+    from vektr_ops.store import LocalStore
+
+    assert "bounds" not in saved(Version(id="x", engine_commit="x"))
+    s = LocalStore(tmp_path / "store")
+    m = Manifest(None, [])
+    add_candidate(m, B, "t1", bounds=[-3.0, 1.0])
+    add_candidate(m, C, "t1")
+    save(s, m)
+    after = load(s)
+    assert after.get(B[:12]).bounds == [-3.0, 1.0] and after.get(C[:12]).bounds is None
+    assert add_candidate(after, B, "t2", bounds=[0.0, 5.0]).bounds == [-3.0, 1.0]  # an existing version keeps its own

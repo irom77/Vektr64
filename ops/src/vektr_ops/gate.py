@@ -32,6 +32,7 @@ from vektr_ops.store import Store, StoreUnavailable, read_json, write_json
 GAME_CAP = 40_000
 ELO0 = 0.0
 ELO1 = 5.0
+NO_REGRESSION = (-3.0, 1.0)  # accept a change that is not worse, for one that gains only outside this gate
 ENGINE_OPTIONS = {"Hash": "16", "Threads": "1", "Move Overhead": "10"}
 BUSY_WAIT_S = 60
 DISCARD_LIMIT = 5  # this many unusable batches and none usable: the candidate is rejected
@@ -111,9 +112,17 @@ def speed_ratio(store: Store, test: str) -> float | None:
     return round(statistics.median(ratios), 3) if ratios else None
 
 
-def verdict(penta: Penta, games: int) -> dict:
+def bounds_of(version: Version) -> tuple[float, float]:
+    """The SPRT bounds a candidate is tested with: its own from the manifest, else the default."""
+    if version.bounds is None:
+        return ELO0, ELO1
+    return version.bounds[0], version.bounds[1]
+
+
+def verdict(penta: Penta, games: int, bounds: tuple[float, float] = (ELO0, ELO1)) -> dict:
     """Where a test stands: accept, reject or continue, with the numbers behind it."""
-    value = llr(penta, ELO0, ELO1)
+    elo0, elo1 = bounds
+    value = llr(penta, elo0, elo1)
     decision, reason = decide(value), "sprt"
     if decision == "continue" and games >= GAME_CAP:
         decision, reason = "reject", "cap"
@@ -126,8 +135,8 @@ def verdict(penta: Penta, games: int) -> dict:
         "games": games,
         "elo": round(elo, 1),
         "margin": round(margin, 1),
-        "elo0": ELO0,
-        "elo1": ELO1,
+        "elo0": elo0,
+        "elo1": elo1,
     }
 
 
@@ -210,7 +219,8 @@ def step(store: Store, root: Path, candidate: Version, runner=None) -> dict:
         raise RuntimeError("the manifest has no champion to test against")
     test = test_id(champion.id, version.id)
 
-    current = verdict(*pooled(store, test))
+    limits = bounds_of(version)
+    current = verdict(*pooled(store, test), limits)
     if current["decision"] != "continue":  # another machine played the deciding batch
         return settled(store, version.id, champion.id, current)
 
@@ -236,7 +246,7 @@ def step(store: Store, root: Path, candidate: Version, runner=None) -> dict:
     result, pgn, meta = played
     upload_batch(store, test, name, result, pgn, meta)
 
-    current = verdict(*pooled(store, test))
+    current = verdict(*pooled(store, test), limits)
     if current["decision"] == "continue" and not result.valid and current["games"] == 0:
         discarded = sum(
             path.endswith(".json") for path in store.list("data", f"gate/{test}/discarded/")
