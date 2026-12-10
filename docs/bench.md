@@ -102,3 +102,17 @@ SPRT of Threads 3 against Threads 1 (fastchess, Hash 64 MiB each, time control 8
 
 All 256 games ended normally, with no time forfeits. A self-play gain overstates the gain against
 other opponents, and this is the laptop, not the box.
+
+## Leela Chess Zero
+
+A `vektr-ops lc0` match, measured on 2026-12-10 on the laptop (Intel Core Ultra 7 155H, 22 logical
+CPUs). Vektr64 from `main` at `96c7167` (one thread, Hash 16 MiB) played Lc0 v0.32.1, built with
+the Eigen CPU backend and the small LD2 network, on 4 threads. Time control 60+0.6, `8moves_v3.pgn`:
+
+| Games | Result (+W =D -L) | Score | Elo | Pentanomial | Terminations |
+|---|---|---|---|---|---|
+| 100 | +71 =24 -5 | 83.0% | +275 ±76 | [0, 3, 4, 17, 26] | 74 adjudicated, 26 normal |
+
+No game was lost on time. LD2 is a small network, and Lc0 searches it on the CPU at roughly 500 to
+800 nodes per second here, so this measures Vektr64 against a weak Lc0 setup. With a large network
+on a GPU, Lc0 is far stronger.
