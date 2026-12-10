@@ -24,6 +24,11 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       `!name`, `!eval` (to spectators only; the opponent is refused), `!queue` (queued challengers)
       and `!wait`, in the room the message came from. What is new here: `!info`, the cooldown,
       hardware and the network in `!name`/`!info`, and active games in `!queue`.
+- [ ] *(Optional)* Try training networks with bullet (jw1912/bullet) instead of the PyTorch
+      trainer: faster training, and input buckets, output buckets and deeper networks ready to use.
+      Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
+      The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
+      Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
 
 ## Owner's items
 
