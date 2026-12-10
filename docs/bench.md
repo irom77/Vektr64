@@ -24,6 +24,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | network 3fad99202ea0ef13, width 512 (run h512-180-20261201: 180 minutes on an RTX 4090, 90M positions, 259 passes over the data, validation loss 0.00762 against 0.00769 after 45 minutes); gate: accepted after 1,900 games, +24 ±11 Elo against the width-256 network | 333,770 | 2.6M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | network c9ee099b76bb0f48, width 512, from the first automatic round (run auto-20261204-1: 180 minutes on a GPU under $0.60/h, 90M positions including the newest 120 self-play shards, 168 passes over the data, validation loss 0.00722); gate: accepted after 800 games, +55 ±18 Elo against network 3fad99202ea0ef13 | 461,695 | 2.6M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | time-management values from the tuning run `tm2` (10,000 games at the full gate time control: `tm_divisor` 26, `tm_soft_pct` 53, `tm_hard_pct` 223), same network; gate: accepted after 1,500 games, +20 ±11 Elo. Fixed-depth bench is blind to time management, so the node count is unchanged | 461,695 | 2.7M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | threads and pondering, 1-thread search unchanged (commit 564e4f8) | 461,695 | not measured | not measured |
 
 ## Anchor ratings
 
@@ -77,3 +78,27 @@ quiet position. Laptop (Intel Core Ultra 7 155H, 11 physical cores), embedded ne
 | Positions | Games | Time | Positions per second | Result (+W =D -B) | Decisive games |
 |---|---|---|---|---|---|
 | 100,000 | 1,261 | 34 s | 2,940 | +566 =174 -521 | 86% |
+
+## Threads and pondering
+
+Measured on 2026-12-10 on the laptop (Intel Core Ultra 7 155H, 22 logical CPUs), with the engine
+built from the `threads-and-ponder` branch (bench 8 = 461,695 nodes, the same as before: a search
+with one thread is unchanged).
+
+The ponder check (`uv run --project ops python -m vektr_ops.ponder_check`) plays the engine against
+itself with Threads 3 and pondering on, and counts forfeits on time, errors and ponder hits:
+
+| Time control | Games | Forfeits | Errors | Ponder hits |
+|---|---|---|---|---|
+| 180+2 | 10 | 0 | 0 | 1,003 |
+| 10+0.1 | 20 | 0 | 0 | 1,830 |
+
+SPRT of Threads 3 against Threads 1 (fastchess, Hash 64 MiB each, time control 8+0.08, concurrency 2,
+`8moves_v3.pgn`, `elo0=0 elo1=10 alpha=beta=0.05`):
+
+| Games | Result (+W =D -B) | Score | Elo | nElo | Pentanomial | LLR | Outcome |
+|---|---|---|---|---|---|---|---|
+| 256 | +112 =119 -25 | 66.99% | +122.96 ±30.46 | 187.18 ±42.56 | [0, 13, 39, 52, 24] | 2.95 | H1 accepted |
+
+All 256 games ended normally, with no time forfeits. A self-play gain overstates the gain against
+other opponents, and this is the laptop, not the box.
