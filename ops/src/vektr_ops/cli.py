@@ -391,6 +391,52 @@ def anchors(
 
 
 @app.command()
+def lc0(
+    lc0_path: Path = typer.Option(None, "--lc0", help="Lc0 binary; `lc0` on PATH when omitted."),
+    net: Path = typer.Option(None, help="Lc0 network; the only one next to the binary when omitted."),
+    games: int = typer.Option(100, min=2, help="Games to play, in pairs with colours swapped."),
+    tc: str = typer.Option("10+0.1", help="Time control, seconds+increment, as fastchess takes it."),
+    threads: int = typer.Option(1, min=1, help="Lc0 threads per game."),
+) -> None:
+    """Play the engine in this checkout against Lc0 here and print the result; writes no store."""
+    from vektr_ops import lc0 as lc0_mod
+    from vektr_ops import tools
+    from vektr_ops.match import Interrupted, bot_here, run_batch
+
+    root = repo_root()
+    try:
+        binary = lc0_mod.find_lc0(lc0_path)
+        network = lc0_mod.find_net(net, binary)
+    except lc0_mod.Lc0Missing as error:
+        typer.echo(f"error: {error}")
+        raise typer.Exit(2)
+    build_engine(root)
+    ours, theirs = lc0_mod.engines(root / "engine/target/release/vektr", binary, network, threads)
+    cores, available_mb = gate_mod.machine()
+    with_bot = bot_here()
+    jobs = lc0_mod.jobs(cores, available_mb, with_bot, threads)
+    workdir = root / "state" / "lc0" / time.strftime("%Y%m%d-%H%M%S")
+    typer.echo(f"{games} games at {tc}, {jobs} at a time, Lc0 net {network.name}; games in {workdir}")
+    try:
+        result, _ = run_batch(
+            tools.ensure(tools.FASTCHESS, root / "tools"),
+            ours,
+            theirs,
+            tc=tc,
+            book=tools.ensure(tools.BOOK, root / "tools"),
+            pairs=(games + 1) // 2,
+            jobs=jobs,
+            seed=zlib.crc32(workdir.name.encode()),
+            workdir=workdir,
+            low_priority=with_bot,
+        )
+    except Interrupted as stopped:
+        typer.echo("interrupted; the games so far:")
+        result = stopped.result
+    typer.echo(lc0_mod.summarize(result).line())
+
+
+@app.command()
 def promote(
     ref: str = typer.Argument(..., help="Version id, or a git ref with --bootstrap."),
     bootstrap: bool = typer.Option(False, "--bootstrap", help="Register the first champion."),
