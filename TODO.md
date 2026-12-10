@@ -43,3 +43,19 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       against many engines) or enter engine tournaments, so its strength is comparable with other
       engines. The anchor rating in `docs/bench.md` is on a private scale against limited
       Stockfish, and the gate only compares versions with each other.
+- [ ] Give the engine its own unique name. The bot stays `Vektr64` on Lichess; only the engine it
+  runs gets the new name, as with bots whose profiles say "running ENGINE".
+  - Check that no other engine uses the name: the CCRL and CEGT lists, GitHub, Lichess bot
+    bios. This matters for a public rating.
+  - Consider a version that counts the training rounds, such as `NAME 1.N`, where `N` is the
+    number of networks promoted by the gate or the number of rounds run; pick one.
+  - Keep the internal id (such as `1c64675e7386-c9ee099b`, engine commit and network hash) for
+    reproducibility, and show the readable version next to it.
+  - The name and version appear in two places only: the in-game greeting
+    (`bot/config.template.yml`, for example "I'm Vektr64, running NAME 1.N, …") and the
+    repository docs (the README and `docs/how-it-works.md`).
+  - The greeting must stay within 140 characters (lichess-bot drops longer chat messages; the
+    current one is 116).
+  - The version changes after every promotion but the greeting is fixed text, so fill it in
+    when `bot/config.yml` is generated at each start (`render` in
+    `ops/src/vektr_ops/botconfig.py`).
