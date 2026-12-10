@@ -8,6 +8,7 @@ use crate::params::{self, Params};
 use crate::position::Position;
 use crate::search::{Limits, SearchResult, Searcher};
 use crate::tt::TT;
+use cozy_chess::Move;
 
 const MAX_THREADS: usize = 64;
 
@@ -105,6 +106,20 @@ impl Pool {
     /// the caller clears it before the next search.
     pub fn stop_flag(&self) -> Arc<AtomicBool> {
         self.stop.clone()
+    }
+
+    /// The move to ponder on after `result.best_move`: the second move of the principal
+    /// variation, else the table's move for the position after the best move if it is legal
+    /// there.
+    pub fn ponder_move(&self, pos: &Position, result: &SearchResult) -> Option<Move> {
+        let best = result.best_move?;
+        if let Some(&reply) = result.pv.get(1) {
+            return Some(reply);
+        }
+        let mut after = pos.clone();
+        after.play(best);
+        let reply = self.tt.probe(after.board.hash(), 0)?.mv?;
+        after.board.is_legal(reply).then_some(reply)
     }
 
     /// Searches `pos` on every member. The main searcher obeys `limits`; helpers search

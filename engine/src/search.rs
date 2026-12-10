@@ -14,6 +14,41 @@ use crate::see::see;
 use crate::tt::{Bound, Entry, TT};
 use crate::{INF, MATE, MAX_PLY};
 
+/// Shared between the GUI side and a search that started on the opponent's time: the search
+/// ignores its clock until `hit`, then counts time from that moment.
+#[derive(Debug)]
+pub struct Ponder {
+    start: Instant,
+    pondering: AtomicBool,
+    hit_ms: AtomicU64,
+}
+
+impl Ponder {
+    pub fn new() -> Ponder {
+        Ponder { start: Instant::now(), pondering: AtomicBool::new(true), hit_ms: AtomicU64::new(0) }
+    }
+
+    /// The opponent played the expected move: records the time since `new` and ends pondering.
+    pub fn hit(&self) {
+        self.hit_ms.store(self.start.elapsed().as_millis() as u64, Ordering::Relaxed);
+        self.pondering.store(false, Ordering::Release);
+    }
+
+    pub fn is_pondering(&self) -> bool {
+        self.pondering.load(Ordering::Acquire)
+    }
+
+    pub fn hit_ms(&self) -> u64 {
+        self.hit_ms.load(Ordering::Relaxed)
+    }
+}
+
+impl Default for Ponder {
+    fn default() -> Ponder {
+        Ponder::new()
+    }
+}
+
 /// What ends a search. Every field that is `None` places no limit.
 #[derive(Clone, Debug, Default)]
 pub struct Limits {
@@ -25,6 +60,8 @@ pub struct Limits {
     pub soft_ms: Option<u64>,
     /// Abort mid-search after this many milliseconds.
     pub hard_ms: Option<u64>,
+    /// Set for a `go ponder` search: the clock is ignored until it is hit.
+    pub ponder: Option<Arc<Ponder>>,
 }
 
 impl Limits {
@@ -129,6 +166,7 @@ pub struct Searcher {
     helper: usize,
     start: Instant,
     hard_ms: Option<u64>,
+    ponder: Option<Arc<Ponder>>,
     node_limit: Option<u64>,
     root_depth: u32,
     aborted: bool,
@@ -160,6 +198,7 @@ impl Searcher {
             helper: 0,
             start: Instant::now(),
             hard_ms: None,
+            ponder: None,
             node_limit: None,
             root_depth: 0,
             aborted: false,
@@ -256,6 +295,7 @@ impl Searcher {
         self.published.store(0, Ordering::Relaxed);
         self.aborted = false;
         self.hard_ms = limits.hard_ms;
+        self.ponder = limits.ponder.clone();
         self.node_limit = limits.nodes;
 
         self.accs[0] = Accumulator::refresh(&self.net, &pos.board);
@@ -297,8 +337,10 @@ impl Searcher {
             };
             let elapsed = self.start.elapsed().as_millis() as u64;
             on_iter(&result, elapsed);
-            if limits.soft_ms.is_some_and(|soft| elapsed >= soft) {
-                break;
+            if let (Some(soft), Some(counted)) = (limits.soft_ms, self.counted_ms()) {
+                if counted >= soft {
+                    break;
+                }
             }
         }
         result.nodes = self.nodes;
@@ -328,6 +370,17 @@ impl Searcher {
         }
     }
 
+    /// Milliseconds that count against the clock: none while pondering, then the time since
+    /// the ponder hit.
+    fn counted_ms(&self) -> Option<u64> {
+        let elapsed = self.start.elapsed().as_millis() as u64;
+        match &self.ponder {
+            None => Some(elapsed),
+            Some(p) if p.is_pondering() => None,
+            Some(p) => Some(elapsed.saturating_sub(p.hit_ms())),
+        }
+    }
+
     /// Polls the limits. The first iteration is never interrupted, so a search
     /// always has a move to return.
     fn should_abort(&mut self) -> bool {
@@ -338,8 +391,9 @@ impl Searcher {
             return true;
         }
         if self.root_depth > 1 && self.nodes & 2047 == 0 {
-            let out_of_time =
-                self.hard_ms.is_some_and(|hard| self.start.elapsed().as_millis() as u64 >= hard);
+            let out_of_time = self
+                .hard_ms
+                .is_some_and(|hard| self.counted_ms().is_some_and(|counted| counted >= hard));
             let out_of_nodes = self.node_limit.is_some_and(|limit| self.nodes >= limit);
             if out_of_time || out_of_nodes || self.stop.load(Ordering::Relaxed) || self.halt.load(Ordering::Relaxed) {
                 self.aborted = true;

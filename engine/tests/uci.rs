@@ -243,3 +243,141 @@ fn three_threads_answer_once() {
     let mut p = vektr::position::Position::startpos();
     assert!(p.play_uci(mv).is_ok(), "illegal move {mv}");
 }
+
+/// One output line, the index of the last script line written before it arrived, and the
+/// milliseconds between that write and its arrival.
+struct Stamped {
+    text: String,
+    after_step: usize,
+    ms: u64,
+}
+
+/// Writes each line, sleeps its milliseconds, then closes the input and waits for the engine
+/// to exit (killing it after three seconds).
+fn staged(steps: &[(&str, u64)]) -> Vec<Stamped> {
+    use std::sync::{Arc, Mutex};
+    let mut child = Command::new(env!("CARGO_BIN_EXE_vektr"))
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut stdin = child.stdin.take().unwrap();
+    let stdout = child.stdout.take().unwrap();
+    let last_write = Arc::new(Mutex::new((0usize, Instant::now())));
+    let seen = last_write.clone();
+    let reader = std::thread::spawn(move || {
+        use std::io::BufRead;
+        let mut lines = Vec::new();
+        for line in std::io::BufReader::new(stdout).lines() {
+            let Ok(text) = line else { break };
+            let (after_step, at) = *seen.lock().unwrap();
+            lines.push(Stamped { text, after_step, ms: at.elapsed().as_millis() as u64 });
+        }
+        lines
+    });
+    for (i, (line, wait_ms)) in steps.iter().enumerate() {
+        *last_write.lock().unwrap() = (i, Instant::now());
+        let _ = writeln!(stdin, "{line}");
+        let _ = stdin.flush();
+        std::thread::sleep(Duration::from_millis(*wait_ms));
+    }
+    drop(stdin);
+    let deadline = Instant::now() + Duration::from_secs(3);
+    loop {
+        if child.try_wait().unwrap().is_some() {
+            break;
+        }
+        if Instant::now() > deadline {
+            child.kill().unwrap();
+            panic!("engine did not exit within 3 seconds of its input closing");
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    reader.join().unwrap()
+}
+
+fn bestmoves(out: &[Stamped]) -> Vec<&Stamped> {
+    out.iter().filter(|l| l.text.starts_with("bestmove ")).collect()
+}
+
+#[test]
+fn ponder_option_is_advertised() {
+    let (out, _) = session("uci\nquit\n", 0);
+    assert!(out.contains("option name Ponder type check default false"));
+}
+
+#[test]
+fn bestmove_names_a_ponder_move() {
+    let (out, _) = session("position startpos\ngo depth 6\n", 1500);
+    let bm = out.lines().find(|l| l.starts_with("bestmove ")).unwrap();
+    let parts: Vec<&str> = bm.split(' ').collect();
+    assert!(parts.len() == 4 && parts[2] == "ponder", "{bm}");
+}
+
+#[test]
+fn ponder_ignores_the_clock_until_ponderhit() {
+    let out = staged(&[
+        ("position startpos moves e2e4", 0),
+        ("go ponder wtime 1000 btime 1000", 1500),
+        ("ponderhit", 1000),
+    ]);
+    let bms = bestmoves(&out);
+    assert_eq!(bms.len(), 1, "{:?}", out.iter().map(|l| &l.text).collect::<Vec<_>>());
+    assert_eq!(bms[0].after_step, 2, "bestmove came before ponderhit");
+}
+
+#[test]
+fn ponderhit_limits_count_from_the_hit() {
+    let out = staged(&[
+        ("position startpos", 0),
+        ("go ponder wtime 2000 btime 2000 winc 0 binc 0", 1000),
+        ("ponderhit", 1500),
+    ]);
+    let bms = bestmoves(&out);
+    assert_eq!(bms.len(), 1);
+    assert_eq!(bms[0].after_step, 2);
+    assert!(bms[0].ms < 500, "took {} ms after ponderhit", bms[0].ms);
+}
+
+#[test]
+fn ponderhit_after_finished_ponder_search_answers_at_once() {
+    let out = staged(&[("position startpos", 0), ("go ponder depth 2", 500), ("ponderhit", 400)]);
+    let bms = bestmoves(&out);
+    assert_eq!(bms.len(), 1);
+    assert_eq!(bms[0].after_step, 2, "bestmove printed while still pondering");
+    assert!(bms[0].ms < 200, "took {} ms", bms[0].ms);
+}
+
+#[test]
+fn ponder_stop_prints_one_bestmove() {
+    let out = staged(&[
+        ("position startpos", 0),
+        ("go ponder wtime 60000 btime 60000", 300),
+        ("stop", 300),
+    ]);
+    assert_eq!(bestmoves(&out).len(), 1);
+}
+
+#[test]
+fn quit_during_a_ponder_search_exits() {
+    let out =
+        staged(&[("position startpos", 0), ("go ponder wtime 60000 btime 60000", 200), ("quit", 0)]);
+    assert!(bestmoves(&out).len() <= 1);
+}
+
+#[test]
+fn ponder_miss_then_new_go() {
+    let out = staged(&[
+        ("position startpos moves e2e4", 0),
+        ("go ponder wtime 60000 btime 60000", 300),
+        ("stop", 0),
+        ("position startpos moves d2d4", 0),
+        ("go movetime 200", 600),
+    ]);
+    let bms = bestmoves(&out);
+    assert_eq!(bms.len(), 2);
+    let mv = bms[1].text.split(' ').nth(1).unwrap();
+    let mut p = vektr::position::Position::startpos();
+    p.play_uci("d2d4").unwrap();
+    assert!(p.play_uci(mv).is_ok(), "illegal move {mv}");
+}

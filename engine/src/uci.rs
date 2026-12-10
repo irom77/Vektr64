@@ -11,7 +11,7 @@ use cozy_chess::Color;
 use crate::nnue::Network;
 use crate::params::{self, Params};
 use crate::position::Position;
-use crate::search::{Limits, SearchResult};
+use crate::search::{Limits, Ponder, SearchResult};
 use crate::smp::Pool;
 use crate::time::{self, Clock};
 use crate::{MATE, MAX_PLY};
@@ -76,6 +76,8 @@ struct Engine {
     /// `None` while the search thread has it.
     searcher: Option<Box<Pool>>,
     stop: Arc<AtomicBool>,
+    /// The running `go ponder` search's state, for `ponderhit`.
+    ponder: Option<Arc<Ponder>>,
     overhead_ms: i64,
     /// Mirror of the pool's parameters, used for time allocation.
     params: Params,
@@ -94,6 +96,7 @@ impl Engine {
             pos: Position::startpos(),
             stop: searcher.stop_flag(),
             searcher: Some(Box::new(searcher)),
+            ponder: None,
             overhead_ms: DEFAULT_OVERHEAD_MS,
             params: Params::default(),
             net: Network::embedded(),
@@ -151,6 +154,7 @@ impl Engine {
                     self.stop = pool.stop_flag();
                 }
             }
+            "ponder" => {}
             "evalfile" => match Network::load(&value) {
                 Ok(net) => {
                     let net = Arc::new(net);
@@ -192,6 +196,7 @@ impl Engine {
                 "binc" => binc = num().unwrap_or(0),
                 "movestogo" => moves_to_go = num().map(|n| n.clamp(1, 1000) as u32),
                 "movetime" => movetime = num(),
+                "ponder" => limits.ponder = Some(Arc::new(Ponder::new())),
                 "depth" => limits.depth = num().map(|n| n.clamp(1, MAX_PLY as i64) as u32),
                 "nodes" => limits.nodes = num().map(|n| n.max(1) as u64),
                 _ => {}
@@ -217,10 +222,12 @@ impl Engine {
 
     fn go(&mut self, args: &[&str]) {
         let limits = self.limits(args);
+        self.ponder = limits.ponder.clone();
         let mut searcher = self.searcher.take().expect("go is only called when idle");
         let mut pos = self.pos.clone();
         let out = self.out.clone();
         let tx = self.tx.clone();
+        let stop = self.stop.clone();
         // Cleared here, not in the search thread, so a `stop` sent right after
         // `go` cannot be lost.
         self.stop.store(false, Ordering::Relaxed);
@@ -228,8 +235,23 @@ impl Engine {
             let root = pos.clone();
             let result =
                 searcher.search(&mut pos, &limits, &mut |r, ms| say(&out, &info_line(&root, r, ms)));
+            // A search that ends while pondering must not answer before the GUI says whether
+            // the guess was right (`ponderhit`) or wrong (`stop`).
+            if let Some(p) = &limits.ponder {
+                while p.is_pondering() && !stop.load(Ordering::Relaxed) {
+                    std::thread::sleep(std::time::Duration::from_millis(1));
+                }
+            }
             let best = result.best_move.map_or("0000".to_string(), |mv| root.move_to_uci(mv));
-            say(&out, &format!("bestmove {best}"));
+            let ponder = searcher.ponder_move(&root, &result).map(|mv| {
+                let mut after = root.clone();
+                after.play(result.best_move.expect("a ponder move follows a best move"));
+                after.move_to_uci(mv)
+            });
+            match ponder {
+                Some(p) => say(&out, &format!("bestmove {best} ponder {p}")),
+                None => say(&out, &format!("bestmove {best}")),
+            }
             let _ = tx.send(Msg::Done(searcher));
         });
     }
@@ -254,6 +276,7 @@ impl Engine {
                     ),
                 );
                 say(&self.out, "option name EvalFile type string default <embedded>");
+                say(&self.out, "option name Ponder type check default false");
                 say(&self.out, "option name Threads type spin default 1 min 1 max 64");
                 for (name, default, lo, hi) in params::spec() {
                     say(
@@ -262,6 +285,11 @@ impl Engine {
                     );
                 }
                 say(&self.out, "uciok");
+            }
+            "ponderhit" => {
+                if let Some(p) = &self.ponder {
+                    p.hit();
+                }
             }
             "isready" => say(&self.out, "readyok"),
             "stop" => self.stop_search(),

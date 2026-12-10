@@ -21,7 +21,7 @@ fn play(base_ms: i64, inc_ms: i64, max_moves: usize) -> [Vec<i64>; 2] {
         }
         let clock = Clock { remaining_ms: clocks[side], inc_ms, moves_to_go: None };
         let (soft, hard) = allocate(&clock, 20, &vektr::params::Params::default());
-        let limits = Limits { depth: None, nodes: None, soft_ms: Some(soft), hard_ms: Some(hard) };
+        let limits = Limits { depth: None, nodes: None, soft_ms: Some(soft), hard_ms: Some(hard), ponder: None };
         let start = Instant::now();
         let result = searchers[side].search(&mut pos, &limits, &mut |_, _| {});
         clocks[side] -= start.elapsed().as_millis() as i64;

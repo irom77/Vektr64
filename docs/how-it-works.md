@@ -46,6 +46,16 @@ makes the network fast enough to call millions of times per move. The network fi
 the engine, and replacing it with a better-trained one is how Vektr64 gets stronger (the loop
 below).
 
+**Threads and pondering.** The engine can search with several threads (the `Threads` option):
+they all explore the same position and share one transposition table, so what one finds helps the
+others, and the first thread's answer is the one played. It can also *ponder*: while the
+opponent is thinking, it guesses their reply (the second move of its own best line) and searches
+the position after it, without using its own clock. If the opponent plays that move (a
+*ponder hit*) the clock starts at that moment with the work already done; if not, the search is
+dropped and a new one starts. The number of threads the bot uses comes from the box's settings,
+which a later task wires in. The `bench` command and self-play stay single-threaded so their
+results do not change.
+
 **What is its own and what is borrowed.** The search, the network and its training, the time
 management and all the tooling around them are written for this project. The rules of chess
 themselves, the board and generating the legal moves, come from a small Rust library,
