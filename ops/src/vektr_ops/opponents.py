@@ -8,6 +8,7 @@ families come from `opponent_groups.yaml`, kept by hand; see that file.
 import json
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterable, Iterator
@@ -22,6 +23,7 @@ BULK = 300  # the most ids /api/users takes in one request
 RATE_LIMIT_WAIT_S = 60  # Lichess asks for a full minute's pause after a 429
 ATTEMPTS = 5
 NOT_PLAYED = {"created", "started", "aborted", "noStart"}
+FORMULA_START = ("=", "+", "-", "@")  # a spreadsheet reads a cell starting so as a formula
 
 
 @dataclass
@@ -124,6 +126,15 @@ def tally(games: Iterable[dict], account: str) -> dict[str, Record]:
     return dict(sorted(records.items(), key=lambda kv: (-kv[1].games, kv[0])))
 
 
+def clean(text: str) -> str:
+    """Free text from Lichess on one line, without control characters (terminal escapes, bidi marks).
+
+    Bios are written by strangers: nothing in them may move the cursor, recolour or hide output.
+    """
+    text = "".join(ch if unicodedata.category(ch)[0] != "C" else " " for ch in text)
+    return " ".join(text.split())
+
+
 def describe(records: dict[str, Record], users: dict[str, dict]) -> list[Opponent]:
     """Joins the records with the profiles: account kind and the bio on one line."""
     opponents = []
@@ -133,8 +144,9 @@ def describe(records: dict[str, Record], users: dict[str, dict]) -> list[Opponen
             kind = "closed"
         else:
             kind = user.get("title", "")
-        bio = " ".join((user.get("profile", {}).get("bio") or "").split())
-        opponents.append(Opponent(oid, record, kind, bio))
+        bio = clean(user.get("profile", {}).get("bio") or "")
+        record.name = clean(record.name)
+        opponents.append(Opponent(oid, record, clean(kind), bio))
     return opponents
 
 
@@ -258,9 +270,15 @@ def groups_table(rows: list[tuple[Group, Record, list[Opponent]]], members: bool
     return "\n".join(lines)
 
 
+def _cell(text: str) -> str:
+    """A text cell a spreadsheet shows as text, never runs as a formula."""
+    return "'" + text if text.startswith(FORMULA_START) else text
+
+
 def csv_rows(opponents: list[Opponent], groups: list[Group]) -> list[list]:
     rows: list[list] = [["opponent", "type", "group", "games", "wins", "draws", "losses", "bio"]]
     for o in opponents:
         r = o.record
-        rows.append([r.name, o.kind, classify(o, groups).name, r.games, r.wins, r.draws, r.losses, o.bio])
+        rows.append([_cell(r.name), _cell(o.kind), classify(o, groups).name, r.games, r.wins, r.draws,
+                     r.losses, _cell(o.bio)])
     return rows

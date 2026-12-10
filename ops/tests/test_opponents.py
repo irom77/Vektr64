@@ -161,3 +161,16 @@ def test_cli_reports_lichess_unreachable(monkeypatch, tmp_path):
     monkeypatch.setattr(opp, "fetch_games", down)
     r = CliRunner().invoke(app, ["opponents"])
     assert r.exit_code == 1 and "could not read from Lichess" in r.output
+
+
+def test_bios_lose_control_characters_and_csv_cells_cannot_be_formulas():
+    records = opp.tally(GAMES, "Vektr64")
+    users = {"fishbot": {"id": "fishbot", "title": "BOT",
+                         "profile": {"bio": '=HYPERLINK("http://x")\x1b[2J\x1b]0;pwned\x07 ok\u202e'}}}
+    fish, _ = opp.describe(records, users)
+    assert "\x1b" not in fish.bio and "\x07" not in fish.bio and "\u202e" not in fish.bio
+    assert fish.bio.endswith("ok")
+    rows = opp.csv_rows([fish, opponent("-minus", "+1"), opponent("Plain", "fine")], opp.load_groups(GROUPS))
+    assert rows[1][-1].startswith("'=HYPERLINK")
+    assert rows[2][0] == "'-minus" and rows[2][-1] == "'+1"
+    assert rows[3][0] == "Plain" and rows[3][-1] == "fine"
