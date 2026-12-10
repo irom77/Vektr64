@@ -972,6 +972,43 @@ def page(
     typer.echo(write_page(root, out or root / "site"))
 
 
+@app.command()
+def opponents(
+    groups: bool = typer.Option(
+        False, "--groups", help="Total the results per engine family (opponent_groups.yaml) instead."
+    ),
+    members: bool = typer.Option(False, "--members", help="With --groups: list who is in each family."),
+    max_games: int = typer.Option(0, "--max", help="Only the newest N games; 0 means all."),
+    csv_out: Path = typer.Option(None, "--csv", help="Also write every opponent, with its family, to this CSV."),
+    account: str = typer.Option(ACCOUNT, "--account", help="The Lichess account whose games to read."),
+) -> None:
+    """List past opponents with Vektr64's record and their Lichess bio, or totals per engine family."""
+    import csv
+
+    from vektr_ops import opponents as opp
+
+    token = read_token(load_env(repo_root()))
+    try:
+        games = opp.fetch_games(account, token, max_games)
+        records = opp.tally(games, account)
+        found = opp.describe(records, opp.fetch_users(records, token))
+    except (OSError, ValueError) as e:
+        typer.echo(f"error: could not read from Lichess: {e}")
+        raise typer.Exit(1)
+    family = opp.load_groups(opp.GROUPS_FILE.read_text())
+    played = sum(o.record.games for o in found)
+    typer.echo(f"{played} games against {len(found)} opponents", err=True)
+
+    if groups:
+        typer.echo(opp.groups_table(opp.by_group(found, family), members))
+    else:
+        typer.echo(opp.opponents_table(found))
+    if csv_out:
+        with open(csv_out, "w", newline="") as f:
+            csv.writer(f).writerows(opp.csv_rows(found, family))
+        typer.echo(f"wrote {csv_out}", err=True)
+
+
 @app.command("readme-stats")
 def readme_stats(
     out: Path = typer.Option(

@@ -1,0 +1,53 @@
+# Engine families for `vektr-ops opponents --groups`.
+#
+# Lichess does not record which engine a bot runs; owners say so, if at all, in the bot's
+# profile bio. The lists below were made by reading those bios (December 2026). They are a
+# judgement, not a fact: update them when a bio changes or a new opponent turns up.
+#
+# Groups are tried in order and the first match wins. A group matches when any one of its rules
+# holds; a rule holds when all of its conditions do:
+#   names          Lichess usernames (case does not matter)
+#   no_bio         true: the bio is empty; false: it is not
+#   name_regex     a regular expression the username must contain (case ignored)
+#   bio_regex      a regular expression the bio must contain (case ignored)
+#   bio_not_regex  a regular expression the bio must not contain (case ignored)
+# The one group with `default: true` takes every opponent no rule places.
+
+groups:
+  - name: Stockfish (or a Stockfish fork)
+    match:
+      # MrCoachBot: by its `!skilllevel 0-20` command, Stockfish's skill levels.
+      - names: [StockfishRouletteBot, kbelludoo, StockFishV19, OpeningsBot, MrCoachBot]
+
+  - name: Lc0 / AlphaZero-style nets
+    match:
+      - names: [NanoZeroOrg, dala-2000, CLaude_Bot]
+
+  - name: Human-imitation & transformer models
+    match:
+      - names: [philidor-142M, PonderBot, LevyMaia, littleply, chessmaxxing_bot, kern-0]
+
+  - name: Older public engines (Fruit, Rodent, Arasan, Sunfish, …)
+    match:
+      - names: [PeachFruit, Rodent-IV, GeoTsiBot, uSunfish, psion-chess, less_than_one, JongsungKim]
+
+  - name: No bio, "fish" in the name (maybe Stockfish)
+    match:
+      - no_bio: true
+        name_regex: "fi(s)?h"
+
+  - name: No bio, or the bio doesn't say
+    match:
+      - no_bio: true
+      # Bios that do not say what engine the bot runs.
+      - names: [Bongaclang, prokopakop, artidigm_research, PlayMarius, chmod-bot, blundeel67,
+                tinyairun, NaCrom_7, CookieBot711, uzenatch, ca4e, Pacu_Bot, Flower-Queen,
+                smartysprout, AlphaOneBot, bot_adario, ZFishBot]
+
+  - name: Original engine, NNUE evaluation
+    match:
+      - bio_regex: "\\bNNUE\\b"
+        bio_not_regex: "not NNUE"
+
+  - name: Original engine, other or unstated evaluation
+    default: true

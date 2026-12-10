@@ -14,8 +14,10 @@ Plans: `docs/superpowers/plans/`.
   the bot. Keep it current: a change that adds, renames or removes a command, a `status` line, a
   log, a published file or another source of facts the owner may ask about updates its commands
   table, its explanations and its paste-in prompt in the same branch.
-- `docs/runbook.md` – how to operate the bot. `docs/box.md` – gotchas about the play machine:
-  read it before touching the box, and add to it when something there costs time.
+- `docs/runbook.md` – how to operate the bot. Its "All commands" table lists every `vektr-ops`
+  command; a branch that adds, renames or removes one updates the table.
+- `docs/box.md` – gotchas about the play machine: read it before touching the box, and add to
+  it when something there costs time.
 
 ## Executing plans
 
