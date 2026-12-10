@@ -23,13 +23,13 @@ class Lc0Missing(Exception):
     """No Lc0 binary or network to play with; the message says how to get one."""
 
 
-def find_lc0(explicit: Path | None, which=shutil.which) -> Path:
+def find_lc0(explicit: Path | None, which=None) -> Path:
     """The Lc0 binary: the given path, or `lc0` on PATH."""
     if explicit is not None:
         if not explicit.is_file():
             raise Lc0Missing(f"no Lc0 binary at {explicit}")
         return explicit
-    found = which("lc0")
+    found = (which or shutil.which)("lc0")
     if found is None:
         raise Lc0Missing(
             "lc0 is not on PATH; build it (see docs/runbook.md, 'Playing Lc0') "
