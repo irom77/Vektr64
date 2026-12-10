@@ -50,6 +50,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 | `rollback` | Puts the previous champion back; the box switches at its next sync | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `promote <id>` | Makes a version champion by hand; needs a passed gate. `--bootstrap <git-ref>` registers the very first champion | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `anchors [id]` | Plays the champion (or a version) against Stockfish at fixed strengths for the anchor rating | writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `lc0` | Plays the engine in this checkout against Leela Chess Zero here and prints W/D/L and the Elo difference | writes `state/lc0/` | [Playing Lc0](#playing-lc0) |
 | `tune <name>` | Proposes search parameters by self-play (SPSA); commits nothing, starts no gate | writes `state/tune/` | [Tuning the numbers](#tuning-the-numbers) |
 | `datagen` | Self-play games with the champion's network, uploaded as training shards; the worker runs it | writes the store | [The loop](#the-loop) |
 | `prep` | Turns the Lichess evaluation database into training shards (done once) | writes the store | [Training a network](#training-a-network) |
@@ -548,6 +549,45 @@ to the file. Run with `--members` now and then, and move bots whose bio says oth
 It reads public data only; it uses `LICHESS_READ_TOKEN` or `LICHESS_TOKEN` when set, which lets
 Lichess send the games faster. Reading about 500 games takes under a minute; if Lichess
 rate-limits it, the command waits a minute and tries again.
+
+## Playing Lc0
+
+`vektr-ops lc0` is a one-off match against Leela Chess Zero (Lc0), to see how Vektr64 does
+against a big-net engine. It builds the engine in this checkout, plays Lc0 with fastchess on this
+machine, and prints the result:
+
+```
+Vektr64 vs Lc0: +31 =42 -27  score 52.0%  Elo +14 ±41
+```
+
+The games and fastchess's log stay in `state/lc0/<date-time>/`. Nothing goes to the store or the
+status page, and Lc0 never plays on Lichess for this account. Run it on your own PC; on the box it
+plays one game at a time at the lowest priority beside the bot.
+
+Lc0 has no official Linux binary, so build it once (CPU backend, no GPU needed):
+
+```
+sudo apt install meson ninja-build libopenblas-dev g++ git
+git clone --recurse-submodules https://github.com/LeelaChessZero/lc0.git ~/lc0
+cd ~/lc0 && git checkout <latest release tag> && ./build.sh
+```
+
+Then download a network from the "Best Nets" page on lczero.org into `~/lc0/build/release/`
+(next to the binary). On a CPU a small or medium net plays far better than a huge one.
+
+```
+uv run --project ops vektr-ops lc0 --lc0 ~/lc0/build/release/lc0
+```
+
+- `--net FILE` picks the network when there is none or more than one next to the binary.
+- `--games 100` (default) is played in pairs with colours swapped, from the gate's opening book.
+- `--tc 10+0.1` (default) is the time control in seconds plus increment. It is not scaled to the
+  box's speed: both engines run on this machine.
+- `--threads 1` (default) is Lc0's threads per game. More threads make Lc0 stronger; games run
+  in parallel so that each uses one core for Vektr64 plus Lc0's threads, leaving one core free.
+
+The result says how Vektr64 does against *this* Lc0 net on *this* hardware. On a GPU, Lc0 is far
+stronger.
 
 ## Background units on the box
 
