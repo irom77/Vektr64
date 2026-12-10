@@ -19,6 +19,7 @@ Things about this machine that are easy to trip over are in `docs/box.md`.
 
 ```bash
 uv run --project ops vektr-ops status      # service state, blitz rating, deviation, game count
+uv run --project ops vektr-ops opponents --groups   # results per opponent engine family
 sudo systemctl enable --now vektr64        # start rated play, and on every boot
 sudo systemctl stop vektr64                # stop now (a game in progress is abandoned)
 sudo systemctl disable --now vektr64       # stop and do not start on boot
@@ -29,6 +30,38 @@ ls bot/game_records/                       # one PGN per finished game
 ```
 
 For status questions asked through the Hermes agent on the box, see [hermes.md](hermes.md).
+
+## All commands
+
+Every `vektr-ops` command, run as `uv run --project ops vektr-ops <command>` in the project
+directory. `vektr-ops <command> --help` shows its options. *Effect* says what a command can
+change: **reads only**; **writes** files or the store; **plays the bot** (changes what plays on
+Lichess); **spends money** (rents a GPU). Add a row here for every new command.
+
+| Command | What it does | Effect | More |
+|---|---|---|---|
+| `status` | Service state, champion, open gate, self-play count, spend, round, Lichess rating | reads only | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64) |
+| `opponents` | Past opponents with Vektr64's record and their bio; `--groups` totals per engine family | reads only (`--csv` writes a file) | [Opponents](#opponents-and-engine-families) |
+| `round` | One step of the automatic training round, or starts one when due; run by a timer every 30 minutes. `--dry-run` says what it would do | **spends money** (within the monthly cap), **plays the bot** after a passed gate; `--dry-run` reads only | [Automatic rounds](#automatic-rounds) |
+| `play` | Builds the engine and plays on Lichess through lichess-bot; the `vektr64` service runs it. `--dry-run` prints the bridge settings | **plays the bot** | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64), [Changing how it plays](#changing-how-it-plays) |
+| `sync` | On the box: switches the bot to the manifest's champion, uploads finished game records; run by a timer every 10 minutes | **plays the bot**, writes the store | [Background units](#background-units-on-the-box) |
+| `gate <ref>` | Tests a candidate against the champion until the SPRT decides; an accepted candidate becomes champion | **plays the bot** on accept, writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `reject <id>` | Withdraws an open candidate; its test stops on every machine | writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `rollback` | Puts the previous champion back; the box switches at its next sync | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `promote <id>` | Makes a version champion by hand; needs a passed gate. `--bootstrap <git-ref>` registers the very first champion | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `anchors [id]` | Plays the champion (or a version) against Stockfish at fixed strengths for the anchor rating | writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `tune <name>` | Proposes search parameters by self-play (SPSA); commits nothing, starts no gate | writes `state/tune/` | [Tuning the numbers](#tuning-the-numbers) |
+| `datagen` | Self-play games with the champion's network, uploaded as training shards; the worker runs it | writes the store | [The loop](#the-loop) |
+| `prep` | Turns the Lichess evaluation database into training shards (done once) | writes the store | [Training a network](#training-a-network) |
+| `train` | Trains a network on this machine | writes the store | [Training a network](#training-a-network) |
+| `burst` | Rents a GPU pod that trains a network, uploads it and deletes itself. `--list` and `--kill` manage pods; `--local` runs the pod's script here without RunPod | **spends money** (`--list` reads only) | [Training a network](#training-a-network) |
+| `burst-log <file>` | Uploads a failed burst's output with every token masked; the pod's script runs it, not you | writes the store | [Training a network](#training-a-network) |
+| `install-net <run>` | Makes a trained network the engine's default, builds and checks it (a commit and a gate follow) | writes `engine/nets/` and the store | [Training a network](#training-a-network), [Larger networks](#larger-networks) |
+| `page` | Writes the status page to `site/` (or `--out`); the sync timer runs it | writes files | [The status page](#the-status-page) |
+| `readme-stats --out DIR` | Writes the README rating chart, next-training badge and bot leaderboard; a daily GitHub workflow runs it | writes files | [README chart and leaderboard](#readme-chart-and-leaderboard) |
+
+Spending money and changing what the bot plays need the owner's go-ahead each time (see
+`CLAUDE.md`); the box's automatic rounds are the one exception, within the monthly cap.
 
 ## Training a network
 
@@ -245,6 +278,9 @@ uv run --project ops vektr-ops gate my-branch  # on the laptop; plays until deci
   checks that it starts and is not more than 10% slower, and switches at the next game.
 - `uv run --project ops vektr-ops rollback` puts the previous champion back.
 - `uv run --project ops vektr-ops reject <id>` withdraws an open candidate; its test stops on every machine.
+- `uv run --project ops vektr-ops promote <id>` does by hand what an accepted gate does by itself,
+  and refuses a version without a passed gate. Its one other use is registering the very first
+  champion: `promote --bootstrap <git-ref>`.
 - `uv run --project ops vektr-ops anchors` measures the champion against fixed-strength
   opponents (the box does this by itself after a promotion).
 
@@ -487,6 +523,31 @@ store could not be opened at all).
 
 The board comes from libot-lb, the public bot leaderboard, and follows its rules for who is
 listed.
+
+## Opponents and engine families
+
+`vektr-ops opponents` reads every finished game of Vektr64 from Lichess and lists each opponent
+with Vektr64's record against it (wins-draws-losses, from Vektr64's side) and the opponent's
+profile bio, where bot owners usually say which engine they run. Aborted games and games against
+the Lichess computer are left out; casual games count. It only reads, and is safe on the box.
+
+```bash
+uv run --project ops vektr-ops opponents                    # every opponent, most games first
+uv run --project ops vektr-ops opponents --groups           # totals per engine family
+uv run --project ops vektr-ops opponents --groups --members # ... and who is in each family
+uv run --project ops vektr-ops opponents --max 100          # only the newest 100 games
+uv run --project ops vektr-ops opponents --csv FILE         # also every opponent, with its family, as CSV
+```
+
+The families come from `ops/src/vektr_ops/opponent_groups.yaml`, made by reading the bios by
+hand: Lichess does not record which engine a bot runs. A new opponent that the file does not
+name lands in a family by its bio alone (no bio, NNUE mentioned, or the catch-all "original
+engine" family), so a new Stockfish or Lc0 bot shows up as an original engine until it is added
+to the file. Run with `--members` now and then, and move bots whose bio says otherwise.
+
+It reads public data only; it uses `LICHESS_READ_TOKEN` or `LICHESS_TOKEN` when set, which lets
+Lichess send the games faster. Reading about 500 games takes under a minute; if Lichess
+rate-limits it, the command waits a minute and tries again.
 
 ## Background units on the box
 

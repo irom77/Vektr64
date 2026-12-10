@@ -113,6 +113,7 @@ uv run --project ops vektr-ops play --dry-run   # show the bridge settings for t
 uv run --project ops vektr-ops play             # play in the foreground
 sudo systemctl enable --now vektr64             # play as a service
 uv run --project ops vektr-ops status           # service state, rating, deviation, game count
+uv run --project ops vektr-ops opponents        # past opponents, record and bio; --groups per engine family
 ```
 
 Measuring and changing the engine (needs `HF_TOKEN` in `.env`; see [docs/runbook.md](docs/runbook.md)):
@@ -138,6 +139,9 @@ uv run --project ops vektr-ops burst --kill                  # delete them all
 uv run --project ops vektr-ops burst --local --minutes M     # dry run of the burst script here, no RunPod
 uv run --project ops vektr-ops install-net ID                # make a trained network the engine's default
 ```
+
+Every command, what it can change and where it is explained:
+[the runbook's command table](docs/runbook.md#all-commands).
 
 Nothing is edited per machine. `vektr-ops play` builds the engine, sizes its hash table
 from the memory available, and writes `bot/config.yml` from `bot/config.template.yml`.
