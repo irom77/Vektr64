@@ -1138,7 +1138,7 @@ def status() -> None:
     except FileNotFoundError:
         active = "unknown (no systemctl)"
     typer.echo(f"service: {active or 'unknown'}")
-    threads = bot_threads(load_env(repo_root()))
+    threads = min(bot_threads(load_env(repo_root())), gate_mod.machine()[0])  # as `play` does
     typer.echo(f"bot threads: {threads}, ponder {'on' if threads > 1 else 'off'}")
     store_lines(repo_root())
 

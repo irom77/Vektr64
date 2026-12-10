@@ -38,6 +38,11 @@ impl Ponder {
         self.pondering.load(Ordering::Acquire)
     }
 
+    /// Milliseconds since `new`: the clock `hit_ms` is measured on.
+    pub fn elapsed_ms(&self) -> u64 {
+        self.start.elapsed().as_millis() as u64
+    }
+
     pub fn hit_ms(&self) -> u64 {
         self.hit_ms.load(Ordering::Relaxed)
     }
@@ -373,11 +378,11 @@ impl Searcher {
     /// Milliseconds that count against the clock: none while pondering, then the time since
     /// the ponder hit.
     fn counted_ms(&self) -> Option<u64> {
-        let elapsed = self.start.elapsed().as_millis() as u64;
         match &self.ponder {
-            None => Some(elapsed),
+            None => Some(self.start.elapsed().as_millis() as u64),
             Some(p) if p.is_pondering() => None,
-            Some(p) => Some(elapsed.saturating_sub(p.hit_ms())),
+            // Both times come from the Ponder's own start, so the hit and now share a clock.
+            Some(p) => Some(p.elapsed_ms().saturating_sub(p.hit_ms())),
         }
     }
 

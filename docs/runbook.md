@@ -637,7 +637,7 @@ below 1 means 1, which is how the bot played before. Above 1 the bridge also tur
 |---|---|
 | Service keeps restarting | `journalctl -u vektr64 -n 80`. A bad or revoked token shows as an authorization error: fix `.env`, restart |
 | No games for hours | `vektr-ops status`; the bot only challenges after 35 idle minutes and only bots within 300 points |
-| Losses on time | `grep -l "Time forfeit" bot/game_records/*.pgn`; raise the overheads above |
+| Losses on time | `grep -l "Time forfeit" bot/game_records/*.pgn`; raise the overheads above, or lower `VEKTR_BOT_THREADS` to 1, which also turns pondering off |
 | `sync error:` in `vektr-ops status`, or a notice on the page | The box could not put the champion into play: the store was unreachable, the commit did not build, the build did not start, or it was too slow. The bot keeps playing the previous engine. The message says which; `journalctl -u vektr64-sync -n 40` has the detail. It clears itself on the next good sync |
 | Page says the engine in play is not the champion | Normal for up to ten minutes after a promotion; otherwise see `sync error` |
 | A candidate is never played on one machine | It failed to build there: the reason is in `builds/<id>.failed`, and the build is tried again an hour later (delete the file to retry now) |

@@ -136,6 +136,11 @@ impl Pool {
             return main.search(&mut pos.clone(), limits, on_iter);
         }
         let counters: Vec<Arc<AtomicU64>> = helpers.iter().map(|h| h.node_counter()).collect();
+        // A helper resets its own counter only when its thread starts; clear them now so early
+        // `info` lines never include the previous search's helper nodes.
+        for c in &counters {
+            c.store(0, Ordering::Relaxed);
+        }
         let others = || counters.iter().map(|c| c.load(Ordering::Relaxed)).sum::<u64>();
 
         let result = std::thread::scope(|scope| {

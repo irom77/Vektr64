@@ -1236,7 +1236,17 @@ def test_status_shows_bot_threads(monkeypatch, tmp_path):
     offline(monkeypatch)
     monkeypatch.delenv("VEKTR_STORE", raising=False)
     monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.machine", lambda: (4, 8000))
     monkeypatch.setenv("VEKTR_BOT_THREADS", "3")
     assert "bot threads: 3, ponder on" in CliRunner().invoke(app, ["status"]).output
     monkeypatch.delenv("VEKTR_BOT_THREADS")
     assert "bot threads: 1, ponder off" in CliRunner().invoke(app, ["status"]).output
+
+
+def test_status_clamps_bot_threads_to_the_cores(monkeypatch, tmp_path):
+    offline(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE", raising=False)
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.machine", lambda: (4, 8000))
+    monkeypatch.setenv("VEKTR_BOT_THREADS", "99")
+    assert "bot threads: 4, ponder on" in CliRunner().invoke(app, ["status"]).output

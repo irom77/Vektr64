@@ -1,5 +1,7 @@
+import logging
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -7,7 +9,7 @@ import pytest
 import chess
 
 from vektr_ops import ponder_check
-from vektr_ops.ponder_check import forfeited, next_clock, play_game
+from vektr_ops.ponder_check import Counts, _UnexpectedOutput, forfeited, next_clock, play_game
 
 REPO = Path(__file__).resolve().parents[2]
 ENGINE = REPO / "engine" / "target" / "release" / "vektr"
@@ -51,6 +53,81 @@ def test_move_between_clock_and_clock_plus_increment_is_a_forfeit(monkeypatch):
 
 def test_moves_within_the_clock_do_not_forfeit(monkeypatch):
     assert not _play(monkeypatch, think=0.5, base=1.0, inc=0.5)
+
+
+class HangingEngine:
+    def __init__(self):
+        self.release = threading.Event()
+
+    def play(self, board, limit, ponder):
+        self.release.wait(30)
+        return type("R", (), {"move": None, "ponder": None})()
+
+
+def test_an_engine_that_never_answers_is_an_error():
+    hung = HangingEngine()
+    counts = Counts()
+    try:
+        assert not play_game([hung, FakeEngine([0.0], 0.0)], 0.1, 0.0, counts, grace_s=0.2)
+    finally:
+        hung.release.set()
+    assert counts.errors == 1
+
+
+def test_a_missing_move_is_an_error():
+    class NoMove:
+        def play(self, board, limit, ponder):
+            return type("R", (), {"move": None, "ponder": None})()
+
+    counts = Counts()
+    assert not play_game([NoMove(), NoMove()], 5.0, 0.0, counts)
+    assert counts.errors == 1
+
+
+def test_unexpected_engine_output_warning_is_an_error():
+    counts = Counts()
+    log = logging.getLogger("chess.engine")
+    handler = _UnexpectedOutput(counts)
+    log.addHandler(handler)
+    try:
+        log.warning("%s: Unexpected engine output: %r", "engine", "bestmove e2e4")
+        log.warning("some other warning")
+    finally:
+        log.removeHandler(handler)
+    assert counts.errors == 1
+
+
+class ScriptedEngine:
+    """Plays the given UCI moves in turn, each with the given ponder move."""
+
+    def __init__(self, script):
+        self.script = list(script)
+
+    def play(self, board, limit, ponder):
+        move, reply = self.script.pop(0)
+        return type(
+            "R", (), {"move": chess.Move.from_uci(move), "ponder": chess.Move.from_uci(reply)}
+        )()
+
+
+def test_a_ponder_hit_is_counted_when_the_opponent_plays_the_pondered_move():
+    # White plays e2e4 expecting e7e5; black plays e7e5 (a hit for white) expecting g1f3 (a hit).
+    white = ScriptedEngine([("e2e4", "e7e5"), ("g1f3", "b8c6")])
+    black = ScriptedEngine([("e7e5", "g1f3"), ("b8c6", "f1b5")])
+    counts = Counts()
+    # Stop after four plies by running out of scripted moves.
+    with pytest.raises(IndexError):
+        play_game([white, black], 5.0, 0.0, counts)
+    assert counts.ponderhits == 3  # white after e7e5, black after g1f3, white after b8c6
+
+
+def test_a_ponder_miss_is_not_counted():
+    white = ScriptedEngine([("e2e4", "e7e5"), ("g1f3", "b8c6")])
+    black = ScriptedEngine([("d7d5", "e4d5"), ("c7c6", "d2d4")])
+    counts = Counts()
+    with pytest.raises(IndexError):
+        play_game([white, black], 5.0, 0.0, counts)
+    assert counts.ponderhits == 0
 
 
 @pytest.mark.slow

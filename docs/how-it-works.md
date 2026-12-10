@@ -52,8 +52,8 @@ others, and the first thread's answer is the one played. It can also *ponder*: w
 opponent is thinking, it guesses their reply (the second move of its own best line) and searches
 the position after it, without using its own clock. If the opponent plays that move (a
 *ponder hit*) the clock starts at that moment with the work already done; if not, the search is
-dropped and a new one starts. The number of threads the bot uses comes from the box's settings,
-which a later task wires in. The `bench` command and self-play stay single-threaded so their
+dropped and a new one starts. The number of threads the bot uses is `VEKTR_BOT_THREADS` in the box's `.env` (see the
+runbook). The `bench` command and self-play stay single-threaded so their
 results do not change.
 
 **What is its own and what is borrowed.** The search, the network and its training, the time

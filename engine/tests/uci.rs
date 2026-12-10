@@ -328,15 +328,21 @@ fn ponder_ignores_the_clock_until_ponderhit() {
 
 #[test]
 fn ponderhit_limits_count_from_the_hit() {
+    // With the default parameters and Move Overhead 100, `wtime 10000` gives
+    // usable = 9900, target = min(9900 / 26, 9900 / 3) = 380, soft = 53% = 201 ms and
+    // hard = 223% = 847 ms, all counted from the hit. After 2000 ms of pondering, counting
+    // from the search start would end the search at once (under ~100 ms); counting from the hit
+    // it runs to about the soft limit. The bounds sit well inside both figures.
     let out = staged(&[
         ("position startpos", 0),
-        ("go ponder wtime 2000 btime 2000 winc 0 binc 0", 1000),
-        ("ponderhit", 1500),
+        ("go ponder wtime 10000 btime 10000 winc 0 binc 0", 2000),
+        ("ponderhit", 1800),
     ]);
     let bms = bestmoves(&out);
     assert_eq!(bms.len(), 1);
     assert_eq!(bms[0].after_step, 2);
-    assert!(bms[0].ms < 500, "took {} ms after ponderhit", bms[0].ms);
+    assert!(bms[0].ms >= 100, "answered {} ms after ponderhit: counted from the search start", bms[0].ms);
+    assert!(bms[0].ms < 1500, "took {} ms after ponderhit", bms[0].ms);
 }
 
 #[test]
@@ -380,4 +386,35 @@ fn ponder_miss_then_new_go() {
     let mut p = vektr::position::Position::startpos();
     p.play_uci("d2d4").unwrap();
     assert!(p.play_uci(mv).is_ok(), "illegal move {mv}");
+}
+
+#[test]
+fn ponder_miss_then_new_go_with_three_threads() {
+    let out = staged(&[
+        ("setoption name Threads value 3", 0),
+        ("position startpos moves e2e4", 0),
+        ("go ponder wtime 60000 btime 60000", 300),
+        ("stop", 0),
+        ("position startpos moves d2d4", 0),
+        ("go movetime 200", 600),
+    ]);
+    let bms = bestmoves(&out);
+    assert_eq!(bms.len(), 2);
+    let mv = bms[1].text.split(' ').nth(1).unwrap();
+    let mut p = vektr::position::Position::startpos();
+    p.play_uci("d2d4").unwrap();
+    assert!(p.play_uci(mv).is_ok(), "illegal move {mv}");
+}
+
+#[test]
+fn ponderhit_with_three_threads_prints_one_bestmove_after_the_hit() {
+    let out = staged(&[
+        ("setoption name Threads value 3", 0),
+        ("position startpos moves e2e4", 0),
+        ("go ponder wtime 60000 btime 60000", 300),
+        ("ponderhit", 1500),
+    ]);
+    let bms = bestmoves(&out);
+    assert_eq!(bms.len(), 1);
+    assert_eq!(bms[0].after_step, 3, "bestmove printed before ponderhit");
 }
