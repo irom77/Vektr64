@@ -14,6 +14,7 @@ pub mod search;
 pub mod ordering;
 pub mod see;
 pub mod tt;
+pub mod smp;
 pub mod time;
 pub mod bench;
 pub mod datagen;

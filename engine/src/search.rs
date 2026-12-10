@@ -1,6 +1,6 @@
 //! Iterative-deepening alpha-beta search with quiescence.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::Instant;
 
@@ -121,6 +121,10 @@ fn lmr_table(p: &Params) -> Box<[[u8; 64]; 64]> {
 pub struct Searcher {
     stop: Arc<AtomicBool>,
     nodes: u64,
+    /// `nodes` as seen from other threads: published every 2048 nodes and when a search ends.
+    published: Arc<AtomicU64>,
+    /// 0 for the main searcher; helpers in a pool diversify by id.
+    helper: usize,
     start: Instant,
     hard_ms: Option<u64>,
     node_limit: Option<u64>,
@@ -149,6 +153,8 @@ impl Searcher {
         Searcher {
             stop: Arc::new(AtomicBool::new(false)),
             nodes: 0,
+            published: Arc::new(AtomicU64::new(0)),
+            helper: 0,
             start: Instant::now(),
             hard_ms: None,
             node_limit: None,
@@ -207,6 +213,22 @@ impl Searcher {
         self.stop.clone()
     }
 
+    /// Shares `flag` as this searcher's stop flag, so one store ends several searchers.
+    pub fn set_stop_flag(&mut self, flag: Arc<AtomicBool>) {
+        self.stop = flag;
+    }
+
+    /// Marks this searcher as helper `id` of a pool (0 = main). Odd helpers skip every
+    /// other iteration after the first, so helpers do not all search the same depths.
+    pub fn set_helper(&mut self, id: usize) {
+        self.helper = id;
+    }
+
+    /// This searcher's node count, published at least every 2048 nodes and at the end of `search`.
+    pub fn node_counter(&self) -> Arc<AtomicU64> {
+        self.published.clone()
+    }
+
     /// Forgets everything learned from earlier positions.
     pub fn new_game(&mut self) {
         self.tt.clear();
@@ -223,6 +245,7 @@ impl Searcher {
     ) -> SearchResult {
         self.start = Instant::now();
         self.nodes = 0;
+        self.published.store(0, Ordering::Relaxed);
         self.aborted = false;
         self.hard_ms = limits.hard_ms;
         self.node_limit = limits.nodes;
@@ -242,6 +265,9 @@ impl Searcher {
 
         let max_depth = limits.depth.unwrap_or(MAX_PLY as u32 - 1).clamp(1, MAX_PLY as u32 - 1);
         for depth in 1..=max_depth {
+            if self.helper % 2 == 1 && depth > 1 && depth % 2 == 0 {
+                continue;
+            }
             self.root_depth = depth;
             let score = if self.params.aspiration != 0
                 && depth as i32 >= self.params.asp_min_depth
@@ -268,6 +294,7 @@ impl Searcher {
             }
         }
         result.nodes = self.nodes;
+        self.published.store(self.nodes, Ordering::Relaxed);
         result
     }
 
@@ -296,6 +323,9 @@ impl Searcher {
     /// Polls the limits. The first iteration is never interrupted, so a search
     /// always has a move to return.
     fn should_abort(&mut self) -> bool {
+        if self.nodes & 2047 == 0 {
+            self.published.store(self.nodes, Ordering::Relaxed);
+        }
         if self.aborted {
             return true;
         }
