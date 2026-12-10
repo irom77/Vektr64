@@ -69,3 +69,20 @@ fn settings_survive_a_rebuild() {
     assert_eq!(pool.params().tm_divisor, 33);
     assert_eq!(pool.threads(), 2);
 }
+
+#[test]
+fn a_user_stop_stays_set_after_search_returns() {
+    let pos = Position::from_fen(POSITIONS[0]).unwrap();
+    for threads in [1, 3] {
+        let mut pool = Pool::new(16);
+        pool.set_threads(threads);
+        let stop = pool.stop_flag();
+        stop.store(true, Ordering::Relaxed);
+        let r = pool.search(&pos, &Limits::infinite(), &mut |_, _| {});
+        assert!(r.best_move.is_some());
+        assert!(stop.load(Ordering::Relaxed), "stop cleared with {threads} thread(s)");
+        stop.store(false, Ordering::Relaxed);
+        assert_eq!(pool.search(&pos, &Limits::depth(4), &mut |_, _| {}).depth, 4);
+        assert!(!stop.load(Ordering::Relaxed), "pool set the user's flag with {threads} thread(s)");
+    }
+}

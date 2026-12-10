@@ -120,6 +120,8 @@ fn lmr_table(p: &Params) -> Box<[[u8; 64]; 64]> {
 
 pub struct Searcher {
     stop: Arc<AtomicBool>,
+    /// A second stop flag owned by a pool, which uses it to end helpers without touching `stop`.
+    halt: Arc<AtomicBool>,
     nodes: u64,
     /// `nodes` as seen from other threads: published every 2048 nodes and when a search ends.
     published: Arc<AtomicU64>,
@@ -152,6 +154,7 @@ impl Searcher {
         let blank = Accumulator::refresh(&net, &Board::default());
         Searcher {
             stop: Arc::new(AtomicBool::new(false)),
+            halt: Arc::new(AtomicBool::new(false)),
             nodes: 0,
             published: Arc::new(AtomicU64::new(0)),
             helper: 0,
@@ -216,6 +219,11 @@ impl Searcher {
     /// Shares `flag` as this searcher's stop flag, so one store ends several searchers.
     pub fn set_stop_flag(&mut self, flag: Arc<AtomicBool>) {
         self.stop = flag;
+    }
+
+    /// Also ends the search when `flag` is set; the setter, not the searcher, clears it.
+    pub fn set_halt_flag(&mut self, flag: Arc<AtomicBool>) {
+        self.halt = flag;
     }
 
     /// Marks this searcher as helper `id` of a pool (0 = main). Odd helpers skip every
@@ -333,7 +341,7 @@ impl Searcher {
             let out_of_time =
                 self.hard_ms.is_some_and(|hard| self.start.elapsed().as_millis() as u64 >= hard);
             let out_of_nodes = self.node_limit.is_some_and(|limit| self.nodes >= limit);
-            if out_of_time || out_of_nodes || self.stop.load(Ordering::Relaxed) {
+            if out_of_time || out_of_nodes || self.stop.load(Ordering::Relaxed) || self.halt.load(Ordering::Relaxed) {
                 self.aborted = true;
             }
         }

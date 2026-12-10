@@ -17,6 +17,8 @@ pub struct Pool {
     members: Vec<Searcher>,
     tt: Arc<TT>,
     stop: Arc<AtomicBool>,
+    /// Private to the pool: ends the helpers once the main searcher is done.
+    halt: Arc<AtomicBool>,
     net: Arc<Network>,
 }
 
@@ -26,6 +28,7 @@ impl Pool {
             members: Vec::new(),
             tt: Arc::new(TT::new(hash_mb)),
             stop: Arc::new(AtomicBool::new(false)),
+            halt: Arc::new(AtomicBool::new(false)),
             net: Network::embedded(),
         };
         pool.rebuild(1, &Params::default());
@@ -40,6 +43,9 @@ impl Pool {
                 let mut s = Searcher::with_table(self.tt.clone());
                 s.set_stop_flag(self.stop.clone());
                 s.set_helper(id);
+                if id > 0 {
+                    s.set_halt_flag(self.halt.clone());
+                }
                 s.set_network(self.net.clone());
                 for (name, ..) in params::spec() {
                     s.set_param(name, params.get(name).unwrap_or_default());
@@ -95,8 +101,8 @@ impl Pool {
         }
     }
 
-    /// Setting this flag ends the running search on every member. A multi-thread search
-    /// sets it itself to stop the helpers and clears it again once they have joined.
+    /// Setting this flag ends the running search on every member. The pool never writes it;
+    /// the caller clears it before the next search.
     pub fn stop_flag(&self) -> Arc<AtomicBool> {
         self.stop.clone()
     }
@@ -131,11 +137,11 @@ impl Pool {
             };
             let result = main.search(&mut pos.clone(), limits, &mut report);
             // The scope joins the helpers on exit; this flag is what ends them.
-            self.stop.store(true, Ordering::Relaxed);
+            self.halt.store(true, Ordering::Relaxed);
             result
         });
         // Every helper has published its final count by now.
-        self.stop.store(false, Ordering::Relaxed);
+        self.halt.store(false, Ordering::Relaxed);
         SearchResult { nodes: result.nodes + others(), ..result }
     }
 }
