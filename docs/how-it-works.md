@@ -51,6 +51,8 @@ management and all the tooling around them are written for this project. The rul
 themselves, the board and generating the legal moves, come from a small Rust library,
 cozy-chess. Search settings, such as how much to reduce late moves, are in
 `engine/params/search.txt`, and each technique can be switched off there for testing.
+How the network trainer compares with bullet, the trainer many strong engines use, is explained in
+[trainer-vs-bullet.md](trainer-vs-bullet.md).
 
 ## The places involved
 

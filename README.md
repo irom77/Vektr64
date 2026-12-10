@@ -51,6 +51,7 @@ How the loop works, in plain English: [docs/how-it-works.md](docs/how-it-works.m
 - **How it works (plain English):** [docs/how-it-works.md](docs/how-it-works.md)
 - **Runbook:** [docs/runbook.md](docs/runbook.md)
 - **Bench baselines:** [docs/bench.md](docs/bench.md)
+- **The trainer compared with bullet (learning note):** [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md)
 
 ## The engine
 
