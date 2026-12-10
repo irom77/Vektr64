@@ -74,6 +74,9 @@ in a game now: no
 - `gate`: a new version is being tested against the champion. It passes when LLR reaches the
   accept value and fails at the reject value. The Elo figure is how much stronger the new version
   looks, with its margin of error. A pass makes the new version the champion by itself.
+  `gate: <id> no-regression ...` marks a test that accepts a change that is not worse (bounds -3
+  and +1 Elo) instead of one that is better (0 and +5); it is used for a change that only helps
+  outside the 1-thread gate, such as more threads.
 - `self-play`: practice-game files (shards) made since the last training round used them. A new
   round needs 120. The count grows slowly while a gate test runs, because testing comes first,
   and starts again from 0 after a round and after a new champion.

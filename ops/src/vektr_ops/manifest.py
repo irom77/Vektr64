@@ -26,6 +26,7 @@ class Version:
     anchor: dict | None = None
     box_nps: int | None = None
     net_source: str | None = None  # None: the network committed at engine_commit; "store": nets:nets/<net>.vknn
+    bounds: list[float] | None = None  # SPRT [elo0, elo1] for this candidate's test; None: the gate's default
 
 
 @dataclass
@@ -49,10 +50,12 @@ class Manifest:
 
 
 def saved(v: Version) -> dict:
-    """A version as saved; `net_source` is left out when None so older code can still read it."""
+    """A version as saved; `net_source` and `bounds` are left out when None so older code can still read it."""
     d = asdict(v)
     if d["net_source"] is None:
         del d["net_source"]
+    if d["bounds"] is None:
+        del d["bounds"]
     return d
 
 
@@ -104,14 +107,19 @@ def version_id(engine_commit: str, net: str | None = None, net_source: str | Non
 
 
 def add_candidate(
-    m: Manifest, engine_commit: str, now: str, net: str | None = None, net_source: str | None = None
+    m: Manifest,
+    engine_commit: str,
+    now: str,
+    net: str | None = None,
+    net_source: str | None = None,
+    bounds: list[float] | None = None,
 ) -> Version:
-    """Register a commit as a candidate; returns the existing version if already known."""
+    """Register a commit as a candidate; returns the existing version (bounds untouched) if already known."""
     id = version_id(engine_commit, net, net_source)
     try:
         return m.get(id)
     except KeyError:
-        version = Version(id=id, engine_commit=engine_commit, net=net, created=now, net_source=net_source)
+        version = Version(id=id, engine_commit=engine_commit, net=net, created=now, net_source=net_source, bounds=bounds)
         m.versions.append(version)
         return version
 

@@ -1250,3 +1250,64 @@ def test_status_clamps_bot_threads_to_the_cores(monkeypatch, tmp_path):
     monkeypatch.setattr("vektr_ops.cli.gate_mod.machine", lambda: (4, 8000))
     monkeypatch.setenv("VEKTR_BOT_THREADS", "99")
     assert "bot threads: 4, ponder on" in CliRunner().invoke(app, ["status"]).output
+
+
+def test_gate_no_regression_registers_bounds_and_says_so(monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+    from vektr_ops.store import LocalStore
+
+    gate_setup(monkeypatch, tmp_path, "0123456789abcdef", True)
+    r = CliRunner().invoke(app, ["gate", "HEAD", "--no-regression", "--max-batches", "1"])
+    assert r.exit_code == 0, r.output
+    assert load(LocalStore(tmp_path / "store")).get("b" * 12).bounds == [-3.0, 1.0]
+    assert "(no-regression, bounds -3, +1)" in r.output
+
+
+def test_gate_without_the_flag_leaves_bounds_unset(monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+    from vektr_ops.store import LocalStore
+
+    gate_setup(monkeypatch, tmp_path, "0123456789abcdef", True)
+    r = CliRunner().invoke(app, ["gate", "HEAD", "--max-batches", "1"])
+    assert r.exit_code == 0, r.output
+    assert load(LocalStore(tmp_path / "store")).get("b" * 12).bounds is None
+    assert "no-regression" not in r.output
+
+
+def test_gate_refuses_to_change_the_bounds_of_a_candidate_being_tested(monkeypatch, tmp_path):
+    gate_setup(monkeypatch, tmp_path, "0123456789abcdef", True)
+    assert CliRunner().invoke(app, ["gate", "HEAD", "--no-regression", "--max-batches", "1"]).exit_code == 0
+    r = CliRunner().invoke(app, ["gate", "HEAD"])
+    assert r.exit_code == 2
+    assert "error: bbbbbbbbbbbb is already being tested with bounds -3, +1; reject it first to change them" in r.output
+    assert CliRunner().invoke(app, ["gate", "HEAD", "--no-regression", "--max-batches", "1"]).exit_code == 0
+
+
+def test_gate_refuses_no_regression_on_a_candidate_tested_with_the_defaults(monkeypatch, tmp_path):
+    gate_setup(monkeypatch, tmp_path, "0123456789abcdef", True)
+    assert CliRunner().invoke(app, ["gate", "HEAD", "--max-batches", "1"]).exit_code == 0
+    r = CliRunner().invoke(app, ["gate", "HEAD", "--no-regression"])
+    assert r.exit_code == 2
+    assert "is already being tested with bounds 0, +5; reject it first to change them" in r.output
+
+
+def test_status_marks_a_no_regression_test(monkeypatch, tmp_path):
+    from helpers import store_with_champion_and_candidate
+    from vektr_ops.manifest import update
+
+    offline(monkeypatch)
+    s, _ = store_with_champion_and_candidate(tmp_path)
+    update(s, lambda m: setattr(m.get("b" * 12), "bounds", [-3.0, 1.0]))
+    seen = {}
+
+    def verdict(penta, games, bounds=(0.0, 5.0)):
+        seen["bounds"] = bounds
+        return {"games": games, "elo": 0.0, "margin": 1.0, "llr": 0.5}
+
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.pooled", lambda store, test: ((15, 58, 86, 105, 36), 600))
+    monkeypatch.setattr("vektr_ops.cli.gate_mod.verdict", verdict)
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    out = CliRunner().invoke(app, ["status"]).output
+    assert "gate: bbbbbbbbbbbb no-regression 600 games," in out
+    assert tuple(seen["bounds"]) == (-3.0, 1.0)
