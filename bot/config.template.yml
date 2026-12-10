@@ -80,9 +80,9 @@ challenge:
   max_simultaneous_games_per_user: 1
 
 greeting:
-  hello: "Hi! I'm {me}, an engine written from scratch that learns from its own games. Good luck!"
+  hello: "Hi! I'm {me}, a chess engine written from scratch in Rust — alpha-beta search with an NNUE evaluation. Good luck!"
   goodbye: "Good game!"
-  hello_spectators: "Hi! I'm {me}, an engine written from scratch that learns from its own games."
+  hello_spectators: "Hi! I'm {me}, a chess engine written from scratch in Rust — alpha-beta search with an NNUE evaluation."
   goodbye_spectators: "Thanks for watching!"
 
 # Paths are relative to bot/lichess-bot, where the bridge runs.

@@ -13,6 +13,45 @@ then beat the current one in a long, fair match before it is allowed to play on 
 step costs little or nothing, and the only paid step, the rented graphics card, has a monthly
 spending cap.
 
+## The engine itself
+
+Vektr64 is a chess engine written from scratch in Rust — alpha-beta search with an NNUE
+evaluation. It has two halves that work together on every move.
+
+**The search looks ahead.** From the current position it tries its moves, the opponent's
+replies, its answers to those, and so on, building a tree of possible futures. *Alpha-beta*
+is the trick that keeps this tree small: as soon as one line is shown to be worse than an
+option already found, the rest of that line is skipped, because a sensible opponent would never
+allow it. The engine searches one move deeper at a time (*iterative deepening*) until its time
+for the move is used up, so it always has an answer ready. Several well-known shortcuts make it
+look further in the same time:
+
+- *Move ordering:* the most promising moves are tried first (the best move from a previous
+  search, then good captures, then moves that worked well elsewhere), which lets alpha-beta skip
+  more.
+- *Transposition table:* a memory of positions already searched, since the same position is
+  often reached by different move orders.
+- *Null move* and *late-move reductions:* lines that look hopeless or unlikely are searched less
+  deeply first, and only searched properly if they turn out interesting.
+- *Quiescence search:* at the end of a line the engine keeps following captures until the
+  position is quiet, so it never stops counting in the middle of an exchange.
+
+**The evaluation judges a position.** At the end of each line the engine needs a score: how good
+is this position for the side to move? Vektr64 uses a small neural network for this, an *NNUE*
+(“efficiently updatable neural network”). It sees where every piece stands (768 inputs: 6 piece
+types × 2 colours × 64 squares), passes that through a layer of 512 numbers for each side and
+combines them into one score. The trick in the name is that after a move only the few pieces that
+moved change, so the engine updates those 512 numbers instead of recomputing everything, which
+makes the network fast enough to call millions of times per move. The network file is built into
+the engine, and replacing it with a better-trained one is how Vektr64 gets stronger (the loop
+below).
+
+**What is its own and what is borrowed.** The search, the network and its training, the time
+management and all the tooling around them are written for this project. The rules of chess
+themselves, the board and generating the legal moves, come from a small Rust library,
+cozy-chess. Search settings, such as how much to reduce late moves, are in
+`engine/params/search.txt`, and each technique can be switched off there for testing.
+
 ## The places involved
 
 | Place | What happens there |
