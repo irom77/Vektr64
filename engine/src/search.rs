@@ -127,7 +127,7 @@ pub struct Searcher {
     root_depth: u32,
     aborted: bool,
     pv: Vec<Vec<Move>>,
-    tt: TT,
+    tt: Arc<TT>,
     history: History,
     params: Params,
     /// Reductions indexed `[depth][move number]`, rebuilt when `lmr_base` or `lmr_div` changes.
@@ -139,6 +139,11 @@ pub struct Searcher {
 
 impl Searcher {
     pub fn new(hash_mb: usize) -> Searcher {
+        Searcher::with_table(Arc::new(TT::new(hash_mb)))
+    }
+
+    /// A searcher that shares `tt` with whoever else holds it.
+    pub fn with_table(tt: Arc<TT>) -> Searcher {
         let net = Network::embedded();
         let blank = Accumulator::refresh(&net, &Board::default());
         Searcher {
@@ -150,13 +155,18 @@ impl Searcher {
             root_depth: 0,
             aborted: false,
             pv: (0..=MAX_PLY).map(|_| Vec::with_capacity(MAX_PLY)).collect(),
-            tt: TT::new(hash_mb),
+            tt,
             history: History::new(),
             lmr_table: lmr_table(&Params::default()),
             params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
             net,
         }
+    }
+
+    /// The transposition table this searcher reads and writes.
+    pub fn table(&self) -> Arc<TT> {
+        self.tt.clone()
     }
 
     /// The search parameters in force.

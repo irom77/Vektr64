@@ -1,5 +1,7 @@
 //! Transposition table: what the search already learned about a position.
 
+use std::sync::atomic::{AtomicU64, Ordering};
+
 use cozy_chess::{Move, Piece, Square};
 
 use crate::{MATE, MAX_PLY};
@@ -21,17 +23,14 @@ pub struct Entry {
     pub bound: Bound,
 }
 
-#[derive(Clone, Copy)]
+/// One entry as two words. `data` packs score (bits 0-15), move (16-31), depth (32-39) and
+/// bound (40-47; 0 = empty, otherwise `Bound` + 1). `check` is `key ^ data`, so a torn write
+/// from two threads never matches the key it was probed with.
 struct Slot {
-    key: u64,
-    score: i16,
-    mv: u16,
-    depth: u8,
-    /// 0 = empty, otherwise `Bound` + 1.
-    bound: u8,
+    check: AtomicU64,
+    data: AtomicU64,
 }
 
-const EMPTY: Slot = Slot { key: 0, score: 0, mv: 0, depth: 0, bound: 0 };
 const MATE_BOUND: i32 = MATE - MAX_PLY as i32;
 
 pub struct TT {
@@ -73,11 +72,15 @@ impl TT {
         while count * 2 <= budget {
             count *= 2;
         }
-        TT { slots: vec![EMPTY; count], mask: count - 1 }
+        let slots = (0..count).map(|_| Slot { check: AtomicU64::new(0), data: AtomicU64::new(0) }).collect();
+        TT { slots, mask: count - 1 }
     }
 
-    pub fn clear(&mut self) {
-        self.slots.fill(EMPTY);
+    pub fn clear(&self) {
+        for slot in &self.slots {
+            slot.check.store(0, Ordering::Relaxed);
+            slot.data.store(0, Ordering::Relaxed);
+        }
     }
 
     pub fn size_bytes(&self) -> usize {
@@ -87,25 +90,28 @@ impl TT {
     /// Looks up `hash`. Mate scores come back relative to `ply`.
     pub fn probe(&self, hash: u64, ply: usize) -> Option<Entry> {
         let slot = &self.slots[hash as usize & self.mask];
-        if slot.bound == 0 || slot.key != hash {
+        let data = slot.data.load(Ordering::Relaxed);
+        let check = slot.check.load(Ordering::Relaxed);
+        let bound = (data >> 40) as u8;
+        if bound == 0 || check ^ data != hash {
             return None;
         }
-        let mut score = slot.score as i32;
+        let mut score = data as u16 as i16 as i32;
         if score >= MATE_BOUND {
             score -= ply as i32;
         } else if score <= -MATE_BOUND {
             score += ply as i32;
         }
-        let bound = match slot.bound {
+        let bound = match bound {
             1 => Bound::Exact,
             2 => Bound::Lower,
             _ => Bound::Upper,
         };
-        Some(Entry { mv: unpack_move(slot.mv), score, depth: slot.depth, bound })
+        Some(Entry { mv: unpack_move((data >> 16) as u16), score, depth: (data >> 32) as u8, bound })
     }
 
     /// Stores an entry whose score is relative to `ply`. Always replaces.
-    pub fn store(&mut self, hash: u64, ply: usize, e: Entry) {
+    pub fn store(&self, hash: u64, ply: usize, e: Entry) {
         // Mate scores are kept as distance from this node, not from the root.
         let mut score = e.score;
         if score >= MATE_BOUND {
@@ -113,12 +119,17 @@ impl TT {
         } else if score <= -MATE_BOUND {
             score -= ply as i32;
         }
-        let bound = match e.bound {
+        let bound: u64 = match e.bound {
             Bound::Exact => 1,
             Bound::Lower => 2,
             Bound::Upper => 3,
         };
-        self.slots[hash as usize & self.mask] =
-            Slot { key: hash, score: score as i16, mv: pack_move(e.mv), depth: e.depth, bound };
+        let data = (score as i16 as u16 as u64)
+            | (pack_move(e.mv) as u64) << 16
+            | (e.depth as u64) << 32
+            | bound << 40;
+        let slot = &self.slots[hash as usize & self.mask];
+        slot.data.store(data, Ordering::Relaxed);
+        slot.check.store(hash ^ data, Ordering::Relaxed);
     }
 }
