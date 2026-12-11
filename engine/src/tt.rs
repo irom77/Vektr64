@@ -92,6 +92,20 @@ impl TT {
         self.slots.len() * std::mem::size_of::<Slot>()
     }
 
+    /// Starts loading the slot for `hash` into the cache, so a `probe` that follows soon after
+    /// does not wait on main memory. Changes nothing the table holds.
+    #[inline]
+    pub fn prefetch(&self, hash: u64) {
+        #[cfg(target_arch = "x86_64")]
+        {
+            let slot = &self.slots[hash as usize & self.mask] as *const Slot as *const i8;
+            // SAFETY: a prefetch is only a hint; `slot` points into `slots`.
+            unsafe { std::arch::x86_64::_mm_prefetch(slot, std::arch::x86_64::_MM_HINT_T0) };
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        let _ = hash;
+    }
+
     /// Looks up `hash`. Mate scores come back relative to `ply`.
     pub fn probe(&self, hash: u64, ply: usize) -> Option<Entry> {
         let slot = &self.slots[hash as usize & self.mask];
