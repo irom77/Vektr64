@@ -238,3 +238,35 @@ def test_bounds_are_left_out_when_unset_and_round_trip_when_set(tmp_path):
     after = load(s)
     assert after.get(B[:12]).bounds == [-3.0, 1.0] and after.get(C[:12]).bounds is None
     assert add_candidate(after, B, "t2", bounds=[0.0, 5.0]).bounds == [-3.0, 1.0]  # an existing version keeps its own
+
+
+OVERRIDE = {"reason": "3 threads gain far more than the 1-thread loss", "date": "t2"}
+
+
+def test_override_promotes_a_rejected_version_and_records_why():
+    m = boot()
+    v = add_candidate(m, B, "t1")
+    reject(m, v.id, {"decision": "reject", "games": 5800})
+    promote(m, v.id, override=OVERRIDE)
+    assert m.champion == v.id and v.status == "champion" and v.parent == A[:12]
+    assert v.override == OVERRIDE and v.gate["decision"] == "reject"
+
+
+def test_override_is_only_for_a_rejected_version():
+    m = boot()
+    v = add_candidate(m, B, "t1")
+    with pytest.raises(NotPromotable):
+        promote(m, v.id, override=OVERRIDE)  # an open candidate: finish or reject its test first
+    assert m.champion == A[:12] and v.override is None
+
+
+def test_override_is_left_out_when_unset_and_round_trips_when_set(tmp_path):
+    s = LocalStore(tmp_path)
+    m = boot()
+    v = add_candidate(m, B, "t1")
+    reject(m, v.id, {"decision": "reject"})
+    promote(m, v.id, override=OVERRIDE)
+    save(s, m)
+    by_id = {x["id"]: x for x in saved_versions(s)}
+    assert "override" not in by_id[A[:12]]
+    assert load(s).get(v.id).override == OVERRIDE

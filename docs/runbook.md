@@ -48,7 +48,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 | `gate <ref>` | Tests a candidate against the champion until the SPRT decides; an accepted candidate becomes champion. `--no-regression` accepts a change that is not worse (bounds -3, +1) | **plays the bot** on accept, writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `reject <id>` | Withdraws an open candidate; its test stops on every machine | writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `rollback` | Puts the previous champion back; the box switches at its next sync | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
-| `promote <id>` | Makes a version champion by hand; needs a passed gate. `--bootstrap <git-ref>` registers the very first champion | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `promote <id>` | Makes a version champion by hand; needs a passed gate. `--override "<reason>"` promotes a version its gate rejected and keeps the reason in the manifest. `--bootstrap <git-ref>` registers the very first champion | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `anchors [id]` | Plays the champion (or a version) against Stockfish at fixed strengths for the anchor rating | writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `lc0` | Plays the engine in this checkout against Leela Chess Zero here and prints W/D/L and the Elo difference | writes `state/lc0/` | [Playing Lc0](#playing-lc0) |
 | `tune <name>` | Proposes search parameters by self-play (SPSA); commits nothing, starts no gate | writes `state/tune/` | [Tuning the numbers](#tuning-the-numbers) |
@@ -282,6 +282,13 @@ uv run --project ops vektr-ops gate my-branch  # on the laptop; plays until deci
 - `uv run --project ops vektr-ops promote <id>` does by hand what an accepted gate does by itself,
   and refuses a version without a passed gate. Its one other use is registering the very first
   champion: `promote --bootstrap <git-ref>`.
+- `uv run --project ops vektr-ops promote <id> --override "<reason>"` is the owner overruling the
+  gate: it promotes a version whose gate rejected it (only a rejected one; an open test is
+  finished or withdrawn first). The reason and date are stored with the version, `status` shows
+  `champion: <id> (promoted over a rejected gate: <reason>)` and the page marks the decision
+  "promoted anyway". Use it only when the gate cannot see the gain, as with threads: the gate
+  plays 1 thread, where the threads engine is about 1.4% slower, while 3 threads gain far more.
+  `rollback` undoes it.
 - `uv run --project ops vektr-ops anchors` measures the champion against fixed-strength
   opponents (the box does this by itself after a promotion).
 

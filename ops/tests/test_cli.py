@@ -1311,3 +1311,39 @@ def test_status_marks_a_no_regression_test(monkeypatch, tmp_path):
     out = CliRunner().invoke(app, ["status"]).output
     assert "gate: bbbbbbbbbbbb no-regression 600 games," in out
     assert tuple(seen["bounds"]) == (-3.0, 1.0)
+
+
+def test_promote_override_needs_a_reason_and_records_it(monkeypatch, tmp_path):
+    from helpers import B, store_with_champion_and_candidate
+
+    from vektr_ops.manifest import load, reject, save
+
+    s, m = store_with_champion_and_candidate(tmp_path)
+    reject(m, B[:12], {"decision": "reject", "games": 5800})
+    save(s, m)
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    r = CliRunner().invoke(app, ["promote", B[:12], "--override", "  "])
+    assert r.exit_code == 2 and "error: --override needs a reason" in r.output
+    r = CliRunner().invoke(app, ["promote", B[:12], "--bootstrap", "--override", "x"])
+    assert r.exit_code == 2 and "error: --override and --bootstrap" in r.output
+    assert load(s).champion == "a" * 12
+    r = CliRunner().invoke(app, ["promote", B[:12], "--override", "threads gain"])
+    assert r.exit_code == 0 and f"champion: {B[:12]}" in r.output
+    v = load(s).get(B[:12])
+    assert v.override["reason"] == "threads gain" and v.override["date"]
+
+
+def test_status_says_when_the_champion_was_promoted_over_its_gate(monkeypatch, tmp_path):
+    from helpers import B, store_with_champion_and_candidate
+
+    from vektr_ops.manifest import promote, reject, save
+
+    offline(monkeypatch)
+    s, m = store_with_champion_and_candidate(tmp_path)
+    reject(m, B[:12], {"decision": "reject", "games": 5800})
+    promote(m, B[:12], override={"reason": "threads gain", "date": "2026-12-11T00:00:00Z"})
+    save(s, m)
+    monkeypatch.setenv("VEKTR_STORE", str(tmp_path / "store"))
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    out = CliRunner().invoke(app, ["status"]).output
+    assert f"champion: {B[:12]} (promoted over a rejected gate: threads gain)" in out

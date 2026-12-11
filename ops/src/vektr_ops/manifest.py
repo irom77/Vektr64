@@ -27,6 +27,7 @@ class Version:
     box_nps: int | None = None
     net_source: str | None = None  # None: the network committed at engine_commit; "store": nets:nets/<net>.vknn
     bounds: list[float] | None = None  # SPRT [elo0, elo1] for this candidate's test; None: the gate's default
+    override: dict | None = None  # {"reason", "date"} when the owner promoted it over a rejected gate
 
 
 @dataclass
@@ -50,12 +51,11 @@ class Manifest:
 
 
 def saved(v: Version) -> dict:
-    """A version as saved; `net_source` and `bounds` are left out when None so older code can still read it."""
+    """A version as saved; `net_source`, `bounds` and `override` are left out when None so older code can still read it."""
     d = asdict(v)
-    if d["net_source"] is None:
-        del d["net_source"]
-    if d["bounds"] is None:
-        del d["bounds"]
+    for key in ("net_source", "bounds", "override"):
+        if d[key] is None:
+            del d[key]
     return d
 
 
@@ -131,14 +131,19 @@ def usable_ratio(value) -> float | None:
     return float(value) if 0.1 <= value <= 1.0 else None  # False for NaN too
 
 
-def promote(m: Manifest, id: str, *, bootstrap: bool = False) -> None:
-    """Make a version the champion. Needs an accepted gate, or `bootstrap` with no champion."""
+def promote(m: Manifest, id: str, *, bootstrap: bool = False, override: dict | None = None) -> None:
+    """Make a version the champion. Needs an accepted gate, or `bootstrap` with no champion, or
+    `override` (the owner's reason and the date) for a version whose gate rejected it."""
     version = m.get(id)
     if m.champion == id:
         return
     if bootstrap:
         if m.champion is not None:
             raise NotPromotable("bootstrap is only for the first version; a champion exists")
+    elif override is not None:
+        if version.status != "rejected":
+            raise NotPromotable(f"{id} is {version.status}; --override is only for a version its gate rejected")
+        version.override = override
     elif not version.gate or version.gate.get("decision") != "accept":
         raise NotPromotable(f"{id} has not passed the gate")
     old = m.champion_version()
