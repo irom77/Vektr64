@@ -490,6 +490,8 @@ impl Searcher {
         for i in 0..list.len {
             let mv = list.pick(i);
             pos.play(mv);
+            // The child probes this slot first; the accumulator update hides the memory wait.
+            self.tt.prefetch(pos.board.hash());
             self.push(ply, &board, &pos.board);
             let mut reduced = false;
             let mut score = 0;
