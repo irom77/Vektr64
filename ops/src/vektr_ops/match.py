@@ -101,13 +101,19 @@ def run_batch(
     seed: int,
     workdir: Path,
     low_priority: bool,
+    swap: bool = False,
 ) -> tuple[BatchResult, str]:
-    """Play one batch; returns engine `a`'s result and the PGN, also when interrupted."""
+    """Play one batch; returns engine `a`'s result and the PGN, also when interrupted.
+
+    `swap` lists `b` first on fastchess's command line; the result is still `a`'s.
+    """
     workdir.mkdir(parents=True, exist_ok=True)
     pgn_out = workdir / "games.pgn"
     pgn_out.unlink(missing_ok=True)
+    first, second = (b, a) if swap else (a, b)
     args = fastchess_args(
-        fastchess, a, b, tc=tc, book=book, pairs=pairs, jobs=jobs, seed=seed, pgn_out=pgn_out
+        fastchess, first, second, tc=tc, book=book, pairs=pairs, jobs=jobs, seed=seed,
+        pgn_out=pgn_out,
     )
     with open(workdir / "fastchess.log", "w") as log:
         process = subprocess.Popen(

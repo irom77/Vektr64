@@ -225,6 +225,28 @@ def test_discarded_batches_do_not_reject_once_some_are_counted(tmp_path):
     assert load(s).get(B[:12]).status == "candidate"
 
 
+def test_engine_order_alternates_with_the_batch_seed(tmp_path, monkeypatch):
+    """fastchess handicaps whichever engine it lists first, so half the batches swap the order."""
+    import zlib
+
+    s, m = store_with_champion_and_candidate(tmp_path)
+    seen = []
+
+    def runner(fastchess, a, b, **k):
+        seen.append((a.name, k["seed"], k["swap"]))
+        return result((5, 20, 50, 20, 5)), "pgn"
+
+    names = iter(["h-1", "h-2", "h-3", "h-4"])
+    monkeypatch.setattr(gate, "new_batch_name", lambda: next(names))
+    for _ in range(4):
+        step(s, tmp_path, load(s).get(B[:12]), runner=runner)
+    assert [x[0] for x in seen] == ["candidate"] * 4  # results are always the candidate's
+    assert [x[2] for x in seen] == [zlib.crc32(f"h-{i}".encode()) % 2 == 1 for i in range(1, 5)]
+    assert {x[2] for x in seen} == {True, False}
+    records = gate.batches(s, f"gate/{gate.test_id(A[:12], B[:12])}")
+    assert sorted(r["meta"]["swapped"] for r in records) == sorted(x[2] for x in seen)
+
+
 def ratio_runner(*a, **k):
     return result((5, 20, 50, 20, 5)), "pgn"
 

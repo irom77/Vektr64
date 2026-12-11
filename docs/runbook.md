@@ -273,6 +273,8 @@ uv run --project ops vektr-ops gate my-branch  # on the laptop; plays until deci
 - The candidate plays the champion in batches of 100 games. Each batch prints
   `games=… llr=… elo=… ±…`. The test ends at `accept` (better by about 5 Elo) or `reject`
   (not better, or 40,000 games without a decision).
+- fastchess handicaps the engine it lists first by about 5 Elo, so about half the batches list
+  the champion first (`"swapped": true` in the batch's record) and the handicap cancels out.
 - The box's worker joins the same test on its own; results from every machine are pooled.
   You can stop the laptop at any time and the test carries on, or resumes when you rerun it.
 - On `accept` the candidate becomes the champion. Within ten minutes the box builds it,

@@ -76,3 +76,50 @@ def test_concurrency_pauses_when_bot_takes_all_cores():
     assert concurrency(4, 8000, True, 4) == 0
     assert concurrency(4, 100, True, 4) == 0
     assert concurrency(3, 8000, True, 1) == 0
+
+
+def fake_fastchess(monkeypatch, pgn):
+    """Stand in for fastchess: record its command line and write `pgn` where it was asked to."""
+    from vektr_ops import match
+
+    seen = {}
+
+    class Done:
+        def __init__(self, args, **kwargs):
+            seen["args"] = args
+            out = args[args.index("-pgnout") + 1]
+            Path(out[len("file="):]).write_text(pgn)
+
+        def wait(self, timeout=None):
+            return 0
+
+    monkeypatch.setattr(match.subprocess, "Popen", Done)
+    return seen
+
+
+def one_pair(white_first: str, black_first: str) -> str:
+    """One opening pair that `white_first` wins as white and draws as black."""
+    return (
+        f'[Round "1"]\n[White "{white_first}"]\n[Black "{black_first}"]\n[Result "1-0"]\n\n1-0\n\n'
+        f'[Round "1"]\n[White "{black_first}"]\n[Black "{white_first}"]\n[Result "1/2-1/2"]\n\n1/2-1/2\n\n'
+    )
+
+
+def test_swapped_batch_lists_the_second_engine_first_but_scores_the_first(tmp_path, monkeypatch):
+    from vektr_ops.match import run_batch
+
+    seen = fake_fastchess(monkeypatch, one_pair("candidate", "champion"))
+    a = Engine("candidate", Path("/b/new/vektr"))
+    b = Engine("champion", Path("/b/old/vektr"))
+    common = dict(tc="1+0.01", book=Path("/t/book.pgn"), pairs=1, jobs=1, seed=1,
+                  workdir=tmp_path, low_priority=False)
+
+    result, _ = run_batch(Path("/t/fastchess"), a, b, swap=True, **common)
+    names = [x for x in seen["args"] if x.startswith("name=")]
+    assert names == ["name=champion", "name=candidate"]
+    assert (result.wins, result.draws, result.losses) == (1, 1, 0)  # still the candidate's score
+
+    result, _ = run_batch(Path("/t/fastchess"), a, b, **common)
+    names = [x for x in seen["args"] if x.startswith("name=")]
+    assert names == ["name=candidate", "name=champion"]
+    assert (result.wins, result.draws, result.losses) == (1, 1, 0)
