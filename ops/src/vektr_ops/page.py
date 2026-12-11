@@ -262,9 +262,12 @@ def render(data: PageData) -> str:
             g = v.gate
             elo = signed(g["elo"]) if isinstance(g.get("elo"), (int, float)) else "–"
             margin = f"{g['margin']:.1f}" if isinstance(g.get("margin"), (int, float)) else "–"
+            decision = g.get("decision", "")
+            if v.override:
+                decision = f"{decision}, promoted anyway: {v.override.get('reason', '')}"
             parts.append(
                 f"<tr><td><code>{esc(v.id)}</code><td><code>{esc(v.net or '–')}</code>"
-                f"<td>{esc(g.get('decision', ''))}"
+                f"<td>{esc(decision)}"
                 f"<td class=num>{esc(g.get('games', ''))}<td class=num>{elo}<td class=num>{margin}"
                 f"<td>{esc(g.get('finished', v.created))}"
             )

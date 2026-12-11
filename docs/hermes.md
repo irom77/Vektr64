@@ -64,6 +64,9 @@ in a game now: no
 
 - `service`: whether the bot (`vektr64`) runs. `playing` should equal `champion`; for up to ten
   minutes after a promotion it may still show the previous one.
+- `champion: <id> (promoted over a rejected gate: <reason>)`: the owner made this version the
+  champion although its gate test rejected it (`promote --override`), for the reason shown. Its
+  gate result in `last gate` and on the page (marked "promoted anyway") is still the real one.
 - `bot threads`: how many threads the bot's engine uses, set by `VEKTR_BOT_THREADS` in the box's
   `.env`. Above 1, pondering is on (the engine thinks on the opponent's time) and the worker
   plays fewer games at once to leave the bot its cores; with 4 on the box it pauses. `bot threads:
@@ -185,7 +188,9 @@ To answer, run these read-only commands in /home/irom/Vektr64 (uv is at /home/ir
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/main/docs/bench.md   (anchor ratings)
 - /home/irom/.local/bin/uv run --project ops vektr-ops opponents [--groups [--members]]   (past opponents; results per engine family)
 `vektr-ops status` also prints `bot threads: <n>, ponder on|off` (the setting for how many cores
-the bot uses and whether it thinks on the opponent's time).
+the bot uses and whether it thinks on the opponent's time). A champion line ending in
+`(promoted over a rejected gate: <reason>)` means I made that version champion by hand although
+its gate test rejected it; say so and quote the reason.
 docs/hermes.md explains every line of `vektr-ops status`, the leaderboard, the opponents table,
 and what is normal.
 Re-read docs/hermes.md when it changes: it is kept up to date with the project.

@@ -457,8 +457,17 @@ def lc0(
 def promote(
     ref: str = typer.Argument(..., help="Version id, or a git ref with --bootstrap."),
     bootstrap: bool = typer.Option(False, "--bootstrap", help="Register the first champion."),
+    override: str | None = typer.Option(
+        None, "--override", help="Promote a version its gate rejected; the reason is kept in the manifest."
+    ),
 ) -> None:
-    """Make a version the champion. Needs a passed gate, except for the very first version."""
+    """Make a version the champion. Needs a passed gate, except for the very first version or with --override."""
+    if override is not None and not override.strip():
+        typer.echo("error: --override needs a reason")
+        raise typer.Exit(2)
+    if override is not None and bootstrap:
+        typer.echo("error: --override and --bootstrap cannot be used together")
+        raise typer.Exit(2)
     root = repo_root()
     store = the_store(root)
     commit = resolve_commit(root, ref) if bootstrap else None
@@ -467,6 +476,8 @@ def promote(
         if bootstrap:
             version = manifest.add_candidate(m, commit, utc_now())
             manifest.promote(m, version.id, bootstrap=True)
+        elif override is not None:
+            manifest.promote(m, ref, override={"reason": override.strip(), "date": utc_now()})
         else:
             manifest.promote(m, ref)
         return m.champion
@@ -993,7 +1004,8 @@ def store_lines(root: Path) -> None:
         typer.echo("store: unreachable" if configured else "store: not configured")
     else:
         champion = m.champion_version()
-        typer.echo(f"champion: {champion.id if champion else 'none'}")
+        overridden = f" (promoted over a rejected gate: {champion.override['reason']})" if champion and champion.override else ""
+        typer.echo(f"champion: {champion.id if champion else 'none'}{overridden}")
         typer.echo(f"playing: {current_id(root) or 'working-tree build'}")
         if champion and champion.anchor and champion.anchor.get("elo") is not None:
             a = champion.anchor

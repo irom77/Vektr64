@@ -42,6 +42,15 @@ def test_gate_history_lists_every_decision():
     ]
     html = render(data(versions=vs, champion="a" * 12, playing_id="a" * 12))
     assert "bbbbbbbbbbbb" in html and "reject" in html and "5200" in html and "1950" in html
+    assert "promoted anyway" not in html
+
+
+def test_gate_history_marks_a_version_promoted_over_its_gate():
+    v = Version("b" * 12, "b" * 40, None, None, "champion", "t1",
+                {"decision": "reject", "games": 5800, "elo": -7.5, "margin": 5.8}, None, None,
+                override={"reason": "3 <threads>", "date": "t2"})
+    html = render(data(versions=[v], champion="b" * 12, playing_id="b" * 12))
+    assert "reject, promoted anyway: 3 &lt;threads&gt;" in html
 
 
 def test_mismatch_between_champion_and_playing_is_called_out():
