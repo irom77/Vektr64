@@ -191,7 +191,13 @@ def play(
         return None
     tc = scaled_tc(box_nps, here_nps)
     seed = zlib.crc32(name.encode())
-    meta = {"host": socket.gethostname(), "tc": tc, "jobs": jobs, "here_nps": here_nps, "seed": seed}
+    # fastchess costs the engine it lists first about 5 Elo (measured with one binary against
+    # itself), so odd seeds list `b` first and the handicap cancels across a test's batches.
+    swap = seed % 2 == 1
+    meta = {
+        "host": socket.gethostname(), "tc": tc, "jobs": jobs, "here_nps": here_nps, "seed": seed,
+        "swapped": swap,
+    }
     if ratio is not None:
         meta["speed_ratio"] = ratio
     kwargs = dict(
@@ -202,6 +208,7 @@ def play(
         seed=seed,
         workdir=root / "state" / "work" / name,
         low_priority=with_bot,
+        swap=swap,
     )
     result, pgn = runner(tools.ensure(tools.FASTCHESS, root / "tools"), a, b, **kwargs)
     return result, pgn, meta
