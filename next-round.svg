@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 52" width="720" height="52" role="img" aria-label="Training round auto-20261209-1: in its gate test against the champion"><style>:root{color-scheme:light dark;--surface:#ffffff;--text:#191919;--muted:#666666;--series:#257de0;
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 52" width="720" height="52" role="img" aria-label="Next training: 28 / 120 self-play shards · expected about 2026-12-14 11:00 EST"><style>:root{color-scheme:light dark;--surface:#ffffff;--text:#191919;--muted:#666666;--series:#257de0;
 --rule:#e4e4e4;--warn:#a34a00}
 @media (prefers-color-scheme:dark){:root{--surface:#191919;--text:#efefef;--muted:#9c9c9c;
 --series:#338ced;--rule:#383838;--warn:#f18a59}}
@@ -6,4 +6,4 @@
 .series{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .training{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .value{fill:var(--text);font-size:13px;font-weight:600}.title{fill:var(--text);font-size:15px;font-weight:600}
-text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}</style><text class="title" x="48" y="20">Training round auto-20261209-1: in its gate test against the champion</text><text class="tick" x="48" y="42">started 2026-12-09 18:08 EST · as of 2026-12-10 02:04 EST</text></svg>
+text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}</style><text class="title" x="48" y="20">Next training: 28 / 120 self-play shards · expected about 2026-12-14 11:00 EST</text><text class="tick" x="48" y="42">1.2 shards an hour over the last day · as of 2026-12-11 03:39 EST</text></svg>

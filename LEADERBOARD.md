@@ -1,18 +1,18 @@
 # Bot leaderboard: blitz
 
-Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-10 (518 bots listed).
+Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-11 (530 bots listed).
 
 | Rank | Bot | Blitz |
 |---|---|---:|
-| #1 | [blackEventhorizon](https://lichess.org/@/blackEventhorizon) | 3022 |
-| #2 | [Mind_BOT](https://lichess.org/@/Mind_BOT) | 3019 |
+| #1 | [bot913](https://lichess.org/@/bot913) | 3029 |
+| #2 | [blackEventhorizon](https://lichess.org/@/blackEventhorizon) | 3022 |
 | #3 | [Pomeranian_Bot](https://lichess.org/@/Pomeranian_Bot) | 3018 |
-| #4 | [Reality_BOT](https://lichess.org/@/Reality_BOT) | 3014 |
-| #5 | [coda_bot](https://lichess.org/@/coda_bot) | 3004 |
-| #6 | [EsperEngine](https://lichess.org/@/EsperEngine) | 2992 |
-| #7 | [pangubot](https://lichess.org/@/pangubot) | 2990 |
-| #8 | [ToromBot](https://lichess.org/@/ToromBot) | 2990 |
-| #9 | [Grandmasters_1](https://lichess.org/@/Grandmasters_1) | 2988 |
-| #10 | [DevilfishZero](https://lichess.org/@/DevilfishZero) | 2987 |
+| #4 | [SleepyCPU](https://lichess.org/@/SleepyCPU) | 3005 |
+| #5 | [YuliGPrO5](https://lichess.org/@/YuliGPrO5) | 3005 |
+| #6 | [coda_bot](https://lichess.org/@/coda_bot) | 3001 |
+| #7 | [RecklessEngine](https://lichess.org/@/RecklessEngine) | 3001 |
+| #8 | [EsperEngine](https://lichess.org/@/EsperEngine) | 2999 |
+| #9 | [nx_horse](https://lichess.org/@/nx_horse) | 2993 |
+| #10 | [ToromBot](https://lichess.org/@/ToromBot) | 2992 |
 | … | | |
-| **#219** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2389** |
+| **#226** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2397** |
