@@ -9,6 +9,7 @@ dependencies = [
     "pyyaml>=6.0",
     "huggingface_hub>=0.26",
     "chess>=1.11",
+    "zstandard>=0.22",
 ]
 
 [project.scripts]
