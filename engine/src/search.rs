@@ -7,7 +7,7 @@ use std::time::Instant;
 use cozy_chess::{Board, Move, Piece, Square};
 
 use crate::nnue::{Accumulator, Network};
-use crate::ordering::History;
+use crate::ordering::{piece_to, History, PieceTo};
 use crate::params::Params;
 use crate::position::Position;
 use crate::see::see;
@@ -190,6 +190,9 @@ pub struct Searcher {
     /// Static evaluation of the node at each ply on the current path; `None` when in check or
     /// when no technique that reads it is on.
     evals: [Option<i32>; MAX_PLY + 1],
+    /// The piece and destination of the move that led to each ply; `None` at the root and after
+    /// a null move.
+    stack: [PieceTo; MAX_PLY + 1],
 }
 
 impl Searcher {
@@ -220,6 +223,7 @@ impl Searcher {
             params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
             evals: [None; MAX_PLY + 1],
+            stack: [None; MAX_PLY + 1],
             net,
         }
     }
@@ -311,6 +315,7 @@ impl Searcher {
         self.node_limit = limits.nodes;
 
         self.accs[0] = Accumulator::refresh(&self.net, &pos.board);
+        self.stack[0] = None;
         let in_check = !pos.board.checkers().is_empty();
         let mut result = SearchResult {
             best_move: None,
@@ -497,6 +502,7 @@ impl Searcher {
             if pos.play_null() {
                 let (head, tail) = self.accs.split_at_mut(ply + 1);
                 tail[0] = head[ply].clone();
+                self.stack[ply + 1] = None;
                 let score = -self.negamax(pos, depth - 1 - reduction, ply + 1, -beta, -beta + 1, false);
                 pos.undo_to(board.clone());
                 if self.aborted {
@@ -508,10 +514,12 @@ impl Searcher {
             }
         }
 
+        let cont = (self.params.cont_hist != 0)
+            .then(|| [self.stack[ply], if ply > 0 { self.stack[ply - 1] } else { None }]);
         let mut list = MoveList::new();
         board.generate_moves(|moves| {
             for mv in moves {
-                list.push(mv, self.history.score(&board, mv, tt_move, ply, self.params.see != 0));
+                list.push(mv, self.history.score(&board, mv, tt_move, ply, self.params.see != 0, cont));
             }
             false
         });
@@ -560,6 +568,7 @@ impl Searcher {
             // The child probes this slot first; the accumulator update hides the memory wait.
             self.tt.prefetch(pos.board.hash());
             self.push(ply, &board, &pos.board);
+            self.stack[ply + 1] = Some(piece_to(&board, mv));
             let mut reduced = false;
             let mut score = 0;
             if self.params.lmr != 0
@@ -607,7 +616,7 @@ impl Searcher {
                     line.extend_from_slice(&tail[0]);
                     best_move = Some(mv);
                     if score >= beta {
-                        self.history.on_cutoff(&board, mv, ply, depth as u32, &self.params);
+                        self.history.on_cutoff(&board, mv, ply, depth as u32, &self.params, cont);
                         break;
                     }
                 }
