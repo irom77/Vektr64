@@ -56,7 +56,18 @@ def write_params(text: str, values: dict[str, int]) -> str:
     return "".join(out)
 
 
-SWITCH_OF = (("null_", "null_move"), ("lmr_", "lmr"), ("asp_", "aspiration"))
+SWITCH_OF = (
+    ("null_", "null_move"),
+    ("lmr_", "lmr"),
+    ("asp_", "aspiration"),
+    ("rfp_", "rfp"),
+    ("lmp_", "lmp"),
+    ("fut_", "futility"),
+    ("iir_", "iir"),
+    ("razor_", "razoring"),
+    ("se_", "singular"),
+    ("pc_", "probcut"),
+)
 
 
 def switched_off(params: list[Param]) -> list[tuple[Param, str]]:
