@@ -560,6 +560,7 @@ impl Searcher {
             && self.excluded[ply].is_none()
             && !mate_window
             && depth >= self.params.pc_min_depth
+            && beta + self.params.pc_margin < MATE_BOUND
         {
             let pb = beta + self.params.pc_margin;
             let known_low = tt_entry.is_some_and(|e| {
@@ -583,7 +584,7 @@ impl Searcher {
                     self.push(ply, &board, &pos.board);
                     self.stack[ply + 1] = Some(piece_to(&board, mv));
                     let mut s = -self.quiescence(pos, ply + 1, -pb, -pb + 1);
-                    if s >= pb && !self.aborted {
+                    if s >= pb && !self.aborted && depth - 4 > 0 {
                         s = -self.negamax(pos, depth - 4, ply + 1, -pb, -pb + 1, true);
                     }
                     pos.undo_to(board.clone());
@@ -694,8 +695,7 @@ impl Searcher {
                 && depth >= self.params.lmr_min_depth
                 && i as i32 >= self.params.lmr_min_moves
                 && !in_check
-                && mv.promotion.is_none()
-                && !is_capture(&board, mv)
+                && quiet
                 && pos.board.checkers().is_empty()
             {
                 let mut r = self.lmr_table[(depth as usize).min(63)][i.min(63)] as i32;
