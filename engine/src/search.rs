@@ -551,6 +551,52 @@ impl Searcher {
             }
         }
 
+        // ProbCut: a capture that still beats beta by a margin after a shallow search
+        // will very likely beat beta at full depth.
+        if self.params.probcut != 0
+            && !pv_node
+            && !in_check
+            && ply > 0
+            && self.excluded[ply].is_none()
+            && !mate_window
+            && depth >= self.params.pc_min_depth
+        {
+            let pb = beta + self.params.pc_margin;
+            let known_low = tt_entry.is_some_and(|e| {
+                e.depth as i32 >= depth - 3 && e.score < pb && e.bound != Bound::Lower
+            });
+            if !known_low {
+                let mut caps = MoveList::new();
+                board.generate_moves(|moves| {
+                    for mv in moves {
+                        let queen_promo = mv.promotion == Some(Piece::Queen);
+                        if (is_capture(&board, mv) || queen_promo) && see(&board, mv) >= 0 {
+                            caps.push(mv, capture_score(&board, mv));
+                        }
+                    }
+                    false
+                });
+                for i in 0..caps.len {
+                    let mv = caps.pick(i);
+                    pos.play(mv);
+                    self.tt.prefetch(pos.board.hash());
+                    self.push(ply, &board, &pos.board);
+                    self.stack[ply + 1] = Some(piece_to(&board, mv));
+                    let mut s = -self.quiescence(pos, ply + 1, -pb, -pb + 1);
+                    if s >= pb && !self.aborted {
+                        s = -self.negamax(pos, depth - 4, ply + 1, -pb, -pb + 1, true);
+                    }
+                    pos.undo_to(board.clone());
+                    if self.aborted {
+                        return 0;
+                    }
+                    if s >= pb {
+                        return s;
+                    }
+                }
+            }
+        }
+
         // Singular extension: if every move but the table move fails well below the table score,
         // the table move is the only good one and gets an extra ply.
         let mut ext = 0;

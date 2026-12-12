@@ -834,6 +834,26 @@ fn razoring_searches_fewer_nodes() {
 }
 
 #[test]
+fn probcut_solves_the_tactics() {
+    solves_tactics(&[("probcut", 1)], 0);
+}
+
+#[test]
+fn probcut_mates_exactly() {
+    mates_exactly(&[("probcut", 1)], 0);
+}
+
+#[test]
+fn probcut_accumulators_match_refresh() {
+    accumulators_match(&[("probcut", 1)]);
+}
+
+#[test]
+fn probcut_searches_fewer_nodes() {
+    fewer_nodes(&[("probcut", 1)]);
+}
+
+#[test]
 fn singular_solves_the_tactics() {
     solves_tactics(&[("singular", 1), ("se_min_depth", 6)], 0);
 }
