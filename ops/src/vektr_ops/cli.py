@@ -12,6 +12,7 @@ from pathlib import Path
 import psutil
 import typer
 import yaml
+import zstandard
 
 from vektr_ops import builds
 from vektr_ops import gate as gate_mod
@@ -791,8 +792,19 @@ def book(
     counts: book_mod.Counts = {}
     games = 0
     for path in paths:
-        with book_mod.open_month(path) as pgn:
-            games += book_mod.tally(pgn, counts, min_elo=min_elo, plies=plies)
+        month: book_mod.Counts = {}
+        try:
+            with book_mod.open_month(path) as pgn:
+                kept = book_mod.tally(pgn, month, min_elo=min_elo, plies=plies)
+        except (zstandard.ZstdError, OSError) as error:
+            path.unlink(missing_ok=True)
+            typer.echo(f"warning: {path.name} unreadable ({error}); deleted, it is downloaded again next run")
+            continue
+        games += kept
+        for move, (score, n) in month.items():
+            slot = counts.setdefault(move, [0, 0])
+            slot[0] += score
+            slot[1] += n
     rows = book_mod.entries(counts, min_games)
     if not rows:
         typer.echo("error: no book entries; the existing book is unchanged", err=True)

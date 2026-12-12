@@ -1380,3 +1380,22 @@ def test_book_with_no_entries_keeps_the_old_book(monkeypatch, tmp_path):
     r = CliRunner().invoke(app, ["book", "--months", "1"])
     assert r.exit_code == 1 and "no book entries" in r.output
     assert old.read_bytes() == b"known bytes"
+
+
+def test_book_skips_and_removes_an_unreadable_download(monkeypatch, tmp_path):
+    from vektr_ops.book import month_names
+    import datetime
+
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _zst_fixture)
+    good, bad = month_names(datetime.date.today(), 2)
+    cache = tmp_path / "state" / "book"
+    cache.mkdir(parents=True)
+    bad_file = cache / f"lichess_db_broadcast_{bad}.pgn.zst"
+    bad_file.write_bytes(b"this is not zstd data at all")
+    r = CliRunner().invoke(app, ["book", "--months", "2", "--min-games", "1"])
+    assert r.exit_code == 0, r.output
+    assert "games: 3, " in r.output
+    assert not bad_file.exists()
+    assert f"warning: {bad_file.name} unreadable" in r.output and "downloaded again" in r.output
+    assert (tmp_path / "bot" / "book" / "vektr.bin").exists()

@@ -1,11 +1,11 @@
+import datetime
 import io
 import struct
 
 import chess
 import chess.polyglot
+import pytest
 import zstandard
-
-import datetime
 
 from vektr_ops.book import (
     book_path,
@@ -170,3 +170,47 @@ def test_download_skips_present_and_survives_failures(tmp_path, capsys):
         "https://database.lichess.org/broadcast/lichess_db_broadcast_2026-09.pgn.zst",
     ]
     assert "warning: 2026-10 not downloaded: HTTP Error 404" in capsys.readouterr().out
+
+
+def test_fetch_failure_mid_read_leaves_no_files(monkeypatch, tmp_path):
+    from vektr_ops import book
+
+    class Broken:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self, n):
+            if getattr(self, "sent", False):
+                raise OSError("connection reset")
+            self.sent = True
+            return b"partial"
+
+    seen = {}
+
+    def fake_urlopen(request, timeout):
+        seen["agent"], seen["timeout"] = request.get_header("User-agent"), timeout
+        return Broken()
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    dest = tmp_path / "m.pgn.zst"
+    with pytest.raises(OSError):
+        book.fetch("https://example.invalid/m", dest)
+    assert list(tmp_path.iterdir()) == []
+    assert seen == {"agent": "vektr-ops", "timeout": 60}
+
+
+def test_fetch_http_error_leaves_no_files(monkeypatch, tmp_path):
+    import urllib.error
+
+    from vektr_ops import book
+
+    def fake_urlopen(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    with pytest.raises(OSError):
+        book.fetch("https://example.invalid/m", tmp_path / "m.pgn.zst")
+    assert list(tmp_path.iterdir()) == []
