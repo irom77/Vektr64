@@ -7,7 +7,7 @@ use std::time::Instant;
 use cozy_chess::{Board, Move, Piece, Square};
 
 use crate::nnue::{Accumulator, Network};
-use crate::ordering::History;
+use crate::ordering::{piece_to, History, PieceTo};
 use crate::params::Params;
 use crate::position::Position;
 use crate::see::see;
@@ -160,6 +160,9 @@ fn lmr_table(p: &Params) -> Box<[[u8; 64]; 64]> {
     table
 }
 
+/// Scores at or beyond this are mate scores; pruning rules that trust a margin stay off near them.
+const MATE_BOUND: i32 = MATE - MAX_PLY as i32;
+
 pub struct Searcher {
     stop: Arc<AtomicBool>,
     /// A second stop flag owned by a pool, which uses it to end helpers without touching `stop`.
@@ -184,6 +187,14 @@ pub struct Searcher {
     net: Arc<Network>,
     /// One accumulator per ply, allocated once; `accs[ply]` matches the position at `ply`.
     accs: Vec<Accumulator>,
+    /// Static evaluation of the node at each ply on the current path; `None` when in check or
+    /// when no technique that reads it is on.
+    evals: [Option<i32>; MAX_PLY + 1],
+    /// The piece and destination of the move that led to each ply; `None` at the root and after
+    /// a null move.
+    stack: [PieceTo; MAX_PLY + 1],
+    /// The move a singular verification search skips at each ply; `None` outside one.
+    excluded: [Option<Move>; MAX_PLY + 1],
 }
 
 impl Searcher {
@@ -213,6 +224,9 @@ impl Searcher {
             lmr_table: lmr_table(&Params::default()),
             params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
+            evals: [None; MAX_PLY + 1],
+            stack: [None; MAX_PLY + 1],
+            excluded: [None; MAX_PLY + 1],
             net,
         }
     }
@@ -304,6 +318,7 @@ impl Searcher {
         self.node_limit = limits.nodes;
 
         self.accs[0] = Accumulator::refresh(&self.net, &pos.board);
+        self.stack[0] = None;
         let in_check = !pos.board.checkers().is_empty();
         let mut result = SearchResult {
             best_move: None,
@@ -435,9 +450,10 @@ impl Searcher {
         let board = pos.board.clone();
         let hash = board.hash();
         let mut tt_move = None;
-        if let Some(entry) = self.tt.probe(hash, ply) {
+        let tt_entry = self.tt.probe(hash, ply);
+        if let Some(entry) = tt_entry {
             tt_move = entry.mv;
-            if ply > 0 && entry.depth as i32 >= depth {
+            if ply > 0 && self.excluded[ply].is_none() && entry.depth as i32 >= depth {
                 let usable = match entry.bound {
                     Bound::Exact => true,
                     Bound::Lower => entry.score >= beta,
@@ -449,19 +465,81 @@ impl Searcher {
             }
         }
 
+        // Internal iterative reduction: no table move to try first, so search shallower.
+        if self.params.iir != 0
+            && ply > 0
+            && self.excluded[ply].is_none()
+            && tt_move.is_none()
+            && depth >= self.params.iir_min_depth
+        {
+            depth -= 1;
+        }
+
+        let pv_node = beta - alpha > 1;
+        let wants_eval = self.params.rfp != 0
+            || self.params.lmp != 0
+            || self.params.futility != 0
+            || self.params.razoring != 0
+            || self.params.probcut != 0;
+        self.evals[ply] = if in_check || !wants_eval { None } else { Some(self.eval(ply, &board)) };
+        let improving = match (ply >= 2, self.evals[ply], if ply >= 2 { self.evals[ply - 2] } else { None }) {
+            (true, Some(now), Some(before)) => (now > before) as i32,
+            _ => 0,
+        };
+        let mate_window = alpha.abs() >= MATE_BOUND || beta.abs() >= MATE_BOUND;
+
+        if self.params.rfp != 0
+            && !pv_node
+            && !in_check
+            && ply > 0
+            && self.excluded[ply].is_none()
+            && !mate_window
+            && depth <= self.params.rfp_max_depth
+        {
+            if let Some(eval) = self.evals[ply] {
+                if eval - self.params.rfp_margin * (depth - improving) >= beta {
+                    return eval;
+                }
+            }
+        }
+
+        // Razoring: so far below alpha that only a capture sequence could save the node.
+        if self.params.razoring != 0
+            && !pv_node
+            && !in_check
+            && ply > 0
+            && self.excluded[ply].is_none()
+            && !mate_window
+            && depth <= self.params.razor_max_depth
+        {
+            if let Some(eval) = self.evals[ply] {
+                if eval + self.params.razor_margin * depth <= alpha {
+                    let q = self.quiescence(pos, ply, alpha, alpha + 1);
+                    if self.aborted {
+                        return 0;
+                    }
+                    if q <= alpha {
+                        return q;
+                    }
+                }
+            }
+        }
+
         if self.params.null_move != 0
             && null_ok
             && !in_check
             && ply > 0
+            && self.excluded[ply].is_none()
             && depth >= self.params.null_min_depth
             && beta.abs() < MATE - MAX_PLY as i32
-            && self.eval(ply, &board) >= beta
+            && self.evals[ply].unwrap_or_else(|| self.eval(ply, &board)) >= beta
             && has_piece(&board)
         {
             let reduction = self.params.null_base + depth / self.params.null_depth_div;
             if pos.play_null() {
                 let (head, tail) = self.accs.split_at_mut(ply + 1);
                 tail[0] = head[ply].clone();
+                self.stack[ply + 1] = None;
                 let score = -self.negamax(pos, depth - 1 - reduction, ply + 1, -beta, -beta + 1, false);
                 pos.undo_to(board.clone());
                 if self.aborted {
@@ -473,34 +551,151 @@ impl Searcher {
             }
         }
 
+        // ProbCut: a capture that still beats beta by a margin after a shallow search
+        // will very likely beat beta at full depth.
+        if self.params.probcut != 0
+            && !pv_node
+            && !in_check
+            && ply > 0
+            && self.excluded[ply].is_none()
+            && !mate_window
+            && depth >= self.params.pc_min_depth
+            && beta + self.params.pc_margin < MATE_BOUND
+        {
+            let pb = beta + self.params.pc_margin;
+            let known_low = tt_entry.is_some_and(|e| {
+                e.depth as i32 >= depth - 3 && e.score < pb && e.bound != Bound::Lower
+            });
+            if !known_low {
+                let mut caps = MoveList::new();
+                board.generate_moves(|moves| {
+                    for mv in moves {
+                        let queen_promo = mv.promotion == Some(Piece::Queen);
+                        if (is_capture(&board, mv) || queen_promo) && see(&board, mv) >= 0 {
+                            caps.push(mv, capture_score(&board, mv));
+                        }
+                    }
+                    false
+                });
+                for i in 0..caps.len {
+                    let mv = caps.pick(i);
+                    pos.play(mv);
+                    self.tt.prefetch(pos.board.hash());
+                    self.push(ply, &board, &pos.board);
+                    self.stack[ply + 1] = Some(piece_to(&board, mv));
+                    let mut s = -self.quiescence(pos, ply + 1, -pb, -pb + 1);
+                    if s >= pb && !self.aborted && depth - 4 > 0 {
+                        s = -self.negamax(pos, depth - 4, ply + 1, -pb, -pb + 1, true);
+                    }
+                    pos.undo_to(board.clone());
+                    if self.aborted {
+                        return 0;
+                    }
+                    if s >= pb {
+                        return s;
+                    }
+                }
+            }
+        }
+
+        // Singular extension: if every move but the table move fails well below the table score,
+        // the table move is the only good one and gets an extra ply.
+        let mut ext = 0;
+        if self.params.singular != 0
+            && ply > 0
+            && !in_check
+            && self.excluded[ply].is_none()
+            && depth >= self.params.se_min_depth
+            && ply < 2 * self.root_depth as usize
+        {
+            if let (Some(entry), Some(tt_mv)) = (tt_entry, tt_move) {
+                if entry.bound != Bound::Upper
+                    && entry.depth as i32 >= depth - 3
+                    && entry.score.abs() < MATE_BOUND
+                {
+                    let sb = entry.score - self.params.se_margin * depth;
+                    self.excluded[ply] = Some(tt_mv);
+                    let s = self.negamax(pos, (depth - 1) / 2, ply, sb - 1, sb, false);
+                    self.excluded[ply] = None;
+                    // The verification's line is not this node's line.
+                    self.pv[ply].clear();
+                    if self.aborted {
+                        return 0;
+                    }
+                    ext = (s < sb) as i32;
+                }
+            }
+        }
+
+        let cont = (self.params.cont_hist != 0)
+            .then(|| [self.stack[ply], if ply > 0 { self.stack[ply - 1] } else { None }]);
         let mut list = MoveList::new();
         board.generate_moves(|moves| {
             for mv in moves {
-                list.push(mv, self.history.score(&board, mv, tt_move, ply, self.params.see != 0));
+                list.push(mv, self.history.score(&board, mv, tt_move, ply, self.params.see != 0, cont));
             }
             false
         });
         if list.len == 0 {
+            if self.excluded[ply].is_some() {
+                return alpha;
+            }
             return if in_check { -(MATE - ply as i32) } else { 0 };
         }
 
         let alpha_start = alpha;
         let mut best_move = None;
         let mut best = -INF;
+        let mut quiets_searched = 0;
         for i in 0..list.len {
             let mv = list.pick(i);
+            if self.excluded[ply] == Some(mv) {
+                continue;
+            }
+            let quiet = mv.promotion.is_none() && !is_capture(&board, mv);
+            if quiet {
+                if self.params.lmp != 0
+                    && !pv_node
+                    && !in_check
+                    && ply > 0
+                    && depth <= self.params.lmp_max_depth
+                    && best > -MATE_BOUND
+                    && quiets_searched >= (self.params.lmp_base + depth * depth) / (2 - improving)
+                {
+                    continue;
+                }
+            }
             pos.play(mv);
+            if quiet {
+                // A move futility prunes does not count towards late move pruning.
+                if self.params.futility != 0
+                    && !pv_node
+                    && !in_check
+                    && ply > 0
+                    && depth <= self.params.fut_max_depth
+                    && best > -MATE_BOUND
+                    && pos.board.checkers().is_empty()
+                    && self.evals[ply].is_some_and(|eval| {
+                        eval + self.params.fut_base + self.params.fut_margin * depth <= alpha
+                    })
+                {
+                    pos.undo_to(board.clone());
+                    continue;
+                }
+                quiets_searched += 1;
+            }
             // The child probes this slot first; the accumulator update hides the memory wait.
             self.tt.prefetch(pos.board.hash());
             self.push(ply, &board, &pos.board);
+            self.stack[ply + 1] = Some(piece_to(&board, mv));
+            let new_depth = if ext != 0 && Some(mv) == tt_move { depth } else { depth - 1 };
             let mut reduced = false;
             let mut score = 0;
             if self.params.lmr != 0
                 && depth >= self.params.lmr_min_depth
                 && i as i32 >= self.params.lmr_min_moves
                 && !in_check
-                && mv.promotion.is_none()
-                && !is_capture(&board, mv)
+                && quiet
                 && pos.board.checkers().is_empty()
             {
                 let mut r = self.lmr_table[(depth as usize).min(63)][i.min(63)] as i32;
@@ -508,21 +703,21 @@ impl Searcher {
                     r -= 1;
                 }
                 if r > 0 {
-                    score = -self.negamax(pos, depth - 1 - r, ply + 1, -alpha - 1, -alpha, true);
+                    score = -self.negamax(pos, new_depth - r, ply + 1, -alpha - 1, -alpha, true);
                     reduced = true;
                 }
             }
             if !reduced || (score > alpha && !self.aborted) {
                 score = if self.params.pvs != 0 && i > 0 {
                     // Later moves are expected to fail low: try the null window first.
-                    let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha, true);
+                    let s = -self.negamax(pos, new_depth, ply + 1, -alpha - 1, -alpha, true);
                     if s > alpha && s < beta && !self.aborted {
-                        -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                        -self.negamax(pos, new_depth, ply + 1, -beta, -alpha, true)
                     } else {
                         s
                     }
                 } else {
-                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                    -self.negamax(pos, new_depth, ply + 1, -beta, -alpha, true)
                 };
             }
             pos.undo_to(board.clone());
@@ -540,13 +735,18 @@ impl Searcher {
                     line.extend_from_slice(&tail[0]);
                     best_move = Some(mv);
                     if score >= beta {
-                        self.history.on_cutoff(&board, mv, ply, depth as u32, &self.params);
+                        self.history.on_cutoff(&board, mv, ply, depth as u32, &self.params, cont);
                         break;
                     }
                 }
             }
         }
 
+        if best == -INF {
+            // Only reachable in an excluded search that had no other move to try.
+            debug_assert!(self.excluded[ply].is_some());
+            return alpha;
+        }
         let bound = if best >= beta {
             Bound::Lower
         } else if best > alpha_start {
@@ -554,7 +754,9 @@ impl Searcher {
         } else {
             Bound::Upper
         };
-        self.tt.store(hash, ply, Entry { mv: best_move, score: best, depth: depth.min(255) as u8, bound });
+        if self.excluded[ply].is_none() {
+            self.tt.store(hash, ply, Entry { mv: best_move, score: best, depth: depth.min(255) as u8, bound });
+        }
         best
     }
 
@@ -622,5 +824,27 @@ impl Searcher {
             }
         }
         best
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_excluded_search_with_no_other_move_returns_alpha() {
+        let mut pos = Position::from_fen("k7/p1K4p/P7/7P/8/8/8/8 b - - 0 1").unwrap();
+        let moves = pos.legal_moves();
+        assert_eq!(moves.len(), 1);
+        assert!(pos.board.checkers().is_empty());
+        let only = moves[0];
+        assert_eq!(pos.move_to_uci(only), "h7h6");
+
+        let mut s = Searcher::new(1);
+        assert!(s.set_param("singular", 1));
+        s.accs[0] = Accumulator::refresh(&s.net, &pos.board);
+        s.accs[1] = Accumulator::refresh(&s.net, &pos.board);
+        s.excluded[1] = Some(only);
+        assert_eq!(s.negamax(&mut pos, 4, 1, -50, -49, false), -50);
     }
 }

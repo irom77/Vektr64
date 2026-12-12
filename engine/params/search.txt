@@ -11,6 +11,14 @@ null_move 1 0 1
 lmr 1 0 1
 see 1 0 1
 aspiration 1 0 1
+rfp 0 0 1
+lmp 0 0 1
+futility 0 0 1
+cont_hist 0 0 1
+iir 0 0 1
+razoring 0 0 1
+singular 0 0 1
+probcut 0 0 1
 # Null move
 null_min_depth 2 2 6
 null_base 2 2 5
@@ -23,3 +31,24 @@ lmr_div 228 100 400
 # Aspiration windows
 asp_min_depth 4 2 8
 asp_window 23 5 100
+# Reverse futility pruning
+rfp_max_depth 7 1 12
+rfp_margin 80 30 200
+# Late-move pruning
+lmp_max_depth 8 1 12
+lmp_base 3 1 10
+# Futility pruning
+fut_max_depth 6 1 10
+fut_base 100 0 300
+fut_margin 100 30 250
+# Internal iterative reductions
+iir_min_depth 4 2 8
+# Razoring
+razor_max_depth 3 1 5
+razor_margin 250 100 600
+# Singular extensions
+se_min_depth 8 6 12
+se_margin 2 1 6
+# ProbCut
+pc_min_depth 5 3 8
+pc_margin 200 80 400

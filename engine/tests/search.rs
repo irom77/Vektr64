@@ -289,9 +289,9 @@ fn depth_one_equals_the_best_child_evaluated_from_scratch() {
     }
 }
 
-/// What this plan shipped for every parameter but the five switches (which start at 0).
+/// What this plan shipped for every parameter but the switches (which start at 0).
 /// Tests build on these so that they do not change when the params file does.
-const SHIPPED: [(&str, i32); 13] = [
+const SHIPPED: [(&str, i32); 27] = [
     ("tm_divisor", 30),
     ("tm_soft_pct", 50),
     ("tm_hard_pct", 200),
@@ -305,11 +305,38 @@ const SHIPPED: [(&str, i32); 13] = [
     ("lmr_div", 225),
     ("asp_min_depth", 4),
     ("asp_window", 25),
+    ("rfp_max_depth", 7),
+    ("rfp_margin", 80),
+    ("lmp_max_depth", 8),
+    ("lmp_base", 3),
+    ("fut_max_depth", 6),
+    ("fut_base", 100),
+    ("fut_margin", 100),
+    ("iir_min_depth", 4),
+    ("razor_max_depth", 3),
+    ("razor_margin", 250),
+    ("se_min_depth", 8),
+    ("se_margin", 2),
+    ("pc_min_depth", 5),
+    ("pc_margin", 200),
 ];
 
-const SWITCHES: [&str; 5] = ["pvs", "null_move", "lmr", "see", "aspiration"];
+const SWITCHES: [&str; 13] = [
+    "pvs", "null_move", "lmr", "see", "aspiration", "rfp", "lmp", "futility", "cont_hist", "iir",
+    "razoring", "singular", "probcut",
+];
 
-/// A searcher with a table of `hash_mb` MiB, the five switches off and every other
+/// The five older switches, on.
+const ON5: [(&str, i32); 5] =
+    [("pvs", 1), ("null_move", 1), ("lmr", 1), ("see", 1), ("aspiration", 1)];
+
+/// A searcher with `ON5` and then `extra` applied.
+fn searcher_on5(hash_mb: usize, extra: &[(&str, i32)]) -> Searcher {
+    let settings: Vec<(&str, i32)> = ON5.iter().chain(extra).copied().collect();
+    searcher_sized(hash_mb, &settings)
+}
+
+/// A searcher with a table of `hash_mb` MiB, every switch in `SWITCHES` off and every other
 /// parameter at the value this plan shipped, then `settings` applied.
 fn searcher_sized(hash_mb: usize, settings: &[(&str, i32)]) -> Searcher {
     let mut s = Searcher::new(hash_mb);
@@ -340,6 +367,113 @@ const TACTICS: &[(&str, u32, &str, usize)] = &[
     ("4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1", 3, "d1d5", 16),
     ("8/k7/3p4/p2P1p2/P2P1P2/8/8/K7 w - - 0 1", 30, "a1b1", 64),
 ];
+
+/// Every `TACTICS` position still picks its move with `ON5` + `extra`, `plies_deeper` deeper.
+fn solves_tactics(extra: &[(&str, i32)], plies_deeper: u32) {
+    for &(fen, depth, mv, mb) in TACTICS {
+        let mut s = searcher_on5(mb, extra);
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = s.search(&mut p, &Limits::depth(depth + plies_deeper), &mut |_, _| {});
+        assert_eq!(p.move_to_uci(r.best_move.unwrap()), mv, "{fen}");
+    }
+}
+
+/// With `ON5` + `extra` the mate distances are exact: mate in two, being mated with one
+/// reply, and mate in one from a warm table.
+fn mates_exactly(extra: &[(&str, i32)], plies_deeper: u32) {
+    let d = plies_deeper;
+    let mut p = Position::from_fen("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1").unwrap();
+    let r = searcher_on5(16, extra).search(&mut p, &Limits::depth(5 + d), &mut |_, _| {});
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "d2h6");
+    assert_eq!(r.score, MATE - 3);
+
+    let mut p = Position::from_fen("6k1/8/8/8/8/6r1/7r/K7 w - - 0 1").unwrap();
+    let r = searcher_on5(16, extra).search(&mut p, &Limits::depth(3 + d), &mut |_, _| {});
+    assert_eq!(p.move_to_uci(r.best_move.unwrap()), "a1b1");
+    assert_eq!(r.score, -(MATE - 2));
+
+    let mut p = Position::from_fen("6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1").unwrap();
+    let mut s = searcher_on5(16, extra);
+    s.search(&mut p, &Limits::depth(6 + d), &mut |_, _| {});
+    let r = s.search(&mut p, &Limits::depth(6 + d), &mut |_, _| {});
+    assert_eq!(r.score, MATE - 1);
+}
+
+/// With debug assertions on, every static evaluation is checked against a refresh.
+fn accumulators_match(extra: &[(&str, i32)]) {
+    for fen in TACTICAL.iter().chain(BENCH.iter()) {
+        run(&mut searcher_on5(16, extra), fen, 6);
+    }
+}
+
+/// `extra` cuts the nodes of two bench positions at depth 8 below those of `ON5` alone.
+fn fewer_nodes(extra: &[(&str, i32)]) {
+    for fen in [BENCH[1], BENCH[3]] {
+        let off = nodes_at(&mut searcher_on5(16, &[]), fen, 8);
+        let on = nodes_at(&mut searcher_on5(16, extra), fen, 8);
+        assert!(on < off, "{fen}: {on} >= {off}");
+    }
+}
+
+#[test]
+fn rfp_solves_the_tactics() {
+    solves_tactics(&[("rfp", 1)], 0);
+}
+
+#[test]
+fn rfp_mates_exactly() {
+    mates_exactly(&[("rfp", 1)], 0);
+}
+
+#[test]
+fn rfp_accumulators_match_refresh() {
+    accumulators_match(&[("rfp", 1)]);
+}
+
+#[test]
+fn rfp_searches_fewer_nodes() {
+    fewer_nodes(&[("rfp", 1)]);
+}
+
+#[test]
+fn lmp_solves_the_tactics() {
+    solves_tactics(&[("lmp", 1)], 0);
+}
+
+#[test]
+fn lmp_mates_exactly() {
+    mates_exactly(&[("lmp", 1)], 0);
+}
+
+#[test]
+fn lmp_accumulators_match_refresh() {
+    accumulators_match(&[("lmp", 1)]);
+}
+
+#[test]
+fn lmp_searches_fewer_nodes() {
+    fewer_nodes(&[("lmp", 1)]);
+}
+
+#[test]
+fn futility_solves_the_tactics() {
+    solves_tactics(&[("futility", 1)], 0);
+}
+
+#[test]
+fn futility_mates_exactly() {
+    mates_exactly(&[("futility", 1)], 0);
+}
+
+#[test]
+fn futility_accumulators_match_refresh() {
+    accumulators_match(&[("futility", 1)]);
+}
+
+#[test]
+fn futility_searches_fewer_nodes() {
+    fewer_nodes(&[("futility", 1)]);
+}
 
 #[test]
 fn pvs_solves_the_tactics() {
@@ -609,5 +743,232 @@ fn aspiration_cut_off_in_a_retry_keeps_the_last_completed_move() {
             assert_eq!(r.best_move, last, "{fen} at {limit}");
             assert!(p.legal_moves().contains(&r.best_move.unwrap()));
         }
+    }
+}
+
+#[test]
+fn cont_hist_solves_the_tactics() {
+    solves_tactics(&[("cont_hist", 1)], 0);
+}
+
+#[test]
+fn cont_hist_mates_exactly() {
+    mates_exactly(&[("cont_hist", 1)], 0);
+}
+
+#[test]
+fn cont_hist_accumulators_match_refresh() {
+    accumulators_match(&[("cont_hist", 1)]);
+}
+
+#[test]
+fn cont_hist_changes_the_node_count() {
+    let mut on5 = ON5.to_vec();
+    let off = nodes_at(&mut searcher_with(&on5), BENCH[1], 8);
+    on5.push(("cont_hist", 1));
+    assert_ne!(nodes_at(&mut searcher_with(&on5), BENCH[1], 8), off);
+}
+
+#[test]
+fn cont_hist_a_reused_searcher_matches_a_fresh_one_after_new_game() {
+    let mut on5 = ON5.to_vec();
+    on5.push(("cont_hist", 1));
+    let mut reused = searcher_with(&on5);
+    for (i, fen) in TACTICAL.iter().enumerate() {
+        reused.new_game();
+        let fresh = run(&mut searcher_with(&on5), fen, 4);
+        assert_eq!(run(&mut reused, fen, 4), fresh, "position {i}");
+    }
+}
+
+#[test]
+fn iir_solves_the_tactics() {
+    solves_tactics(&[("iir", 1)], 0);
+}
+
+#[test]
+fn iir_mates_exactly() {
+    mates_exactly(&[("iir", 1)], 0);
+}
+
+#[test]
+fn iir_accumulators_match_refresh() {
+    accumulators_match(&[("iir", 1)]);
+}
+
+#[test]
+fn iir_changes_the_node_count() {
+    let mut on5 = ON5.to_vec();
+    let off = nodes_at(&mut searcher_with(&on5), BENCH[1], 8);
+    on5.push(("iir", 1));
+    assert_ne!(nodes_at(&mut searcher_with(&on5), BENCH[1], 8), off);
+}
+
+#[test]
+fn iir_reaches_the_requested_depth_with_an_empty_table() {
+    let mut s = searcher_with(&[ON5.as_slice(), &[("iir", 1)]].concat());
+    let mut p = Position::from_fen(BENCH[1]).unwrap();
+    let r = s.search(&mut p, &Limits::depth(6), &mut |_, _| {});
+    assert_eq!(r.depth, 6);
+    assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+}
+
+#[test]
+fn razoring_solves_the_tactics() {
+    solves_tactics(&[("razoring", 1)], 0);
+}
+
+#[test]
+fn razoring_mates_exactly() {
+    mates_exactly(&[("razoring", 1)], 0);
+}
+
+#[test]
+fn razoring_accumulators_match_refresh() {
+    accumulators_match(&[("razoring", 1)]);
+}
+
+#[test]
+fn razoring_searches_fewer_nodes() {
+    fewer_nodes(&[("razoring", 1)]);
+}
+
+#[test]
+fn probcut_solves_the_tactics() {
+    solves_tactics(&[("probcut", 1)], 0);
+}
+
+#[test]
+fn probcut_mates_exactly() {
+    mates_exactly(&[("probcut", 1)], 0);
+}
+
+#[test]
+fn probcut_accumulators_match_refresh() {
+    accumulators_match(&[("probcut", 1)]);
+}
+
+#[test]
+fn probcut_searches_fewer_nodes() {
+    fewer_nodes(&[("probcut", 1)]);
+}
+
+#[test]
+fn singular_solves_the_tactics() {
+    solves_tactics(&[("singular", 1), ("se_min_depth", 6)], 0);
+}
+
+#[test]
+fn singular_mates_exactly() {
+    mates_exactly(&[("singular", 1), ("se_min_depth", 6)], 0);
+}
+
+#[test]
+fn singular_accumulators_match_refresh() {
+    accumulators_match(&[("singular", 1), ("se_min_depth", 6)]);
+}
+
+#[test]
+fn singular_completes_depth_10_on_the_bench_positions() {
+    for fen in BENCH {
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = searcher_with(&[ON5.as_slice(), &[("singular", 1), ("se_min_depth", 6)]].concat())
+            .search(&mut p, &Limits::depth(10), &mut |_, _| {});
+        assert_eq!(r.depth, 10, "{fen}");
+    }
+}
+
+#[test]
+fn singular_pv_is_legal_and_starts_with_the_best_move() {
+    let mut p = Position::from_fen(BENCH[1]).unwrap();
+    let r = searcher_with(&[ON5.as_slice(), &[("singular", 1), ("se_min_depth", 6)]].concat())
+        .search(&mut p, &Limits::depth(10), &mut |_, _| {});
+    assert_eq!(r.pv[0], r.best_move.unwrap());
+    for m in &r.pv {
+        assert!(p.legal_moves().contains(m));
+        p.play(*m);
+    }
+}
+
+#[test]
+fn singular_changes_the_node_count() {
+    let off = nodes_at(&mut searcher_with(&ON5), BENCH[1], 10);
+    let on = nodes_at(
+        &mut searcher_with(&[ON5.as_slice(), &[("singular", 1), ("se_min_depth", 6)]].concat()),
+        BENCH[1],
+        10,
+    );
+    assert_ne!(on, off);
+}
+
+// All eight newer techniques together.
+
+/// The eight newer switches, on. `se_min_depth` is lowered to 6 (as in the singular tests) so
+/// that singular extensions actually fire at the depths these tests search.
+const EIGHT: [(&str, i32); 9] = [
+    ("rfp", 1),
+    ("lmp", 1),
+    ("futility", 1),
+    ("cont_hist", 1),
+    ("iir", 1),
+    ("razoring", 1),
+    ("singular", 1),
+    ("probcut", 1),
+    ("se_min_depth", 6),
+];
+
+/// `ON5` and `EIGHT`: all thirteen switches on (with `se_min_depth` at 6).
+fn all13() -> Vec<(&'static str, i32)> {
+    ON5.iter().chain(EIGHT.iter()).copied().collect()
+}
+
+#[test]
+fn all_new_switches_solve_the_tactics() {
+    // Two plies deeper than the single-technique tests: stacked pruning may need a little more
+    // depth to see the same move (the spec allows up to two).
+    solves_tactics(&EIGHT, 2);
+}
+
+#[test]
+fn all_new_switches_mate_exactly() {
+    // Two plies deeper, as above; the asserted mate distances are unchanged.
+    mates_exactly(&EIGHT, 2);
+}
+
+#[test]
+fn all_new_switches_accumulators_match_refresh() {
+    accumulators_match(&EIGHT);
+}
+
+#[test]
+fn all_new_switches_complete_depth_10() {
+    for fen in BENCH {
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = searcher_with(&all13()).search(&mut p, &Limits::depth(10), &mut |_, _| {});
+        assert_eq!(r.depth, 10, "{fen}");
+    }
+}
+
+#[test]
+fn all_new_switches_cut_off_mid_search_return_the_last_completed_iteration() {
+    for limit in [5_000u64, 10_000, 20_000, 40_000] {
+        let mut p = Position::from_fen(BENCH[1]).unwrap();
+        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None, ponder: None };
+        let mut last = None;
+        let r = searcher_with(&all13()).search(&mut p, &l, &mut |r, _| last = r.best_move);
+        assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+        assert!(last.is_some());
+        assert_eq!(r.best_move, last);
+        assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+    }
+}
+
+#[test]
+fn all_new_switches_a_reused_searcher_matches_a_fresh_one() {
+    let mut reused = searcher_with(&all13());
+    for (i, fen) in TACTICAL.iter().enumerate() {
+        reused.new_game();
+        let fresh = run(&mut searcher_with(&all13()), fen, 4);
+        assert_eq!(run(&mut reused, fen, 4), fresh, "position {i}");
     }
 }

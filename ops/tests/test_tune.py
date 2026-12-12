@@ -160,3 +160,10 @@ def test_a_resumed_run_continues_from_k_and_does_not_repeat_a_perturbation():
     assert resumed_log == straight_log
     assert state == straight
     assert len({(tuple(p.items()), tuple(m.items())) for p, m, _ in resumed_log}) > 5
+
+
+def test_parameters_of_the_newer_switches_are_left_out_while_off():
+    text = "rfp_margin 80 30 200\nrfp 0 0 1\nse_margin 2 1 6\nsingular 1 0 1\npc_margin 200 80 400\nprobcut 0 0 1\n"
+    params = tune.read_params(text)
+    assert [p.name for p in tune.tunable(params, None)] == ["se_margin"]
+    assert [(p.name, sw) for p, sw in tune.switched_off(params)] == [("rfp_margin", "rfp"), ("pc_margin", "probcut")]
