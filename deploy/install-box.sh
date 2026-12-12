@@ -32,3 +32,5 @@ if [ "${1:-}" != "--no-service" ]; then
     echo "Bot:        sudo systemctl enable --now vektr64"
     echo "Background: sudo systemctl enable --now vektr64-sync.timer vektr64-round.timer vektr64-worker.service vektr64-page.service"
 fi
+
+echo "Opening book and tablebases (not run here): deploy/fetch-syzygy.sh, then uv run --project ops vektr-ops book"

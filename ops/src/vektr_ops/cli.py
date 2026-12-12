@@ -937,6 +937,7 @@ def play(
         engine_name="vektr",
         hash_mb=hash_mb(available_mb),
         threads=threads,
+        bot_dir=root / "bot",
     )
     text = yaml.safe_dump(config, sort_keys=False)
     config_path = root / "bot" / "config.yml"

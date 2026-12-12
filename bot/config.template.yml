@@ -12,7 +12,14 @@ engine:
   protocol: "uci"
   ponder: false
   polyglot:
-    enabled: false
+    enabled: true
+    book:
+      standard:
+        - "FILLED_BY_VEKTR_OPS"
+    min_weight: 1
+    selection: "weighted_random"
+    max_depth: 10
+    normalization: "none"
   draw_or_resign:
     resign_enabled: false
     offer_draw_enabled: true
@@ -30,10 +37,18 @@ engine:
     lichess_opening_explorer:
       enabled: false
     online_egtb:
-      enabled: false
+      enabled: true
+      min_time: 20
+      max_pieces: 7
+      source: "lichess"
+      move_quality: "best"
   lichess_bot_tbs:
     syzygy:
-      enabled: false
+      enabled: true
+      paths:
+        - "FILLED_BY_VEKTR_OPS"
+      max_pieces: 5
+      move_quality: "best"
     gaviota:
       enabled: false
   uci_options:
