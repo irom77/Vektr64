@@ -900,3 +900,75 @@ fn singular_changes_the_node_count() {
     );
     assert_ne!(on, off);
 }
+
+// All eight newer techniques together.
+
+/// The eight newer switches, on. `se_min_depth` is lowered to 6 (as in the singular tests) so
+/// that singular extensions actually fire at the depths these tests search.
+const EIGHT: [(&str, i32); 9] = [
+    ("rfp", 1),
+    ("lmp", 1),
+    ("futility", 1),
+    ("cont_hist", 1),
+    ("iir", 1),
+    ("razoring", 1),
+    ("singular", 1),
+    ("probcut", 1),
+    ("se_min_depth", 6),
+];
+
+/// `ON5` and `EIGHT`: all thirteen switches on (with `se_min_depth` at 6).
+fn all13() -> Vec<(&'static str, i32)> {
+    ON5.iter().chain(EIGHT.iter()).copied().collect()
+}
+
+#[test]
+fn all_new_switches_solve_the_tactics() {
+    // Two plies deeper than the single-technique tests: stacked pruning may need a little more
+    // depth to see the same move (the spec allows up to two).
+    solves_tactics(&EIGHT, 2);
+}
+
+#[test]
+fn all_new_switches_mate_exactly() {
+    // Two plies deeper, as above; the asserted mate distances are unchanged.
+    mates_exactly(&EIGHT, 2);
+}
+
+#[test]
+fn all_new_switches_accumulators_match_refresh() {
+    accumulators_match(&EIGHT);
+}
+
+#[test]
+fn all_new_switches_complete_depth_10() {
+    for fen in BENCH {
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = searcher_with(&all13()).search(&mut p, &Limits::depth(10), &mut |_, _| {});
+        assert_eq!(r.depth, 10, "{fen}");
+    }
+}
+
+#[test]
+fn all_new_switches_cut_off_mid_search_return_the_last_completed_iteration() {
+    for limit in [5_000u64, 10_000, 20_000, 40_000] {
+        let mut p = Position::from_fen(BENCH[1]).unwrap();
+        let l = Limits { depth: None, nodes: Some(limit), soft_ms: None, hard_ms: None, ponder: None };
+        let mut last = None;
+        let r = searcher_with(&all13()).search(&mut p, &l, &mut |r, _| last = r.best_move);
+        assert!(r.nodes >= limit, "not cut off at {limit}: {}", r.nodes);
+        assert!(last.is_some());
+        assert_eq!(r.best_move, last);
+        assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+    }
+}
+
+#[test]
+fn all_new_switches_a_reused_searcher_matches_a_fresh_one() {
+    let mut reused = searcher_with(&all13());
+    for (i, fen) in TACTICAL.iter().enumerate() {
+        reused.new_game();
+        let fresh = run(&mut searcher_with(&all13()), fen, 4);
+        assert_eq!(run(&mut reused, fen, 4), fresh, "position {i}");
+    }
+}

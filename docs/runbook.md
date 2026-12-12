@@ -313,7 +313,7 @@ working-tree engine instead of the champion.
 
 ## Search techniques and tuning
 
-The engine's search constants (how it spends its clock, how it orders moves) and five technique
+The engine's search constants (how it spends its clock, how it orders moves) and thirteen technique
 switches live in one text file, `engine/params/search.txt`. Each line is
 `name value min max` (the default and the range of each parameter are in that file itself);
 `#` starts a comment. The file is compiled into the engine, and every
@@ -321,9 +321,9 @@ line is also a UCI option, so a test can set it with `setoption name <name> valu
 Changing a line changes what the engine plays, so it goes through the gate like any other
 engine change.
 
-The five switches are `0` (off) or `1` (on). All are `0` today, so merging this stage changes
-nothing about how the bot plays. Each has a few numbers of its own, listed after the switch in
-the file.
+The thirteen switches are `0` (off) or `1` (on). The eight newer ones (`rfp` to `probcut`, below
+the first five in the table) ship at `0`, so merging them changes nothing about how the bot
+plays. Each has a few numbers of its own, listed after the switch in the file.
 
 | Switch | What it does, in plain words | Its numbers |
 |---|---|---|
@@ -332,6 +332,14 @@ the file.
 | `lmr` | Late moves in a list are rarely best, so it looks at them less deeply, and looks again properly only if one turns out to be good. | `lmr_min_depth`, `lmr_min_moves`, `lmr_base`, `lmr_div` |
 | `see` | Works out who wins a sequence of captures on one square, so obviously losing captures are tried last and ignored in the final tactical check. | none |
 | `aspiration` | Starts each deeper search by guessing the score will be near the last one, which narrows the search; widens and retries if the guess was wrong. | `asp_min_depth`, `asp_window` |
+| `rfp` | Reverse futility pruning: if the position is already so far above the bar that even a loss of a margin's worth would not matter, it stops looking and takes the score. Only near the leaves, never when a mate is in sight. | `rfp_max_depth`, `rfp_margin` |
+| `lmp` | Late-move pruning: close to the leaves, once enough moves have been tried in a quiet position, it skips the remaining quiet moves. | `lmp_max_depth`, `lmp_base` |
+| `futility` | Close to the leaves, a quiet move in a position that is far below the bar is skipped, because it is very unlikely to bring the score back up. | `fut_max_depth`, `fut_base`, `fut_margin` |
+| `cont_hist` | Remembers which replies worked well after the previous move or two, and tries those earlier. Only changes the order moves are tried in. | none |
+| `iir` | Internal iterative reductions: when there is no stored best move for a position, it looks at it a little less deeply, because the order of moves there is a guess. | `iir_min_depth` |
+| `razoring` | In a position far below the bar at low depth, it checks only captures and, if they do not rescue it, gives up on that position. | `razor_max_depth`, `razor_margin` |
+| `singular` | Singular extensions: when the stored best move is much better than every other, it looks one ply deeper on that move. Costs extra searches to find out. | `se_min_depth`, `se_margin` |
+| `probcut` | If a shallow search of the captures already beats the bar by a wide margin, it trusts that a full search would too, and stops. | `pc_min_depth`, `pc_margin` |
 
 ### Turning a switch on
 
@@ -366,6 +374,40 @@ On `accept` the box switches within ten minutes; go on to the next switch. On `r
 five are decided, open a pull request for `stage5b-enable` so `main` carries what plays. The
 anchors run by themselves after each promotion; add their rows to `docs/bench.md`.
 
+### Turning on the newer switches
+
+The eight newer switches are turned on the same way, one at a time, on their own branch,
+`search2-enable`, cut from `main` (which by then carries the first five as decided). The order:
+`rfp`, `lmp`, `futility`, `cont_hist`, `iir`, `razoring`, `singular`, `probcut`. Each is a
+separate gate, and each starts only on the owner's word.
+
+Once, to start (later switches stack on the accepted ones):
+
+```bash
+git switch -c search2-enable main
+```
+
+For each switch, in turn:
+
+```bash
+$EDITOR engine/params/search.txt             # set <switch> to 1
+(cd engine && cargo test --release)             # must be green
+(cd engine && cargo run --release -q -- bench)   # note the node count
+# add a row with that count to docs/bench.md, then
+git commit -am "enable <switch>" && git push origin search2-enable
+uv run --project ops vektr-ops status        # must show no open round
+uv run --project ops vektr-ops gate search2-enable
+```
+
+If `cargo test --release` is red after you turn a switch on, that is a real fault in the
+engine: do not wave it through, and do not gate it. On `accept` the box switches within ten
+minutes; go on to the next switch. On `reject`, `git revert` the commit (the technique stays in
+the code, switched off) and go on.
+
+When all eight are decided, open a pull request for `search2-enable` so `main` carries what
+plays, archive the matching item in the TODO, and propose a tuning run (`vektr-ops tune`, see
+below) for the numbers of the switches that were accepted.
+
 ### Tuning the numbers
 
 `vektr-ops tune <name>` looks for better values of the numbers in the file. It plays the
@@ -382,8 +424,8 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
 - Turn the switches you want on first (and have them accepted). `tune` builds the engine from
   the commit given by `--ref` (default `HEAD`) and takes the parameters, their start values and
   their ranges from that same commit, not from edits you have not committed.
-- Numbers that belong to a technique that is switched off (`null_*`, `lmr_*`, `asp_*` while
-  `null_move`, `lmr` or `aspiration` is 0) are not tuned, because they would only drift at
+- Numbers that belong to a technique that is switched off (`null_*`, `lmr_*`, `asp_*`, `rfp_*`,
+  `lmp_*`, `fut_*`, `iir_*`, `razor_*`, `se_*`, `pc_*` while the switch they belong to is 0) are not tuned, because they would only drift at
   random. The command prints one line saying what it left out. To tune one anyway, name it
   with `--only`.
 - It reads the champion's speed on the box from the store, so the `.env` must be on the laptop,
