@@ -1,5 +1,6 @@
 """`vektr-ops`: run and inspect the Vektr64 bot."""
 
+import datetime
 import json
 import os
 import subprocess
@@ -11,13 +12,15 @@ from pathlib import Path
 import psutil
 import typer
 import yaml
+import zstandard
 
 from vektr_ops import builds
 from vektr_ops import gate as gate_mod
 from vektr_ops import burst as burst_mod
 from vektr_ops import manifest, rounds, selfplay, spend
 from vektr_ops.selfplay import PER_NET
-from vektr_ops.botconfig import bot_threads, load_env, render
+from vektr_ops.book import book_path
+from vektr_ops.botconfig import SYZYGY_FILES, bot_threads, load_env, render, syzygy_count
 from vektr_ops.sizing import hash_mb
 from vektr_ops.store import Store, StoreUnavailable, open_store
 from vektr_ops.sync import engine_dir
@@ -774,6 +777,46 @@ def engine_check(root: Path) -> list[str]:
     return (done.stdout + done.stderr).strip().splitlines() or [f"netcheck exited {done.returncode}"]
 
 
+@app.command()
+def book(
+    months: int = typer.Option(12, help="How many complete months of broadcasts to use."),
+    min_elo: int = typer.Option(2400, help="Both players must be rated at least this."),
+    plies: int = typer.Option(20, help="Half-moves of each game that go into the book."),
+    min_games: int = typer.Option(5, help="A move needs this many games to enter the book."),
+) -> None:
+    """Build the bot's opening book from Lichess broadcast games."""
+    from vektr_ops import book as book_mod
+
+    root = repo_root()
+    names = book_mod.month_names(datetime.date.today(), months)
+    paths = book_mod.download_months(names, root / "state" / "book")
+    for stale in book_mod.remove_stale_months(names, root / "state" / "book"):
+        typer.echo(f"deleted {stale.name} (outside the last {months} months)")
+    counts: book_mod.Counts = {}
+    games = 0
+    for path in paths:
+        month: book_mod.Counts = {}
+        try:
+            with book_mod.open_month(path) as pgn:
+                kept = book_mod.tally(pgn, month, min_elo=min_elo, plies=plies)
+        except (zstandard.ZstdError, OSError) as error:
+            path.unlink(missing_ok=True)
+            typer.echo(f"warning: {path.name} unreadable ({error}); deleted, it is downloaded again next run")
+            continue
+        games += kept
+        for move, (score, n) in month.items():
+            slot = counts.setdefault(move, [0, 0])
+            slot[0] += score
+            slot[1] += n
+    rows = book_mod.entries(counts, min_games)
+    if not rows:
+        typer.echo("error: no book entries; the existing book is unchanged", err=True)
+        raise typer.Exit(1)
+    book_mod.write_book(book_mod.book_path(root / "bot"), rows)
+    positions = len({key for key, _, _ in rows})
+    typer.echo(f"games: {games}, positions: {positions}, entries: {len(rows)}; wrote bot/book/vektr.bin")
+
+
 @app.command("install-net")
 def install_net(run: str = typer.Argument(..., help="Run id whose network becomes the default.")) -> None:
     """Install a trained network into the engine, build it and check it against the reference."""
@@ -897,6 +940,7 @@ def play(
         engine_name="vektr",
         hash_mb=hash_mb(available_mb),
         threads=threads,
+        bot_dir=root / "bot",
     )
     text = yaml.safe_dump(config, sort_keys=False)
     config_path = root / "bot" / "config.yml"
@@ -1160,6 +1204,21 @@ def readme_stats(
         typer.echo(f"wrote {board} (the board could not be read)")
 
 
+def book_line(bot_dir: Path) -> str:
+    """The opening book, the Syzygy files and the online tablebase, as the box has them now."""
+    book = book_path(bot_dir)
+    entries = f"{book.stat().st_size // 16} entries" if book.is_file() else "none"
+    try:
+        template = yaml.safe_load((bot_dir / "config.template.yml").read_text())
+        online = bool(template["engine"]["online_moves"]["online_egtb"]["enabled"])
+    except (OSError, yaml.YAMLError, KeyError, TypeError):
+        online = False
+    return (
+        f"book: {entries}, syzygy: {syzygy_count(bot_dir)} of {SYZYGY_FILES} files, "
+        f"online tablebase: {'on' if online else 'off'}"
+    )
+
+
 @app.command()
 def status() -> None:
     """Show whether the service is running and how the account stands on Lichess."""
@@ -1172,6 +1231,7 @@ def status() -> None:
     typer.echo(f"service: {active or 'unknown'}")
     threads = min(bot_threads(load_env(repo_root())), gate_mod.machine()[0])  # as `play` does
     typer.echo(f"bot threads: {threads}, ponder {'on' if threads > 1 else 'off'}")
+    typer.echo(book_line(repo_root() / "bot"))
     store_lines(repo_root())
 
     try:

@@ -1243,6 +1243,43 @@ def test_status_shows_bot_threads(monkeypatch, tmp_path):
     assert "bot threads: 1, ponder off" in CliRunner().invoke(app, ["status"]).output
 
 
+def status_with_bot(monkeypatch, tmp_path, book_bytes):
+    import shutil
+
+    offline(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE", raising=False)
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    bot = tmp_path / "bot"
+    bot.mkdir()
+    template = Path(__file__).resolve().parents[2] / "bot" / "config.template.yml"
+    shutil.copy(template, bot / "config.template.yml")
+    if book_bytes is not None:
+        (bot / "book").mkdir()
+        (bot / "book" / "vektr.bin").write_bytes(book_bytes)
+    return CliRunner().invoke(app, ["status"]).output
+
+
+def test_status_shows_book_and_tablebases(monkeypatch, tmp_path):
+    out = status_with_bot(monkeypatch, tmp_path, bytes(32))
+    assert "book: 2 entries, syzygy: 0 of 290 files, online tablebase: on" in out
+    lines = out.splitlines()
+    i = next(i for i, line in enumerate(lines) if line.startswith("bot threads:"))
+    assert lines[i + 1].startswith("book:")
+
+
+def test_status_without_book(monkeypatch, tmp_path):
+    out = status_with_bot(monkeypatch, tmp_path, None)
+    assert "book: none, syzygy: 0 of 290 files, online tablebase: on" in out
+
+
+def test_status_online_tablebase_off_without_template(monkeypatch, tmp_path):
+    offline(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE", raising=False)
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    out = CliRunner().invoke(app, ["status"]).output
+    assert "book: none, syzygy: 0 of 290 files, online tablebase: off" in out
+
+
 def test_status_clamps_bot_threads_to_the_cores(monkeypatch, tmp_path):
     offline(monkeypatch)
     monkeypatch.delenv("VEKTR_STORE", raising=False)
@@ -1347,3 +1384,76 @@ def test_status_says_when_the_champion_was_promoted_over_its_gate(monkeypatch, t
     monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
     out = CliRunner().invoke(app, ["status"]).output
     assert f"champion: {B[:12]} (promoted over a rejected gate: threads gain)" in out
+
+
+def _zst_fixture(url, dest):
+    import zstandard
+
+    from test_book import FIXTURE
+
+    dest.write_bytes(zstandard.ZstdCompressor().compress(FIXTURE.encode()))
+
+
+def _failing_fetch(url, dest):
+    raise OSError("HTTP Error 404")
+
+
+def test_book_builds_from_downloaded_months(monkeypatch, tmp_path):
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _zst_fixture)
+    r = CliRunner().invoke(app, ["book", "--months", "1", "--min-games", "1"])
+    assert r.exit_code == 0, r.output
+    assert (tmp_path / "bot" / "book" / "vektr.bin").stat().st_size > 0
+    assert "games: 3, positions: " in r.output and "entries: " in r.output
+    assert "wrote bot/book/vektr.bin" in r.output
+
+
+def test_book_with_no_entries_keeps_the_old_book(monkeypatch, tmp_path):
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _failing_fetch)
+    old = tmp_path / "bot" / "book" / "vektr.bin"
+    old.parent.mkdir(parents=True)
+    old.write_bytes(b"known bytes")
+    r = CliRunner().invoke(app, ["book", "--months", "1"])
+    assert r.exit_code == 1 and "no book entries" in r.output
+    assert old.read_bytes() == b"known bytes"
+
+
+def test_book_skips_and_removes_an_unreadable_download(monkeypatch, tmp_path):
+    from vektr_ops.book import month_names
+    import datetime
+
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _zst_fixture)
+    good, bad = month_names(datetime.date.today(), 2)
+    cache = tmp_path / "state" / "book"
+    cache.mkdir(parents=True)
+    bad_file = cache / f"lichess_db_broadcast_{bad}.pgn.zst"
+    bad_file.write_bytes(b"this is not zstd data at all")
+    r = CliRunner().invoke(app, ["book", "--months", "2", "--min-games", "1"])
+    assert r.exit_code == 0, r.output
+    assert "games: 3, " in r.output
+    assert not bad_file.exists()
+    assert f"warning: {bad_file.name} unreadable" in r.output and "downloaded again" in r.output
+    assert (tmp_path / "bot" / "book" / "vektr.bin").exists()
+
+
+def test_book_deletes_cached_months_outside_the_window(monkeypatch, tmp_path):
+    import datetime
+
+    from vektr_ops.book import month_names
+
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _zst_fixture)
+    cache = tmp_path / "state" / "book"
+    cache.mkdir(parents=True)
+    old = cache / "lichess_db_broadcast_2001-01.pgn.zst"
+    old.write_bytes(b"old")
+    other = cache / "notes.txt"
+    other.write_bytes(b"keep")
+    (current,) = month_names(datetime.date.today(), 1)
+    r = CliRunner().invoke(app, ["book", "--months", "1", "--min-games", "1"])
+    assert r.exit_code == 0, r.output
+    assert not old.exists() and other.exists()
+    assert (cache / f"lichess_db_broadcast_{current}.pgn.zst").exists()
+    assert f"deleted {old.name}" in r.output

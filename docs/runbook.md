@@ -40,7 +40,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 
 | Command | What it does | Effect | More |
 |---|---|---|---|
-| `status` | Service state, champion, open gate, self-play count, spend, round, Lichess rating | reads only | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64) |
+| `status` | Service state, book and tablebases, champion, open gate, self-play count, spend, round, Lichess rating | reads only | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64) |
 | `opponents` | Past opponents with Vektr64's record and their bio; `--groups` totals per engine family | reads only (`--csv` writes a file) | [Opponents](#opponents-and-engine-families) |
 | `round` | One step of the automatic training round, or starts one when due; run by a timer every 30 minutes. `--dry-run` says what it would do | **spends money** (within the monthly cap), **plays the bot** after a passed gate; `--dry-run` reads only | [Automatic rounds](#automatic-rounds) |
 | `play` | Builds the engine and plays on Lichess through lichess-bot; the `vektr64` service runs it. `--dry-run` prints the bridge settings | **plays the bot** | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64), [Changing how it plays](#changing-how-it-plays) |
@@ -58,6 +58,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 | `burst` | Rents a GPU pod that trains a network, uploads it and deletes itself. `--list` and `--kill` manage pods; `--local` runs the pod's script here without RunPod | **spends money** (`--list` reads only) | [Training a network](#training-a-network) |
 | `burst-log <file>` | Uploads a failed burst's output with every token masked; the pod's script runs it, not you | writes the store | [Training a network](#training-a-network) |
 | `install-net <run>` | Makes a trained network the engine's default, builds and checks it (a commit and a gate follow) | writes `engine/nets/` and the store | [Training a network](#training-a-network), [Larger networks](#larger-networks) |
+| `book` | Downloads Lichess broadcast games and builds the bot's opening book bot/book/vektr.bin; the running bot uses a rebuilt book from its next book move | writes state/book/ and bot/book/; **plays the bot** once a book is installed | [Opening book and tablebases](#opening-book-and-tablebases) |
 | `page` | Writes the status page to `site/` (or `--out`); the sync timer runs it | writes files | [The status page](#the-status-page) |
 | `readme-stats --out DIR` | Writes the README rating chart, next-training badge and bot leaderboard; a daily GitHub workflow runs it | writes files | [README chart and leaderboard](#readme-chart-and-leaderboard) |
 
@@ -630,6 +631,36 @@ Edit `bot/config.template.yml` (time controls, opponents, matchmaking pace) and 
 - `move_overhead` and `engine.uci_options.Move Overhead`: raise these if games are lost on time.
 - Threads and pondering are not set here but in `.env`; see
   [Threads and pondering](#threads-and-pondering).
+
+## Opening book and tablebases
+
+`uv run --project ops vektr-ops book` downloads the last 12 complete months of the Lichess
+broadcast database (`state/book/lichess_db_broadcast_YYYY-MM.pgn.zst`, files already there are
+kept; a month that fails to download is skipped with a `warning:`) and writes a polyglot book,
+`bot/book/vektr.bin`. It keeps games where both players are rated 2400 or more, takes each game's
+first 20 half-moves, and keeps a move once at least 5 games played it. Options: `--months`,
+`--min-elo`, `--plies`, `--min-games`. With no entries it exits 1 and leaves the old book alone.
+The bot opens the book file on every book move, so a rebuilt book changes the live bot from its
+next book move, with no restart. That changes what the bot plays, so rebuilding it needs the
+owner's go-ahead. Only the first install needs a `vektr64` restart: `play` turns the book on
+only when the file exists as the bot starts. Each run also deletes cached months older than the
+window from `state/book/` and says so.
+
+`deploy/fetch-syzygy.sh` downloads the 290 Syzygy files for 3 to 5 pieces (about 1 GB) from
+tablebase.lichess.ovh into `bot/syzygy/` (git-ignored); rerun it after an interruption, it only
+adds files that are missing. Until all 290 are there when the bot starts, it leaves the local
+tablebase off; once on, the files are opened on each probe. Beyond 5
+pieces, up to 7, the bot asks the online Lichess tablebase when at least 20 s are left on the
+clock. `vektr-ops status` shows the book size, the Syzygy file count and the online setting.
+
+Turning these on changes what the bot plays, so it needs the owner's go-ahead. On the box: pull,
+run `vektr-ops book` and `deploy/fetch-syzygy.sh`, then `sudo systemctl restart vektr64` between
+games (a restart abandons a game in progress; `bot/config.yml` is rebuilt on every start). The
+restart is needed only for the first install; later book rebuilds apply without one.
+
+The games are from the Lichess broadcast database (database.lichess.org), licensed CC BY-SA 4.0.
+The built book is a derived work, so it is not committed: the repository is public and the
+licence is ShareAlike. Build it on each machine that plays.
 
 ## Threads and pondering
 

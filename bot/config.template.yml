@@ -1,5 +1,7 @@
-# lichess-bot settings for Vektr64. `vektr-ops play` fills in engine.dir, engine.name and
-# the Hash size for the machine it runs on and writes the result to bot/config.yml.
+# lichess-bot settings for Vektr64. `vektr-ops play` fills in engine.dir, engine.name, the Hash
+# and Threads options, ponder, the book path and the Syzygy path for the machine it runs on and
+# writes the result to bot/config.yml. It turns the book and the Syzygy tables off when their
+# files are missing (the book file, or fewer than all 290 Syzygy files).
 # The real token is never stored here: the bridge reads it from LICHESS_BOT_TOKEN.
 token: "xxxxxxxxxxxxxxxxxxxxxx"
 url: "https://lichess.org/"
@@ -12,7 +14,15 @@ engine:
   protocol: "uci"
   ponder: false
   polyglot:
-    enabled: false
+    enabled: true
+    book:
+      standard:
+        - "FILLED_BY_VEKTR_OPS"
+    # Ignored with selection: weighted_random (lichess-bot); moves with weight 0 are never picked.
+    min_weight: 1
+    selection: "weighted_random"
+    max_depth: 10
+    normalization: "none"
   draw_or_resign:
     resign_enabled: false
     offer_draw_enabled: true
@@ -30,10 +40,18 @@ engine:
     lichess_opening_explorer:
       enabled: false
     online_egtb:
-      enabled: false
+      enabled: true
+      min_time: 20
+      max_pieces: 7
+      source: "lichess"
+      move_quality: "best"
   lichess_bot_tbs:
     syzygy:
-      enabled: false
+      enabled: true
+      paths:
+        - "FILLED_BY_VEKTR_OPS"
+      max_pieces: 5
+      move_quality: "best"
     gaviota:
       enabled: false
   uci_options:
