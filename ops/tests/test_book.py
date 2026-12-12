@@ -110,3 +110,24 @@ def test_open_month_reads_zstd(tmp_path):
     counts = {}
     assert tally(open_month(path), counts, min_elo=2400, plies=20) == 3
     assert counts == run()[1]
+
+
+def test_open_month_reads_across_frames(tmp_path):
+    path = tmp_path / "m.pgn.zst"
+    c = zstandard.ZstdCompressor()
+    path.write_bytes(c.compress(FIXTURE.encode()) + c.compress(FIXTURE.encode()))
+    counts = {}
+    assert tally(open_month(path), counts, min_elo=2400, plies=20) == 6
+    assert counts[(START, e4())] == [10, 6]
+
+
+def test_illegal_move_after_the_ply_limit_keeps_the_game():
+    text = game("1-0", moves="1. e4 e5 2. Qh8 Nf6")
+    n, counts = run(text, plies=2)
+    assert n == 1 and len(counts) == 2
+
+
+def test_illegal_move_within_the_ply_limit_skips_the_game():
+    text = game("1-0", moves="1. e4 e5 2. Qh8 Nf6")
+    n, counts = run(text, plies=3)
+    assert n == 0 and counts == {}

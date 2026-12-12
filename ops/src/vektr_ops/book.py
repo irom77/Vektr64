@@ -65,6 +65,12 @@ class _Collector(chess.pgn.BaseVisitor):
     def begin_variation(self):
         return chess.pgn.SKIP
 
+    def parse_san(self, board, san):
+        """Past the ply limit a move is not parsed, so a bad one cannot discard the game."""
+        if len(self.moves) >= self.plies:
+            return chess.Move.null()
+        return board.parse_san(san)
+
     def visit_move(self, board, move):
         if len(self.moves) < self.plies:
             self.moves.append((chess.polyglot.zobrist_hash(board), encode_move(board, move)))
@@ -124,5 +130,5 @@ def write_book(path: Path, rows: list[tuple[int, int, int]]) -> None:
 
 def open_month(path: Path) -> TextIO:
     """A text stream over a .pgn.zst file."""
-    reader = zstandard.ZstdDecompressor().stream_reader(open(path, "rb"), closefd=True)
+    reader = zstandard.ZstdDecompressor().stream_reader(open(path, "rb"), closefd=True, read_across_frames=True)
     return io.TextIOWrapper(reader, encoding="utf-8", errors="replace")
