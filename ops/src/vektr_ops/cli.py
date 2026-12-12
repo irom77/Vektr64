@@ -292,6 +292,7 @@ def tune(
             result, _ = match.run_batch(
                 fastchess, a, b, tc=tc, book=book, pairs=pairs, jobs=jobs, seed=seed % 2**31,
                 workdir=root / "state" / "tune" / f"{name}-work", low_priority=False,
+                swap=seed % 2 == 1,  # fastchess handicaps the engine it lists first
             )
             if result.games == 0:
                 return 0, 0, 0
