@@ -650,7 +650,7 @@ window from `state/book/` and says so.
 tablebase.lichess.ovh into `bot/syzygy/` (git-ignored); rerun it after an interruption, it only
 adds files that are missing. Until all 290 are there when the bot starts, it leaves the local
 tablebase off; once on, the files are opened on each probe. Beyond 5
-pieces, up to 7, the bot asks the online Lichess tablebase when at least 20 s are left on the
+pieces, up to 7, the bot asks the online Lichess tablebase when at least 10 s are left on the
 clock. `vektr-ops status` shows the book size, the Syzygy file count and the online setting.
 
 Turning these on changes what the bot plays, so it needs the owner's go-ahead. On the box: pull,

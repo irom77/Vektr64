@@ -76,7 +76,7 @@ in a game now: no
 - `book`: what the bot has for the opening and the endgame. In the opening it plays book moves
   first (from Lichess broadcast games of players rated 2400 or more), then the engine. In
   endgames it uses Syzygy tablebase files (up to 5 pieces) and the online Lichess tablebase (up
-  to 7 pieces, when at least 20 seconds are left on the clock). `book: none` or `syzygy: 0 of 290
+  to 7 pieces, when at least 10 seconds are left on the clock). `book: none` or `syzygy: 0 of 290
   files` means that part is not installed yet; the owner installs it (`vektr-ops book`,
   `deploy/fetch-syzygy.sh`). The line shows the files on disk and the config template, not what
   the running service was started with: the first install needs a `vektr64` restart, since the

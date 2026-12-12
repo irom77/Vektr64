@@ -41,7 +41,7 @@ engine:
       enabled: false
     online_egtb:
       enabled: true
-      min_time: 20
+      min_time: 10
       max_pieces: 7
       source: "lichess"
       move_quality: "best"

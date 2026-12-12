@@ -91,7 +91,7 @@ def test_template_turns_on_book_and_tablebases():
         "enabled": True,
         "source": "lichess",
         "max_pieces": 7,
-        "min_time": 20,
+        "min_time": 10,
         "move_quality": "best",
     }
     for name in ("chessdb_book", "lichess_cloud_analysis", "lichess_opening_explorer"):
