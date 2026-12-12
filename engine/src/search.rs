@@ -537,9 +537,26 @@ impl Searcher {
                 {
                     continue;
                 }
-                quiets_searched += 1;
             }
             pos.play(mv);
+            if quiet {
+                // A move futility prunes does not count towards late move pruning.
+                if self.params.futility != 0
+                    && !pv_node
+                    && !in_check
+                    && ply > 0
+                    && depth <= self.params.fut_max_depth
+                    && best > -MATE_BOUND
+                    && pos.board.checkers().is_empty()
+                    && self.evals[ply].is_some_and(|eval| {
+                        eval + self.params.fut_base + self.params.fut_margin * depth <= alpha
+                    })
+                {
+                    pos.undo_to(board.clone());
+                    continue;
+                }
+                quiets_searched += 1;
+            }
             // The child probes this slot first; the accumulator update hides the memory wait.
             self.tt.prefetch(pos.board.hash());
             self.push(ply, &board, &pos.board);

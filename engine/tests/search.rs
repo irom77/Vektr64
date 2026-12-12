@@ -456,6 +456,26 @@ fn lmp_searches_fewer_nodes() {
 }
 
 #[test]
+fn futility_solves_the_tactics() {
+    solves_tactics(&[("futility", 1)], 0);
+}
+
+#[test]
+fn futility_mates_exactly() {
+    mates_exactly(&[("futility", 1)], 0);
+}
+
+#[test]
+fn futility_accumulators_match_refresh() {
+    accumulators_match(&[("futility", 1)]);
+}
+
+#[test]
+fn futility_searches_fewer_nodes() {
+    fewer_nodes(&[("futility", 1)]);
+}
+
+#[test]
 fn pvs_solves_the_tactics() {
     for &(fen, depth, mv, mb) in TACTICS {
         let mut s = searcher_sized(mb, &[("pvs", 1)]);
