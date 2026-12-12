@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-12
 
+- [x] Alternate which engine fastchess lists first in the tuning matches (`vektr-ops tune`), as
+      the gate does since PR #61: odd seeds list `minus` first, so the ~5 Elo first-listed
+      handicap no longer adds noise to every SPSA step.
 - [x] Opening book and tablebases for the Lichess bot: polyglot book from Lichess broadcast games,
       local Syzygy (up to 5 pieces) and the online tablebase (up to 7); design in
       `docs/superpowers/specs/2026-12-11-book-and-tablebases-design.md` (PR #63). On the box:

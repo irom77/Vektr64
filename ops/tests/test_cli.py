@@ -856,6 +856,17 @@ def test_tune_plays_saves_and_prints_a_table(cli, monkeypatch, tmp_path):
     assert (tmp_path / "engine" / "params" / "search.txt").read_text() == TUNE_FILE
 
 
+def test_tune_alternates_which_engine_fastchess_lists_first(cli, monkeypatch, tmp_path):
+    """fastchess handicaps the engine it lists first, so odd seeds list `minus` first, as the gate does."""
+    calls = tune_setup(monkeypatch, tmp_path)
+    r = cli("tune", "t1", "--games", "64", "--pairs", "8")
+    assert r.exit_code == 0, r.output
+    swaps = [kw["swap"] for _, _, kw in calls]
+    assert swaps == [kw["seed"] % 2 == 1 for _, _, kw in calls]
+    assert True in swaps and False in swaps
+    assert all(a.name == "plus" for a, _, _ in calls)
+
+
 def test_tune_full_tc_plays_at_the_gate_time_control(cli, monkeypatch, tmp_path):
     calls = tune_setup(monkeypatch, tmp_path)
     r = cli("tune", "t1", "--games", "16", "--pairs", "8", "--full-tc")

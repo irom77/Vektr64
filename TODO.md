@@ -35,13 +35,6 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       pruning, futility pruning, late move pruning, razoring, check extensions, singular
       extensions, internal iterative reductions, ProbCut, continuation history. Typically +5 to +50
       Elo each; free, but slow (one gate per technique).
-- [ ] Alternate which engine fastchess lists first in the tuning matches (`vektr-ops tune`), as
-      the gate does since PR #61. fastchess costs the engine it lists first about 5 Elo, and
-      `tune` always lists `plus` first (`ops/src/vektr_ops/cli.py`, `play` passes no `swap`).
-      Each step picks a fresh random ±1 direction per parameter (`ops/src/vektr_ops/tune.py`),
-      so the handicap adds noise to every step rather than a steady drift. Fix: pass
-      `swap=seed % 2 == 1` to `run_batch`, with a test. Do it before tuning the new search
-      techniques' parameters.
 
 ## Owner's items
 
