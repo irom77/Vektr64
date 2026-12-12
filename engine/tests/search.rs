@@ -812,3 +812,23 @@ fn iir_reaches_the_requested_depth_with_an_empty_table() {
     assert_eq!(r.depth, 6);
     assert!(p.legal_moves().contains(&r.best_move.unwrap()));
 }
+
+#[test]
+fn razoring_solves_the_tactics() {
+    solves_tactics(&[("razoring", 1)], 0);
+}
+
+#[test]
+fn razoring_mates_exactly() {
+    mates_exactly(&[("razoring", 1)], 0);
+}
+
+#[test]
+fn razoring_accumulators_match_refresh() {
+    accumulators_match(&[("razoring", 1)]);
+}
+
+#[test]
+fn razoring_searches_fewer_nodes() {
+    fewer_nodes(&[("razoring", 1)]);
+}

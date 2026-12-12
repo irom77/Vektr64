@@ -494,6 +494,27 @@ impl Searcher {
             }
         }
 
+        // Razoring: so far below alpha that only a capture sequence could save the node.
+        if self.params.razoring != 0
+            && !pv_node
+            && !in_check
+            && ply > 0
+            && !mate_window
+            && depth <= self.params.razor_max_depth
+        {
+            if let Some(eval) = self.evals[ply] {
+                if eval + self.params.razor_margin * depth <= alpha {
+                    let q = self.quiescence(pos, ply, alpha, alpha + 1);
+                    if self.aborted {
+                        return 0;
+                    }
+                    if q <= alpha {
+                        return q;
+                    }
+                }
+            }
+        }
+
         if self.params.null_move != 0
             && null_ok
             && !in_check
