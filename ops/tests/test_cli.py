@@ -1436,3 +1436,24 @@ def test_book_skips_and_removes_an_unreadable_download(monkeypatch, tmp_path):
     assert not bad_file.exists()
     assert f"warning: {bad_file.name} unreadable" in r.output and "downloaded again" in r.output
     assert (tmp_path / "bot" / "book" / "vektr.bin").exists()
+
+
+def test_book_deletes_cached_months_outside_the_window(monkeypatch, tmp_path):
+    import datetime
+
+    from vektr_ops.book import month_names
+
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _zst_fixture)
+    cache = tmp_path / "state" / "book"
+    cache.mkdir(parents=True)
+    old = cache / "lichess_db_broadcast_2001-01.pgn.zst"
+    old.write_bytes(b"old")
+    other = cache / "notes.txt"
+    other.write_bytes(b"keep")
+    (current,) = month_names(datetime.date.today(), 1)
+    r = CliRunner().invoke(app, ["book", "--months", "1", "--min-games", "1"])
+    assert r.exit_code == 0, r.output
+    assert not old.exists() and other.exists()
+    assert (cache / f"lichess_db_broadcast_{current}.pgn.zst").exists()
+    assert f"deleted {old.name}" in r.output

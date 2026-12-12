@@ -79,7 +79,9 @@ in a game now: no
   to 7 pieces, when at least 20 seconds are left on the clock). `book: none` or `syzygy: 0 of 290
   files` means that part is not installed yet; the owner installs it (`vektr-ops book`,
   `deploy/fetch-syzygy.sh`). The line shows the files on disk and the config template, not what
-  the running service was started with: the service picks them up after a `vektr64` restart.
+  the running service was started with: the first install needs a `vektr64` restart, since the
+  config turns them on only at start. After that a rebuilt book changes what the live bot plays
+  from its next book move, so rebuilding it needs the owner's go-ahead.
 - `anchor rating`: strength on the project's own scale against limited Stockfish. It is not a
   Lichess rating.
 - `gate`: a new version is being tested against the champion. It passes when LLR reaches the

@@ -1,6 +1,7 @@
 """Build a polyglot opening book from Lichess broadcast PGNs."""
 
 import datetime
+import http.client
 import io
 import os
 import struct
@@ -166,8 +167,13 @@ def fetch(url: str, dest: Path) -> None:
     request = urllib.request.Request(url, headers={"User-Agent": "vektr-ops"})
     try:
         with urllib.request.urlopen(request, timeout=60) as response, open(part, "wb") as out:
+            written = 0
             while chunk := response.read(1 << 20):
                 out.write(chunk)
+                written += len(chunk)
+        expected = response.headers.get("Content-Length")
+        if expected is not None and written != int(expected):
+            raise OSError(f"download cut short: {written} of {expected} bytes")
         os.replace(part, dest)
     except BaseException:
         part.unlink(missing_ok=True)
@@ -185,8 +191,19 @@ def download_months(names: list[str], directory: Path, fetch=None) -> list[Path]
         if not path.exists():
             try:
                 fetch(BROADCAST_URL.format(name), path)
-            except OSError as error:
+            except (OSError, http.client.HTTPException) as error:
                 print(f"warning: {name} not downloaded: {error}")
                 continue
         paths.append(path)
     return paths
+
+
+def remove_stale_months(names: list[str], directory: Path) -> list[Path]:
+    """Delete cached broadcast files whose month is not in names; return what was deleted."""
+    removed = []
+    for path in sorted(Path(directory).glob("lichess_db_broadcast_*.pgn.zst")):
+        month = path.name.removeprefix("lichess_db_broadcast_").removesuffix(".pgn.zst")
+        if month not in names:
+            path.unlink()
+            removed.append(path)
+    return removed

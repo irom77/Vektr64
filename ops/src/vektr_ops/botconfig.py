@@ -54,7 +54,7 @@ def render(
     polyglot["enabled"] = bool(polyglot["enabled"]) and book.is_file()
     syzygy = config["engine"]["lichess_bot_tbs"]["syzygy"]
     syzygy["paths"] = [str(bot_dir / "syzygy")]
-    syzygy["enabled"] = bool(syzygy["enabled"]) and syzygy_count(bot_dir) == SYZYGY_FILES
+    syzygy["enabled"] = bool(syzygy["enabled"]) and syzygy_count(bot_dir) >= SYZYGY_FILES
     return config
 
 

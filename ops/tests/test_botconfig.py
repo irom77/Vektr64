@@ -117,6 +117,12 @@ def test_render_with_files_turns_them_on(tmp_path):
     assert e["polyglot"]["enabled"] is True and e["lichess_bot_tbs"]["syzygy"]["enabled"] is True
 
 
+def test_more_than_the_expected_syzygy_files_is_on(tmp_path):
+    (tmp_path / "book").mkdir()
+    make_syzygy(tmp_path, wdl=146, dtz=145)
+    assert do_render(tmp_path)["engine"]["lichess_bot_tbs"]["syzygy"]["enabled"] is True
+
+
 def test_partial_syzygy_stays_off(tmp_path):
     make_syzygy(tmp_path, wdl=145, dtz=144)
     assert do_render(tmp_path)["engine"]["lichess_bot_tbs"]["syzygy"]["enabled"] is False

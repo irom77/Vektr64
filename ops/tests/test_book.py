@@ -214,3 +214,61 @@ def test_fetch_http_error_leaves_no_files(monkeypatch, tmp_path):
     with pytest.raises(OSError):
         book.fetch("https://example.invalid/m", tmp_path / "m.pgn.zst")
     assert list(tmp_path.iterdir()) == []
+
+
+def test_fetch_truncated_download_is_an_error(monkeypatch, tmp_path):
+    from vektr_ops import book
+
+    class Short:
+        headers = {"Content-Length": "100"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self, n):
+            if getattr(self, "sent", False):
+                return b""
+            self.sent = True
+            return b"x" * 40
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: Short())
+    with pytest.raises(OSError, match="40 of 100"):
+        book.fetch("https://example.invalid/m", tmp_path / "m.pgn.zst")
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_fetch_complete_download_is_kept(monkeypatch, tmp_path):
+    from vektr_ops import book
+
+    class Whole:
+        headers = {"Content-Length": "5"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self, n):
+            if getattr(self, "sent", False):
+                return b""
+            self.sent = True
+            return b"12345"
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: Whole())
+    dest = tmp_path / "m.pgn.zst"
+    book.fetch("https://example.invalid/m", dest)
+    assert dest.read_bytes() == b"12345"
+
+
+def test_download_skips_a_month_with_a_broken_chunked_response(tmp_path, capsys):
+    import http.client
+
+    def fake(url, dest):
+        raise http.client.IncompleteRead(b"abc")
+
+    assert download_months(["2026-11"], tmp_path, fake) == []
+    assert "warning: 2026-11 not downloaded" in capsys.readouterr().out

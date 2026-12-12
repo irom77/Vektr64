@@ -790,6 +790,8 @@ def book(
     root = repo_root()
     names = book_mod.month_names(datetime.date.today(), months)
     paths = book_mod.download_months(names, root / "state" / "book")
+    for stale in book_mod.remove_stale_months(names, root / "state" / "book"):
+        typer.echo(f"deleted {stale.name} (outside the last {months} months)")
     counts: book_mod.Counts = {}
     games = 0
     for path in paths:
