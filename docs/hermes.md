@@ -21,7 +21,7 @@ All are read-only. Run them in `/home/irom/Vektr64`.
 
 | Question | Command |
 |---|---|
-| Overall state: service, bot threads, champion, gate, shards, spend, round, rating | `/home/irom/.local/bin/uv run --project ops vektr-ops status` |
+| Overall state: service, bot threads, book and tablebases, champion, gate, shards, spend, round, rating | `/home/irom/.local/bin/uv run --project ops vektr-ops status` |
 | What the next training round waits for | `/home/irom/.local/bin/uv run --project ops vektr-ops round --dry-run` |
 | Are the services running? | `systemctl is-active vektr64 vektr64-worker vektr64-page vektr64-sync.timer vektr64-round.timer` |
 | Round steps (every 30 minutes) | `journalctl -u vektr64-round --since today --no-pager` |
@@ -46,6 +46,7 @@ a short timer: the machine is shared and has little memory to spare.
 ```
 service: active
 bot threads: 3, ponder on
+book: 18452 entries, syzygy: 290 of 290 files, online tablebase: on
 champion: c1051d2eabe1
 playing: c1051d2eabe1
 anchor rating: 2926 ±28
@@ -72,6 +73,13 @@ in a game now: no
   plays fewer games at once to leave the bot its cores; with 4 on the box it pauses. `bot threads:
   1, ponder off` is the original setup. The line shows the setting, not what the running service
   was started with: the owner restarts `vektr64` to apply a change.
+- `book`: what the bot has for the opening and the endgame. In the opening it plays book moves
+  first (from Lichess broadcast games of players rated 2400 or more), then the engine. In
+  endgames it uses Syzygy tablebase files (up to 5 pieces) and the online Lichess tablebase (up
+  to 7 pieces, when at least 20 seconds are left on the clock). `book: none` or `syzygy: 0 of 290
+  files` means that part is not installed yet; the owner installs it (`vektr-ops book`,
+  `deploy/fetch-syzygy.sh`). The line shows the files on disk and the config template, not what
+  the running service was started with: the service picks them up after a `vektr64` restart.
 - `anchor rating`: strength on the project's own scale against limited Stockfish. It is not a
   Lichess rating.
 - `gate`: a new version is being tested against the champion. It passes when LLR reaches the
@@ -188,7 +196,9 @@ To answer, run these read-only commands in /home/irom/Vektr64 (uv is at /home/ir
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/main/docs/bench.md   (anchor ratings)
 - /home/irom/.local/bin/uv run --project ops vektr-ops opponents [--groups [--members]]   (past opponents; results per engine family)
 `vektr-ops status` also prints `bot threads: <n>, ponder on|off` (the setting for how many cores
-the bot uses and whether it thinks on the opponent's time). A champion line ending in
+the bot uses and whether it thinks on the opponent's time) and `book: <n> entries|none, syzygy:
+<n> of 290 files, online tablebase: on|off` (the opening book and endgame tablebases the bot has;
+`none` or `0 of 290` means not installed yet). A champion line ending in
 `(promoted over a rejected gate: <reason>)` means I made that version champion by hand although
 its gate test rejected it; say so and quote the reason.
 docs/hermes.md explains every line of `vektr-ops status`, the leaderboard, the opponents table,

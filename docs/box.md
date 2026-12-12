@@ -72,6 +72,15 @@ one costs time. How to operate the bot is in `docs/runbook.md`; this file is onl
 - A pod that stays listed at RunPod holds the round until the step deletes it, ten minutes after its
   hard limit (75 minutes after launch); `vektr-ops burst --list`, then `--kill`, does it by hand.
 
+## Opening book and tablebases
+
+- Disk: the Syzygy files in `bot/syzygy/` take about 1 GB (`deploy/fetch-syzygy.sh`); the
+  broadcast downloads in `state/book/` about 200 MB. Both are git-ignored.
+- The book (`bot/book/vektr.bin`) is built on the box with `vektr-ops book` and is not committed:
+  the games are CC BY-SA 4.0 (Lichess broadcast database), so the repository stays free of it.
+- A `git pull` alone changes nothing in play. The bot reads the book and the tablebases when
+  `vektr64` starts, so restart it; that abandons a game in progress, so restart between games.
+
 ## Checking health without changing anything
 
 ```bash

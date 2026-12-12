@@ -40,7 +40,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 
 | Command | What it does | Effect | More |
 |---|---|---|---|
-| `status` | Service state, champion, open gate, self-play count, spend, round, Lichess rating | reads only | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64) |
+| `status` | Service state, book and tablebases, champion, open gate, self-play count, spend, round, Lichess rating | reads only | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64) |
 | `opponents` | Past opponents with Vektr64's record and their bio; `--groups` totals per engine family | reads only (`--csv` writes a file) | [Opponents](#opponents-and-engine-families) |
 | `round` | One step of the automatic training round, or starts one when due; run by a timer every 30 minutes. `--dry-run` says what it would do | **spends money** (within the monthly cap), **plays the bot** after a passed gate; `--dry-run` reads only | [Automatic rounds](#automatic-rounds) |
 | `play` | Builds the engine and plays on Lichess through lichess-bot; the `vektr64` service runs it. `--dry-run` prints the bridge settings | **plays the bot** | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64), [Changing how it plays](#changing-how-it-plays) |
@@ -642,7 +642,15 @@ first 20 half-moves, and keeps a move once at least 5 games played it. Options: 
 `--min-elo`, `--plies`, `--min-games`. With no entries it exits 1 and leaves the old book alone.
 Restart `vektr64` (between games) to use a new book.
 
-Syzygy tablebase files go in `bot/syzygy/` (git-ignored); how to fetch them is added with the command that does it.
+`deploy/fetch-syzygy.sh` downloads the 290 Syzygy files for 3 to 5 pieces (about 1 GB) from
+tablebase.lichess.ovh into `bot/syzygy/` (git-ignored); rerun it after an interruption, it skips
+files already there. Until all 290 are there the bot leaves the local tablebase off. Beyond 5
+pieces, up to 7, the bot asks the online Lichess tablebase when at least 20 s are left on the
+clock. `vektr-ops status` shows the book size, the Syzygy file count and the online setting.
+
+Turning these on changes what the bot plays, so it needs the owner's go-ahead. On the box: pull,
+run `vektr-ops book` and `deploy/fetch-syzygy.sh`, then `sudo systemctl restart vektr64` between
+games (a restart abandons a game in progress; `bot/config.yml` is rebuilt on every start).
 
 The games are from the Lichess broadcast database (database.lichess.org), licensed CC BY-SA 4.0.
 The built book is a derived work, so it is not committed: the repository is public and the

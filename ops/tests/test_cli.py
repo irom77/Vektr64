@@ -1243,6 +1243,43 @@ def test_status_shows_bot_threads(monkeypatch, tmp_path):
     assert "bot threads: 1, ponder off" in CliRunner().invoke(app, ["status"]).output
 
 
+def status_with_bot(monkeypatch, tmp_path, book_bytes):
+    import shutil
+
+    offline(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE", raising=False)
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    bot = tmp_path / "bot"
+    bot.mkdir()
+    template = Path(__file__).resolve().parents[2] / "bot" / "config.template.yml"
+    shutil.copy(template, bot / "config.template.yml")
+    if book_bytes is not None:
+        (bot / "book").mkdir()
+        (bot / "book" / "vektr.bin").write_bytes(book_bytes)
+    return CliRunner().invoke(app, ["status"]).output
+
+
+def test_status_shows_book_and_tablebases(monkeypatch, tmp_path):
+    out = status_with_bot(monkeypatch, tmp_path, bytes(32))
+    assert "book: 2 entries, syzygy: 0 of 290 files, online tablebase: on" in out
+    lines = out.splitlines()
+    i = next(i for i, line in enumerate(lines) if line.startswith("bot threads:"))
+    assert lines[i + 1].startswith("book:")
+
+
+def test_status_without_book(monkeypatch, tmp_path):
+    out = status_with_bot(monkeypatch, tmp_path, None)
+    assert "book: none, syzygy: 0 of 290 files, online tablebase: on" in out
+
+
+def test_status_online_tablebase_off_without_template(monkeypatch, tmp_path):
+    offline(monkeypatch)
+    monkeypatch.delenv("VEKTR_STORE", raising=False)
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    out = CliRunner().invoke(app, ["status"]).output
+    assert "book: none, syzygy: 0 of 290 files, online tablebase: off" in out
+
+
 def test_status_clamps_bot_threads_to_the_cores(monkeypatch, tmp_path):
     offline(monkeypatch)
     monkeypatch.delenv("VEKTR_STORE", raising=False)

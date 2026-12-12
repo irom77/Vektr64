@@ -19,7 +19,8 @@ from vektr_ops import gate as gate_mod
 from vektr_ops import burst as burst_mod
 from vektr_ops import manifest, rounds, selfplay, spend
 from vektr_ops.selfplay import PER_NET
-from vektr_ops.botconfig import bot_threads, load_env, render
+from vektr_ops.book import book_path
+from vektr_ops.botconfig import SYZYGY_FILES, bot_threads, load_env, render, syzygy_count
 from vektr_ops.sizing import hash_mb
 from vektr_ops.store import Store, StoreUnavailable, open_store
 from vektr_ops.sync import engine_dir
@@ -1201,6 +1202,21 @@ def readme_stats(
         typer.echo(f"wrote {board} (the board could not be read)")
 
 
+def book_line(bot_dir: Path) -> str:
+    """The opening book, the Syzygy files and the online tablebase, as the box has them now."""
+    book = book_path(bot_dir)
+    entries = f"{book.stat().st_size // 16} entries" if book.is_file() else "none"
+    try:
+        template = yaml.safe_load((bot_dir / "config.template.yml").read_text())
+        online = bool(template["engine"]["online_moves"]["online_egtb"]["enabled"])
+    except (OSError, yaml.YAMLError, KeyError, TypeError):
+        online = False
+    return (
+        f"book: {entries}, syzygy: {syzygy_count(bot_dir)} of {SYZYGY_FILES} files, "
+        f"online tablebase: {'on' if online else 'off'}"
+    )
+
+
 @app.command()
 def status() -> None:
     """Show whether the service is running and how the account stands on Lichess."""
@@ -1213,6 +1229,7 @@ def status() -> None:
     typer.echo(f"service: {active or 'unknown'}")
     threads = min(bot_threads(load_env(repo_root())), gate_mod.machine()[0])  # as `play` does
     typer.echo(f"bot threads: {threads}, ponder {'on' if threads > 1 else 'off'}")
+    typer.echo(book_line(repo_root() / "bot"))
     store_lines(repo_root())
 
     try:
