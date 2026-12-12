@@ -780,3 +780,35 @@ fn cont_hist_a_reused_searcher_matches_a_fresh_one_after_new_game() {
         assert_eq!(run(&mut reused, fen, 4), fresh, "position {i}");
     }
 }
+
+#[test]
+fn iir_solves_the_tactics() {
+    solves_tactics(&[("iir", 1)], 0);
+}
+
+#[test]
+fn iir_mates_exactly() {
+    mates_exactly(&[("iir", 1)], 0);
+}
+
+#[test]
+fn iir_accumulators_match_refresh() {
+    accumulators_match(&[("iir", 1)]);
+}
+
+#[test]
+fn iir_changes_the_node_count() {
+    let mut on5 = ON5.to_vec();
+    let off = nodes_at(&mut searcher_with(&on5), BENCH[1], 8);
+    on5.push(("iir", 1));
+    assert_ne!(nodes_at(&mut searcher_with(&on5), BENCH[1], 8), off);
+}
+
+#[test]
+fn iir_reaches_the_requested_depth_with_an_empty_table() {
+    let mut s = searcher_with(&[ON5.as_slice(), &[("iir", 1)]].concat());
+    let mut p = Position::from_fen(BENCH[1]).unwrap();
+    let r = s.search(&mut p, &Limits::depth(6), &mut |_, _| {});
+    assert_eq!(r.depth, 6);
+    assert!(p.legal_moves().contains(&r.best_move.unwrap()));
+}

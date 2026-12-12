@@ -462,6 +462,11 @@ impl Searcher {
             }
         }
 
+        // Internal iterative reduction: no table move to try first, so search shallower.
+        if self.params.iir != 0 && ply > 0 && tt_move.is_none() && depth >= self.params.iir_min_depth {
+            depth -= 1;
+        }
+
         let pv_node = beta - alpha > 1;
         let wants_eval = self.params.rfp != 0
             || self.params.lmp != 0
