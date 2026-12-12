@@ -35,11 +35,6 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       pruning, futility pruning, late move pruning, razoring, check extensions, singular
       extensions, internal iterative reductions, ProbCut, continuation history. Typically +5 to +50
       Elo each; free, but slow (one gate per technique).
-- [x] Opening book and tablebases for the Lichess bot: polyglot book from Lichess broadcast games,
-      local Syzygy (up to 5 pieces) and the online tablebase (up to 7); design in
-      `docs/superpowers/specs/2026-12-11-book-and-tablebases-design.md`. Still to do on the box,
-      with the owner's go-ahead (it changes what the bot plays): `vektr-ops book`,
-      `deploy/fetch-syzygy.sh`, then restart `vektr64` between games.
 - [ ] Alternate which engine fastchess lists first in the tuning matches (`vektr-ops tune`), as
       the gate does since PR #61. fastchess costs the engine it lists first about 5 Elo, and
       `tune` always lists `plus` first (`ops/src/vektr_ops/cli.py`, `play` passes no `swap`).

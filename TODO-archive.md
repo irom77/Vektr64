@@ -2,6 +2,18 @@
 
 Completed items from [TODO.md](TODO.md), newest first.
 
+## 2026-12-12
+
+- [x] Opening book and tablebases for the Lichess bot: polyglot book from Lichess broadcast games,
+      local Syzygy (up to 5 pieces) and the online tablebase (up to 7); design in
+      `docs/superpowers/specs/2026-12-11-book-and-tablebases-design.md` (PR #63). On the box:
+      `vektr-ops book` built `bot/book/vektr.bin` (12,444 entries), `deploy/fetch-syzygy.sh`
+      fetched 290 files (939 MB), and `vektr64` was restarted between games. The online
+      tablebase never fired in the first 14 games (the bot had 6–18 s left at 7 pieces), so its
+      `min_time` went from 20 s to 10 s (PR #64). In the 8 games after that: 33 book moves,
+      50 local Syzygy moves and 23 online tablebase moves in 5 games; every tablebase verdict
+      matched the final result.
+
 ## 2026-12-05
 
 - [x] `HF_BURST_TOKEN` set in the laptop's and the box's `.env`: the fine-grained token
