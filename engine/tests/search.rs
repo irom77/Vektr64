@@ -289,7 +289,7 @@ fn depth_one_equals_the_best_child_evaluated_from_scratch() {
     }
 }
 
-/// What this plan shipped for every parameter but the five switches (which start at 0).
+/// What this plan shipped for every parameter but the switches (which start at 0).
 /// Tests build on these so that they do not change when the params file does.
 const SHIPPED: [(&str, i32); 27] = [
     ("tm_divisor", 30),
@@ -336,7 +336,7 @@ fn searcher_on5(hash_mb: usize, extra: &[(&str, i32)]) -> Searcher {
     searcher_sized(hash_mb, &settings)
 }
 
-/// A searcher with a table of `hash_mb` MiB, the five switches off and every other
+/// A searcher with a table of `hash_mb` MiB, every switch in `SWITCHES` off and every other
 /// parameter at the value this plan shipped, then `settings` applied.
 fn searcher_sized(hash_mb: usize, settings: &[(&str, i32)]) -> Searcher {
     let mut s = Searcher::new(hash_mb);
@@ -369,7 +369,6 @@ const TACTICS: &[(&str, u32, &str, usize)] = &[
 ];
 
 /// Every `TACTICS` position still picks its move with `ON5` + `extra`, `plies_deeper` deeper.
-#[allow(dead_code)]
 fn solves_tactics(extra: &[(&str, i32)], plies_deeper: u32) {
     for &(fen, depth, mv, mb) in TACTICS {
         let mut s = searcher_on5(mb, extra);
@@ -381,7 +380,6 @@ fn solves_tactics(extra: &[(&str, i32)], plies_deeper: u32) {
 
 /// With `ON5` + `extra` the mate distances are exact: mate in two, being mated with one
 /// reply, and mate in one from a warm table.
-#[allow(dead_code)]
 fn mates_exactly(extra: &[(&str, i32)], plies_deeper: u32) {
     let d = plies_deeper;
     let mut p = Position::from_fen("r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1").unwrap();
@@ -402,7 +400,6 @@ fn mates_exactly(extra: &[(&str, i32)], plies_deeper: u32) {
 }
 
 /// With debug assertions on, every static evaluation is checked against a refresh.
-#[allow(dead_code)]
 fn accumulators_match(extra: &[(&str, i32)]) {
     for fen in TACTICAL.iter().chain(BENCH.iter()) {
         run(&mut searcher_on5(16, extra), fen, 6);
@@ -410,13 +407,32 @@ fn accumulators_match(extra: &[(&str, i32)]) {
 }
 
 /// `extra` cuts the nodes of two bench positions at depth 8 below those of `ON5` alone.
-#[allow(dead_code)]
 fn fewer_nodes(extra: &[(&str, i32)]) {
     for fen in [BENCH[1], BENCH[3]] {
         let off = nodes_at(&mut searcher_on5(16, &[]), fen, 8);
         let on = nodes_at(&mut searcher_on5(16, extra), fen, 8);
         assert!(on < off, "{fen}: {on} >= {off}");
     }
+}
+
+#[test]
+fn rfp_solves_the_tactics() {
+    solves_tactics(&[("rfp", 1)], 0);
+}
+
+#[test]
+fn rfp_mates_exactly() {
+    mates_exactly(&[("rfp", 1)], 0);
+}
+
+#[test]
+fn rfp_accumulators_match_refresh() {
+    accumulators_match(&[("rfp", 1)]);
+}
+
+#[test]
+fn rfp_searches_fewer_nodes() {
+    fewer_nodes(&[("rfp", 1)]);
 }
 
 #[test]

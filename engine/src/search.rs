@@ -160,6 +160,9 @@ fn lmr_table(p: &Params) -> Box<[[u8; 64]; 64]> {
     table
 }
 
+/// Scores at or beyond this are mate scores; pruning rules that trust a margin stay off near them.
+const MATE_BOUND: i32 = MATE - MAX_PLY as i32;
+
 pub struct Searcher {
     stop: Arc<AtomicBool>,
     /// A second stop flag owned by a pool, which uses it to end helpers without touching `stop`.
@@ -184,6 +187,9 @@ pub struct Searcher {
     net: Arc<Network>,
     /// One accumulator per ply, allocated once; `accs[ply]` matches the position at `ply`.
     accs: Vec<Accumulator>,
+    /// Static evaluation of the node at each ply on the current path; `None` when in check or
+    /// when no technique that reads it is on.
+    evals: [Option<i32>; MAX_PLY + 1],
 }
 
 impl Searcher {
@@ -213,6 +219,7 @@ impl Searcher {
             lmr_table: lmr_table(&Params::default()),
             params: Params::default(),
             accs: vec![blank; MAX_PLY + 1],
+            evals: [None; MAX_PLY + 1],
             net,
         }
     }
@@ -435,7 +442,8 @@ impl Searcher {
         let board = pos.board.clone();
         let hash = board.hash();
         let mut tt_move = None;
-        if let Some(entry) = self.tt.probe(hash, ply) {
+        let tt_entry = self.tt.probe(hash, ply);
+        if let Some(entry) = tt_entry {
             tt_move = entry.mv;
             if ply > 0 && entry.depth as i32 >= depth {
                 let usable = match entry.bound {
@@ -449,13 +457,40 @@ impl Searcher {
             }
         }
 
+        let pv_node = beta - alpha > 1;
+        let wants_eval = self.params.rfp != 0
+            || self.params.lmp != 0
+            || self.params.futility != 0
+            || self.params.razoring != 0
+            || self.params.probcut != 0;
+        self.evals[ply] = if in_check || !wants_eval { None } else { Some(self.eval(ply, &board)) };
+        let improving = match (ply >= 2, self.evals[ply], if ply >= 2 { self.evals[ply - 2] } else { None }) {
+            (true, Some(now), Some(before)) => (now > before) as i32,
+            _ => 0,
+        };
+        let mate_window = alpha.abs() >= MATE_BOUND || beta.abs() >= MATE_BOUND;
+
+        if self.params.rfp != 0
+            && !pv_node
+            && !in_check
+            && ply > 0
+            && !mate_window
+            && depth <= self.params.rfp_max_depth
+        {
+            if let Some(eval) = self.evals[ply] {
+                if eval - self.params.rfp_margin * (depth - improving) >= beta {
+                    return eval;
+                }
+            }
+        }
+
         if self.params.null_move != 0
             && null_ok
             && !in_check
             && ply > 0
             && depth >= self.params.null_min_depth
             && beta.abs() < MATE - MAX_PLY as i32
-            && self.eval(ply, &board) >= beta
+            && self.evals[ply].unwrap_or_else(|| self.eval(ply, &board)) >= beta
             && has_piece(&board)
         {
             let reduction = self.params.null_base + depth / self.params.null_depth_div;
