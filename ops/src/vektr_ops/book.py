@@ -1,9 +1,11 @@
 """Build a polyglot opening book from Lichess broadcast PGNs."""
 
+import datetime
 import io
 import os
 import struct
 import tempfile
+import urllib.request
 from pathlib import Path
 from typing import TextIO
 
@@ -132,3 +134,59 @@ def open_month(path: Path) -> TextIO:
     """A text stream over a .pgn.zst file."""
     reader = zstandard.ZstdDecompressor().stream_reader(open(path, "rb"), closefd=True, read_across_frames=True)
     return io.TextIOWrapper(reader, encoding="utf-8", errors="replace")
+
+
+BROADCAST_URL = "https://database.lichess.org/broadcast/lichess_db_broadcast_{}.pgn.zst"
+
+
+def book_path(bot_dir: Path) -> Path:
+    return Path(bot_dir) / "book" / "vektr.bin"
+
+
+def month_names(today: datetime.date, months: int) -> list[str]:
+    """The last `months` complete months before today's, newest first, as YYYY-MM."""
+    names = []
+    year, month = today.year, today.month
+    for _ in range(months):
+        month -= 1
+        if month == 0:
+            year, month = year - 1, 12
+        names.append(f"{year:04d}-{month:02d}")
+    return names
+
+
+def month_file(name: str, directory: Path) -> Path:
+    return Path(directory) / f"lichess_db_broadcast_{name}.pgn.zst"
+
+
+def fetch(url: str, dest: Path) -> None:
+    """Download url to dest through a .part file; raises OSError on any failure."""
+    dest = Path(dest)
+    part = dest.with_suffix(".part")
+    request = urllib.request.Request(url, headers={"User-Agent": "vektr-ops"})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response, open(part, "wb") as out:
+            while chunk := response.read(1 << 20):
+                out.write(chunk)
+        os.replace(part, dest)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
+
+
+def download_months(names: list[str], directory: Path, fetch=None) -> list[Path]:
+    """Fetch the months not already in directory; a failed month is warned about and skipped."""
+    fetch = fetch or globals()["fetch"]
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name in names:
+        path = month_file(name, directory)
+        if not path.exists():
+            try:
+                fetch(BROADCAST_URL.format(name), path)
+            except OSError as error:
+                print(f"warning: {name} not downloaded: {error}")
+                continue
+        paths.append(path)
+    return paths

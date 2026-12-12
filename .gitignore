@@ -9,3 +9,5 @@ tools/
 builds/
 site/
 state/
+bot/book/
+bot/syzygy/

@@ -1,5 +1,6 @@
 """`vektr-ops`: run and inspect the Vektr64 bot."""
 
+import datetime
 import json
 import os
 import subprocess
@@ -772,6 +773,33 @@ def engine_check(root: Path) -> list[str]:
     if done.returncode == 0:
         return []
     return (done.stdout + done.stderr).strip().splitlines() or [f"netcheck exited {done.returncode}"]
+
+
+@app.command()
+def book(
+    months: int = typer.Option(12, help="How many complete months of broadcasts to use."),
+    min_elo: int = typer.Option(2400, help="Both players must be rated at least this."),
+    plies: int = typer.Option(20, help="Half-moves of each game that go into the book."),
+    min_games: int = typer.Option(5, help="A move needs this many games to enter the book."),
+) -> None:
+    """Build the bot's opening book from Lichess broadcast games."""
+    from vektr_ops import book as book_mod
+
+    root = repo_root()
+    names = book_mod.month_names(datetime.date.today(), months)
+    paths = book_mod.download_months(names, root / "state" / "book")
+    counts: book_mod.Counts = {}
+    games = 0
+    for path in paths:
+        with book_mod.open_month(path) as pgn:
+            games += book_mod.tally(pgn, counts, min_elo=min_elo, plies=plies)
+    rows = book_mod.entries(counts, min_games)
+    if not rows:
+        typer.echo("error: no book entries; the existing book is unchanged", err=True)
+        raise typer.Exit(1)
+    book_mod.write_book(book_mod.book_path(root / "bot"), rows)
+    positions = len({key for key, _, _ in rows})
+    typer.echo(f"games: {games}, positions: {positions}, entries: {len(rows)}; wrote bot/book/vektr.bin")
 
 
 @app.command("install-net")

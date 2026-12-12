@@ -1347,3 +1347,36 @@ def test_status_says_when_the_champion_was_promoted_over_its_gate(monkeypatch, t
     monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
     out = CliRunner().invoke(app, ["status"]).output
     assert f"champion: {B[:12]} (promoted over a rejected gate: threads gain)" in out
+
+
+def _zst_fixture(url, dest):
+    import zstandard
+
+    from test_book import FIXTURE
+
+    dest.write_bytes(zstandard.ZstdCompressor().compress(FIXTURE.encode()))
+
+
+def _failing_fetch(url, dest):
+    raise OSError("HTTP Error 404")
+
+
+def test_book_builds_from_downloaded_months(monkeypatch, tmp_path):
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _zst_fixture)
+    r = CliRunner().invoke(app, ["book", "--months", "1", "--min-games", "1"])
+    assert r.exit_code == 0, r.output
+    assert (tmp_path / "bot" / "book" / "vektr.bin").stat().st_size > 0
+    assert "games: 3, positions: " in r.output and "entries: " in r.output
+    assert "wrote bot/book/vektr.bin" in r.output
+
+
+def test_book_with_no_entries_keeps_the_old_book(monkeypatch, tmp_path):
+    monkeypatch.setattr("vektr_ops.cli.repo_root", lambda: tmp_path)
+    monkeypatch.setattr("vektr_ops.book.fetch", _failing_fetch)
+    old = tmp_path / "bot" / "book" / "vektr.bin"
+    old.parent.mkdir(parents=True)
+    old.write_bytes(b"known bytes")
+    r = CliRunner().invoke(app, ["book", "--months", "1"])
+    assert r.exit_code == 1 and "no book entries" in r.output
+    assert old.read_bytes() == b"known bytes"

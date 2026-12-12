@@ -58,6 +58,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 | `burst` | Rents a GPU pod that trains a network, uploads it and deletes itself. `--list` and `--kill` manage pods; `--local` runs the pod's script here without RunPod | **spends money** (`--list` reads only) | [Training a network](#training-a-network) |
 | `burst-log <file>` | Uploads a failed burst's output with every token masked; the pod's script runs it, not you | writes the store | [Training a network](#training-a-network) |
 | `install-net <run>` | Makes a trained network the engine's default, builds and checks it (a commit and a gate follow) | writes `engine/nets/` and the store | [Training a network](#training-a-network), [Larger networks](#larger-networks) |
+| `book` | Downloads Lichess broadcast games and builds the bot's opening book bot/book/vektr.bin; restart vektr64 to use it | writes state/book/ and bot/book/ | [Opening book and tablebases](#opening-book-and-tablebases) |
 | `page` | Writes the status page to `site/` (or `--out`); the sync timer runs it | writes files | [The status page](#the-status-page) |
 | `readme-stats --out DIR` | Writes the README rating chart, next-training badge and bot leaderboard; a daily GitHub workflow runs it | writes files | [README chart and leaderboard](#readme-chart-and-leaderboard) |
 
@@ -630,6 +631,22 @@ Edit `bot/config.template.yml` (time controls, opponents, matchmaking pace) and 
 - `move_overhead` and `engine.uci_options.Move Overhead`: raise these if games are lost on time.
 - Threads and pondering are not set here but in `.env`; see
   [Threads and pondering](#threads-and-pondering).
+
+## Opening book and tablebases
+
+`uv run --project ops vektr-ops book` downloads the last 12 complete months of the Lichess
+broadcast database (`state/book/lichess_db_broadcast_YYYY-MM.pgn.zst`, files already there are
+kept; a month that fails to download is skipped with a `warning:`) and writes a polyglot book,
+`bot/book/vektr.bin`. It keeps games where both players are rated 2400 or more, takes each game's
+first 20 half-moves, and keeps a move once at least 5 games played it. Options: `--months`,
+`--min-elo`, `--plies`, `--min-games`. With no entries it exits 1 and leaves the old book alone.
+Restart `vektr64` (between games) to use a new book.
+
+Syzygy tablebase files go in `bot/syzygy/` (git-ignored); how to fetch them is added with the command that does it.
+
+The games are from the Lichess broadcast database (database.lichess.org), licensed CC BY-SA 4.0.
+The built book is a derived work, so it is not committed: the repository is public and the
+licence is ShareAlike. Build it on each machine that plays.
 
 ## Threads and pondering
 

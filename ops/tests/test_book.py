@@ -5,7 +5,18 @@ import chess
 import chess.polyglot
 import zstandard
 
-from vektr_ops.book import encode_move, entries, open_month, tally, write_book
+import datetime
+
+from vektr_ops.book import (
+    book_path,
+    download_months,
+    encode_move,
+    entries,
+    month_names,
+    open_month,
+    tally,
+    write_book,
+)
 
 
 def game(result="1-0", white="2500", black="2500", moves="1. e4 e5 2. Nf3", extra=""):
@@ -131,3 +142,31 @@ def test_illegal_move_within_the_ply_limit_skips_the_game():
     text = game("1-0", moves="1. e4 e5 2. Qh8 Nf6")
     n, counts = run(text, plies=3)
     assert n == 0 and counts == {}
+
+
+def test_month_names():
+    assert month_names(datetime.date(2026, 12, 11), 2) == ["2026-11", "2026-10"]
+    assert month_names(datetime.date(2027, 1, 5), 2) == ["2026-12", "2026-11"]
+
+
+def test_book_path(tmp_path):
+    assert book_path(tmp_path) == tmp_path / "book" / "vektr.bin"
+
+
+def test_download_skips_present_and_survives_failures(tmp_path, capsys):
+    (tmp_path / "lichess_db_broadcast_2026-11.pgn.zst").write_bytes(b"old")
+    urls = []
+
+    def fake(url, dest):
+        urls.append(url)
+        if "2026-10" in url:
+            raise OSError("HTTP Error 404")
+        dest.write_bytes(b"new")
+
+    got = download_months(["2026-11", "2026-10", "2026-09"], tmp_path, fake)
+    assert got == [tmp_path / "lichess_db_broadcast_2026-11.pgn.zst", tmp_path / "lichess_db_broadcast_2026-09.pgn.zst"]
+    assert urls == [
+        "https://database.lichess.org/broadcast/lichess_db_broadcast_2026-10.pgn.zst",
+        "https://database.lichess.org/broadcast/lichess_db_broadcast_2026-09.pgn.zst",
+    ]
+    assert "warning: 2026-10 not downloaded: HTTP Error 404" in capsys.readouterr().out
