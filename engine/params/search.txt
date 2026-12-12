@@ -11,7 +11,7 @@ null_move 1 0 1
 lmr 1 0 1
 see 1 0 1
 aspiration 1 0 1
-rfp 0 0 1
+rfp 1 0 1
 lmp 0 0 1
 futility 0 0 1
 cont_hist 0 0 1
