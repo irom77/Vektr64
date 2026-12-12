@@ -522,8 +522,23 @@ impl Searcher {
         let alpha_start = alpha;
         let mut best_move = None;
         let mut best = -INF;
+        let mut quiets_searched = 0;
         for i in 0..list.len {
             let mv = list.pick(i);
+            let quiet = mv.promotion.is_none() && !is_capture(&board, mv);
+            if quiet {
+                if self.params.lmp != 0
+                    && !pv_node
+                    && !in_check
+                    && ply > 0
+                    && depth <= self.params.lmp_max_depth
+                    && best > -MATE_BOUND
+                    && quiets_searched >= (self.params.lmp_base + depth * depth) / (2 - improving)
+                {
+                    continue;
+                }
+                quiets_searched += 1;
+            }
             pos.play(mv);
             // The child probes this slot first; the accumulator update hides the memory wait.
             self.tt.prefetch(pos.board.hash());

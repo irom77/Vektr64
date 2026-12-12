@@ -436,6 +436,26 @@ fn rfp_searches_fewer_nodes() {
 }
 
 #[test]
+fn lmp_solves_the_tactics() {
+    solves_tactics(&[("lmp", 1)], 0);
+}
+
+#[test]
+fn lmp_mates_exactly() {
+    mates_exactly(&[("lmp", 1)], 0);
+}
+
+#[test]
+fn lmp_accumulators_match_refresh() {
+    accumulators_match(&[("lmp", 1)]);
+}
+
+#[test]
+fn lmp_searches_fewer_nodes() {
+    fewer_nodes(&[("lmp", 1)]);
+}
+
+#[test]
 fn pvs_solves_the_tactics() {
     for &(fen, depth, mv, mb) in TACTICS {
         let mut s = searcher_sized(mb, &[("pvs", 1)]);
