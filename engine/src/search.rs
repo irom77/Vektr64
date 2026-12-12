@@ -193,6 +193,8 @@ pub struct Searcher {
     /// The piece and destination of the move that led to each ply; `None` at the root and after
     /// a null move.
     stack: [PieceTo; MAX_PLY + 1],
+    /// The move a singular verification search skips at each ply; `None` outside one.
+    excluded: [Option<Move>; MAX_PLY + 1],
 }
 
 impl Searcher {
@@ -224,6 +226,7 @@ impl Searcher {
             accs: vec![blank; MAX_PLY + 1],
             evals: [None; MAX_PLY + 1],
             stack: [None; MAX_PLY + 1],
+            excluded: [None; MAX_PLY + 1],
             net,
         }
     }
@@ -450,7 +453,7 @@ impl Searcher {
         let tt_entry = self.tt.probe(hash, ply);
         if let Some(entry) = tt_entry {
             tt_move = entry.mv;
-            if ply > 0 && entry.depth as i32 >= depth {
+            if ply > 0 && self.excluded[ply].is_none() && entry.depth as i32 >= depth {
                 let usable = match entry.bound {
                     Bound::Exact => true,
                     Bound::Lower => entry.score >= beta,
@@ -463,7 +466,12 @@ impl Searcher {
         }
 
         // Internal iterative reduction: no table move to try first, so search shallower.
-        if self.params.iir != 0 && ply > 0 && tt_move.is_none() && depth >= self.params.iir_min_depth {
+        if self.params.iir != 0
+            && ply > 0
+            && self.excluded[ply].is_none()
+            && tt_move.is_none()
+            && depth >= self.params.iir_min_depth
+        {
             depth -= 1;
         }
 
@@ -484,6 +492,7 @@ impl Searcher {
             && !pv_node
             && !in_check
             && ply > 0
+            && self.excluded[ply].is_none()
             && !mate_window
             && depth <= self.params.rfp_max_depth
         {
@@ -499,6 +508,7 @@ impl Searcher {
             && !pv_node
             && !in_check
             && ply > 0
+            && self.excluded[ply].is_none()
             && !mate_window
             && depth <= self.params.razor_max_depth
         {
@@ -519,6 +529,7 @@ impl Searcher {
             && null_ok
             && !in_check
             && ply > 0
+            && self.excluded[ply].is_none()
             && depth >= self.params.null_min_depth
             && beta.abs() < MATE - MAX_PLY as i32
             && self.evals[ply].unwrap_or_else(|| self.eval(ply, &board)) >= beta
@@ -540,6 +551,35 @@ impl Searcher {
             }
         }
 
+        // Singular extension: if every move but the table move fails well below the table score,
+        // the table move is the only good one and gets an extra ply.
+        let mut ext = 0;
+        if self.params.singular != 0
+            && ply > 0
+            && !in_check
+            && self.excluded[ply].is_none()
+            && depth >= self.params.se_min_depth
+            && ply < 2 * self.root_depth as usize
+        {
+            if let (Some(entry), Some(tt_mv)) = (tt_entry, tt_move) {
+                if entry.bound != Bound::Upper
+                    && entry.depth as i32 >= depth - 3
+                    && entry.score.abs() < MATE_BOUND
+                {
+                    let sb = entry.score - self.params.se_margin * depth;
+                    self.excluded[ply] = Some(tt_mv);
+                    let s = self.negamax(pos, (depth - 1) / 2, ply, sb - 1, sb, false);
+                    self.excluded[ply] = None;
+                    // The verification's line is not this node's line.
+                    self.pv[ply].clear();
+                    if self.aborted {
+                        return 0;
+                    }
+                    ext = (s < sb) as i32;
+                }
+            }
+        }
+
         let cont = (self.params.cont_hist != 0)
             .then(|| [self.stack[ply], if ply > 0 { self.stack[ply - 1] } else { None }]);
         let mut list = MoveList::new();
@@ -550,6 +590,9 @@ impl Searcher {
             false
         });
         if list.len == 0 {
+            if self.excluded[ply].is_some() {
+                return alpha;
+            }
             return if in_check { -(MATE - ply as i32) } else { 0 };
         }
 
@@ -559,6 +602,9 @@ impl Searcher {
         let mut quiets_searched = 0;
         for i in 0..list.len {
             let mv = list.pick(i);
+            if self.excluded[ply] == Some(mv) {
+                continue;
+            }
             let quiet = mv.promotion.is_none() && !is_capture(&board, mv);
             if quiet {
                 if self.params.lmp != 0
@@ -595,6 +641,7 @@ impl Searcher {
             self.tt.prefetch(pos.board.hash());
             self.push(ply, &board, &pos.board);
             self.stack[ply + 1] = Some(piece_to(&board, mv));
+            let new_depth = if ext != 0 && Some(mv) == tt_move { depth } else { depth - 1 };
             let mut reduced = false;
             let mut score = 0;
             if self.params.lmr != 0
@@ -610,21 +657,21 @@ impl Searcher {
                     r -= 1;
                 }
                 if r > 0 {
-                    score = -self.negamax(pos, depth - 1 - r, ply + 1, -alpha - 1, -alpha, true);
+                    score = -self.negamax(pos, new_depth - r, ply + 1, -alpha - 1, -alpha, true);
                     reduced = true;
                 }
             }
             if !reduced || (score > alpha && !self.aborted) {
                 score = if self.params.pvs != 0 && i > 0 {
                     // Later moves are expected to fail low: try the null window first.
-                    let s = -self.negamax(pos, depth - 1, ply + 1, -alpha - 1, -alpha, true);
+                    let s = -self.negamax(pos, new_depth, ply + 1, -alpha - 1, -alpha, true);
                     if s > alpha && s < beta && !self.aborted {
-                        -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                        -self.negamax(pos, new_depth, ply + 1, -beta, -alpha, true)
                     } else {
                         s
                     }
                 } else {
-                    -self.negamax(pos, depth - 1, ply + 1, -beta, -alpha, true)
+                    -self.negamax(pos, new_depth, ply + 1, -beta, -alpha, true)
                 };
             }
             pos.undo_to(board.clone());
@@ -649,6 +696,11 @@ impl Searcher {
             }
         }
 
+        if best == -INF {
+            // Only reachable in an excluded search that had no other move to try.
+            debug_assert!(self.excluded[ply].is_some());
+            return alpha;
+        }
         let bound = if best >= beta {
             Bound::Lower
         } else if best > alpha_start {
@@ -656,7 +708,9 @@ impl Searcher {
         } else {
             Bound::Upper
         };
-        self.tt.store(hash, ply, Entry { mv: best_move, score: best, depth: depth.min(255) as u8, bound });
+        if self.excluded[ply].is_none() {
+            self.tt.store(hash, ply, Entry { mv: best_move, score: best, depth: depth.min(255) as u8, bound });
+        }
         best
     }
 
@@ -724,5 +778,27 @@ impl Searcher {
             }
         }
         best
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_excluded_search_with_no_other_move_returns_alpha() {
+        let mut pos = Position::from_fen("k7/p1K4p/P7/7P/8/8/8/8 b - - 0 1").unwrap();
+        let moves = pos.legal_moves();
+        assert_eq!(moves.len(), 1);
+        assert!(pos.board.checkers().is_empty());
+        let only = moves[0];
+        assert_eq!(pos.move_to_uci(only), "h7h6");
+
+        let mut s = Searcher::new(1);
+        assert!(s.set_param("singular", 1));
+        s.accs[0] = Accumulator::refresh(&s.net, &pos.board);
+        s.accs[1] = Accumulator::refresh(&s.net, &pos.board);
+        s.excluded[1] = Some(only);
+        assert_eq!(s.negamax(&mut pos, 4, 1, -50, -49, false), -50);
     }
 }

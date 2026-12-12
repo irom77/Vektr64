@@ -832,3 +832,51 @@ fn razoring_accumulators_match_refresh() {
 fn razoring_searches_fewer_nodes() {
     fewer_nodes(&[("razoring", 1)]);
 }
+
+#[test]
+fn singular_solves_the_tactics() {
+    solves_tactics(&[("singular", 1), ("se_min_depth", 6)], 0);
+}
+
+#[test]
+fn singular_mates_exactly() {
+    mates_exactly(&[("singular", 1), ("se_min_depth", 6)], 0);
+}
+
+#[test]
+fn singular_accumulators_match_refresh() {
+    accumulators_match(&[("singular", 1), ("se_min_depth", 6)]);
+}
+
+#[test]
+fn singular_completes_depth_10_on_the_bench_positions() {
+    for fen in BENCH {
+        let mut p = Position::from_fen(fen).unwrap();
+        let r = searcher_with(&[ON5.as_slice(), &[("singular", 1), ("se_min_depth", 6)]].concat())
+            .search(&mut p, &Limits::depth(10), &mut |_, _| {});
+        assert_eq!(r.depth, 10, "{fen}");
+    }
+}
+
+#[test]
+fn singular_pv_is_legal_and_starts_with_the_best_move() {
+    let mut p = Position::from_fen(BENCH[1]).unwrap();
+    let r = searcher_with(&[ON5.as_slice(), &[("singular", 1), ("se_min_depth", 6)]].concat())
+        .search(&mut p, &Limits::depth(10), &mut |_, _| {});
+    assert_eq!(r.pv[0], r.best_move.unwrap());
+    for m in &r.pv {
+        assert!(p.legal_moves().contains(m));
+        p.play(*m);
+    }
+}
+
+#[test]
+fn singular_changes_the_node_count() {
+    let off = nodes_at(&mut searcher_with(&ON5), BENCH[1], 10);
+    let on = nodes_at(
+        &mut searcher_with(&[ON5.as_slice(), &[("singular", 1), ("se_min_depth", 6)]].concat()),
+        BENCH[1],
+        10,
+    );
+    assert_ne!(on, off);
+}
