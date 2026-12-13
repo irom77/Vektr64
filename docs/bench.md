@@ -26,7 +26,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | time-management values from the tuning run `tm2` (10,000 games at the full gate time control: `tm_divisor` 26, `tm_soft_pct` 53, `tm_hard_pct` 223), same network; gate: accepted after 1,500 games, +20 ±11 Elo. Fixed-depth bench is blind to time management, so the node count is unchanged | 461,695 | 2.7M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | threads and pondering, 1-thread search unchanged (commit 564e4f8) | 461,695 | not measured | not measured |
 | 0.2.0 (stage 5c) | `rfp` (reverse futility pruning) switched on, same network; gate: accepted after 600 games, +60.8 ±17.7 Elo | 157,574 | 0.7M (too short a run to time well) | not measured |
-| 0.2.0 (stage 5c) | `lmp` (late move pruning) switched on as well, same network | 62,725 | 1.3M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `lmp` (late move pruning) switched on as well, same network; gate: rejected after 400 games, -82.3 ±24.4 Elo, switched back off | 62,725 | 1.3M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
