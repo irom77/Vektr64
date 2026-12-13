@@ -25,7 +25,8 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | network c9ee099b76bb0f48, width 512, from the first automatic round (run auto-20261204-1: 180 minutes on a GPU under $0.60/h, 90M positions including the newest 120 self-play shards, 168 passes over the data, validation loss 0.00722); gate: accepted after 800 games, +55 ±18 Elo against network 3fad99202ea0ef13 | 461,695 | 2.6M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | time-management values from the tuning run `tm2` (10,000 games at the full gate time control: `tm_divisor` 26, `tm_soft_pct` 53, `tm_hard_pct` 223), same network; gate: accepted after 1,500 games, +20 ±11 Elo. Fixed-depth bench is blind to time management, so the node count is unchanged | 461,695 | 2.7M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | threads and pondering, 1-thread search unchanged (commit 564e4f8) | 461,695 | not measured | not measured |
-| 0.2.0 (stage 5c) | `rfp` (reverse futility pruning) switched on, same network | 157,574 | 0.7M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `rfp` (reverse futility pruning) switched on, same network; gate: accepted after 600 games, +60.8 ±17.7 Elo | 157,574 | 0.7M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `lmp` (late move pruning) switched on as well, same network | 62,725 | 1.3M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
