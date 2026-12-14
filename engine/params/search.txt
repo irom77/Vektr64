@@ -16,7 +16,7 @@ lmp 0 0 1
 futility 1 0 1
 cont_hist 0 0 1
 iir 0 0 1
-razoring 0 0 1
+razoring 1 0 1
 singular 0 0 1
 probcut 0 0 1
 # Null move
