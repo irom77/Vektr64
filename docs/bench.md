@@ -28,7 +28,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | `rfp` (reverse futility pruning) switched on, same network; gate: accepted after 600 games, +60.8 ±17.7 Elo | 157,574 | 0.7M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `lmp` (late move pruning) switched on as well, same network; gate: rejected after 400 games, -82.3 ±24.4 Elo, switched back off | 62,725 | 1.3M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `futility` (futility pruning) switched on, with `rfp`, same network; gate: accepted after 600 games, +41.3 ±16.1 Elo | 116,860 | 2.0M (too short a run to time well) | not measured |
-| 0.2.0 (stage 5c) | `cont_hist` (continuation history) switched on, with `rfp` and `futility`, same network | 113,080 | 1.8M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `cont_hist` (continuation history) switched on, with `rfp` and `futility`, same network; gate: rejected after 13,300 games, +0.5 ±3.5 Elo (no measurable gain), switched back off | 113,080 | 1.8M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
