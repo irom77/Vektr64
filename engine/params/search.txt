@@ -18,7 +18,7 @@ cont_hist 0 0 1
 iir 0 0 1
 razoring 1 0 1
 singular 0 0 1
-probcut 0 0 1
+probcut 1 0 1
 # Null move
 null_min_depth 2 2 6
 null_base 2 2 5
