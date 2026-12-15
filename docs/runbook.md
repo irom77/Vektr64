@@ -313,7 +313,7 @@ working-tree engine instead of the champion.
 
 ## Search techniques and tuning
 
-The engine's search constants (how it spends its clock, how it orders moves) and thirteen technique
+The engine's search constants (how it spends its clock, how it orders moves) and fourteen technique
 switches live in one text file, `engine/params/search.txt`. Each line is
 `name value min max` (the default and the range of each parameter are in that file itself);
 `#` starts a comment. The file is compiled into the engine, and every
@@ -321,9 +321,9 @@ line is also a UCI option, so a test can set it with `setoption name <name> valu
 Changing a line changes what the engine plays, so it goes through the gate like any other
 engine change.
 
-The thirteen switches are `0` (off) or `1` (on). The eight newer ones (`rfp` to `probcut`, below
+The fourteen switches are `0` (off) or `1` (on). The newer ones (`rfp` to `history_malus`, below
 the first five in the table) ship at `0`, so merging them changes nothing about how the bot
-plays. Each has a few numbers of its own, listed after the switch in the file.
+plays; each is turned on only after its gate. Of those, `rfp`, `futility`, `razoring` and `history_malus` are on. Each has a few numbers of its own, listed after the switch in the file.
 
 | Switch | What it does, in plain words | Its numbers |
 |---|---|---|
@@ -340,6 +340,7 @@ plays. Each has a few numbers of its own, listed after the switch in the file.
 | `razoring` | In a position far below the bar at low depth, it checks only captures and, if they do not rescue it, gives up on that position. | `razor_max_depth`, `razor_margin` |
 | `singular` | Singular extensions: when the stored best move is much better than every other, it looks one ply deeper on that move. Costs extra searches to find out. | `se_min_depth`, `se_margin` |
 | `probcut` | If a shallow search of the captures already beats the bar by a wide margin, it trusts that a full search would too, and stops. | `pc_min_depth`, `pc_margin` |
+| `history_malus` | When a quiet move causes a cutoff, the quiet moves tried before it there are marked down as well, and every mark is pulled back towards zero. Without it, a quiet move that failed ranks the same as one never tried. Only changes the order moves are tried in. | none (uses `history_max`) |
 
 ### Turning a switch on
 

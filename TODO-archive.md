@@ -4,6 +4,12 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-15
 
+- [x] Quiet-move history that can fall as well as rise: switch `history_malus` (branch
+      `history-gravity`). A probe refuted saturation (1 of 8,192 cells at the cap after 80
+      plies at depth 12) but found ~80% of cells at 0, so failed and untried quiets tied. Now
+      the quiets tried before a cutoff lose what the cutoff move gains, and every update is
+      pulled towards zero, in both history tables. Gate: accepted after 1,000 games,
+      +31.7 ±13.7 Elo; champion `143e4b560376-88dc106b`.
 - [x] Eight more search techniques, each behind its own switch in `engine/params/search.txt`
       (PR #68), gated one at a time on `search2-enable` against the champion of the moment, same
       network 88dc106bff3e2904. Accepted: `rfp` +60.8 ±17.7 Elo (600 games), `futility`

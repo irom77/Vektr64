@@ -647,6 +647,9 @@ impl Searcher {
         let mut best_move = None;
         let mut best = -INF;
         let mut quiets_searched = 0;
+        // Quiet moves searched here that did not cut off, for the history malus.
+        let mut tried = [Move { from: Square::A1, to: Square::A1, promotion: None }; 64];
+        let mut n_tried = 0;
         for i in 0..list.len {
             let mv = list.pick(i);
             if self.excluded[ply] == Some(mv) {
@@ -735,10 +738,15 @@ impl Searcher {
                     line.extend_from_slice(&tail[0]);
                     best_move = Some(mv);
                     if score >= beta {
-                        self.history.on_cutoff(&board, mv, ply, depth as u32, &self.params, cont);
+                        let tried = &tried[..n_tried];
+                        self.history.on_cutoff(&board, mv, tried, ply, depth as u32, &self.params, cont);
                         break;
                     }
                 }
+            }
+            if quiet && n_tried < tried.len() {
+                tried[n_tried] = mv;
+                n_tried += 1;
             }
         }
 

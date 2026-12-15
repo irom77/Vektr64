@@ -321,9 +321,9 @@ const SHIPPED: [(&str, i32); 27] = [
     ("pc_margin", 200),
 ];
 
-const SWITCHES: [&str; 13] = [
+const SWITCHES: [&str; 14] = [
     "pvs", "null_move", "lmr", "see", "aspiration", "rfp", "lmp", "futility", "cont_hist", "iir",
-    "razoring", "singular", "probcut",
+    "razoring", "singular", "probcut", "history_malus",
 ];
 
 /// The five older switches, on.
@@ -773,6 +773,41 @@ fn cont_hist_changes_the_node_count() {
 fn cont_hist_a_reused_searcher_matches_a_fresh_one_after_new_game() {
     let mut on5 = ON5.to_vec();
     on5.push(("cont_hist", 1));
+    let mut reused = searcher_with(&on5);
+    for (i, fen) in TACTICAL.iter().enumerate() {
+        reused.new_game();
+        let fresh = run(&mut searcher_with(&on5), fen, 4);
+        assert_eq!(run(&mut reused, fen, 4), fresh, "position {i}");
+    }
+}
+
+#[test]
+fn history_malus_solves_the_tactics() {
+    solves_tactics(&[("history_malus", 1)], 0);
+}
+
+#[test]
+fn history_malus_mates_exactly() {
+    mates_exactly(&[("history_malus", 1)], 0);
+}
+
+#[test]
+fn history_malus_accumulators_match_refresh() {
+    accumulators_match(&[("history_malus", 1)]);
+}
+
+#[test]
+fn history_malus_changes_the_node_count() {
+    let mut on5 = ON5.to_vec();
+    let off = nodes_at(&mut searcher_with(&on5), BENCH[1], 8);
+    on5.push(("history_malus", 1));
+    assert_ne!(nodes_at(&mut searcher_with(&on5), BENCH[1], 8), off);
+}
+
+#[test]
+fn history_malus_with_cont_hist_a_reused_searcher_matches_a_fresh_one_after_new_game() {
+    let mut on5 = ON5.to_vec();
+    on5.extend([("history_malus", 1), ("cont_hist", 1)]);
     let mut reused = searcher_with(&on5);
     for (i, fen) in TACTICAL.iter().enumerate() {
         reused.new_game();

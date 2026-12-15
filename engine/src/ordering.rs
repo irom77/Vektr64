@@ -102,7 +102,21 @@ impl History {
     }
 
     /// Records a move that caused a beta cutoff. Only quiet moves are remembered.
-    pub fn on_cutoff(&mut self, board: &Board, mv: Move, ply: usize, depth: u32, p: &Params, cont: Option<[PieceTo; 2]>) {
+    ///
+    /// `tried` holds the quiet moves searched before `mv` at this node, which failed to cut off.
+    /// With the `history_malus` switch on they lose what `mv` gains, and every update pulls the
+    /// value towards zero in proportion to its size, so values stay within `±history_max`.
+    /// With it off, `tried` is ignored and `mv` gains depth², capped at `history_max`.
+    pub fn on_cutoff(
+        &mut self,
+        board: &Board,
+        mv: Move,
+        tried: &[Move],
+        ply: usize,
+        depth: u32,
+        p: &Params,
+        cont: Option<[PieceTo; 2]>,
+    ) {
         if is_capture(board, mv) || mv.promotion.is_some() {
             return;
         }
@@ -110,16 +124,46 @@ impl History {
             self.killers[ply][1] = self.killers[ply][0];
             self.killers[ply][0] = Some(mv);
         }
+        let bonus = (depth * depth) as i32;
+        if p.history_malus == 0 {
+            let cell = &mut self.history[board.side_to_move() as usize][mv.from as usize][mv.to as usize];
+            *cell = (*cell + bonus).min(p.history_max);
+            if let Some(keys) = cont {
+                let (piece, _) = piece_to(board, mv);
+                for prev in keys.into_iter().flatten() {
+                    let cell = &mut self.cont[cont_index(prev, piece, mv.to)];
+                    *cell = (*cell + bonus).min(p.history_max);
+                }
+            }
+            return;
+        }
+        let bonus = bonus.min(p.history_max);
+        self.update(board, mv, bonus, p.history_max, cont);
+        for &failed in tried {
+            self.update(board, failed, -bonus, p.history_max, cont);
+        }
+    }
+
+    /// Moves the history (and, with `cont`, continuation history) of quiet `mv` by `delta`,
+    /// pulled towards zero: `h += delta - h * |delta| / max`.
+    fn update(&mut self, board: &Board, mv: Move, delta: i32, max: i32, cont: Option<[PieceTo; 2]>) {
         let cell = &mut self.history[board.side_to_move() as usize][mv.from as usize][mv.to as usize];
-        *cell = (*cell + (depth * depth) as i32).min(p.history_max);
+        *cell = gravity(*cell, delta, max);
         if let Some(keys) = cont {
             let (piece, _) = piece_to(board, mv);
             for prev in keys.into_iter().flatten() {
                 let cell = &mut self.cont[cont_index(prev, piece, mv.to)];
-                *cell = (*cell + (depth * depth) as i32).min(p.history_max);
+                *cell = gravity(*cell, delta, max);
             }
         }
     }
+}
+
+/// `value` moved by `delta` and pulled towards zero by `value * |delta| / max`; stays within
+/// `±max` when it starts there and `|delta| <= max`.
+fn gravity(value: i32, delta: i32, max: i32) -> i32 {
+    let pulled = value as i64 - value as i64 * delta.abs() as i64 / max as i64;
+    (pulled + delta as i64).clamp(-(max as i64), max as i64) as i32
 }
 
 #[cfg(test)]
@@ -133,9 +177,66 @@ mod tests {
         let board = Board::default();
         let mv: Move = "e2e4".parse().unwrap();
         let cont = Some([Some((0, Square::E4)), None]);
-        h.on_cutoff(&board, mv, 0, 3, &Params::default(), cont);
+        h.on_cutoff(&board, mv, &[], 0, 3, &Params::default(), cont);
         assert!(h.cont.iter().any(|&c| c != 0));
         h.clear();
         assert!(h.cont.iter().all(|&c| c == 0));
+    }
+
+    fn with_malus(on: i32) -> Params {
+        let mut p = Params::default();
+        p.history_malus = on;
+        p
+    }
+
+    /// The quiet-move part of the ordering score: no table move, no killers at ply 5.
+    fn quiet_score(h: &History, board: &Board, mv: &str) -> i32 {
+        h.score(board, mv.parse().unwrap(), None, 5, false, None)
+    }
+
+    #[test]
+    fn malus_puts_a_tried_move_below_an_untried_one() {
+        let mut h = History::new();
+        let board = Board::default();
+        let tried: Move = "d2d4".parse().unwrap();
+        h.on_cutoff(&board, "e2e4".parse().unwrap(), &[tried], 0, 3, &with_malus(1), None);
+        let (cut, untried, failed) =
+            (quiet_score(&h, &board, "e2e4"), quiet_score(&h, &board, "g1f3"), quiet_score(&h, &board, "d2d4"));
+        assert!(cut > untried && untried > failed, "{cut} {untried} {failed}");
+    }
+
+    #[test]
+    fn without_the_switch_tried_moves_are_left_alone() {
+        let mut h = History::new();
+        let board = Board::default();
+        let tried: Move = "d2d4".parse().unwrap();
+        h.on_cutoff(&board, "e2e4".parse().unwrap(), &[tried], 0, 3, &with_malus(0), None);
+        assert_eq!(quiet_score(&h, &board, "d2d4"), 0);
+        assert_eq!(quiet_score(&h, &board, "e2e4"), 9);
+    }
+
+    #[test]
+    fn malus_also_lowers_the_continuation_history() {
+        let mut h = History::new();
+        let board = Board::default();
+        let cont = Some([Some((0, Square::E4)), None]);
+        let tried: Move = "d2d4".parse().unwrap();
+        h.on_cutoff(&board, "e2e4".parse().unwrap(), &[tried], 0, 3, &with_malus(1), cont);
+        assert!(h.cont.iter().any(|&c| c > 0));
+        assert!(h.cont.iter().any(|&c| c < 0));
+    }
+
+    #[test]
+    fn gravity_keeps_values_within_the_cap() {
+        let max = 70_000;
+        let (mut up, mut down) = (0, 0);
+        for _ in 0..100_000 {
+            up = gravity(up, 400, max);
+            down = gravity(down, -400, max);
+        }
+        assert!(up <= max && up > max * 9 / 10, "{up}");
+        assert!(down >= -max && down < -max * 9 / 10, "{down}");
+        assert_eq!(gravity(max, max, max), max);
+        assert_eq!(gravity(-max, -max, max), -max);
     }
 }
