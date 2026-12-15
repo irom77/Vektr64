@@ -17,6 +17,11 @@ Completed items from [TODO.md](TODO.md), newest first.
       `fut_margin` 100→97, `razor_margin` 250→258, depths unchanged: every move smaller than the
       run's own final step, so the owner chose not to write or gate them. Details in
       `docs/bench.md`, "Tuning run `search2`".
+- [x] Second gates for `lmp` and `iir`, gentler values, on branch `search3`: `lmp` with
+      `lmp_base` 5 and `lmp_max_depth` 5 rejected after 400 games, -70.4 ±20.1 Elo; `iir` from
+      depth 6 rejected after 800 games, -34.9 ±15.6. Both switched back off with their old
+      values. Check extensions were not missing: the search has extended by one ply in check
+      since its first commit (2026-11-27). What remains is the quiet-move history, in `TODO.md`.
 
 ## 2026-12-12
 
