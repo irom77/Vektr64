@@ -12,6 +12,11 @@ Completed items from [TODO.md](TODO.md), newest first.
       three with no measurable gain, `cont_hist` +0.5 ±3.5 (13,300), `singular` +0.2 ±3.8
       (13,000), `probcut` +0.9 ±3.2 (19,800). The code stays in for later tries. Bench rows in
       `docs/bench.md`.
+- [x] Tuning run `search2`: the seven numbers of `rfp`, `futility` and `razoring`, 10,000 games
+      on the laptop from `main` at 8ba3694. Proposed `rfp_margin` 80→84, `fut_base` 100→93,
+      `fut_margin` 100→97, `razor_margin` 250→258, depths unchanged: every move smaller than the
+      run's own final step, so the owner chose not to write or gate them. Details in
+      `docs/bench.md`, "Tuning run `search2`".
 
 ## 2026-12-12
 

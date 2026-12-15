@@ -77,6 +77,59 @@ about ±30, so a gain smaller than that cannot show on this scale.
 `1cffe3433e7c` has 100 games against 3000 instead of 200: it was replaced as champion before its
 measurement finished.
 
+## Tuning run `search2`
+
+A tuning run (`vektr-ops tune`, SPSA) of the seven numbers that belong to the three search
+switches accepted on 2026-12-13 to 15 (`rfp`, `futility`, `razoring`). It proposed values so
+close to the current ones that they were **not written and not gated**: the file keeps its values.
+
+Setup:
+
+- Command: `uv run --project ops vektr-ops tune search2 --only rfp_max_depth,rfp_margin,fut_max_depth,fut_base,fut_margin,razor_max_depth,razor_margin`
+- Engine: `main` at 8ba3694 (PR #69 merged), network 88dc106bff3e2904, the champion's switches
+  (`rfp`, `futility`, `razoring` on; `lmp`, `cont_hist`, `iir`, `singular`, `probcut` off).
+- Only the seven numbers above. The other techniques' numbers were not tuned, and neither were
+  the `tm_*` values, which were tuned at the full gate time control in `tm2` while this run plays
+  at half of it.
+- 10,000 games: 625 iterations of 8 opening pairs (16 games), openings from `tools/8moves_v3.pgn`,
+  10 games at a time on the laptop, at half the gate's time control (here 1.44 s + 0.015 s a move).
+  Seed 1389590685.
+- Ran 2026-12-15 from 07:03 to 09:10, 2 h 07 min, about 4,700 games an hour.
+- Plus side against minus side: +2,569 =4,937 -2,494. That count says nothing about strength:
+  each iteration's two sides differ by random nudges.
+
+Values as the run went (rounded, as the engine takes them):
+
+| Games | `rfp_max_depth` | `rfp_margin` | `fut_max_depth` | `fut_base` | `fut_margin` | `razor_max_depth` | `razor_margin` |
+|---|---|---|---|---|---|---|---|
+| 0 (file) | 7 | 80 | 6 | 100 | 100 | 3 | 250 |
+| 2,000 | 7 | 83 | 6 | 99 | 97 | 3 | 255 |
+| 4,000 | 7 | 82 | 6 | 95 | 97 | 3 | 258 |
+| 6,000 | 7 | 82 | 6 | 95 | 97 | 3 | 256 |
+| 8,000 | 7 | 83 | 6 | 94 | 96 | 3 | 259 |
+| 10,000 | 7 | 84 | 6 | 93 | 97 | 3 | 258 |
+| Unrounded at the end | 7.34 | 83.77 | 5.79 | 93.44 | 96.84 | 3.36 | 258.05 |
+| Range in the file | 1–12 | 30–200 | 1–10 | 0–300 | 30–250 | 1–5 | 100–600 |
+| Final nudge (step size) | 1 | 8.5 | 1 | 15 | 11 | 1 | 25 |
+
+Why it was not gated:
+
+- No value moved as far as the run's own final nudge, the smallest change it tries in its last
+  iterations: `rfp_margin` +4 against 8.5, `fut_base` -7 against 15, `fut_margin` -3 against 11,
+  `razor_margin` +8 against 25, and the three depths less than half of 1, so they round back to
+  their start. The run `first` (2026-11-30) moved the `tm_*` values less than its final step
+  sizes in the same way, and the runbook reads that as saying little about them either way.
+- After the first 4,000 games the values only wandered by a point or two. A real slope would
+  have kept pulling them the same way.
+- Changes this small are worth perhaps 1 to 2 Elo. The gate tests for about +5, so it would run
+  for 15,000 games or more and most likely reject, as `cont_hist` (13,300 games), `singular`
+  (13,000) and `probcut` (19,800) did with gains of under 1 Elo.
+
+The owner chose on 2026-12-15 not to gate them. To try them later:
+`uv run --project ops vektr-ops tune search2 --write` on the laptop (it reads
+`state/tune/search2.json`, which is git-ignored and exists only on the laptop), then commit, push
+and `gate`.
+
 ## Self-play speed
 
 `vektr datagen` plays games against itself at 5000 nodes per move and writes one 68-byte record per
