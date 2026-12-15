@@ -28,9 +28,9 @@ Lichess blitz about 2518. Automatic rounds are off.
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
-- [ ] Fresh gates for `lmp` (third try) and `cont_hist` (second try) on top of `history_malus`:
-      both depend on the order of quiet moves, which the malus now makes meaningful. Each gate
-      changes play, so each needs the owner's go-ahead.
+- [ ] Second gate for `cont_hist` on top of `history_malus`: its table now gets the malus and
+      the pull towards zero too. Its first gate was flat (+0.5 ±3.5 over 13,300 games), so this
+      one may also run long. Changes play, so it needs the owner's go-ahead.
 
 ## Owner's items
 

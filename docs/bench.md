@@ -36,6 +36,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | `lmp` second try with gentler values (`lmp_base` 3→5, `lmp_max_depth` 8→5), with `rfp`, `futility` and `razoring`, same network; gate: rejected after 400 games, -70.4 ±20.1 Elo, switched back off with the old values. Likely cause: quiet-move history only grows and saturates, so late quiets are not reliably the worst | 64,377 | 1.6M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `iir` second try from depth 6 (`iir_min_depth` 4→6), with `rfp`, `futility` and `razoring`, same network; gate: rejected after 800 games, -34.9 ±15.6 Elo, switched back off with the old value | 96,107 | 2.0M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `history_malus` (quiet moves tried before a cutoff lose history; updates pulled towards zero) switched on, with `rfp`, `futility` and `razoring`, same network; gate: accepted after 1,000 games, +31.7 ±13.7 Elo; champion `143e4b560376-88dc106b`. At `bench 12`: 1,285,502 nodes against 1,413,633 with it off | 110,768 | 2.2M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `lmp` third try with its original values (`lmp_base` 3, `lmp_max_depth` 8), on top of `history_malus`, with `rfp`, `futility` and `razoring`, same network; gate: rejected after 700 games, -39.9 ±15.6 Elo, switched back off. Better quiet-move order halved the loss but did not remove it | 54,444 | 1.3M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 

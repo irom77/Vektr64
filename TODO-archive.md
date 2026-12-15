@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-15
 
+- [x] Third gate for `lmp`, original values (`lmp_base` 3, `lmp_max_depth` 8), on top of
+      `history_malus` (branch `lmp3`): rejected after 700 games, -39.9 ±15.6 Elo, switched back
+      off. Better quiet-move order halved the loss (-82 and -70 before) but did not remove it.
 - [x] Quiet-move history that can fall as well as rise: switch `history_malus` (branch
       `history-gravity`). A probe refuted saturation (1 of 8,192 cells at the cap after 80
       plies at depth 12) but found ~80% of cells at 0, so failed and untried quiets tied. Now
