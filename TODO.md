@@ -4,9 +4,10 @@ Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
 ## State on 2026-12-15
 
-Stages 1 to 5 of the design are built and merged. The champion is `5da9f757ae96-88dc106b`:
+Stages 1 to 5 of the design are built and merged. The champion is `143e4b560376-88dc106b`:
 network `88dc106bff3e2904` (automatic round `auto-20261209-1`, width 512) with the search
-switches `pvs`, `null_move`, `lmr`, `see`, `aspiration`, `rfp`, `futility` and `razoring` on.
+switches `pvs`, `null_move`, `lmr`, `see`, `aspiration`, `rfp`, `futility`, `razoring` and
+`history_malus` on.
 Lichess blitz about 2518. Automatic rounds are off.
 
 ## Open
@@ -27,14 +28,9 @@ Lichess blitz about 2518. Automatic rounds are off.
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
-- [ ] Make the quiet-move history able to fall as well as rise. Today `History::on_cutoff`
-      (`engine/src/ordering.rs`) only adds depth² for a quiet move that cut off, capped at
-      `history_max`, never lowers the quiets that were tried and failed, and is cleared only at
-      a new game, so entries likely pile up at the cap and the order of quiet moves loses its
-      meaning. Likely why `lmp` lost twice (-82 and -70 Elo) and `cont_hist` gained nothing.
-      Usual fix: a penalty for the quiets searched before the cutoff move, and updates that pull
-      towards zero (`h += bonus - h * |bonus| / max`). Measure the saturation first; the fix
-      changes play, so it needs its own gate, then fresh gates for `lmp` and `cont_hist`.
+- [ ] Fresh gates for `lmp` (third try) and `cont_hist` (second try) on top of `history_malus`:
+      both depend on the order of quiet moves, which the malus now makes meaningful. Each gate
+      changes play, so each needs the owner's go-ahead.
 
 ## Owner's items
 
