@@ -12,7 +12,7 @@ lmr 1 0 1
 see 1 0 1
 aspiration 1 0 1
 rfp 1 0 1
-lmp 0 0 1
+lmp 1 0 1
 futility 1 0 1
 cont_hist 0 0 1
 iir 0 0 1
@@ -35,8 +35,8 @@ asp_window 23 5 100
 rfp_max_depth 7 1 12
 rfp_margin 80 30 200
 # Late-move pruning
-lmp_max_depth 8 1 12
-lmp_base 3 1 10
+lmp_max_depth 5 1 12
+lmp_base 5 1 10
 # Futility pruning
 fut_max_depth 6 1 10
 fut_base 100 0 300
