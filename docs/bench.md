@@ -37,6 +37,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | `iir` second try from depth 6 (`iir_min_depth` 4→6), with `rfp`, `futility` and `razoring`, same network; gate: rejected after 800 games, -34.9 ±15.6 Elo, switched back off with the old value | 96,107 | 2.0M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `history_malus` (quiet moves tried before a cutoff lose history; updates pulled towards zero) switched on, with `rfp`, `futility` and `razoring`, same network; gate: accepted after 1,000 games, +31.7 ±13.7 Elo; champion `143e4b560376-88dc106b`. At `bench 12`: 1,285,502 nodes against 1,413,633 with it off | 110,768 | 2.2M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `lmp` third try with its original values (`lmp_base` 3, `lmp_max_depth` 8), on top of `history_malus`, with `rfp`, `futility` and `razoring`, same network; gate: rejected after 700 games, -39.9 ±15.6 Elo, switched back off. Better quiet-move order halved the loss but did not remove it | 54,444 | 1.3M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `lmp` fourth try, original values, never skipping a quiet move that gives check (quiescence does not search quiet checks), on top of `history_malus`, with `rfp`, `futility` and `razoring`, same network; gate: rejected after 700 games, -37.4 ±16.2 Elo, switched back off. Exempting checks did not change the loss, so skipped checks were not its cause | 64,557 | 1.4M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 

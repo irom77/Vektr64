@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-15
 
+- [x] Fourth gate for `lmp`, original values, checks never skipped (branch `lmp-checks`):
+      rejected after 700 games, -37.4 ±16.2 Elo, switched back off. Same loss as the third try,
+      so pruning quiet checks was not the cause.
 - [x] Third gate for `lmp`, original values (`lmp_base` 3, `lmp_max_depth` 8), on top of
       `history_malus` (branch `lmp3`): rejected after 700 games, -39.9 ±15.6 Elo, switched back
       off. Better quiet-move order halved the loss (-82 and -70 before) but did not remove it.
