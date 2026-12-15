@@ -15,7 +15,7 @@ rfp 1 0 1
 lmp 0 0 1
 futility 1 0 1
 cont_hist 0 0 1
-iir 1 0 1
+iir 0 0 1
 razoring 1 0 1
 singular 0 0 1
 probcut 0 0 1
@@ -42,7 +42,7 @@ fut_max_depth 6 1 10
 fut_base 100 0 300
 fut_margin 100 30 250
 # Internal iterative reductions
-iir_min_depth 6 2 8
+iir_min_depth 4 2 8
 # Razoring
 razor_max_depth 3 1 5
 razor_margin 250 100 600

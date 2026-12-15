@@ -2,14 +2,12 @@
 
 Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
-## State on 2026-12-05
+## State on 2026-12-15
 
-Stages 1 to 5 of the design are built and merged. The champion is `1c64675e7386-c9ee099b`:
-network `c9ee099b76bb0f48`, width 512, from the first automatic round (`auto-20261204-1`), with
-the time-management values from the tuning run `tm2` (+20 ±11 Elo over the old values after
-1,500 games); anchor rating 2943 ±30. Rented compute
-in December: $4.81. The first automatic round cost $1.57 (180 minutes). The box's cap is $10.00 a
-month, and automatic rounds train 180 minutes (worst case $2.00 each).
+Stages 1 to 5 of the design are built and merged. The champion is `5da9f757ae96-88dc106b`:
+network `88dc106bff3e2904` (automatic round `auto-20261209-1`, width 512) with the search
+switches `pvs`, `null_move`, `lmr`, `see`, `aspiration`, `rfp`, `futility` and `razoring` on.
+Lichess blitz about 2518. Automatic rounds are off.
 
 ## Open
 
@@ -29,10 +27,14 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
-- [ ] Search techniques still open after the eight gates of 2026-12-13 to 15 (see
-      `TODO-archive.md`): check extensions (never built), and second gates for `lmp` and `iir`
-      with gentler values (`lmp` lost 82 Elo pruning quiets after 2–3 moves at depth 1–2; `iir`
-      lost 26 Elo reducing every node from depth 4, the main line included). Free, one gate each.
+- [ ] Make the quiet-move history able to fall as well as rise. Today `History::on_cutoff`
+      (`engine/src/ordering.rs`) only adds depth² for a quiet move that cut off, capped at
+      `history_max`, never lowers the quiets that were tried and failed, and is cleared only at
+      a new game, so entries likely pile up at the cap and the order of quiet moves loses its
+      meaning. Likely why `lmp` lost twice (-82 and -70 Elo) and `cont_hist` gained nothing.
+      Usual fix: a penalty for the quiets searched before the cutoff move, and updates that pull
+      towards zero (`h += bonus - h * |bonus| / max`). Measure the saturation first; the fix
+      changes play, so it needs its own gate, then fresh gates for `lmp` and `cont_hist`.
 
 ## Owner's items
 
