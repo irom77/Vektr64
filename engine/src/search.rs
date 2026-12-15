@@ -656,7 +656,9 @@ impl Searcher {
                 continue;
             }
             let quiet = mv.promotion.is_none() && !is_capture(&board, mv);
+            pos.play(mv);
             if quiet {
+                // Checks are never skipped: quiescence does not search quiet checks.
                 if self.params.lmp != 0
                     && !pv_node
                     && !in_check
@@ -664,12 +666,11 @@ impl Searcher {
                     && depth <= self.params.lmp_max_depth
                     && best > -MATE_BOUND
                     && quiets_searched >= (self.params.lmp_base + depth * depth) / (2 - improving)
+                    && pos.board.checkers().is_empty()
                 {
+                    pos.undo_to(board.clone());
                     continue;
                 }
-            }
-            pos.play(mv);
-            if quiet {
                 // A move futility prunes does not count towards late move pruning.
                 if self.params.futility != 0
                     && !pv_node
