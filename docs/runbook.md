@@ -462,6 +462,12 @@ uv run --project ops vektr-ops tune tm2 --only tm_divisor,tm_soft_pct,tm_hard_pc
 The run `first` moved them less than its own final step sizes (30→29, 50→52, 200→213) while
 playing at half the gate's time control, so it said little about them either way.
 
+The run `search2` (2026-12-15) tuned the seven numbers of `rfp`, `futility` and `razoring`
+after their gates. Every value moved less than its final step size, so nothing was written or
+gated; the numbers and the reasoning are in `docs/bench.md`, "Tuning run `search2`". Read a run
+the same way: a value that ends within one final step of where it started has not been shown to
+be better, and a gate on it will most likely run long and reject.
+
 What to expect: in the final review's measurements, aspiration windows at window 25 did not
 save any nodes on top of the other four techniques, so the `aspiration` gate may well reject.
 That is fine; it is what the gate is for.
