@@ -2,6 +2,17 @@
 
 Completed items from [TODO.md](TODO.md), newest first.
 
+## 2026-12-15
+
+- [x] Eight more search techniques, each behind its own switch in `engine/params/search.txt`
+      (PR #68), gated one at a time on `search2-enable` against the champion of the moment, same
+      network 88dc106bff3e2904. Accepted: `rfp` +60.8 ±17.7 Elo (600 games), `futility`
+      +41.3 ±16.1 (600), `razoring` +18.7 ±9.7 (1,800); champion `5da9f757ae96-88dc106b`.
+      Rejected and switched back off: `lmp` -82.3 ±24.4 (400), `iir` -26.3 ±13.7 (900), and
+      three with no measurable gain, `cont_hist` +0.5 ±3.5 (13,300), `singular` +0.2 ±3.8
+      (13,000), `probcut` +0.9 ±3.2 (19,800). The code stays in for later tries. Bench rows in
+      `docs/bench.md`.
+
 ## 2026-12-12
 
 - [x] Alternate which engine fastchess lists first in the tuning matches (`vektr-ops tune`), as

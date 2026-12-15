@@ -29,12 +29,10 @@ month, and automatic rounds train 180 minutes (worst case $2.00 each).
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
-- [ ] Add the missing search techniques, one at a time, each behind its own switch in
-      `engine/params/search.txt` and proved by the gate, as the five switches were (`pvs`,
-      `null_move`, `lmr`, `see`, `aspiration`). Candidates: reverse futility (static null move)
-      pruning, futility pruning, late move pruning, razoring, check extensions, singular
-      extensions, internal iterative reductions, ProbCut, continuation history. Typically +5 to +50
-      Elo each; free, but slow (one gate per technique).
+- [ ] Search techniques still open after the eight gates of 2026-12-13 to 15 (see
+      `TODO-archive.md`): check extensions (never built), and second gates for `lmp` and `iir`
+      with gentler values (`lmp` lost 82 Elo pruning quiets after 2–3 moves at depth 1–2; `iir`
+      lost 26 Elo reducing every node from depth 4, the main line included). Free, one gate each.
 
 ## Owner's items
 
