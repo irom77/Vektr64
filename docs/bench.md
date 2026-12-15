@@ -32,7 +32,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | `iir` (internal iterative reduction) switched on, with `rfp` and `futility`, same network; gate: rejected after 900 games, -26.3 ±13.7 Elo, switched back off | 60,750 | 1.6M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `razoring` switched on, with `rfp` and `futility`, same network; gate: accepted after 1,800 games, +18.7 ±9.7 Elo | 115,131 | 2.0M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `singular` (singular extensions) switched on, with `rfp`, `futility` and `razoring`, same network; gate: rejected after 13,000 games, +0.2 ±3.8 Elo (no measurable gain), switched back off. The bench depth is below `se_min_depth` 8, so the count is unchanged; at `bench 12` it is 2,059,952 nodes against 1,413,633 with `singular` off | 115,131 | 2.2M (too short a run to time well) | not measured |
-| 0.2.0 (stage 5c) | `probcut` switched on, with `rfp`, `futility` and `razoring`, same network | 114,768 | 2.1M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `probcut` switched on, with `rfp`, `futility` and `razoring`, same network; gate: rejected after 19,800 games, +0.9 ±3.2 Elo (no measurable gain), switched back off | 114,768 | 2.1M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
