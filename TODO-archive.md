@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-15
 
+- [x] Second gate for `cont_hist` on top of `history_malus` (branch `cont-hist2`): accepted after
+      6,500 games, +6.8 ±5.1 Elo; champion `fb3ecad73e6f-88dc106b`. Its first gate was flat
+      (+0.5 ±3.5 over 13,300 games).
 - [x] Fourth gate for `lmp`, original values, checks never skipped (branch `lmp-checks`):
       rejected after 700 games, -37.4 ±16.2 Elo, switched back off. Same loss as the third try,
       so pruning quiet checks was not the cause.
