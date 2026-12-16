@@ -4,10 +4,10 @@ Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
 ## State on 2026-12-15
 
-Stages 1 to 5 of the design are built and merged. The champion is `143e4b560376-88dc106b`:
+Stages 1 to 5 of the design are built and merged. The champion is `fb3ecad73e6f-88dc106b`:
 network `88dc106bff3e2904` (automatic round `auto-20261209-1`, width 512) with the search
-switches `pvs`, `null_move`, `lmr`, `see`, `aspiration`, `rfp`, `futility`, `razoring` and
-`history_malus` on.
+switches `pvs`, `null_move`, `lmr`, `see`, `aspiration`, `rfp`, `futility`, `razoring`,
+`history_malus` and `cont_hist` on.
 Lichess blitz about 2518. Automatic rounds are off.
 
 ## Open
@@ -28,9 +28,6 @@ Lichess blitz about 2518. Automatic rounds are off.
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
-- [ ] Fresh gates for `lmp` (third try) and `cont_hist` (second try) on top of `history_malus`:
-      both depend on the order of quiet moves, which the malus now makes meaningful. Each gate
-      changes play, so each needs the owner's go-ahead.
 
 ## Owner's items
 

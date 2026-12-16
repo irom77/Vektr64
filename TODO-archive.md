@@ -4,6 +4,15 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-15
 
+- [x] Second gate for `cont_hist` on top of `history_malus` (branch `cont-hist2`): accepted after
+      6,500 games, +6.8 ±5.1 Elo; champion `fb3ecad73e6f-88dc106b`. Its first gate was flat
+      (+0.5 ±3.5 over 13,300 games).
+- [x] Fourth gate for `lmp`, original values, checks never skipped (branch `lmp-checks`):
+      rejected after 700 games, -37.4 ±16.2 Elo, switched back off. Same loss as the third try,
+      so pruning quiet checks was not the cause.
+- [x] Third gate for `lmp`, original values (`lmp_base` 3, `lmp_max_depth` 8), on top of
+      `history_malus` (branch `lmp3`): rejected after 700 games, -39.9 ±15.6 Elo, switched back
+      off. Better quiet-move order halved the loss (-82 and -70 before) but did not remove it.
 - [x] Quiet-move history that can fall as well as rise: switch `history_malus` (branch
       `history-gravity`). A probe refuted saturation (1 of 8,192 cells at the cap after 80
       plies at depth 12) but found ~80% of cells at 0, so failed and untried quiets tied. Now
