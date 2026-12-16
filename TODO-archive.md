@@ -2,6 +2,11 @@
 
 Completed items from [TODO.md](TODO.md), newest first.
 
+## 2026-12-16
+
+- [x] Fourth gate for `iir` (`iir_min_depth` 4) on top of the table fix (branch `iir4`):
+      accepted after 1,000 games, +33.5 ±13.8 Elo; champion `3addf141ad52-88dc106b`.
+
 ## 2026-12-15
 
 - [x] Transposition table keeps a position's move when a failed-low search stores none (branch
