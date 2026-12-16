@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-15
 
+- [x] Third gate for `iir` (`iir_min_depth` 4) on top of `history_malus` and `cont_hist` (branch
+      `iir3`): rejected after 500 games, -55.4 ±19.6 Elo, switched back off. Worse than its first
+      two tries (-26, -35), so better move order did not help it.
 - [x] Second gate for `cont_hist` on top of `history_malus` (branch `cont-hist2`): accepted after
       6,500 games, +6.8 ±5.1 Elo; champion `fb3ecad73e6f-88dc106b`. Its first gate was flat
       (+0.5 ±3.5 over 13,300 games).
