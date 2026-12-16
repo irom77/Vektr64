@@ -323,7 +323,7 @@ engine change.
 
 The fourteen switches are `0` (off) or `1` (on). The newer ones (`rfp` to `history_malus`, below
 the first five in the table) ship at `0`, so merging them changes nothing about how the bot
-plays; each is turned on only after its gate. Of those, `rfp`, `futility`, `razoring`, `history_malus` and `cont_hist` are on. Each has a few numbers of its own, listed after the switch in the file.
+plays; each is turned on only after its gate. Of those, `rfp`, `futility`, `razoring`, `history_malus`, `cont_hist` and `iir` are on. Each has a few numbers of its own, listed after the switch in the file.
 
 | Switch | What it does, in plain words | Its numbers |
 |---|---|---|
