@@ -56,3 +56,41 @@ fn clear_empties_a_shared_table() {
     t.clear();
     assert!(t.probe(42, 0).is_none());
 }
+
+#[test]
+fn a_deep_entry_survives_a_shallow_one_in_its_pair() {
+    let t = TT::new(1);
+    // Keys differing only in bit 0 or above the index bits share a pair of slots.
+    let (deep, other, third) = (0x10u64, 0x11u64, 0x10u64 | 1 << 40);
+    t.store(deep, 0, Entry { mv: None, score: 1, depth: 12, bound: Bound::Exact });
+    t.store(other, 0, Entry { mv: None, score: 2, depth: 1, bound: Bound::Lower });
+    t.store(third, 0, Entry { mv: None, score: 3, depth: 2, bound: Bound::Lower });
+    assert_eq!(t.probe(deep, 0).unwrap().depth, 12);
+    assert_eq!(t.probe(third, 0).unwrap().depth, 2);
+    assert!(t.probe(other, 0).is_none());
+}
+
+#[test]
+fn a_much_shallower_bound_does_not_replace_the_same_position() {
+    let t = TT::new(1);
+    t.store(9, 0, Entry { mv: None, score: 5, depth: 10, bound: Bound::Lower });
+    t.store(9, 0, Entry { mv: None, score: -5, depth: 3, bound: Bound::Upper });
+    assert_eq!(t.probe(9, 0).unwrap().depth, 10);
+    t.store(9, 0, Entry { mv: None, score: 7, depth: 3, bound: Bound::Exact });
+    assert_eq!(t.probe(9, 0).unwrap().score, 7);
+}
+
+#[test]
+fn old_entries_give_way_after_new_searches() {
+    let t = TT::new(1);
+    let (a, b, c) = (0x20u64, 0x21u64, 0x20u64 | 1 << 40);
+    t.store(a, 0, Entry { mv: None, score: 1, depth: 12, bound: Bound::Exact });
+    t.store(b, 0, Entry { mv: None, score: 1, depth: 11, bound: Bound::Exact });
+    t.new_search();
+    t.new_search();
+    t.store(c, 0, Entry { mv: None, score: 1, depth: 1, bound: Bound::Exact });
+    assert!(t.probe(c, 0).is_some());
+    // The shallower of the two old entries made room.
+    assert!(t.probe(b, 0).is_none());
+    assert!(t.probe(a, 0).is_some());
+}

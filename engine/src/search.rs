@@ -310,6 +310,9 @@ impl Searcher {
         on_iter: &mut dyn FnMut(&SearchResult, u64),
     ) -> SearchResult {
         self.start = Instant::now();
+        if self.helper == 0 {
+            self.tt.new_search();
+        }
         self.nodes = 0;
         self.published.store(0, Ordering::Relaxed);
         self.aborted = false;
