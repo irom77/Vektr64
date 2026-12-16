@@ -4,6 +4,10 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-15
 
+- [x] Transposition table keeps a position's move when a failed-low search stores none (branch
+      `tt-keep-move`): accepted after 1,400 games, +28.4 ±12.1 Elo; champion
+      `75ad3c9f9875-88dc106b`. Found while looking for why `lmp` and `iir` keep losing: `iir`
+      reduced exactly the re-searches whose table move had been erased.
 - [x] Third gate for `iir` (`iir_min_depth` 4) on top of `history_malus` and `cont_hist` (branch
       `iir3`): rejected after 500 games, -55.4 ±19.6 Elo, switched back off. Worse than its first
       two tries (-26, -35), so better move order did not help it.
