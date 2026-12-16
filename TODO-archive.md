@@ -4,6 +4,10 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-16
 
+- [x] Table replacement: pairs of slots, keep deeper and newer entries (branch `tt-pairs`).
+      At the gate's 16 MiB table it was flat (stopped at 1,000 games, -4.9 ±12.4); with
+      `gate --hash 4`, so the table fills as on Lichess: accepted after 8,700 games, +5.8 ±4.6
+      Elo; champion `b538335b23e0-88dc106b`.
 - [x] Fifth gate for `lmp` on top of the table fix and `iir` (branch `lmp5`): stopped by hand
       after 7,900 games at +1.7 ±4.8 Elo (LLR -0.68). Parked: about even after losing 37-82 Elo
       before. Its batches are stored under build `c59fee2` (lmp on).
