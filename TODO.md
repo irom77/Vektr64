@@ -28,8 +28,6 @@ Lichess blitz about 2518. Automatic rounds are off.
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
-- [ ] Gate `lmp` again on top of the table fix and `iir`. Changes play, so it needs the owner's
-      go-ahead.
 - [ ] Table replacement: every store overwrites, so a shallow search can push out a deep entry.
       Prefer keeping deeper entries (or two entries per slot). Changes play; needs a gate.
 

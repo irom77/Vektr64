@@ -4,6 +4,9 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-16
 
+- [x] Fifth gate for `lmp` on top of the table fix and `iir` (branch `lmp5`): stopped by hand
+      after 7,900 games at +1.7 ±4.8 Elo (LLR -0.68). Parked: about even after losing 37-82 Elo
+      before. Its batches are stored under build `c59fee2` (lmp on).
 - [x] Fourth gate for `iir` (`iir_min_depth` 4) on top of the table fix (branch `iir4`):
       accepted after 1,000 games, +33.5 ±13.8 Elo; champion `3addf141ad52-88dc106b`.
 

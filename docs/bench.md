@@ -42,6 +42,7 @@ of that commit. Rows name the hidden width when it is not 128.
 | 0.2.0 (stage 5c) | `iir` third try (`iir_min_depth` 4), on top of `history_malus` and `cont_hist`, with `rfp`, `futility` and `razoring`, same network; gate: rejected after 500 games, -55.4 ±19.6 Elo, switched back off. Better move order did not help it: worse than its first two tries (-26, -35) | 57,260 | 1.7M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | Transposition table keeps a position's move when a failed-low search stores none (before, the store erased it, so re-searches had no table move), same switches and network; gate: accepted after 1,400 games, +28.4 ±12.1 Elo; champion `75ad3c9f9875-88dc106b`. At `bench 12`: 1,310,983 nodes against 1,658,881 before | 96,570 | 1.9M (too short a run to time well) | not measured |
 | 0.2.0 (stage 5c) | `iir` fourth try (`iir_min_depth` 4), on top of the table fix, same network; gate: accepted after 1,000 games, +33.5 ±13.8 Elo; champion `3addf141ad52-88dc106b`. Its three earlier tries (-26, -35, -55) lost because erased table moves made it reduce re-searches | 78,448 | 1.9M (too short a run to time well) | not measured |
+| 0.2.0 (stage 5c) | `lmp` fifth try, original values, on top of the table fix and `iir`, same network; gate stopped by hand after 7,900 games, +1.7 ±4.8 Elo (LLR -0.68, had peaked near +2.2 around +6 Elo), switched back off and parked: about even, not worth switching on | 43,203 | 1.2M (too short a run to time well) | not measured |
 
 ## Anchor ratings
 
