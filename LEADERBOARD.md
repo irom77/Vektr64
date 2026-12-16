@@ -1,6 +1,6 @@
 # Bot leaderboard: blitz
 
-Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-15 (542 bots listed).
+Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-16 (542 bots listed).
 
 | Rank | Bot | Blitz |
 |---|---|---:|
