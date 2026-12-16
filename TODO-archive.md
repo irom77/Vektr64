@@ -4,6 +4,10 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-16
 
+- [x] Second gate for `singular` on top of the table fixes and `iir` (branch `todo-singular`,
+      original values `se_min_depth` 8, `se_margin` 2): accepted after 2,100 games, +15.9 ±9.0
+      Elo; champion `74813851dc81-88dc106b`. Its first gate, before the table fixes, was flat
+      (+0.2 ±3.8 over 13,000 games).
 - [x] Table replacement: pairs of slots, keep deeper and newer entries (branch `tt-pairs`).
       At the gate's 16 MiB table it was flat (stopped at 1,000 games, -4.9 ±12.4); with
       `gate --hash 4`, so the table fills as on Lichess: accepted after 8,700 games, +5.8 ±4.6
