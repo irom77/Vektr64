@@ -45,7 +45,7 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 | `round` | One step of the automatic training round, or starts one when due; run by a timer every 30 minutes. `--dry-run` says what it would do | **spends money** (within the monthly cap), **plays the bot** after a passed gate; `--dry-run` reads only | [Automatic rounds](#automatic-rounds) |
 | `play` | Builds the engine and plays on Lichess through lichess-bot; the `vektr64` service runs it. `--dry-run` prints the bridge settings | **plays the bot** | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64), [Changing how it plays](#changing-how-it-plays) |
 | `sync` | On the box: switches the bot to the manifest's champion, uploads finished game records; run by a timer every 10 minutes | **plays the bot**, writes the store | [Background units](#background-units-on-the-box) |
-| `gate <ref>` | Tests a candidate against the champion until the SPRT decides; an accepted candidate becomes champion. `--no-regression` accepts a change that is not worse (bounds -3, +1) | **plays the bot** on accept, writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
+| `gate <ref>` | Tests a candidate against the champion until the SPRT decides; an accepted candidate becomes champion. `--no-regression` accepts a change that is not worse (bounds -3, +1); `--hash N` gives both engines an N MiB table instead of 16 | **plays the bot** on accept, writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `reject <id>` | Withdraws an open candidate; its test stops on every machine | writes the store | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `rollback` | Puts the previous champion back; the box switches at its next sync | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
 | `promote <id>` | Makes a version champion by hand; needs a passed gate. `--override "<reason>"` promotes a version its gate rejected and keeps the reason in the manifest. `--bootstrap <git-ref>` registers the very first champion | **plays the bot** | [Changing the engine](#changing-the-engine-every-change-goes-through-the-gate) |
@@ -304,6 +304,13 @@ candidate in the manifest, so every machine judges the same test with the same b
 `gate` again on that candidate with the other setting exits 2 until you `reject` it. `status`
 marks the open test `no-regression`. The box's worker settles tests too, so before such a test
 starts, `git pull` on the box and restart `vektr64-worker` so it runs this ops code.
+
+**A change that only shows when the table fills** (table replacement): a gate game gives a move a
+fraction of a second, so the 16 MiB table rarely fills, while the bot's 128 MiB table fills over
+seconds of thought on Lichess. `gate <ref> --hash 4` gives both engines a 4 MiB table, which fills
+about as much. Like the bounds, the size is stored with the candidate, `gate` with another size
+exits 2 until you `reject` it, and the box's worker must run ops code that knows the option before
+the test starts, or it plays its batches at 16 MiB.
 
 Bridge or ops changes (anything outside `engine/`) do not need the gate:
 `git pull && git submodule update --init && sudo systemctl restart vektr64`.
