@@ -270,3 +270,15 @@ def test_override_is_left_out_when_unset_and_round_trips_when_set(tmp_path):
     by_id = {x["id"]: x for x in saved_versions(s)}
     assert "override" not in by_id[A[:12]]
     assert load(s).get(v.id).override == OVERRIDE
+
+
+def test_hash_mb_is_left_out_when_unset_and_round_trips_when_set(tmp_path):
+    from vektr_ops.manifest import Version, saved
+    from vektr_ops.store import LocalStore
+
+    assert "hash_mb" not in saved(Version(id="x", engine_commit="x"))
+    s = LocalStore(tmp_path / "store")
+    m = Manifest(None, [])
+    add_candidate(m, B, "t1", hash_mb=4)
+    save(s, m)
+    assert load(s).get(B[:12]).hash_mb == 4

@@ -1468,3 +1468,22 @@ def test_book_deletes_cached_months_outside_the_window(monkeypatch, tmp_path):
     assert not old.exists() and other.exists()
     assert (cache / f"lichess_db_broadcast_{current}.pgn.zst").exists()
     assert f"deleted {old.name}" in r.output
+
+
+def test_gate_hash_registers_the_table_size_and_says_so(monkeypatch, tmp_path):
+    from vektr_ops.manifest import load
+    from vektr_ops.store import LocalStore
+
+    gate_setup(monkeypatch, tmp_path, "0123456789abcdef", True)
+    r = CliRunner().invoke(app, ["gate", "HEAD", "--hash", "4", "--max-batches", "1"])
+    assert r.exit_code == 0, r.output
+    assert load(LocalStore(tmp_path / "store")).get("b" * 12).hash_mb == 4
+    assert "(4 MiB table)" in r.output
+
+
+def test_gate_refuses_to_change_the_table_size_of_a_candidate_being_tested(monkeypatch, tmp_path):
+    gate_setup(monkeypatch, tmp_path, "0123456789abcdef", True)
+    assert CliRunner().invoke(app, ["gate", "HEAD", "--max-batches", "1"]).exit_code == 0
+    r = CliRunner().invoke(app, ["gate", "HEAD", "--hash", "4"])
+    assert r.exit_code == 2
+    assert "error: bbbbbbbbbbbb is already being tested with a default MiB table; reject it first to change it" in r.output
