@@ -148,6 +148,17 @@ impl TT {
             | (e.depth as u64) << 32
             | bound << 40;
         let slot = &self.slots[hash as usize & self.mask];
+        // A search that failed low has no best move; keep the one this position had before.
+        let data = if e.mv.is_none() {
+            let old = slot.data.load(Ordering::Relaxed);
+            if slot.check.load(Ordering::Relaxed) ^ old == hash && (old >> 40) as u8 != 0 {
+                data | (old & 0xFFFF_0000)
+            } else {
+                data
+            }
+        } else {
+            data
+        };
         slot.data.store(data, Ordering::Relaxed);
         slot.check.store(hash ^ data, Ordering::Relaxed);
     }
