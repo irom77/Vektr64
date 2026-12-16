@@ -12,7 +12,7 @@ lmr 1 0 1
 see 1 0 1
 aspiration 1 0 1
 rfp 1 0 1
-lmp 0 0 1
+lmp 1 0 1
 futility 1 0 1
 cont_hist 1 0 1
 iir 1 0 1
