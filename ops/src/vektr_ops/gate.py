@@ -119,6 +119,14 @@ def bounds_of(version: Version) -> tuple[float, float]:
     return version.bounds[0], version.bounds[1]
 
 
+def options_of(version: Version) -> dict[str, str]:
+    """The UCI options both engines get in a candidate's test: the gate's, with its own table size if it has one."""
+    options = dict(ENGINE_OPTIONS)
+    if version.hash_mb is not None:
+        options["Hash"] = str(version.hash_mb)
+    return options
+
+
 def verdict(penta: Penta, games: int, bounds: tuple[float, float] = (ELO0, ELO1)) -> dict:
     """Where a test stands: accept, reject or continue, with the numbers behind it."""
     elo0, elo1 = bounds
@@ -239,8 +247,8 @@ def step(store: Store, root: Path, candidate: Version, runner=None) -> dict:
     except (ValueError, ArithmeticError, OSError, subprocess.SubprocessError):
         ratio = None  # the batch is still worth playing; it just carries no ratio
     name = new_batch_name()
-    a = Engine("candidate", candidate_bin, dict(ENGINE_OPTIONS))
-    b = Engine("champion", champion_bin, dict(ENGINE_OPTIONS))
+    a = Engine("candidate", candidate_bin, options_of(version))
+    b = Engine("champion", champion_bin, options_of(version))
     try:
         played = play(root, a, b, here_nps, champion.box_nps or here_nps, runner or run_batch, name, ratio)
     except Interrupted as stopped:

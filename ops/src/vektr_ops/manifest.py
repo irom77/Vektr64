@@ -27,6 +27,7 @@ class Version:
     box_nps: int | None = None
     net_source: str | None = None  # None: the network committed at engine_commit; "store": nets:nets/<net>.vknn
     bounds: list[float] | None = None  # SPRT [elo0, elo1] for this candidate's test; None: the gate's default
+    hash_mb: int | None = None  # both engines' table size (MiB) in this candidate's test; None: the gate's default
     override: dict | None = None  # {"reason", "date"} when the owner promoted it over a rejected gate
 
 
@@ -51,9 +52,9 @@ class Manifest:
 
 
 def saved(v: Version) -> dict:
-    """A version as saved; `net_source`, `bounds` and `override` are left out when None so older code can still read it."""
+    """A version as saved; `net_source`, `bounds`, `hash_mb` and `override` are left out when None so older code can still read it."""
     d = asdict(v)
-    for key in ("net_source", "bounds", "override"):
+    for key in ("net_source", "bounds", "hash_mb", "override"):
         if d[key] is None:
             del d[key]
     return d
@@ -113,13 +114,14 @@ def add_candidate(
     net: str | None = None,
     net_source: str | None = None,
     bounds: list[float] | None = None,
+    hash_mb: int | None = None,
 ) -> Version:
-    """Register a commit as a candidate; returns the existing version (bounds untouched) if already known."""
+    """Register a commit as a candidate; returns the existing version (bounds and table size untouched) if already known."""
     id = version_id(engine_commit, net, net_source)
     try:
         return m.get(id)
     except KeyError:
-        version = Version(id=id, engine_commit=engine_commit, net=net, created=now, net_source=net_source, bounds=bounds)
+        version = Version(id=id, engine_commit=engine_commit, net=net, created=now, net_source=net_source, bounds=bounds, hash_mb=hash_mb)
         m.versions.append(version)
         return version
 

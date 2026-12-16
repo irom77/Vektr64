@@ -384,3 +384,25 @@ def test_step_without_bounds_rejects_the_same_flat_result(tmp_path):
     upload_batch(s, gate.test_id(A[:12], B[:12]), "laptop-1", result(FLAT), "p", {})
     step(s, tmp_path, m.get(B[:12]), runner=None)
     assert load(s).get(B[:12]).status == "rejected"
+
+
+def test_step_gives_both_engines_the_candidates_table_size(tmp_path):
+    from vektr_ops.manifest import update
+
+    s, _ = store_with_champion_and_candidate(tmp_path)
+    update(s, lambda m: setattr(m.get(B[:12]), "hash_mb", 4))
+    seen = {}
+
+    def runner(fastchess, a, b, **k):
+        seen.update(a=a.options, b=b.options)
+        return result((5, 20, 50, 20, 5)), "pgn"
+
+    step(s, tmp_path, load(s).get(B[:12]), runner=runner)
+    assert seen["a"]["Hash"] == seen["b"]["Hash"] == "4"
+    assert seen["a"]["Threads"] == "1"
+
+
+def test_options_of_a_version_without_a_table_size_are_the_gates():
+    from vektr_ops.manifest import Version
+
+    assert gate.options_of(Version(id="x", engine_commit="x")) == gate.ENGINE_OPTIONS

@@ -108,6 +108,12 @@ def gate(
         help="Accept a change that is not worse (bounds -3, +1), for a change that only helps outside "
         "the 1-thread gate, such as more threads.",
     ),
+    hash_mb: int = typer.Option(
+        0,
+        "--hash",
+        help="Both engines' table size in MiB for this test (default 16), e.g. small enough to fill "
+        "in the gate's short games the way the bot's table fills on Lichess.",
+    ),
 ) -> None:
     """Test a candidate engine against the champion until the result is decided."""
     root = repo_root()
@@ -170,8 +176,9 @@ def gate(
             typer.echo("error: engine and trainer disagree on the network")
             raise typer.Exit(2)
     asked = list(gate_mod.NO_REGRESSION) if no_regression else None
+    asked_hash = hash_mb or None
     candidate = manifest.update(
-        store, lambda m: manifest.add_candidate(m, commit, utc_now(), net, net_source, asked)
+        store, lambda m: manifest.add_candidate(m, commit, utc_now(), net, net_source, asked, asked_hash)
     )
     if paired:
         typer.echo(f"testing with the champion's network {net}")
@@ -189,7 +196,15 @@ def gate(
             "reject it first to change them"
         )
         raise typer.Exit(2)
+    if candidate.hash_mb != asked_hash:
+        typer.echo(
+            f"error: {candidate.id} is already being tested with a {candidate.hash_mb or 'default'} MiB table; "
+            "reject it first to change it"
+        )
+        raise typer.Exit(2)
     note = f" (no-regression, bounds {asked[0]:g}, {asked[1]:+g})" if asked else ""
+    if asked_hash:
+        note += f" ({asked_hash} MiB table)"
     typer.echo(f"testing {candidate.id} against champion {manifest.load(store).champion}{note}")
     played = 0
     while True:
