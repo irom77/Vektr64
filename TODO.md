@@ -4,11 +4,11 @@ Completed items are moved to [TODO-archive.md](TODO-archive.md).
 
 ## State on 2026-12-16
 
-Stages 1 to 5 of the design are built and merged. The champion is `b538335b23e0-88dc106b`:
+Stages 1 to 5 of the design are built and merged. The champion is `74813851dc81-88dc106b`:
 network `88dc106bff3e2904` (automatic round `auto-20261209-1`, width 512) with the search
 switches `pvs`, `null_move`, `lmr`, `see`, `aspiration`, `rfp`, `futility`, `razoring`,
-`history_malus`, `cont_hist` and `iir` on.
-Lichess blitz about 2542. Automatic rounds are on (box `.env`: `VEKTR_AUTO_ROUNDS=1`, monthly cap
+`history_malus`, `cont_hist`, `iir` and `singular` on.
+Lichess blitz about 2554. Automatic rounds are on (box `.env`: `VEKTR_AUTO_ROUNDS=1`, monthly cap
 $10); a round does not start while a gate test is open.
 
 ## Open
