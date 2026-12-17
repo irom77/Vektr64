@@ -4,6 +4,10 @@ Completed items from [TODO.md](TODO.md), newest first.
 
 ## 2026-12-16
 
+- [x] Second gate for `probcut` on top of the table fixes, `iir` and `singular` (branch
+      `probcut2`, original values `pc_min_depth` 5, `pc_margin` 200): rejected after 6,200
+      games, -2.1 ±5.4 Elo; switched back off. Its first gate was flat too (+0.9 ±3.2 over
+      19,800 games).
 - [x] Second gate for `singular` on top of the table fixes and `iir` (branch `todo-singular`,
       original values `se_min_depth` 8, `se_margin` 2): accepted after 2,100 games, +15.9 ±9.0
       Elo; champion `74813851dc81-88dc106b`. Its first gate, before the table fixes, was flat
