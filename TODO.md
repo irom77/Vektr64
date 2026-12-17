@@ -29,6 +29,26 @@ $10); a round does not start while a gate test is open.
       Plan: [docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md](docs/superpowers/plans/2026-12-10-optional-bullet-trainer.md).
       The comparison with the current trainer is in [docs/trainer-vs-bullet.md](docs/trainer-vs-bullet.md).
       Nothing depends on it, and its parity test (two rounds, about $3–4) needs the owner's go-ahead.
+- [ ] Once google-colab-cli 1.0 is out, test it again as a RunPod fallback for bursts
+      (github.com/googlecolab/google-colab-cli). Tested so far, on 2026-12-17 with 0.8.1 on the
+      laptop (WSL; installed with `uv tool install google-colab-cli --with keyrings.alt`, since
+      WSL has no keyring to keep the sign-in): `colab run --gpu T4 --timeout 0` with a script
+      that clones the public repo, installs `trainer` and trains 3 minutes on made-up positions
+      (no secrets, nothing uploaded). The session was ready in about 5 s and setup took 17 s
+      (Colab's own torch with CUDA). Speed at width 128, batch 16384: about 91 steps/s, 1.49M
+      positions/s. The whole run took 3 min 51 s and the balance dropped by 0.03 compute units;
+      the session was released. Found: output of commands the script starts (`nvidia-smi`,
+      pytest, git) does not reach the terminal, only the script's own prints; `--env` can pass
+      `HF_TOKEN`; the default `--timeout` of 30 s ends a silent run, so use 0.
+      Decided: a manual fallback from the laptop only, not the box's automatic rounds, because
+      nothing deletes a Colab session if the launcher dies (unlike the self-deleting pod), and
+      1.0 changes sign-in (new `colab auth`, a Google Cloud quota project,
+      `colab init-gcp-project`). With 1.0, check: sign-in and the quota project; that `colab run`
+      still works headless; a real burst (`deploy/burst.sh` over `colab ssh -- ...`, `HF_TOKEN`
+      by `--env`) with a real `run.json` compared to a past RunPod one in `steps / elapsed_s`;
+      whether `HF_TOKEN` shows in `colab log`; how a session left behind is reclaimed and billed;
+      whether L4/A100 get capacity (0.8 had open 503 reports). Any spend needs the owner's
+      go-ahead.
 
 ## Owner's items
 
