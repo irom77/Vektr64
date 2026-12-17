@@ -2,6 +2,13 @@
 
 Completed items from [TODO.md](TODO.md), newest first.
 
+## 2026-12-17
+
+- [x] ~~Give the engine its own unique name~~: dropped. The engine keeps the name Vektr64; the
+      release number and commit in its name (PR #82) are enough. Each champion gets the next
+      release (`0.2.0`, `0.3.0`, …) at promotion, and `!name` answers
+      `Vektr64 0.N.0 (<commit>)`.
+
 ## 2026-12-16
 
 - [x] Second gate for `probcut` on top of the table fixes, `iir` and `singular` (branch
