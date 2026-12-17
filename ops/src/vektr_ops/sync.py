@@ -48,6 +48,16 @@ def engine_starts(binary: Path) -> bool:
     return "uciok" in done.stdout
 
 
+def note_release(root: Path, version) -> None:
+    """Write the version's release beside its binary, where the engine reads it for its name."""
+    note = Path(root) / "builds" / version.id / "release"
+    if version.release:
+        if not note.exists() or note.read_text().strip() != version.release:
+            note.write_text(version.release + "\n")
+    else:
+        note.unlink(missing_ok=True)
+
+
 def follow(store: Store, root: Path, build, bench, starts, record_speed: bool, netcheck) -> str:
     m = load(store)
     champion = m.champion_version()
@@ -55,6 +65,7 @@ def follow(store: Store, root: Path, build, bench, starts, record_speed: bool, n
         raise SyncRefused("the manifest has no champion")
     playing = current_id(root)
     if playing == champion.id and (root / "builds" / playing / "vektr").exists():
+        note_release(root, champion)
         return "unchanged"
 
     binary = Path(build(store, root, champion))
@@ -79,6 +90,7 @@ def follow(store: Store, root: Path, build, bench, starts, record_speed: bool, n
                 f"{champion.id} is slower than {playing}: {speed} against {old_speed} nodes per second"
                 + (f" (expected about {ratio} of that)" if expected != old_speed else "")
             )
+    note_release(root, champion)
     switch(root, champion.id)
 
     def record(m) -> None:

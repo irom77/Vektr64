@@ -2,6 +2,7 @@
 
 import fcntl
 import hashlib
+import os
 import re
 import shutil
 import subprocess
@@ -185,8 +186,9 @@ def compile_into(
         nets.mkdir(parents=True, exist_ok=True)
         (nets / "default.vknn").write_bytes(overlay[0])
         (nets / "default.check").write_bytes(overlay[1])
-    built = subprocess.run(
-        ["cargo", "build", "--release"], cwd=scratch / "engine", capture_output=True, text=True
+    built = subprocess.run(  # the export has no repository: the commit for the engine's name comes from here
+        ["cargo", "build", "--release"], cwd=scratch / "engine", capture_output=True, text=True,
+        env={**os.environ, "VEKTR_COMMIT": commit},
     )
     if built.returncode != 0:
         raise BuildFailed(cargo_errors(built.stdout + built.stderr))

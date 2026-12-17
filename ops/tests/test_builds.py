@@ -252,6 +252,19 @@ def test_compile_into_overlays_the_network_before_building(tmp_path, monkeypatch
     assert seen == {"net": b"new net", "check": b"new check"}
 
 
+def test_compile_into_tells_the_build_its_commit(tmp_path, monkeypatch):
+    seen = {}
+
+    def run(args, **kwargs):
+        if args[0] == "cargo":  # the export has no repository to ask
+            seen["commit"] = kwargs["env"]["VEKTR_COMMIT"]
+        return Done()
+
+    monkeypatch.setattr("vektr_ops.builds.subprocess.run", run)
+    builds.compile_into(tmp_path, "a" * 40, tmp_path)
+    assert seen == {"commit": "a" * 40}
+
+
 # changes_net: does a commit change the committed default network?
 
 

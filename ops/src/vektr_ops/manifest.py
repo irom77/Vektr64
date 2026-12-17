@@ -29,6 +29,7 @@ class Version:
     bounds: list[float] | None = None  # SPRT [elo0, elo1] for this candidate's test; None: the gate's default
     hash_mb: int | None = None  # both engines' table size (MiB) in this candidate's test; None: the gate's default
     override: dict | None = None  # {"reason", "date"} when the owner promoted it over a rejected gate
+    release: str | None = None  # "0.N.0", given when it first becomes champion; the engine's name shows it
 
 
 @dataclass
@@ -52,9 +53,9 @@ class Manifest:
 
 
 def saved(v: Version) -> dict:
-    """A version as saved; `net_source`, `bounds`, `hash_mb` and `override` are left out when None so older code can still read it."""
+    """A version as saved; `net_source`, `bounds`, `hash_mb`, `override` and `release` are left out when None so older code can still read it."""
     d = asdict(v)
-    for key in ("net_source", "bounds", "hash_mb", "override"):
+    for key in ("net_source", "bounds", "hash_mb", "override", "release"):
         if d[key] is None:
             del d[key]
     return d
@@ -133,6 +134,23 @@ def usable_ratio(value) -> float | None:
     return float(value) if 0.1 <= value <= 1.0 else None  # False for NaN too
 
 
+def release_number(release: str | None) -> int | None:
+    """N of a release "0.N.0"; None for anything else."""
+    parts = (release or "").split(".")
+    if len(parts) == 3 and parts[0] == "0" and parts[2] == "0" and parts[1].isdigit():
+        return int(parts[1])
+    return None
+
+
+def next_release(m: Manifest) -> str:
+    """The release the next new champion gets: one past the highest so far. Champions from before
+    releases were numbered count as 0.1.0, the crate version they played under."""
+    numbers = [n for v in m.versions if (n := release_number(v.release)) is not None]
+    if any(v.status in ("champion", "retired") and v.release is None for v in m.versions):
+        numbers.append(1)
+    return f"0.{max(numbers, default=0) + 1}.0"
+
+
 def promote(m: Manifest, id: str, *, bootstrap: bool = False, override: dict | None = None) -> None:
     """Make a version the champion. Needs an accepted gate, or `bootstrap` with no champion, or
     `override` (the owner's reason and the date) for a version whose gate rejected it."""
@@ -148,6 +166,8 @@ def promote(m: Manifest, id: str, *, bootstrap: bool = False, override: dict | N
         version.override = override
     elif not version.gate or version.gate.get("decision") != "accept":
         raise NotPromotable(f"{id} has not passed the gate")
+    if version.release is None:
+        version.release = next_release(m)
     old = m.champion_version()
     if old is not None:
         old.status = "retired"
