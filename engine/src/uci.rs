@@ -16,10 +16,25 @@ use crate::smp::Pool;
 use crate::time::{self, Clock};
 use crate::{MATE, MAX_PLY};
 
-const NAME: &str = concat!("Vektr64 ", env!("CARGO_PKG_VERSION"));
+/// The commit this engine was built from (see `build.rs`).
+const COMMIT: &str = env!("VEKTR_COMMIT");
 const AUTHOR: &str = "Irek Romaniuk";
 const DEFAULT_HASH_MB: usize = 64;
 const DEFAULT_OVERHEAD_MS: i64 = 100;
+
+/// The UCI name, "Vektr64 <release> (<commit>)". The release is the number the manifest gave this
+/// version when it was promoted; without one, the crate version.
+fn name(release: Option<&str>) -> String {
+    let release = release.map(str::trim).filter(|r| !r.is_empty());
+    format!("Vektr64 {} ({COMMIT})", release.unwrap_or(env!("CARGO_PKG_VERSION")))
+}
+
+/// The release `vektr-ops sync` writes beside a champion's binary (`builds/<id>/release`). Read
+/// at each start, as the bot starts the engine afresh for every game.
+fn release_beside_binary() -> Option<String> {
+    let exe = std::env::current_exe().ok()?; // symlinks resolved: builds/<id>/vektr
+    std::fs::read_to_string(exe.parent()?.join("release")).ok()
+}
 
 enum Msg {
     Line(String),
@@ -263,7 +278,7 @@ impl Engine {
         let args = &tokens[1..];
         match command {
             "uci" => {
-                say(&self.out, &format!("id name {NAME}"));
+                say(&self.out, &format!("id name {}", name(release_beside_binary().as_deref())));
                 say(&self.out, &format!("id author {AUTHOR}"));
                 say(
                     &self.out,
@@ -368,6 +383,15 @@ mod tests {
     fn engine() -> Engine {
         let (tx, rx) = channel();
         Engine::new(Box::new(std::io::sink()), tx, rx)
+    }
+
+    #[test]
+    fn name_carries_the_release_and_the_commit() {
+        assert_eq!(name(Some("0.7.0")), format!("Vektr64 0.7.0 ({COMMIT})"));
+        let fallback = format!("Vektr64 {} ({COMMIT})", env!("CARGO_PKG_VERSION"));
+        assert_eq!(name(None), fallback);
+        assert_eq!(name(Some("  ")), fallback);
+        assert!(!COMMIT.is_empty());
     }
 
     fn go_limits(e: &Engine) -> (Option<u64>, Option<u64>) {

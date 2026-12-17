@@ -418,3 +418,35 @@ fn ponderhit_with_three_threads_prints_one_bestmove_after_the_hit() {
     assert_eq!(bms.len(), 1);
     assert_eq!(bms[0].after_step, 3, "bestmove printed before ponderhit");
 }
+
+#[test]
+fn the_name_shows_the_release_written_beside_the_binary() {
+    // A champion's build as `vektr-ops sync` leaves it: the binary and its release, reached
+    // through a symlink as the bot reaches it through `builds/current`.
+    let dir = std::env::temp_dir().join(format!("vektr-release-{}", std::process::id()));
+    let build = dir.join("abc");
+    std::fs::create_dir_all(&build).unwrap();
+    std::fs::copy(env!("CARGO_BIN_EXE_vektr"), build.join("vektr")).unwrap();
+    std::fs::write(build.join("release"), "0.7.0\n").unwrap();
+    let _ = std::fs::remove_file(dir.join("current"));
+    std::os::unix::fs::symlink("abc", dir.join("current")).unwrap();
+    let mut child = Command::new(dir.join("current").join("vektr"))
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child.stdin.take().unwrap().write_all(b"uci\nquit\n").unwrap();
+    let out = child.wait_with_output().unwrap();
+    std::fs::remove_dir_all(&dir).unwrap();
+    let out = String::from_utf8(out.stdout).unwrap();
+    let first = out.lines().next().unwrap();
+    assert!(first.starts_with("id name Vektr64 0.7.0 ("), "{first}");
+}
+
+#[test]
+fn without_a_release_the_name_shows_the_crate_version_and_commit() {
+    let (out, _) = session("uci\nquit\n", 0);
+    let first = out.lines().next().unwrap();
+    let prefix = format!("id name Vektr64 {} (", env!("CARGO_PKG_VERSION"));
+    assert!(first.starts_with(&prefix) && first.ends_with(')'), "{first}");
+}

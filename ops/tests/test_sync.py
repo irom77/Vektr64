@@ -254,3 +254,29 @@ def test_a_store_network_champion_is_built_through_build_version(tmp_path):
     out = run(s, tmp_path, build=build)
     assert [v.net_source for v in built] == ["store"]
     assert out == f"switched to {A[:12]}-01234567" and current_id(tmp_path) == f"{A[:12]}-01234567"
+
+
+def test_sync_writes_the_release_beside_the_champion_build(tmp_path):
+    s = store_with_champion(tmp_path / "store", A)
+    run(s, tmp_path)
+    assert (tmp_path / "builds" / A[:12] / "release").read_text() == "0.1.0\n"
+    promote_accepted(s, B)
+    run(s, tmp_path)
+    assert (tmp_path / "builds" / B[:12] / "release").read_text() == "0.2.0\n"
+
+
+def test_sync_adds_a_missing_release_to_the_build_already_playing(tmp_path):
+    s = store_with_champion(tmp_path / "store", A)
+    run(s, tmp_path)
+    (tmp_path / "builds" / A[:12] / "release").unlink()
+    assert run(s, tmp_path) == "unchanged"
+    assert (tmp_path / "builds" / A[:12] / "release").read_text() == "0.1.0\n"
+
+
+def test_a_champion_without_a_release_has_no_release_file(tmp_path):
+    s = store_with_champion(tmp_path / "store", A)
+    m = load(s)
+    m.get(A[:12]).release = None  # promoted before releases were numbered
+    save(s, m)
+    run(s, tmp_path)
+    assert not (tmp_path / "builds" / A[:12] / "release").exists()

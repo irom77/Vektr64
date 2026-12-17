@@ -65,6 +65,14 @@ in a game now: no
 
 - `service`: whether the bot (`vektr64`) runs. `playing` should equal `champion`; for up to ten
   minutes after a promotion it may still show the previous one.
+- Release numbers: every champion has one, counting up from `0.1.0` with each promotion. The
+  manifest keeps it as the version's `release`, the box writes it to
+  `/home/irom/Vektr64/builds/current/release` (`cat` it to see what is playing), and the engine
+  shows it in its name together with the commit it was built from. That name is what `!name`
+  answers in a game's chat: `Vektr64 running Vektr64 0.2.0 (c1051d2eabe1) (lichess-bot
+  v2026.11.22.1)`, where the commit matches `champion` and the last part is the lichess-bot
+  version. A name with no commit in brackets comes from an engine built before release numbers
+  were added; it shows `0.1.0`.
 - `champion: <id> (promoted over a rejected gate: <reason>)`: the owner made this version the
   champion although its gate test rejected it (`promote --override`), for the reason shown. Its
   gate result in `last gate` and on the page (marked "promoted anyway") is still the real one.
@@ -202,7 +210,9 @@ the bot uses and whether it thinks on the opponent's time) and `book: <n> entrie
 <n> of 290 files, online tablebase: on|off` (the opening book and endgame tablebases the bot has;
 `none` or `0 of 290` means not installed yet). A champion line ending in
 `(promoted over a rejected gate: <reason>)` means I made that version champion by hand although
-its gate test rejected it; say so and quote the reason.
+its gate test rejected it; say so and quote the reason. The release number of the version
+playing (`0.1.0`, `0.2.0`, ..., one more with each promotion) is in
+/home/irom/Vektr64/builds/current/release; the bot's `!name` chat answer shows it with the commit.
 docs/hermes.md explains every line of `vektr-ops status`, the leaderboard, the opponents table,
 and what is normal.
 Re-read docs/hermes.md when it changes: it is kept up to date with the project.

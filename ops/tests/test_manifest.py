@@ -282,3 +282,57 @@ def test_hash_mb_is_left_out_when_unset_and_round_trips_when_set(tmp_path):
     add_candidate(m, B, "t1", hash_mb=4)
     save(s, m)
     assert load(s).get(B[:12]).hash_mb == 4
+
+
+def accept(m, commit):
+    v = add_candidate(m, commit, "t1")
+    v.gate = ACCEPT
+    promote(m, v.id)
+    return v
+
+
+def test_the_first_champion_is_release_0_1_0_and_each_promotion_counts_up():
+    m = boot()
+    assert m.get(A[:12]).release == "0.1.0"
+    assert [accept(m, B).release, accept(m, C).release] == ["0.2.0", "0.3.0"]
+
+
+def test_a_champion_from_before_releases_counts_as_0_1_0():
+    m = boot()
+    m.get(A[:12]).release = None  # promoted by code that did not number releases
+    assert accept(m, B).release == "0.2.0"
+
+
+def test_a_rollback_keeps_the_releases_and_a_rejected_candidate_gets_none():
+    m = boot()
+    v = accept(m, B)
+    rollback(m)
+    assert m.get(A[:12]).release == "0.1.0" and v.release == "0.2.0"
+    w = add_candidate(m, C, "t2")
+    reject(m, w.id, {"decision": "reject"})
+    assert w.release is None
+
+
+def test_a_release_after_a_rollback_is_still_new():
+    m = boot()
+    accept(m, B)
+    rollback(m)
+    assert accept(m, C).release == "0.3.0"
+
+
+def test_an_override_gives_a_release_too():
+    m = boot()
+    v = add_candidate(m, B, "t1")
+    reject(m, v.id, {"decision": "reject"})
+    promote(m, v.id, override=OVERRIDE)
+    assert v.release == "0.2.0"
+
+
+def test_release_is_left_out_when_unset_and_round_trips_when_set(tmp_path):
+    s = LocalStore(tmp_path)
+    m = boot()
+    add_candidate(m, B, "t1")
+    save(s, m)
+    by_id = {x["id"]: x for x in saved_versions(s)}
+    assert "release" not in by_id[B[:12]] and by_id[A[:12]]["release"] == "0.1.0"
+    assert load(s).get(A[:12]).release == "0.1.0"

@@ -280,6 +280,13 @@ uv run --project ops vektr-ops gate my-branch  # on the laptop; plays until deci
   You can stop the laptop at any time and the test carries on, or resumes when you rerun it.
 - On `accept` the candidate becomes the champion. Within ten minutes the box builds it,
   checks that it starts and is not more than 10% slower, and switches at the next game.
+- Each new champion gets the next release number in the manifest (`"release": "0.2.0"`, then
+  `0.3.0`, and so on). The first champion, from before the numbering, counts as `0.1.0`. Sync
+  writes the number to `builds/<id>/release`, and the engine shows it in its name together with
+  the commit it was built from: `!name` in a game's chat answers `Vektr64 0.2.0 (c1051d2eabe1)
+  (lichess-bot v…)`. Without a `release` file, for example in a local build, the name falls back
+  to the version in `engine/Cargo.toml`. A local build shows the checkout's commit, ending in
+  `-dirty` when `engine/` has uncommitted changes. A rollback keeps each version's number.
 - `uv run --project ops vektr-ops rollback` puts the previous champion back.
 - `uv run --project ops vektr-ops reject <id>` withdraws an open candidate; its test stops on every machine.
 - `uv run --project ops vektr-ops promote <id>` does by hand what an accepted gate does by itself,
