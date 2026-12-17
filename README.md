@@ -56,13 +56,17 @@ How the loop works, in plain English: [docs/how-it-works.md](docs/how-it-works.m
 ## The engine
 
 - **Search:** alpha-beta (negamax) with iterative deepening, principal variation search,
-  aspiration windows, null-move pruning, late-move reductions, a transposition table, and a
-  quiescence search over captures, queen promotions and check evasions. Captures that lose
-  material by static exchange evaluation (SEE) are skipped in the quiescence search and tried
-  after the quiet moves in the main search. Moves are otherwise ordered: transposition-table
-  move, captures by most valuable victim / least valuable attacker, queen promotions, two
-  killer moves per ply, then a history table. Repetitions inside
-  the search count as draws. One search thread.
+  aspiration windows, a transposition table, internal iterative reductions, reverse futility
+  pruning, razoring, null-move pruning, singular extensions, futility pruning, late-move
+  reductions, and a quiescence search over captures, queen promotions and check evasions.
+  Captures that lose material by static exchange evaluation (SEE) are skipped in the quiescence
+  search and tried after the quiet moves in the main search. Moves are otherwise ordered:
+  transposition-table move, captures by most valuable victim / least valuable attacker, queen
+  promotions, two killer moves per ply, then history and continuation-history tables (with a
+  penalty for quiet moves that failed before a cutoff). Repetitions inside the search count as
+  draws. Several threads can share one table, and the engine can ponder on the opponent's time
+  (see [docs/how-it-works.md](docs/how-it-works.md#the-engine-itself)). Late-move pruning and
+  ProbCut are written but switched off: neither passed its gate.
 - **Evaluation (NNUE):** 768 inputs (piece type × colour × square) feed a 512-wide hidden layer
   for each side, the side to move's half first, with a squared clipped ReLU (SCReLU) and one
   output. The hidden layer is updated incrementally as moves are made, and the integer inference
@@ -80,6 +84,51 @@ How the loop works, in plain English: [docs/how-it-works.md](docs/how-it-works.m
 
 Search constants and technique switches live in `engine/params/search.txt`; see
 [docs/how-it-works.md](docs/how-it-works.md#the-engine-itself) for a plain-English tour.
+
+### How a move is chosen
+
+The bridge ([lichess-bot](https://github.com/lichess-bot-devs/lichess-bot)) asks three sources
+before the engine, in this order, and plays the first move it gets. The engine itself never
+looks at the book or the tablebases; when it searches, the techniques below kick in at each
+position of the tree, under the depth limits set in `engine/params/search.txt`.
+
+```mermaid
+flowchart TD
+    ask(["Lichess: your move"])
+    book{"Opening book<br/>first 10 moves, and the<br/>position is in the book?"}
+    syz{"Local Syzygy tables<br/>5 pieces or fewer?"}
+    online{"Lichess online tablebase<br/>7 pieces or fewer, and<br/>10 s or more on the clock?"}
+    play(["Play the move"])
+
+    ask --> book
+    book -- yes --> play
+    book -- no --> syz
+    syz -- yes --> play
+    syz -- no --> online
+    online -- yes --> play
+    online -- no --> id
+
+    subgraph engine["Vektr64 search"]
+        id["Iterative deepening: depth 1, 2, 3, … until the soft time limit<br/>from depth 4: aspiration window around the last score"]
+        node["Every position in the tree<br/>repetition → draw · transposition table: stored score or best move<br/>in check → one ply deeper"]
+        pre["Before trying moves, when not in check (NNUE eval)<br/>IIR: no table move, depth ≥ 4 → one ply shallower<br/>reverse futility: depth ≤ 7, eval far above beta → cut<br/>razoring: depth ≤ 3, eval far below alpha → quiescence check<br/>null move: depth ≥ 2, eval ≥ beta → pass, reduced search"]
+        se["Singular extension: depth ≥ 8 and only the<br/>table move is good → it gets one ply more"]
+        order["Move order: table move, winning and equal captures (SEE, MVV-LVA),<br/>queen promotions, killers, history + continuation history,<br/>losing captures last"]
+        loop["For each move<br/>futility: depth ≤ 6, quiet move, eval far below alpha → skip<br/>LMR: depth ≥ 2, 4th move onward → reduced depth<br/>PVS: null window first, full window if it beats alpha"]
+        cut["Beta cutoff: reward the move in the history tables,<br/>penalise quiet moves tried before it (history malus);<br/>store the result in the transposition table"]
+        q["Depth 0: quiescence<br/>captures, queen promotions, check evasions;<br/>SEE-losing captures skipped"]
+
+        id --> node --> pre --> se --> order --> loop --> cut
+        loop -- "next position" --> node
+        loop -- "depth runs out" --> q
+    end
+
+    id -- "best move of the last finished depth" --> play
+```
+
+The book is built from Lichess broadcast games by `vektr-ops book`; the Syzygy tables are
+fetched by `deploy/fetch-syzygy.sh`. `vektr-ops play` switches either off when its files are
+missing, and `vektr-ops status` shows what the box has.
 
 ## Layout
 
