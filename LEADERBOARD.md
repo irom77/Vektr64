@@ -1,6 +1,6 @@
 # Bot leaderboard: blitz
 
-Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-23 (566 bots listed).
+Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-24 (576 bots listed).
 
 | Rank | Bot | Blitz |
 |---|---|---:|
@@ -10,9 +10,9 @@ Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-23 (5
 | #4 | [chesscorpus-org](https://lichess.org/@/chesscorpus-org) | 3013 |
 | #5 | [Mind_BOT](https://lichess.org/@/Mind_BOT) | 3013 |
 | #6 | [Space_BOT](https://lichess.org/@/Space_BOT) | 3010 |
-| #7 | [DevilfishZero](https://lichess.org/@/DevilfishZero) | 3006 |
-| #8 | [SleepyCPU](https://lichess.org/@/SleepyCPU) | 3004 |
-| #9 | [YuliGPrO5](https://lichess.org/@/YuliGPrO5) | 3001 |
-| #10 | [Reality_BOT](https://lichess.org/@/Reality_BOT) | 3000 |
+| #7 | [SleepyCPU](https://lichess.org/@/SleepyCPU) | 3004 |
+| #8 | [Reality_BOT](https://lichess.org/@/Reality_BOT) | 3000 |
+| #9 | [tallikebotv2](https://lichess.org/@/tallikebotv2) | 3000 |
+| #10 | [Grandmasters_1](https://lichess.org/@/Grandmasters_1) | 2999 |
 | … | | |
-| **#184** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2646** |
+| **#190** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2645** |
