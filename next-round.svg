@@ -6,4 +6,4 @@
 .series{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .training{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .value{fill:var(--text);font-size:13px;font-weight:600}.title{fill:var(--text);font-size:15px;font-weight:600}
-text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}</style><text class="title" x="48" y="20">Training round auto-20261223-1: in its gate test against the champion</text><text class="tick" x="48" y="42">started 2026-12-23 17:18 EST · as of 2026-12-24 17:07 EST</text></svg>
+text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}</style><text class="title" x="48" y="20">Training round auto-20261223-1: in its gate test against the champion</text><text class="tick" x="48" y="42">started 2026-12-23 17:18 EST · as of 2026-12-25 17:05 EST</text></svg>
