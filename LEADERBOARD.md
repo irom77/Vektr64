@@ -1,6 +1,6 @@
 # Bot leaderboard: blitz
 
-Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-27 (579 bots listed).
+Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-29 (587 bots listed).
 
 | Rank | Bot | Blitz |
 |---|---|---:|
@@ -12,7 +12,7 @@ Source: [libot-lb](https://github.com/TheYoBots/libot-lb), fetched 2026-12-27 (5
 | #6 | [Pomeranian_Bot](https://lichess.org/@/Pomeranian_Bot) | 3007 |
 | #7 | [SleepyCPU](https://lichess.org/@/SleepyCPU) | 3004 |
 | #8 | [Grandmasters_1](https://lichess.org/@/Grandmasters_1) | 2989 |
-| #9 | [DarkOnBot](https://lichess.org/@/DarkOnBot) | 2987 |
-| #10 | [abcd_engine](https://lichess.org/@/abcd_engine) | 2985 |
+| #9 | [yumei_1](https://lichess.org/@/yumei_1) | 2988 |
+| #10 | [coda_bot](https://lichess.org/@/coda_bot) | 2977 |
 | … | | |
-| **#183** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2631** |
+| **#199** | **[Vektr64](https://lichess.org/@/Vektr64)** | **2598** |
