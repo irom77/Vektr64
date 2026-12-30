@@ -19,3 +19,14 @@ cozy-chess = "0.3.4"
 [profile.release]
 lto = true
 codegen-units = 1
+
+[features]
+search-trace = []
+
+[[example]]
+name = "screen_lmr"
+required-features = ["search-trace"]
+
+[[example]]
+name = "boundary"
+required-features = ["search-trace"]

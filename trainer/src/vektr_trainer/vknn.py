@@ -1,4 +1,4 @@
-"""Network file format (VKNN v1), quantised network and the reference integer evaluation."""
+"""Network file format (VKNN v1 and v2), quantised network and the reference integer evaluation."""
 
 import argparse
 import hashlib
@@ -20,7 +20,8 @@ VERSION = 1
 MIN_HIDDEN = 16
 MAX_HIDDEN = 1024
 MAX_FT = 505
-MAX_OUT_W = 127
+MAX_OUT_W = 127  # Legacy v1 output bound.
+OUTPUT_SCALES = (QB, 512, 1024)
 
 
 def valid_hidden(hidden: int) -> bool:
@@ -28,9 +29,11 @@ def valid_hidden(hidden: int) -> bool:
     return MIN_HIDDEN <= hidden <= MAX_HIDDEN and hidden % 16 == 0
 
 
-def file_size(hidden: int) -> int:
+def file_size(hidden: int, qb: int = QB) -> int:
     """Bytes in a network file of this width (197,392 at 128)."""
-    return 12 + INPUTS * hidden * 2 + hidden * 2 + 2 * hidden * 2 + 4
+    if qb not in OUTPUT_SCALES:
+        raise ValueError(f"unsupported output scale {qb}")
+    return (12 if qb == QB else 16) + INPUTS * hidden * 2 + hidden * 2 + 2 * hidden * 2 + 4
 
 
 def _check_hidden(hidden: int) -> None:
@@ -44,6 +47,7 @@ class QNet:
     ft_b: np.ndarray  # int16 (hidden,)
     out_w: np.ndarray  # int16 (2 * hidden,)
     out_b: int
+    qb: int = QB
 
     @property
     def hidden(self) -> int:
@@ -57,8 +61,11 @@ def _validate(net: QNet) -> None:
         raise ValueError(f"unsupported hidden size {h}: array shapes disagree")
     if np.abs(net.ft_w.astype(np.int32)).max() > MAX_FT or np.abs(net.ft_b.astype(np.int32)).max() > MAX_FT:
         raise ValueError(f"feature weights outside +-{MAX_FT}")
-    if np.abs(net.out_w.astype(np.int32)).max() > MAX_OUT_W:
-        raise ValueError(f"output weights outside +-{MAX_OUT_W}")
+    if net.qb not in OUTPUT_SCALES:
+        raise ValueError(f"unsupported output scale {net.qb}")
+    limit = MAX_OUT_W if net.qb == QB else 2 * net.qb - 1
+    if np.abs(net.out_w.astype(np.int32)).max() > limit:
+        raise ValueError(f"output weights outside +-{limit}")
 
 
 def write(path: Path, net: QNet) -> None:
@@ -68,14 +75,14 @@ def write(path: Path, net: QNet) -> None:
     data = b"".join(
         [
             MAGIC,
-            struct.pack("<II", VERSION, net.hidden),
+            struct.pack("<II", VERSION, net.hidden) if net.qb == QB else struct.pack("<III", 2, net.hidden, net.qb),
             net.ft_w.astype("<i2").tobytes(),
             net.ft_b.astype("<i2").tobytes(),
             net.out_w.astype("<i2").tobytes(),
             struct.pack("<i", int(net.out_b)),
         ]
     )
-    assert len(data) == file_size(net.hidden)
+    assert len(data) == file_size(net.hidden, net.qb)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_bytes(data)
     os.replace(tmp, path)
@@ -86,12 +93,18 @@ def read(path: Path) -> QNet:
     if len(data) < 12 or data[:4] != MAGIC:
         raise ValueError("not a VKNN file")
     version, hidden = struct.unpack("<II", data[4:12])
-    if version != VERSION:
+    qb, pos = QB, 12
+    if version == 2:
+        if len(data) < 16:
+            raise ValueError("truncated VKNN v2 header")
+        qb, pos = struct.unpack_from("<I", data, 12)[0], 16
+        if qb not in (512, 1024):
+            raise ValueError(f"unsupported v2 output scale {qb}")
+    elif version != VERSION:
         raise ValueError(f"unsupported VKNN version {version}")
     _check_hidden(hidden)
-    if len(data) != file_size(hidden):
-        raise ValueError(f"wrong file length {len(data)}, expected {file_size(hidden)}")
-    pos = 12
+    if len(data) != file_size(hidden, qb):
+        raise ValueError(f"wrong file length {len(data)}, expected {file_size(hidden, qb)}")
     ft_w = np.frombuffer(data, "<i2", INPUTS * hidden, pos).reshape(INPUTS, hidden).astype(np.int16)
     pos += INPUTS * hidden * 2
     ft_b = np.frombuffer(data, "<i2", hidden, pos).astype(np.int16)
@@ -99,7 +112,7 @@ def read(path: Path) -> QNet:
     out_w = np.frombuffer(data, "<i2", 2 * hidden, pos).astype(np.int16)
     pos += 2 * hidden * 2
     (out_b,) = struct.unpack("<i", data[pos:])
-    net = QNet(ft_w, ft_b, out_w, out_b)
+    net = QNet(ft_w, ft_b, out_w, out_b, qb)
     _validate(net)
     return net
 
@@ -141,7 +154,7 @@ def evaluate(net: QNet, fen: str) -> int:
     for j in range(hidden):
         total += min(max(us[j], 0), QA) ** 2 * out_w[j]
         total += min(max(them[j], 0), QA) ** 2 * out_w[hidden + j]
-    return _div((_div(total, QA) + int(net.out_b)) * SCALE, QA * QB)
+    return _div((_div(total, QA) + int(net.out_b)) * SCALE, QA * net.qb)
 
 
 def check_fens() -> list[str]:

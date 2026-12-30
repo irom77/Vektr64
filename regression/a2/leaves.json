@@ -1,0 +1,2477 @@
+{
+ "inputs": {
+  "state/pilot/champ.vknn": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+  "tools/stockfish-linux-x86-64-universal": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "engine/target/release/vektr": "94652813f4452a5c821336cc9ef09d8bf9081c52baba53f00d4e5ea44626130e",
+  "state/a24/build/release/examples/search_trace": "25356ba6dda829b98976e4d71042729fe1c7eb9911cbddac39a849f9f853fdb8",
+  "regression/a2/traces.json": "e5287444af42486e6a32f0499250579f5b9f45ac86155b972d2e1c4aa0979adc",
+  "regression/a2/lines.jsonl": "f7f4f6aad19d0219f8789cced00667185edcd73f83b42233378ad4083e054f32"
+ },
+ "leaves": [
+  {
+   "game": "13qKMwHi",
+   "indices": [
+    0
+   ],
+   "fen": "2b1r2k/r2qb3/7p/1pQp3N/p1nP4/P3P1NP/1P3PP1/2R2RK1 w - - 3 24",
+   "raw": 116,
+   "quiet": 116,
+   "line": [],
+   "reference": {
+    "score": -766,
+    "mate": null,
+    "depth": 20,
+    "nodes": 2000765,
+    "pv": [
+     "c5e7",
+     "d7e7",
+     "f2f4",
+     "a7a6",
+     "f4f5",
+     "e8f8",
+     "h5f4",
+     "e7b7",
+     "f4g6",
+     "h8g8",
+     "g6f8",
+     "g8f8",
+     "g3h5",
+     "a6d6"
+    ]
+   },
+   "one": {
+    "nodes": 170,
+    "score": -174,
+    "pv": [
+     "c1c4"
+    ]
+   },
+   "endpoint_ref": -766
+  },
+  {
+   "game": "13qKMwHi",
+   "indices": [
+    1
+   ],
+   "fen": "2bqr2k/r7/2p3Qp/1p1p2bN/p1nP4/P3P1NP/1P3PP1/2R2RK1 w - - 1 22",
+   "raw": 29,
+   "quiet": 29,
+   "line": [],
+   "reference": {
+    "score": -380,
+    "mate": null,
+    "depth": 22,
+    "nodes": 2000562,
+    "pv": [
+     "g6c6",
+     "d8d7",
+     "c6g6",
+     "e8g8",
+     "g6c2",
+     "d7f7",
+     "c2e2",
+     "c8d7",
+     "c1c3",
+     "a7a8",
+     "h5f4",
+     "a8f8",
+     "b2b3",
+     "a4b3",
+     "c3b3",
+     "g5d8",
+     "f1d1",
+     "d8c7",
+     "e2h5",
+     "c7f4",
+     "e3f4",
+     "f7h5",
+     "g3h5",
+     "d7e8",
+     "h5g3",
+     "f8f4",
+     "g3e2",
+     "f4f6",
+     "e2c3",
+     "f6f3"
+    ]
+   },
+   "one": {
+    "nodes": 72,
+    "score": -2,
+    "pv": [
+     "c1c4"
+    ]
+   },
+   "endpoint_ref": -380
+  },
+  {
+   "game": "13qKMwHi",
+   "indices": [
+    2
+   ],
+   "fen": "2b1r2k/r2q4/2Q4p/1p1p2bN/p1nP4/P3P1NP/1P3PP1/2R2RK1 w - - 1 23",
+   "raw": 14,
+   "quiet": 14,
+   "line": [],
+   "reference": {
+    "score": -352,
+    "mate": null,
+    "depth": 22,
+    "nodes": 2000213,
+    "pv": [
+     "c6g6",
+     "d7f7",
+     "g6c2",
+     "c8d7",
+     "c2e2",
+     "a7b7",
+     "c1c2",
+     "b7b8",
+     "c2c3",
+     "e8g8",
+     "b2b3",
+     "a4b3",
+     "c3b3",
+     "b8f8",
+     "f1e1",
+     "g5h4",
+     "a3a4",
+     "b5a4",
+     "b3b7",
+     "a4a3",
+     "e1b1",
+     "f7e8",
+     "b7a7",
+     "d7b5",
+     "h5f4"
+    ]
+   },
+   "one": {
+    "nodes": 84,
+    "score": 110,
+    "pv": [
+     "c6g6"
+    ]
+   },
+   "endpoint_ref": -352
+  },
+  {
+   "game": "fbW1zFsD",
+   "indices": [
+    3,
+    4
+   ],
+   "fen": "r5k1/8/2qppQp1/7p/7P/2P5/1P3PP1/6K1 w - - 0 24",
+   "raw": -476,
+   "quiet": -189,
+   "line": [
+    "f6g6",
+    "g8f8"
+   ],
+   "reference": {
+    "score": -456,
+    "mate": null,
+    "depth": 19,
+    "nodes": 2000513,
+    "pv": [
+     "f6e6",
+     "g8f8",
+     "e6f6",
+     "f8e8",
+     "f6g6",
+     "e8d7",
+     "g6f5",
+     "d7c7",
+     "f5h5",
+     "c6e4",
+     "h5g5",
+     "c7d7",
+     "g5g3",
+     "a8e8",
+     "g3g5",
+     "e8f8",
+     "g5g7",
+     "d7e8",
+     "g7a7",
+     "e4e1",
+     "g1h2",
+     "e1e5",
+     "h2g1"
+    ]
+   },
+   "one": {
+    "nodes": 41,
+    "score": -189,
+    "pv": [
+     "f6g6",
+     "g8f8"
+    ]
+   },
+   "endpoint": {
+    "score": -491,
+    "mate": null,
+    "depth": 19,
+    "nodes": 2000071,
+    "pv": [
+     "g6e6",
+     "a8a1",
+     "g1h2",
+     "c6c5",
+     "e6h6",
+     "f8e7",
+     "h6h7",
+     "e7d8",
+     "h7g8",
+     "d8c7",
+     "g8f7",
+     "c7b6",
+     "f7f8",
+     "a1e1",
+     "b2b4",
+     "c5e5",
+     "f2f4",
+     "e5e7",
+     "f8e7",
+     "e1e7",
+     "g2g4",
+     "b6c6",
+     "b4b5",
+     "c6d7",
+     "g4h5",
+     "d7e6"
+    ]
+   },
+   "endpoint_ref": -491
+  },
+  {
+   "game": "nqKDO1sG",
+   "indices": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "fen": "2bqk2r/r2n2pp/p3p3/1p1Q4/5P2/8/PPP3PP/2KR1B1R w k - 0 16",
+   "raw": 51,
+   "quiet": 191,
+   "line": [
+    "d5e6",
+    "d8e7"
+   ],
+   "reference": {
+    "score": -314,
+    "mate": null,
+    "depth": 22,
+    "nodes": 2000064,
+    "pv": [
+     "d5d4",
+     "a7c7",
+     "d4d6",
+     "c8b7",
+     "f1e2",
+     "c7c6",
+     "d6d4",
+     "d8e7",
+     "e2h5",
+     "e8d8",
+     "h5f3",
+     "c6c7",
+     "f3b7",
+     "c7b7",
+     "h1e1",
+     "d8c8",
+     "d4d6",
+     "d7b8",
+     "d6e6",
+     "e7e6",
+     "e1e6",
+     "h8f8",
+     "d1e1",
+     "b7d7",
+     "e6e8",
+     "f8e8",
+     "e1e8",
+     "c8c7",
+     "f4f5",
+     "d7f7",
+     "g2g4",
+     "b8c6",
+     "h2h3"
+    ]
+   },
+   "one": {
+    "nodes": 48,
+    "score": 191,
+    "pv": [
+     "d5e6",
+     "d8e7"
+    ]
+   },
+   "endpoint": {
+    "score": -370,
+    "mate": null,
+    "depth": 22,
+    "nodes": 2000484,
+    "pv": [
+     "e6e7",
+     "e8e7",
+     "f1e2",
+     "h8e8",
+     "e2h5",
+     "g7g6",
+     "h1e1",
+     "e7f8",
+     "e1e8",
+     "f8e8",
+     "h5g4",
+     "a7c7",
+     "d1d6",
+     "e8e7",
+     "d6e6",
+     "e7d8",
+     "e6d6",
+     "c7c4",
+     "g2g3",
+     "d8c7",
+     "d6d2",
+     "c7c6"
+    ]
+   },
+   "endpoint_ref": -370
+  },
+  {
+   "game": "nqKDO1sG",
+   "indices": [
+    10
+   ],
+   "fen": "2bqk2r/2rn2pp/p3p3/1p6/3Q1P2/8/PPP3PP/2KR1B1R w k - 2 17",
+   "raw": -39,
+   "quiet": 216,
+   "line": [
+    "d4g7"
+   ],
+   "reference": {
+    "score": -317,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000004,
+    "pv": [
+     "d4d6",
+     "e8f7",
+     "a2a4",
+     "c7a7",
+     "f4f5",
+     "h8e8",
+     "f5e6",
+     "e8e6",
+     "d6d2",
+     "d8b6",
+     "f1d3",
+     "d7f6",
+     "h1f1",
+     "h7h5",
+     "h2h3",
+     "b6e3",
+     "d2e3",
+     "e6e3",
+     "a4b5",
+     "a6b5",
+     "d3b5",
+     "e3e5"
+    ]
+   },
+   "one": {
+    "nodes": 42,
+    "score": 216,
+    "pv": [
+     "d4g7"
+    ]
+   },
+   "endpoint": {
+    "score": 320,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000365,
+    "pv": [
+     "d8f6",
+     "g7f6",
+     "d7f6",
+     "f1e2",
+     "c8b7",
+     "h1e1",
+     "b7d5",
+     "a2a4",
+     "b5a4",
+     "d1d4",
+     "e8f7",
+     "e2a6",
+     "d5g2",
+     "f4f5",
+     "e6f5",
+     "a6c4",
+     "f7f8",
+     "c4d3",
+     "a4a3",
+     "b2a3",
+     "g2e4",
+     "d4d8",
+     "f8g7",
+     "e1g1",
+     "f6g4"
+    ]
+   },
+   "endpoint_ref": -320
+  },
+  {
+   "game": "iapMXt4j",
+   "indices": [
+    11,
+    15,
+    16,
+    18,
+    20
+   ],
+   "fen": "r1bq2k1/pp3p1p/6p1/b3r3/8/P1P2N2/2QBP1PP/R3KB1R b KQ - 1 15",
+   "raw": 12,
+   "quiet": 12,
+   "line": [],
+   "reference": {
+    "score": -246,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000148,
+    "pv": [
+     "c8f5",
+     "c2b2",
+     "e5d5",
+     "e2e3",
+     "a8c8",
+     "a1c1",
+     "f5e4",
+     "f1e2",
+     "c8c6",
+     "h1f1",
+     "c6b6",
+     "b2a2",
+     "b6f6",
+     "f1f2",
+     "a5c7",
+     "c3c4",
+     "d5h5",
+     "g2g3"
+    ]
+   },
+   "one": {
+    "nodes": 80,
+    "score": 60,
+    "pv": [
+     "c8f5"
+    ]
+   },
+   "endpoint_ref": -246
+  },
+  {
+   "game": "iapMXt4j",
+   "indices": [
+    12
+   ],
+   "fen": "r2q2k1/pp3p1p/6p1/b2r1b2/8/P1P1PN2/1Q1B2PP/R3KB1R b KQ - 0 17",
+   "raw": 41,
+   "quiet": 41,
+   "line": [],
+   "reference": {
+    "score": -287,
+    "mate": null,
+    "depth": 19,
+    "nodes": 1382647,
+    "pv": [
+     "a8c8",
+     "a1c1",
+     "f5e4",
+     "f1e2",
+     "c8c6",
+     "h1f1",
+     "c6b6",
+     "b2a2",
+     "b6f6",
+     "c1d1",
+     "a7a6",
+     "f1f2",
+     "d8c7",
+     "c3c4",
+     "d5d2",
+     "d1d2",
+     "c7b6",
+     "e1f1"
+    ],
+    "partial": {
+     "score": -299,
+     "mate": null,
+     "depth": 20,
+     "nodes": 2000325,
+     "pv": [
+      "d8f6",
+      "a1c1"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 69,
+    "score": 19,
+    "pv": [
+     "a8c8"
+    ]
+   },
+   "endpoint_ref": -287
+  },
+  {
+   "game": "iapMXt4j",
+   "indices": [
+    13,
+    14,
+    17
+   ],
+   "fen": "r2q2k1/pp3p1p/6p1/b3rb2/8/P1P2N2/1Q1BP1PP/R3KB1R b KQ - 3 16",
+   "raw": 56,
+   "quiet": 56,
+   "line": [],
+   "reference": {
+    "score": -228,
+    "mate": null,
+    "depth": 19,
+    "nodes": 987945,
+    "pv": [
+     "e5e6",
+     "f3d4",
+     "e6f6",
+     "e1f2",
+     "h7h5",
+     "h2h4",
+     "a8c8",
+     "f2g1",
+     "f5g4",
+     "e2e3",
+     "d8e7",
+     "b2c1",
+     "a7a6",
+     "c1e1",
+     "c8c5",
+     "e3e4",
+     "e7e5",
+     "a1c1",
+     "b7b5"
+    ],
+    "partial": {
+     "score": -268,
+     "mate": null,
+     "depth": 20,
+     "nodes": 2000337,
+     "pv": [
+      "e5e6",
+      "f3d4"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 101,
+    "score": 9,
+    "pv": [
+     "e5e7"
+    ]
+   },
+   "endpoint_ref": -228
+  },
+  {
+   "game": "ngTq7rqG",
+   "indices": [
+    21,
+    22
+   ],
+   "fen": "2rqr1k1/1p3ppp/p2b4/3n4/3N4/1P1B3P/PB1Q1P2/R3R1K1 b - - 1 19",
+   "raw": -74,
+   "quiet": -74,
+   "line": [],
+   "reference": {
+    "score": -378,
+    "mate": null,
+    "depth": 20,
+    "nodes": 2000360,
+    "pv": [
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "d3f1",
+     "f4g6",
+     "a1d1",
+     "c8d8",
+     "f3e3",
+     "h4f6",
+     "f1e2",
+     "h7h6",
+     "g1f1",
+     "b7b5",
+     "e2h5",
+     "g6h4",
+     "e3c1"
+    ]
+   },
+   "one": {
+    "nodes": 94,
+    "score": -24,
+    "pv": [
+     "d5f4"
+    ]
+   },
+   "endpoint_ref": -378
+  },
+  {
+   "game": "ngTq7rqG",
+   "indices": [
+    25
+   ],
+   "fen": "2r3k1/1p3ppp/p2b4/8/3N1n1q/1P1B1Q1P/PB3P2/R5K1 b - - 4 22",
+   "raw": -4,
+   "quiet": -4,
+   "line": [],
+   "reference": {
+    "score": -418,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000472,
+    "pv": [
+     "f4h3",
+     "g1f1",
+     "g7g6",
+     "d3c4",
+     "h3g5",
+     "f3g2",
+     "g5e4",
+     "a1d1",
+     "c8e8",
+     "d4f3",
+     "h4e7",
+     "a2a4",
+     "d6f4",
+     "b2d4",
+     "b7b5",
+     "a4b5",
+     "a6b5",
+     "c4b5"
+    ]
+   },
+   "one": {
+    "nodes": 86,
+    "score": -24,
+    "pv": [
+     "c8e8"
+    ]
+   },
+   "endpoint_ref": -418
+  },
+  {
+   "game": "EKhq7AAT",
+   "indices": [
+    31,
+    32,
+    33
+   ],
+   "fen": "r1b1k2r/1p1p1ppp/1p6/2b1P3/7n/8/PP2QPP1/R4RK1 w kq - 0 16",
+   "raw": 171,
+   "quiet": 171,
+   "line": [],
+   "reference": {
+    "score": -71,
+    "mate": null,
+    "depth": 21,
+    "nodes": 1719452,
+    "pv": [
+     "b2b4",
+     "c5e7",
+     "a2a4",
+     "e8g8",
+     "e2b5",
+     "h4f5",
+     "f1d1",
+     "d7d5",
+     "e5d6",
+     "f5d6",
+     "b5b6",
+     "d6e4",
+     "a1c1",
+     "e7f6",
+     "b6c7",
+     "c8e6",
+     "d1e1",
+     "e6d5",
+     "e1d1",
+     "d5b3",
+     "d1d3"
+    ],
+    "partial": {
+     "score": -61,
+     "mate": null,
+     "depth": 22,
+     "nodes": 2000538,
+     "pv": [
+      "b2b4",
+      "c5e7"
+     ],
+     "bound": "lower"
+    }
+   },
+   "one": {
+    "nodes": 39,
+    "score": 150,
+    "pv": [
+     "a1c1"
+    ]
+   },
+   "endpoint_ref": -71
+  },
+  {
+   "game": "EKhq7AAT",
+   "indices": [
+    34
+   ],
+   "fen": "r1b1k2r/1p1pbp1p/1p4p1/4P3/4QP1n/8/PP4P1/R4RK1 w kq - 0 18",
+   "raw": 256,
+   "quiet": 256,
+   "line": [],
+   "reference": {
+    "score": -207,
+    "mate": null,
+    "depth": 21,
+    "nodes": 1357520,
+    "pv": [
+     "a1c1",
+     "h7h5",
+     "e4c2",
+     "h4f5",
+     "c2c8",
+     "a8c8",
+     "c1c8",
+     "e7d8",
+     "c8b8",
+     "f5e3",
+     "f1c1",
+     "g6g5",
+     "c1c8",
+     "e8e7",
+     "f4g5",
+     "e3g4",
+     "b2b4",
+     "g4e5",
+     "b4b5",
+     "h5h4",
+     "a2a4",
+     "e5d3",
+     "c8c4",
+     "d3c5",
+     "a4a5",
+     "h4h3"
+    ],
+    "partial": {
+     "score": -210,
+     "mate": null,
+     "depth": 22,
+     "nodes": 2000376,
+     "pv": [
+      "a1c1",
+      "h7h5"
+     ],
+     "bound": "lower"
+    }
+   },
+   "one": {
+    "nodes": 45,
+    "score": 242,
+    "pv": [
+     "a1c1"
+    ]
+   },
+   "endpoint_ref": -207
+  },
+  {
+   "game": "MjDoR8E4",
+   "indices": [
+    35,
+    36,
+    37
+   ],
+   "fen": "r2r2k1/nq2bpp1/pp1p1n1p/4p3/2PNPB2/P1N3P1/1P2QPKP/2RR4 w - - 0 20",
+   "raw": 65,
+   "quiet": 65,
+   "line": [],
+   "reference": {
+    "score": -316,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000036,
+    "pv": [
+     "d4f5",
+     "e5f4",
+     "g3f4",
+     "e7f8",
+     "g2h1",
+     "a7c6",
+     "d1g1",
+     "g8h8",
+     "c1d1",
+     "b6b5",
+     "c4b5",
+     "a6b5",
+     "c3d5",
+     "f6d5",
+     "d1d5",
+     "g7g6",
+     "e2g4",
+     "h8h7",
+     "h2h4",
+     "c6e7",
+     "f5d6",
+     "b7c6",
+     "d6f7",
+     "e7d5",
+     "h4h5"
+    ]
+   },
+   "one": {
+    "nodes": 179,
+    "score": 57,
+    "pv": [
+     "d4f5"
+    ]
+   },
+   "endpoint_ref": -316
+  },
+  {
+   "game": "78hy7M9P",
+   "indices": [
+    38,
+    39,
+    40,
+    41
+   ],
+   "fen": "2r3k1/4qppp/p1r5/1p1R4/1B2n3/4P2P/PP3PP1/2RQ2K1 b - - 3 24",
+   "raw": -179,
+   "quiet": 279,
+   "line": [
+    "c6c1",
+    "b4e7"
+   ],
+   "reference": {
+    "score": -212,
+    "mate": null,
+    "depth": 22,
+    "nodes": 1319046,
+    "pv": [
+     "c6c1",
+     "b4e7",
+     "f7f5",
+     "f2f3",
+     "g8f7",
+     "e7b4",
+     "e4f6",
+     "g1f2",
+     "c1d1",
+     "d5d1",
+     "h7h5",
+     "b4c3",
+     "f7e6",
+     "d1c1",
+     "f6d5",
+     "f2e2",
+     "d5b4",
+     "c3d2",
+     "c8c1",
+     "d2c1",
+     "b4a2",
+     "c1d2",
+     "e6d6"
+    ],
+    "partial": {
+     "score": -221,
+     "mate": null,
+     "depth": 23,
+     "nodes": 2000210,
+     "pv": [
+      "c6c1",
+      "b4e7"
+     ],
+     "bound": "lower"
+    }
+   },
+   "one": {
+    "nodes": 54,
+    "score": 279,
+    "pv": [
+     "c6c1"
+    ]
+   },
+   "endpoint": {
+    "score": -210,
+    "mate": null,
+    "depth": 25,
+    "nodes": 2000515,
+    "pv": [
+     "f7f5",
+     "f2f3",
+     "g8f7",
+     "e7b4",
+     "e4f6",
+     "g1h2",
+     "c1d1",
+     "d5d1",
+     "c8c4",
+     "a2a3",
+     "c4c2",
+     "d1d2",
+     "c2d2",
+     "b4d2",
+     "f6d7",
+     "d2c3",
+     "d7c5",
+     "h2g3",
+     "g7g6",
+     "g3f2",
+     "f7e6",
+     "c3d4",
+     "c5b3",
+     "f2e2",
+     "b3d4",
+     "e3d4",
+     "e6d5",
+     "e2d3",
+     "f5f4",
+     "h3h4",
+     "a6a5"
+    ]
+   },
+   "endpoint_ref": -210
+  },
+  {
+   "game": "IlN7RdAL",
+   "indices": [
+    42
+   ],
+   "fen": "r2qnrk1/1p3p1p/2p1p1p1/p2n4/3P3P/PP1B1P2/1B1N1P2/2QRR1K1 b - - 0 18",
+   "raw": -124,
+   "quiet": 38,
+   "line": [
+    "d8h4"
+   ],
+   "reference": {
+    "score": -216,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000087,
+    "pv": [
+     "f7f5",
+     "d2f1",
+     "d8h4",
+     "e1e6",
+     "e8f6",
+     "e6e5",
+     "d5f4",
+     "d3c4",
+     "f6d5",
+     "f1g3",
+     "g8h8",
+     "c1c2",
+     "a8e8",
+     "c4f1",
+     "h7h5",
+     "b2c1",
+     "h4g5",
+     "e5d5",
+     "c6d5",
+     "c2c7",
+     "f4e2",
+     "f1e2",
+     "f5f4",
+     "e2b5",
+     "e8e7",
+     "c7d6",
+     "h5h4"
+    ]
+   },
+   "one": {
+    "nodes": 40,
+    "score": 38,
+    "pv": [
+     "d8h4"
+    ]
+   },
+   "endpoint": {
+    "score": 206,
+    "mate": null,
+    "depth": 21,
+    "nodes": 1479270,
+    "pv": [
+     "e1e4",
+     "d5f4",
+     "d2c4",
+     "h4g5",
+     "g1f1",
+     "g5g2",
+     "f1e1",
+     "g2h1",
+     "d3f1",
+     "f4d5",
+     "c1g5",
+     "h1f3",
+     "e4h4",
+     "f3f6",
+     "g5f6",
+     "e8f6",
+     "b2c1",
+     "d5e7",
+     "c4b6",
+     "e7f5",
+     "h4h3",
+     "a8d8",
+     "f1g2",
+     "f6d5",
+     "b6a4"
+    ],
+    "partial": {
+     "score": 226,
+     "mate": null,
+     "depth": 22,
+     "nodes": 2000392,
+     "pv": [
+      "e1e4",
+      "d5f4"
+     ],
+     "bound": "lower"
+    }
+   },
+   "endpoint_ref": -206
+  },
+  {
+   "game": "WuJmED1e",
+   "indices": [
+    43,
+    44
+   ],
+   "fen": "2K5/P2R2p1/8/3qpP1p/4p2P/1R4Pk/8/8 b - - 2 65",
+   "raw": 61,
+   "quiet": 61,
+   "line": [],
+   "reference": {
+    "score": -232,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000597,
+    "pv": [
+     "d5c4",
+     "d7c7",
+     "c4b3",
+     "a7a8q",
+     "b3g8",
+     "c8b7",
+     "g8d5",
+     "b7a7",
+     "d5d4",
+     "a7a6",
+     "d4d3",
+     "a6b6",
+     "d3d4",
+     "b6b5",
+     "d4b2",
+     "b5c6",
+     "e4e3",
+     "c6d7",
+     "h3g3",
+     "d7e6",
+     "b2b6",
+     "a8c6",
+     "b6c6",
+     "c7c6",
+     "e3e2",
+     "c6c1",
+     "e5e4",
+     "e6f7",
+     "g3g4"
+    ]
+   },
+   "one": {
+    "nodes": 125,
+    "score": -52,
+    "pv": [
+     "d5c6",
+     "c8d8"
+    ]
+   },
+   "endpoint_ref": -232
+  },
+  {
+   "game": "WuJmED1e",
+   "indices": [
+    45
+   ],
+   "fen": "3K4/PR4p1/1R6/4pP1p/2q1p1kP/8/8/8 b - - 3 67",
+   "raw": -288,
+   "quiet": -288,
+   "line": [],
+   "reference": {
+    "score": -317,
+    "mate": null,
+    "depth": 20,
+    "nodes": 848710,
+    "pv": [
+     "c4d5",
+     "d8e7",
+     "d5a5",
+     "e7f8",
+     "e4e3",
+     "b6b5",
+     "a5a6",
+     "b7e7",
+     "g4f5",
+     "b5e5",
+     "f5g4",
+     "f8g7",
+     "g4h4",
+     "e5e3",
+     "h4g4",
+     "e3e6",
+     "a6a5",
+     "e6e5",
+     "a5a6",
+     "e7f7",
+     "a6c8",
+     "e5e4",
+     "g4h3",
+     "e4a4",
+     "c8c3",
+     "g7h7"
+    ],
+    "partial": {
+     "score": -377,
+     "mate": null,
+     "depth": 21,
+     "nodes": 2000358,
+     "pv": [
+      "c4d5",
+      "d8e7"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 130,
+    "score": -194,
+    "pv": [
+     "c4d3",
+     "d8e8"
+    ]
+   },
+   "endpoint_ref": -317
+  },
+  {
+   "game": "0eWhFDmd",
+   "indices": [
+    46,
+    47,
+    48,
+    49
+   ],
+   "fen": "8/5p1k/r5p1/r2pPq1p/P1pP1PP1/R6P/5R1K/3Q4 b - - 0 65",
+   "raw": -69,
+   "quiet": 29,
+   "line": [
+    "h5g4",
+    "h3g4"
+   ],
+   "reference": {
+    "score": -193,
+    "mate": null,
+    "depth": 20,
+    "nodes": 920691,
+    "pv": [
+     "f5e4",
+     "f4f5",
+     "h5h4",
+     "f5g6",
+     "e4g6",
+     "f2f5",
+     "h7g8",
+     "d1c1",
+     "g6h6",
+     "c1c2",
+     "a6b6",
+     "a3f3",
+     "a5a7",
+     "c2f2",
+     "b6b3",
+     "f5f7",
+     "a7f7",
+     "f3f7",
+     "h6e3",
+     "f7f8",
+     "g8g7"
+    ],
+    "partial": {
+     "score": -262,
+     "mate": null,
+     "depth": 21,
+     "nodes": 2000371,
+     "pv": [
+      "f5e4",
+      "f4f5"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 46,
+    "score": 29,
+    "pv": [
+     "h5g4"
+    ]
+   },
+   "endpoint": {
+    "score": -291,
+    "mate": null,
+    "depth": 22,
+    "nodes": 1796904,
+    "pv": [
+     "f5d7",
+     "d1b1",
+     "a6a8",
+     "f4f5",
+     "a5a4",
+     "a3a4",
+     "d7a4",
+     "f5g6",
+     "f7g6",
+     "b1b7",
+     "h7h6",
+     "b7f7",
+     "a4d1",
+     "g4g5",
+     "h6h5",
+     "f2g2",
+     "h5h4",
+     "f7g6",
+     "a8a3",
+     "g6f5",
+     "d1f3",
+     "f5f3",
+     "a3f3",
+     "g5g6",
+     "f3h3",
+     "h2g1",
+     "c4c3",
+     "g6g7"
+    ],
+    "partial": {
+     "score": -323,
+     "mate": null,
+     "depth": 23,
+     "nodes": 2000619,
+     "pv": [
+      "f5d7",
+      "d1b1"
+     ],
+     "bound": "upper"
+    }
+   },
+   "endpoint_ref": -291
+  },
+  {
+   "game": "0eWhFDmd",
+   "indices": [
+    50
+   ],
+   "fen": "8/r4p1k/6pp/r2pPq2/P1pP1PP1/R6P/5R1K/3Q4 b - - 0 65",
+   "raw": -88,
+   "quiet": -88,
+   "line": [],
+   "reference": {
+    "score": -99,
+    "mate": null,
+    "depth": 21,
+    "nodes": 1779618,
+    "pv": [
+     "f5d7",
+     "f2a2",
+     "f7f6",
+     "h2g2",
+     "d7c6",
+     "d1b1",
+     "a7b7",
+     "b1e1",
+     "a5a7",
+     "e1e3",
+     "f6f5",
+     "a4a5",
+     "c6c8",
+     "e3f3",
+     "c8b8",
+     "f3e2",
+     "b7b5",
+     "g4f5",
+     "g6f5"
+    ],
+    "partial": {
+     "score": -99,
+     "mate": null,
+     "depth": 22,
+     "nodes": 2000601,
+     "pv": [
+      "f5d7",
+      "f2a2"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 97,
+    "score": -52,
+    "pv": [
+     "f5e4"
+    ]
+   },
+   "endpoint_ref": -99
+  },
+  {
+   "game": "zejpEsD3",
+   "indices": [
+    51
+   ],
+   "fen": "r3r2k/1p6/n1pb2p1/3p1p1B/N2P3q/PP2PP1P/1BQ2PK1/R4R2 b - - 0 21",
+   "raw": -42,
+   "quiet": 86,
+   "line": [
+    "g6h5",
+    "c2f5"
+   ],
+   "reference": {
+    "score": 37,
+    "mate": null,
+    "depth": 22,
+    "nodes": 1631363,
+    "pv": [
+     "g6h5",
+     "f3f4",
+     "e8g8",
+     "g2f3",
+     "a8e8",
+     "f1h1",
+     "e8e3",
+     "f2e3",
+     "g8g3",
+     "f3e2",
+     "g3g2",
+     "e2d1",
+     "g2c2",
+     "d1c2",
+     "h4f2",
+     "c2b1",
+     "h8g8",
+     "b1a2",
+     "g8f7",
+     "a1e1",
+     "h5h4",
+     "h1f1",
+     "f2h2",
+     "f1h1",
+     "h2d2",
+     "a4c3",
+     "d2d3"
+    ],
+    "partial": {
+     "score": 42,
+     "mate": null,
+     "depth": 23,
+     "nodes": 2000005,
+     "pv": [
+      "g6h5",
+      "f3f4"
+     ],
+     "bound": "lower"
+    }
+   },
+   "one": {
+    "nodes": 68,
+    "score": 86,
+    "pv": [
+     "g6h5"
+    ]
+   },
+   "endpoint": {
+    "score": 99990,
+    "mate": 10,
+    "depth": 44,
+    "nodes": 2000140,
+    "pv": [
+     "e8g8",
+     "f5g4",
+     "h5g4",
+     "f3g4",
+     "g8g4",
+     "g2f3",
+     "a8f8",
+     "f3e2",
+     "g4g2",
+     "a1e1",
+     "f8f2",
+     "e2d1",
+     "f2d2",
+     "d1c1",
+     "h4e4",
+     "f1f8",
+     "d6f8",
+     "e1e2",
+     "e4c2"
+    ]
+   },
+   "endpoint_ref": 99990
+  },
+  {
+   "game": "zejpEsD3",
+   "indices": [
+    52
+   ],
+   "fen": "r3r2k/1p6/n1pb4/3p1p1p/N2P1P1q/PP2P2P/1BQ2PK1/R4R2 b - - 0 22",
+   "raw": 188,
+   "quiet": 188,
+   "line": [],
+   "reference": {
+    "score": 45,
+    "mate": null,
+    "depth": 21,
+    "nodes": 1404649,
+    "pv": [
+     "e8g8",
+     "g2f3",
+     "a8e8",
+     "f1h1",
+     "e8e3",
+     "f2e3",
+     "g8g3",
+     "f3e2",
+     "g3g2",
+     "e2d1",
+     "g2c2",
+     "d1c2",
+     "h4f2",
+     "c2b1",
+     "h8g8",
+     "b1a2",
+     "a6c7",
+     "h1g1",
+     "g8f7",
+     "g1g5",
+     "c7e6",
+     "g5h5",
+     "f7g6",
+     "h5h8",
+     "f2e3",
+     "a1f1",
+     "g6g7",
+     "h8h5",
+     "e6f4",
+     "h5g5",
+     "g7f6",
+     "h3h4",
+     "e3e2",
+     "f1g1"
+    ],
+    "partial": {
+     "score": 35,
+     "mate": null,
+     "depth": 22,
+     "nodes": 2000338,
+     "pv": [
+      "e8g8",
+      "g2f3"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 133,
+    "score": 261,
+    "pv": [
+     "e8g8",
+     "g2h2"
+    ]
+   },
+   "endpoint_ref": 45
+  },
+  {
+   "game": "zejpEsD3",
+   "indices": [
+    53
+   ],
+   "fen": "r3r2k/1p3p2/n1pb2p1/3p1n2/3PP1Bq/PQN2P1P/1B3PK1/R5R1 b - - 0 23",
+   "raw": 145,
+   "quiet": 145,
+   "line": [],
+   "reference": {
+    "score": -110,
+    "mate": null,
+    "depth": 21,
+    "nodes": 1587562,
+    "pv": [
+     "f5g7",
+     "e4e5",
+     "d6e7",
+     "b2c1",
+     "e8b8",
+     "c1f4",
+     "a6c7",
+     "f4g3",
+     "h4h6",
+     "a3a4",
+     "g7h5",
+     "c3e2",
+     "c7e6",
+     "b3e3",
+     "e7g5",
+     "e3d3",
+     "b8f8",
+     "h3h4",
+     "h5f4",
+     "e2f4",
+     "g5f4"
+    ],
+    "partial": {
+     "score": -101,
+     "mate": null,
+     "depth": 22,
+     "nodes": 2000163,
+     "pv": [
+      "f5g7",
+      "e4e5"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 119,
+    "score": 127,
+    "pv": [
+     "f5d4"
+    ]
+   },
+   "endpoint_ref": -110
+  },
+  {
+   "game": "G6qAuILe",
+   "indices": [
+    54,
+    55
+   ],
+   "fen": "2rqr1k1/pp3pbp/6p1/3pp3/Q7/7P/PP2NPP1/R1B2RK1 b - - 1 19",
+   "raw": -127,
+   "quiet": -127,
+   "line": [],
+   "reference": {
+    "score": -209,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000023,
+    "pv": [
+     "e8e6",
+     "c1d2",
+     "e6a6",
+     "a4d1",
+     "h7h6",
+     "a1c1",
+     "c8c1",
+     "d1c1",
+     "g8h7",
+     "c1b1",
+     "d5d4",
+     "f1c1",
+     "d8d6",
+     "e2g3",
+     "f7f5",
+     "h3h4",
+     "h6h5",
+     "b1c2"
+    ]
+   },
+   "one": {
+    "nodes": 41,
+    "score": -114,
+    "pv": [
+     "d5d4"
+    ]
+   },
+   "endpoint_ref": -209
+  },
+  {
+   "game": "G6qAuILe",
+   "indices": [
+    56
+   ],
+   "fen": "r2qr1k1/pp3pbp/3p1np1/3pp3/4P3/5B1P/PPQ1NPP1/R1B2RK1 b - - 1 15",
+   "raw": -270,
+   "quiet": -138,
+   "line": [
+    "d5e4"
+   ],
+   "reference": {
+    "score": -210,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000368,
+    "pv": [
+     "d5e4",
+     "f3e4",
+     "d6d5",
+     "e4d3",
+     "a7a6",
+     "c2d1",
+     "d8d6",
+     "d3c2",
+     "a8d8",
+     "c2b3",
+     "d5d4",
+     "c1g5",
+     "h7h6",
+     "g5f6",
+     "d6f6",
+     "e2g3",
+     "e5e4",
+     "a1c1",
+     "f6e7",
+     "f1e1",
+     "e4e3",
+     "f2e3",
+     "d4e3",
+     "d1g4",
+     "g8h8",
+     "g4f4",
+     "f7f5"
+    ]
+   },
+   "one": {
+    "nodes": 32,
+    "score": -138,
+    "pv": [
+     "d5e4"
+    ]
+   },
+   "endpoint": {
+    "score": 202,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000336,
+    "pv": [
+     "f3e4",
+     "d6d5",
+     "e4d3",
+     "a7a6",
+     "c2d1",
+     "d8d6",
+     "e2g3",
+     "e5e4",
+     "d3c2",
+     "a8d8",
+     "f1e1",
+     "h7h6",
+     "c1d2",
+     "f6d7",
+     "d2a5",
+     "b7b6",
+     "a5c3",
+     "d7e5",
+     "g3e2",
+     "b6b5",
+     "c3d4",
+     "d8c8",
+     "a2a4",
+     "b5b4",
+     "a4a5",
+     "e8d8",
+     "a1c1",
+     "e5c4"
+    ]
+   },
+   "endpoint_ref": -202
+  },
+  {
+   "game": "KRXskvuP",
+   "indices": [
+    57,
+    58
+   ],
+   "fen": "r1b1k2r/1p1nbp1p/p1n1p1p1/q3P3/5B1P/2NB2QR/PPP2PP1/2KR4 w kq - 4 15",
+   "raw": -77,
+   "quiet": -77,
+   "line": [],
+   "reference": {
+    "score": -293,
+    "mate": null,
+    "depth": 20,
+    "nodes": 1470833,
+    "pv": [
+     "f4g5",
+     "h7h5",
+     "f2f4",
+     "d7c5",
+     "g5e7",
+     "c6e7",
+     "g3g5",
+     "c8d7",
+     "c3e4",
+     "c5e4",
+     "d3e4",
+     "d7c6",
+     "e4c6",
+     "b7c6",
+     "h3d3",
+     "e7d5",
+     "c2c4",
+     "a5a2",
+     "c4d5",
+     "c6d5",
+     "g5f6",
+     "a8c8",
+     "d3c3",
+     "c8c3",
+     "b2c3"
+    ],
+    "partial": {
+     "score": -294,
+     "mate": null,
+     "depth": 21,
+     "nodes": 2000492,
+     "pv": [
+      "f4g5",
+      "h7h5"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 55,
+    "score": -100,
+    "pv": [
+     "h4h5"
+    ]
+   },
+   "endpoint_ref": -293
+  },
+  {
+   "game": "KRXskvuP",
+   "indices": [
+    59
+   ],
+   "fen": "r1bqk2r/1p1nbp1p/p3p1p1/4P3/3n1BQP/2NB3R/PPP2PP1/R3K3 w Qkq - 0 13",
+   "raw": -36,
+   "quiet": -36,
+   "line": [],
+   "reference": {
+    "score": -261,
+    "mate": null,
+    "depth": 20,
+    "nodes": 1923500,
+    "pv": [
+     "e1c1",
+     "d8a5",
+     "g4g3",
+     "d4c6",
+     "h4h5",
+     "g6g5",
+     "f4g5",
+     "h8g8",
+     "f2f4",
+     "h7h6",
+     "d3h7",
+     "g8g5",
+     "f4g5",
+     "e7g5",
+     "c1b1",
+     "a5e5",
+     "c3e4",
+     "d7f6",
+     "g3f3",
+     "f6e4",
+     "h7e4",
+     "c8d7"
+    ],
+    "partial": {
+     "score": -248,
+     "mate": null,
+     "depth": 21,
+     "nodes": 2000158,
+     "pv": [
+      "e1c1",
+      "d8a5"
+     ],
+     "bound": "lower"
+    }
+   },
+   "one": {
+    "nodes": 55,
+    "score": 61,
+    "pv": [
+     "e1c1"
+    ]
+   },
+   "endpoint_ref": -261
+  },
+  {
+   "game": "HB205nke",
+   "indices": [
+    60,
+    61,
+    62
+   ],
+   "fen": "r1b1k2r/ppp1q1pp/3p4/3Pn3/1b2Q3/4P3/PP1P1PPP/R1B1KBNR b KQkq - 1 11",
+   "raw": -78,
+   "quiet": -78,
+   "line": [],
+   "reference": {
+    "score": -399,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000033,
+    "pv": [
+     "c7c5",
+     "d5c6",
+     "a7a5",
+     "a2a3",
+     "e8g8",
+     "a3b4",
+     "c8f5",
+     "e4f4",
+     "e5c6",
+     "g1f3",
+     "c6b4",
+     "f3d4",
+     "f5d3",
+     "f4g3",
+     "a8c8",
+     "b2b3",
+     "a5a4",
+     "f2f3",
+     "a4b3",
+     "e1f2",
+     "c8c4",
+     "d4b3"
+    ]
+   },
+   "one": {
+    "nodes": 59,
+    "score": -142,
+    "pv": [
+     "a7a5"
+    ]
+   },
+   "endpoint_ref": -399
+  },
+  {
+   "game": "HB205nke",
+   "indices": [
+    63
+   ],
+   "fen": "r1b1k2r/ppp1q1pp/3p4/2bPn3/3PQ3/4P3/PP3PPP/R1B1KBNR b KQkq - 0 12",
+   "raw": -183,
+   "quiet": -183,
+   "line": [],
+   "reference": {
+    "score": -447,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000217,
+    "pv": [
+     "c5b4",
+     "e1d1",
+     "e5g6",
+     "e4e7",
+     "g6e7",
+     "f1c4",
+     "c8f5",
+     "f2f3",
+     "c7c6",
+     "a2a3",
+     "b4a5",
+     "g1e2",
+     "c6d5",
+     "c4b3",
+     "f5d3",
+     "c1d2",
+     "a5d2",
+     "d1d2",
+     "d3e2",
+     "d2e2",
+     "a8c8",
+     "g2g3"
+    ]
+   },
+   "one": {
+    "nodes": 99,
+    "score": -98,
+    "pv": [
+     "e8g8"
+    ]
+   },
+   "endpoint_ref": -447
+  },
+  {
+   "game": "y036vnTO",
+   "indices": [
+    64,
+    65
+   ],
+   "fen": "r1b3k1/p1pp1r1p/1pnb2p1/5qN1/5P2/2B5/PPQ3PP/R3R1K1 w - - 2 17",
+   "raw": -73,
+   "quiet": -73,
+   "line": [],
+   "reference": {
+    "score": -533,
+    "mate": null,
+    "depth": 20,
+    "nodes": 2000071,
+    "pv": [
+     "e1e8",
+     "d6f8",
+     "c2d2",
+     "c8b7",
+     "e8a8",
+     "b7a8",
+     "g5f7",
+     "g8f7",
+     "a1e1",
+     "d7d6",
+     "h2h3",
+     "c6e7",
+     "b2b4",
+     "h7h6"
+    ]
+   },
+   "one": {
+    "nodes": 110,
+    "score": -15,
+    "pv": [
+     "e1e8",
+     "d6f8"
+    ]
+   },
+   "endpoint_ref": -533
+  },
+  {
+   "game": "p5dXqueT",
+   "indices": [
+    66,
+    67,
+    68,
+    69
+   ],
+   "fen": "r2q1rk1/1p2bp2/p2p3p/2pnp3/P1PnP3/5P1N/1PP3PP/R2Q1RK1 w - - 0 15",
+   "raw": -135,
+   "quiet": -135,
+   "line": [],
+   "reference": {
+    "score": -403,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000195,
+    "pv": [
+     "c4d5",
+     "c5c4",
+     "f3f4",
+     "f7f5",
+     "g1h1",
+     "f5e4",
+     "d1g4",
+     "g8h8",
+     "g4g6",
+     "f8f6",
+     "g6e4",
+     "d8f8",
+     "a1d1",
+     "a8c8",
+     "g2g4",
+     "f6f7",
+     "c2c3",
+     "d4b3",
+     "g4g5",
+     "h6g5"
+    ]
+   },
+   "one": {
+    "nodes": 33,
+    "score": -157,
+    "pv": [
+     "a1a3"
+    ]
+   },
+   "endpoint_ref": -403
+  },
+  {
+   "game": "IB9Uflnr",
+   "indices": [
+    70
+   ],
+   "fen": "rn2r1k1/p4pbp/1qp2n2/3p4/1p1P4/4P3/PPBBQPPP/R4RK1 w - - 1 16",
+   "raw": -139,
+   "quiet": -139,
+   "line": [],
+   "reference": {
+    "score": -529,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000110,
+    "pv": [
+     "a2a3",
+     "b6d4",
+     "a3b4",
+     "d4b2",
+     "f1c1",
+     "f6e4",
+     "d2e1",
+     "b8d7",
+     "e2g4",
+     "d7b6",
+     "c2d3",
+     "b2f6",
+     "a1a2",
+     "e8e6",
+     "h2h4",
+     "f6h6",
+     "g2g3"
+    ]
+   },
+   "one": {
+    "nodes": 46,
+    "score": -158,
+    "pv": [
+     "c2f5"
+    ]
+   },
+   "endpoint_ref": -529
+  },
+  {
+   "game": "mscRSBKF",
+   "indices": [
+    71,
+    72,
+    73
+   ],
+   "fen": "r1b3k1/ppqn1p2/2p2n1p/3p4/P2P1b2/2NBQN1P/1PP2PP1/R5K1 w - - 2 15",
+   "raw": -137,
+   "quiet": -137,
+   "line": [],
+   "reference": {
+    "score": -461,
+    "mate": null,
+    "depth": 20,
+    "nodes": 2000068,
+    "pv": [
+     "e3e1",
+     "d7f8",
+     "c3e2",
+     "c8d7",
+     "e2f4",
+     "c7f4",
+     "e1b4",
+     "b7b6",
+     "b4c3",
+     "a8e8",
+     "a4a5",
+     "g8g7",
+     "a5b6",
+     "a7b6",
+     "b2b4",
+     "d7h3",
+     "a1e1",
+     "h3d7"
+    ]
+   },
+   "one": {
+    "nodes": 111,
+    "score": -109,
+    "pv": [
+     "e3e7"
+    ]
+   },
+   "endpoint_ref": -461
+  },
+  {
+   "game": "mscRSBKF",
+   "indices": [
+    74
+   ],
+   "fen": "r1b5/ppqnQpk1/2p2n1p/3p4/P2P1b2/2NB1N1P/1PP2PP1/R5K1 w - - 4 16",
+   "raw": 14,
+   "quiet": 14,
+   "line": [],
+   "reference": {
+    "score": -509,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000309,
+    "pv": [
+     "e7e1",
+     "d7f8",
+     "c3e2",
+     "f4d6",
+     "b2b3",
+     "f8g6",
+     "d3g6",
+     "f7g6",
+     "c2c4",
+     "c7e7",
+     "c4c5",
+     "d6c7",
+     "a4a5",
+     "a7a6",
+     "b3b4",
+     "c8d7",
+     "a1a3",
+     "a8e8",
+     "a3e3",
+     "f6e4",
+     "f3e5",
+     "c7e5",
+     "d4e5",
+     "h6h5"
+    ]
+   },
+   "one": {
+    "nodes": 61,
+    "score": 17,
+    "pv": [
+     "f3h4"
+    ]
+   },
+   "endpoint_ref": -509
+  },
+  {
+   "game": "ua63qkWw",
+   "indices": [
+    75
+   ],
+   "fen": "r4rk1/ppp1nppn/3qp3/Pb1pN3/3P1P2/2P3P1/1P1N1P1P/R2QR1K1 w - - 4 16",
+   "raw": -116,
+   "quiet": -116,
+   "line": [],
+   "reference": {
+    "score": -484,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000140,
+    "pv": [
+     "h2h4",
+     "f7f6",
+     "e5g4",
+     "f8f7",
+     "h4h5",
+     "a8e8",
+     "d2f3",
+     "h7f8",
+     "f3h4",
+     "c7c5",
+     "h5h6",
+     "g7g6",
+     "b2b3",
+     "g8h7",
+     "c3c4",
+     "b5d7",
+     "d4c5",
+     "d6c5",
+     "h4f3",
+     "e7g8"
+    ]
+   },
+   "one": {
+    "nodes": 55,
+    "score": -130,
+    "pv": [
+     "d2f3"
+    ]
+   },
+   "endpoint_ref": -484
+  },
+  {
+   "game": "z0kqhmCq",
+   "indices": [
+    76
+   ],
+   "fen": "r1b4r/pp1nbpk1/4p1p1/q1P1P2p/2p3PP/P1N2N2/1P1Q1P2/1B1RK2R w K - 1 20",
+   "raw": 205,
+   "quiet": 205,
+   "line": [],
+   "reference": {
+    "score": 19,
+    "mate": null,
+    "depth": 18,
+    "nodes": 1648079,
+    "pv": [
+     "h1g1",
+     "h5g4",
+     "g1g4",
+     "h8h5",
+     "e1f1",
+     "d7e5",
+     "f3e5",
+     "h5e5",
+     "d2f4",
+     "e5c5",
+     "f4g3",
+     "c5f5",
+     "d1d2",
+     "a5e5",
+     "b1f5",
+     "e5f5",
+     "g4c4",
+     "e6e5",
+     "c3d5"
+    ],
+    "partial": {
+     "score": 13,
+     "mate": null,
+     "depth": 19,
+     "nodes": 2000412,
+     "pv": [
+      "d2f4",
+      "a5c5"
+     ],
+     "bound": "upper"
+    }
+   },
+   "one": {
+    "nodes": 118,
+    "score": 168,
+    "pv": [
+     "g4h5"
+    ]
+   },
+   "endpoint_ref": 19
+  },
+  {
+   "game": "v34wenPI",
+   "indices": [
+    77,
+    78
+   ],
+   "fen": "r2qk2r/4bpp1/pnn1b3/3pP2p/1ppP1P1P/1P2BN2/P1PQB1P1/R3K2R w KQkq - 0 15",
+   "raw": -335,
+   "quiet": -335,
+   "line": [],
+   "reference": {
+    "score": -534,
+    "mate": null,
+    "depth": 21,
+    "nodes": 2000150,
+    "pv": [
+     "f4f5",
+     "e6f5",
+     "e1g1",
+     "d8d7",
+     "f3g5",
+     "c6d8",
+     "f1f2",
+     "a8c8",
+     "a1f1",
+     "f5g6",
+     "d2d1",
+     "e7g5",
+     "e3g5",
+     "d8e6",
+     "d1d2",
+     "e6g5",
+     "d2g5",
+     "d7e7",
+     "g5e3",
+     "e7h4",
+     "e5e6",
+     "f7f6",
+     "b3c4",
+     "b6c4"
+    ]
+   },
+   "one": {
+    "nodes": 124,
+    "score": -324,
+    "pv": [
+     "f3g5"
+    ]
+   },
+   "endpoint_ref": -534
+  },
+  {
+   "game": "sY6NlGL0",
+   "indices": [
+    79,
+    80,
+    82,
+    83
+   ],
+   "fen": "r3k2r/1pq1bp2/1n2b3/p1p2p1p/P2P3P/5NN1/1PP2PP1/R2Q1RK1 w kq - 2 15",
+   "raw": -259,
+   "quiet": -259,
+   "line": [],
+   "reference": {
+    "score": -554,
+    "mate": null,
+    "depth": 22,
+    "nodes": 2000199,
+    "pv": [
+     "d1d2",
+     "h8g8",
+     "f1e1",
+     "c5d4",
+     "f3d4",
+     "e8c8",
+     "d4e6",
+     "f7e6",
+     "d2h6",
+     "e7c5",
+     "h6e6",
+     "c8b8",
+     "g3f5",
+     "g8f8",
+     "e1e2",
+     "c7f4",
+     "e6e5",
+     "f4e5",
+     "e2e5",
+     "d8d5",
+     "e5d5",
+     "b6d5",
+     "f5e3",
+     "d5e3",
+     "f2e3",
+     "c5e3",
+     "g1h2",
+     "e3d4",
+     "a1b1",
+     "b8a7",
+     "h2h3",
+     "d4e5",
+     "b1e1",
+     "e5b2"
+    ]
+   },
+   "one": {
+    "nodes": 58,
+    "score": -258,
+    "pv": [
+     "f1e1"
+    ]
+   },
+   "endpoint_ref": -554
+  },
+  {
+   "game": "sY6NlGL0",
+   "indices": [
+    81
+   ],
+   "fen": "r3k2r/1pq1bp2/1n2b3/p4p1p/P1pP3P/5NN1/1PP2PP1/R3QRK1 w kq - 0 16",
+   "raw": -225,
+   "quiet": -225,
+   "line": [],
+   "reference": {
+    "score": -579,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000580,
+    "pv": [
+     "f3g5",
+     "e7g5",
+     "h4g5",
+     "e8c8",
+     "e1a5",
+     "b6d5",
+     "a5c7",
+     "c8c7",
+     "a4a5",
+     "h5h4",
+     "g3e2",
+     "f5f4",
+     "a5a6",
+     "h4h3",
+     "a6a7",
+     "b7b6",
+     "g5g6",
+     "f7g6",
+     "f1e1",
+     "h3g2",
+     "g1g2",
+     "e6d7",
+     "e1h1",
+     "d7c6",
+     "h1h8",
+     "d8h8",
+     "a7a8r",
+     "h8a8",
+     "a1a8",
+     "c6a8"
+    ]
+   },
+   "one": {
+    "nodes": 48,
+    "score": -253,
+    "pv": [
+     "f3g5"
+    ]
+   },
+   "endpoint_ref": -579
+  },
+  {
+   "game": "kP416wEA",
+   "indices": [
+    84,
+    85,
+    86
+   ],
+   "fen": "8/p5p1/Pp1k1b1p/3p3P/1P4q1/4P1P1/2Q2P2/6K1 w - - 1 36",
+   "raw": -264,
+   "quiet": -264,
+   "line": [],
+   "reference": {
+    "score": -613,
+    "mate": null,
+    "depth": 23,
+    "nodes": 2000382,
+    "pv": [
+     "c2a4",
+     "g4e4",
+     "a4b5",
+     "e4b1",
+     "g1h2",
+     "b1c2",
+     "b5e8",
+     "c2f2",
+     "h2h3",
+     "f2f5",
+     "h3h2",
+     "f5d7",
+     "e8b8",
+     "d6e6",
+     "b8b7",
+     "f6e5",
+     "b7d7",
+     "e6d7",
+     "h2h3",
+     "d7d6"
+    ]
+   },
+   "one": {
+    "nodes": 109,
+    "score": -337,
+    "pv": [
+     "b4b5"
+    ]
+   },
+   "endpoint_ref": -613
+  }
+ ]
+}

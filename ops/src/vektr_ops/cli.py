@@ -1270,3 +1270,216 @@ def status() -> None:
     )
     typer.echo(f"rated games: {rated}")
     typer.echo(f"in a game now: {'yes' if user.get('playing') else 'no'}")
+
+
+@app.command()
+def regression(
+    binary: Path = typer.Argument(..., exists=True, dir_okay=False),
+    nodes: int = typer.Option(250_000, min=1),
+    compare: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    stockfish: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    json_output: bool = typer.Option(False, "--json"),
+    verify: bool = typer.Option(False, help="Repeat all Stockfish reference searches first."),
+    development: bool = typer.Option(False, help="Run only the 30 development positions."),
+):
+    """Run the offline 50-position pilot. Compare with a saved --json report."""
+    import chess.engine
+    from vektr_ops import regression as pilot
+    from vektr_ops.tools import STOCKFISH
+
+    path = stockfish or repo_root() / "tools" / STOCKFISH.member
+    try:
+        if compare and json_output:
+            raise ValueError("Use --compare or --json separately")
+        cases = pilot.load_cases()
+        if development:
+            cases = [c for c in cases if c["split"] == "development"]
+        baseline = json.loads(compare.read_text()) if compare else None
+        with chess.engine.SimpleEngine.popen_uci(str(path.resolve()), timeout=120) as referee:
+            if referee.id["name"] != "Stockfish 19":
+                raise ValueError("The pilot needs Stockfish 19")
+            pilot.configure(referee)
+            if verify:
+                for case in cases:
+                    if pilot.reference(referee, case) != case["scores"]:
+                        raise ValueError(f"Reference mismatch for {case['game']}")
+            report = pilot.run(cases, binary, referee, nodes)
+        lines = list(pilot.summary(cases, report, baseline))
+        typer.echo(json.dumps(report, indent=2) if json_output else "\n".join(lines))
+    except (OSError, ValueError, KeyError, chess.engine.EngineError, TimeoutError) as error:
+        typer.echo(f"regression failed: {error}", err=True)
+        raise typer.Exit(1) from error
+
+
+@app.command()
+def compensation(
+    binary: Path | None = typer.Argument(None, exists=True, dir_okay=False),
+    net: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    jobs: int = typer.Option(1, min=1, max=16),
+    report: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    compare: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    verify: bool = typer.Option(False, help="Repeat the Stockfish 19 reference searches."),
+    stockfish: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    json_output: bool = typer.Option(False, "--json"),
+):
+    """Show the saved compensation pilot, or measure a local diagnostic BINARY."""
+    import chess.engine
+    from vektr_ops import compensation as experiment
+    from vektr_ops.tools import STOCKFISH
+
+    try:
+        if (report and binary) or (net and not binary) or (json_output and compare):
+            raise ValueError("Use BINARY [--net FILE] or --report FILE, and --compare or --json")
+        if stockfish and not verify:
+            raise ValueError("--stockfish requires --verify")
+        cases = experiment.load()
+        if verify:
+            path = stockfish or repo_root() / "tools" / STOCKFISH.member
+            experiment.verify(cases, path, jobs)
+        if binary:
+            data = experiment.run(cases, binary, net, jobs)
+        else:
+            data = json.loads((report or experiment.DATA.parent / "champion.json").read_text())
+        previous = json.loads(compare.read_text()) if compare else None
+        lines = list(experiment.summary(cases, data, previous))
+        typer.echo(json.dumps(data, indent=1) if json_output else "\n".join(lines))
+    except (OSError, ValueError, KeyError, TypeError, chess.engine.EngineError,
+            TimeoutError, subprocess.TimeoutExpired) as error:
+        typer.echo(f"compensation failed: {error}", err=True)
+        raise typer.Exit(1) from error
+
+
+@app.command()
+def endpoints(
+    directory: Path | None = typer.Argument(None, help="Saved pilot directory or new build destination."),
+    build: Path | None = typer.Option(None, exists=True, file_okay=False, help="Archive of PGN batches."),
+    binary: Path | None = typer.Option(None, exists=True, dir_okay=False, help="Replay engine traces."),
+    net: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    verify: bool = typer.Option(False, help="Repeat all Stockfish labels."),
+    stockfish: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    jobs: int = typer.Option(1, min=1, max=16),
+    batches: int = typer.Option(40, min=1),
+):
+    """Report Experiment A1. Optionally replay, verify or build a fresh 1,000-position pilot."""
+    import chess.engine
+    from vektr_ops import endpoints as study
+    from vektr_ops.tools import STOCKFISH
+
+    try:
+        if bool(binary) != bool(net):
+            raise ValueError("Supply --binary and --net together")
+        if stockfish and not (build or verify):
+            raise ValueError("--stockfish requires --build or --verify")
+        engine = stockfish or repo_root() / "tools" / STOCKFISH.member
+        if build:
+            if not binary or not directory or directory.exists():
+                raise ValueError("--build needs a new destination directory, --binary and --net")
+            if not engine.is_file():
+                raise ValueError(f"Missing Stockfish at {engine}")
+            counts, options = study.extract(build, binary, net, jobs, batches)
+            rows = study.select(options, engine, jobs)
+            study.check_references(rows, engine, jobs, verify=False)
+            paths = sorted(build.glob("*/games.pgn"), reverse=True)[:batches]
+            study.save(directory, rows, counts, binary, net, engine, paths)
+        else:
+            directory = directory or study.DIRECTORY
+            sample = directory / study.SAMPLE.name
+            manifest = json.loads((directory / "manifest.json").read_text())
+            if study.digest(sample) != manifest["sample_sha256"]:
+                raise ValueError("Sample checksum mismatch")
+            counts = manifest["screening"]
+            rows = study.load(sample)
+            if binary:
+                if study.digest(net) != manifest["network_sha256"]:
+                    raise ValueError("Network checksum mismatch")
+                study.verify_traces(rows, binary, net)
+        if verify:
+            study.check_references(rows, engine, jobs, verify=True)
+        typer.echo(f"Screened {counts['eligible']} eligible positions from {counts['games']} games")
+        typer.echo("\n".join(study.summary(rows)))
+    except (OSError, ValueError, KeyError, TypeError, chess.engine.EngineError,
+            TimeoutError, subprocess.SubprocessError) as error:
+        typer.echo(f"endpoints failed: {error}", err=True)
+        raise typer.Exit(1) from error
+
+
+@app.command()
+def collection(
+    directory: Path | None = typer.Argument(None, help="Intermediate dataset or resumable build directory."),
+    inventory: Path | None = typer.Option(None, exists=True, file_okay=False, help="Count local PGN batches only."),
+    build: Path | None = typer.Option(None, exists=True, file_okay=False, help="Collect from a PGN archive."),
+    binary: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    net: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    stockfish: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    jobs: int = typer.Option(1, min=1, max=16),
+):
+    """Audit the 10,000 A1 training examples or build them offline."""
+    import sqlite3
+    import chess.engine
+    from vektr_ops import collection as study
+    from vektr_ops.tools import STOCKFISH
+
+    try:
+        if inventory:
+            if directory or build or binary or net or stockfish:
+                raise ValueError("Use --inventory alone")
+            files = study.inventory(inventory)
+            for status in ("available", "pilot", "duplicate"):
+                games = [f["games"] for f in files.values() if f["status"] == status]
+                typer.echo(f"{status}: {len(games)} batches, {sum(games)} game headers")
+            return
+        if bool(binary) != bool(net):
+            raise ValueError("Supply --binary and --net together")
+        if build:
+            if not directory or not binary:
+                raise ValueError("--build requires a destination, --binary and --net")
+            engine = stockfish or repo_root() / "tools" / STOCKFISH.member
+            rows = study.build(directory, build, binary, net, engine, jobs)
+        else:
+            if stockfish:
+                raise ValueError("--stockfish requires --build")
+            rows = study.load(directory or study.DIRECTORY)
+            if binary:
+                study.ep.verify_traces(rows, binary, net)
+        typer.echo("\n".join(study.ep.summary(rows)))
+        typer.echo(f"Verified at higher budgets: {sum('verification' in r for r in rows)}")
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, chess.engine.EngineError,
+            TimeoutError, subprocess.SubprocessError) as error:
+        typer.echo(f"collection failed: {error}", err=True)
+        raise typer.Exit(1) from error
+
+
+@app.command()
+def corpus(
+    directory: Path | None = typer.Argument(None, help="A1.4 dataset or resumable build directory."),
+    build: Path | None = typer.Option(None, exists=True, file_okay=False, help="Collect from a PGN archive."),
+    binary: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    net: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    stockfish: Path | None = typer.Option(None, exists=True, dir_okay=False),
+    jobs: int = typer.Option(1, min=1, max=16),
+):
+    """Audit A1.4 training, validation and test data or build them offline."""
+    import sqlite3
+    import chess.engine
+    from vektr_ops import corpus as study
+    from vektr_ops.tools import STOCKFISH
+
+    try:
+        if bool(binary) != bool(net):
+            raise ValueError("Supply --binary and --net together")
+        if build:
+            if not directory or not binary:
+                raise ValueError("--build requires a destination, --binary and --net")
+            engine = stockfish or repo_root() / "tools" / STOCKFISH.member
+            chosen = study.build(directory, build, binary, net, engine, jobs)
+        else:
+            if stockfish:
+                raise ValueError("--stockfish requires --build")
+            chosen = study.load(directory or study.DIRECTORY, binary, net)
+        for name, rows in chosen.items():
+            typer.echo(f"{name}: {len(rows)} positions, {sum('verification' in r for r in rows)} deep checks")
+        typer.echo("\n".join(study.ep.summary(chosen["train"])))
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, chess.engine.EngineError,
+            TimeoutError, subprocess.SubprocessError) as error:
+        typer.echo(f"corpus failed: {error}", err=True)
+        raise typer.Exit(1) from error

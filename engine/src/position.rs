@@ -130,3 +130,15 @@ pub fn perft(board: &Board, depth: u32) -> u64 {
     });
     nodes
 }
+
+#[cfg(feature = "search-trace")]
+impl Position {
+    pub(crate) fn after_path(&self, hashes: &[u64]) -> bool {
+        self.history.ends_with(hashes)
+    }
+
+    pub(crate) fn follows(&self, hashes: &[u64], ply: usize) -> bool {
+        hashes.get(ply) == Some(&self.board.hash())
+            && self.history.ends_with(&hashes[..ply])
+    }
+}

@@ -1,0 +1,31 @@
+{
+  "history": "d2d4 g8f6 c2c4 d7d5 c4d5 c7c6 d5c6 b8c6 g1f3 e7e5 d4e5 f8b4 c1d2 f6e4 a2a3 b4a5 b1c3 e4c3 b2c3 e8g8 d1c2 f8e8 f3g5 g7g6 f2f4",
+  "path": [
+    "c6e5",
+    "f4e5",
+    "e8e5",
+    "h2h4",
+    "d8e7",
+    "g5f3",
+    "c8g4",
+    "f3e5",
+    "e7e5",
+    "e1c1",
+    "a8c8",
+    "c1b2",
+    "e5b5"
+  ],
+  "budget": 5000000,
+  "depth": 16,
+  "inputs": {
+    "state/a26c/source/release/examples/search_trace": "f873ac6ff64e416d2bf8fc37fab4f0d444af1fd1e08b4213f28fc560d6f89486",
+    "state/pilot/champ.vknn": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+    "tools/stockfish-linux-x86-64-universal": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "regression/a2/coverage/origins/manifest.json": "1558a7addd41325ef6f76b655e0e1067a9614e91d1f3e191f698f47f26671eeb",
+    "regression/a2/coverage/tt_source.py": "ba22a5ad5722b94bff8f2fbe5c971c054faef6de4ca815cd6b880b2e5b1ba0df"
+  },
+  "evidence": {
+    "runs.json": "4e9d9fec0de9679929d989ba7fd5dd49f6e2388f25916849df56ab949669843a",
+    "alternatives.json": "abcbaaa39e9170c4961ebd2371f8e65d68efc1c6a9de3ef8f86287f4c3be4a61"
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "runs": {
+    "control": {
+      "net": "a33648d3a4336586",
+      "positions": 2999935,
+      "steps": 2500,
+      "epochs": 3.3670759235215844,
+      "elapsed_s": 246.43856013100594,
+      "train_loss": 0.005287420004606247,
+      "val_loss": 0.006196590206774299,
+      "device": "cpu",
+      "config": {
+        "minutes": null,
+        "batch": 4000,
+        "lr": 0.001,
+        "lr_end": 1e-05,
+        "score_weight": 0.75,
+        "holdout": 0.01,
+        "checkpoint_s": 30.0,
+        "seed": 1,
+        "hidden": 512,
+        "steps": 2500,
+        "endpoint_share": 0.0
+      },
+      "experiment": {
+        "base": {
+          "bootstrap__lichess-eval-20261101__shard-00000.npz": "a39151df0fcbef43bb0cb0fa64ca8fb177ec636c3377052f3b075f09e6a57d33",
+          "bootstrap__lichess-eval-20261101__shard-00001.npz": "2a0266ba6ef1746d8bb6f40909c93e8d98ec9975894f73ee5bc528e613092e5c",
+          "bootstrap__lichess-eval-20261101__shard-00002.npz": "9563b0bc19f33ccb247caa1b0ea91269c21ca62249173b7949626eba3e3dbc80"
+        },
+        "endpoints": "668a56af90c3d7ab1eaece9e69751791762290979a894ca7c9febaec3df30544",
+        "initial": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+        "settings": {
+          "minutes": null,
+          "batch": 4000,
+          "lr": 0.001,
+          "lr_end": 1e-05,
+          "score_weight": 0.75,
+          "holdout": 0.01,
+          "seed": 1,
+          "hidden": 512,
+          "steps": 2500,
+          "endpoint_share": 0.0
+        },
+        "device": "cpu"
+      },
+      "base_excluded": 65,
+      "base_samples": 10000000,
+      "endpoint_samples": 0,
+      "realized_share": 0.0,
+      "endpoint_val_loss": 0.010912849009037018,
+      "endpoint_positions": 100000
+    },
+    "targeted": {
+      "net": "3b5a273ca15fa08c",
+      "positions": 2999935,
+      "steps": 2500,
+      "epochs": 3.3334051642863685,
+      "elapsed_s": 297.04581128503196,
+      "train_loss": 0.005345238838344812,
+      "val_loss": 0.006201963774111594,
+      "device": "cpu",
+      "config": {
+        "minutes": null,
+        "batch": 4000,
+        "lr": 0.001,
+        "lr_end": 1e-05,
+        "score_weight": 0.75,
+        "holdout": 0.01,
+        "checkpoint_s": 30.0,
+        "seed": 1,
+        "hidden": 512,
+        "steps": 2500,
+        "endpoint_share": 0.01
+      },
+      "experiment": {
+        "base": {
+          "bootstrap__lichess-eval-20261101__shard-00000.npz": "a39151df0fcbef43bb0cb0fa64ca8fb177ec636c3377052f3b075f09e6a57d33",
+          "bootstrap__lichess-eval-20261101__shard-00001.npz": "2a0266ba6ef1746d8bb6f40909c93e8d98ec9975894f73ee5bc528e613092e5c",
+          "bootstrap__lichess-eval-20261101__shard-00002.npz": "9563b0bc19f33ccb247caa1b0ea91269c21ca62249173b7949626eba3e3dbc80"
+        },
+        "endpoints": "668a56af90c3d7ab1eaece9e69751791762290979a894ca7c9febaec3df30544",
+        "initial": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+        "settings": {
+          "minutes": null,
+          "batch": 4000,
+          "lr": 0.001,
+          "lr_end": 1e-05,
+          "score_weight": 0.75,
+          "holdout": 0.01,
+          "seed": 1,
+          "hidden": 512,
+          "steps": 2500,
+          "endpoint_share": 0.01
+        },
+        "device": "cpu"
+      },
+      "base_excluded": 65,
+      "base_samples": 9900000,
+      "endpoint_samples": 100000,
+      "realized_share": 0.01,
+      "endpoint_val_loss": 0.010735305212438106,
+      "endpoint_positions": 100000
+    }
+  },
+  "networks": {
+    "champion": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+    "control": "a33648d3a4336586ff8133b3a9ae63d9233d893e7d60e564ce8dcf242104b2ee",
+    "targeted": "3b5a273ca15fa08ceba484184430419223bbb7b5d91e9e0ef0ba5e5c5a4f5273"
+  },
+  "engine": "4084302030d2fe8e26ef8bfbbd4d49fb8c6a77091791c7d9fd569eca65fd4147",
+  "validation": "b68cd14586fda369802efd20d7616fb5d5eb9c8cdabb68e786bbada21dbcf425",
+  "scores": {
+    "all": {
+      "rows": 5000,
+      "champion": {
+        "bias": 12.7616,
+        "mae": 116.0476,
+        "optimistic": 0.1406,
+        "pessimistic": 0.1046
+      },
+      "control": {
+        "bias": 33.6366,
+        "mae": 123.8926,
+        "optimistic": 0.1806,
+        "pessimistic": 0.0874
+      },
+      "targeted": {
+        "bias": 29.938,
+        "mae": 122.7564,
+        "optimistic": 0.1744,
+        "pessimistic": 0.0868
+      },
+      "paired_delta": {
+        "bias": {
+          "mean": -3.6986,
+          "ci95": [
+            -4.053975439812513,
+            -3.343224560187487
+          ]
+        },
+        "mae": {
+          "mean": -1.1362,
+          "ci95": [
+            -1.4985868104526119,
+            -0.7738131895473883
+          ]
+        },
+        "optimistic": {
+          "mean": -0.0062,
+          "ci95": [
+            -0.009545172015661208,
+            -0.002854827984338792
+          ]
+        },
+        "pessimistic": {
+          "mean": -0.0006,
+          "ci95": [
+            -0.003287633918526852,
+            0.0020876339185268524
+          ]
+        }
+      }
+    },
+    "checking": {
+      "rows": 1250,
+      "champion": {
+        "bias": 31.64,
+        "mae": 127.1072,
+        "optimistic": 0.1744,
+        "pessimistic": 0.0944
+      },
+      "control": {
+        "bias": 23.1592,
+        "mae": 133.4232,
+        "optimistic": 0.172,
+        "pessimistic": 0.1184
+      },
+      "targeted": {
+        "bias": 16.392,
+        "mae": 131.368,
+        "optimistic": 0.1584,
+        "pessimistic": 0.1168
+      },
+      "paired_delta": {
+        "bias": {
+          "mean": -6.7672,
+          "ci95": [
+            -7.462017481019576,
+            -6.072382518980424
+          ]
+        },
+        "mae": {
+          "mean": -2.0552,
+          "ci95": [
+            -2.8220346109098755,
+            -1.2883653890901248
+          ]
+        },
+        "optimistic": {
+          "mean": -0.0136,
+          "ci95": [
+            -0.020748674910329806,
+            -0.006451325089670193
+          ]
+        },
+        "pessimistic": {
+          "mean": -0.0016,
+          "ci95": [
+            -0.007033160755198898,
+            0.0038331607551988986
+          ]
+        }
+      }
+    },
+    "defense": {
+      "rows": 500,
+      "champion": {
+        "bias": 31.444,
+        "mae": 106.02,
+        "optimistic": 0.148,
+        "pessimistic": 0.066
+      },
+      "control": {
+        "bias": 15.67,
+        "mae": 114.03,
+        "optimistic": 0.15,
+        "pessimistic": 0.108
+      },
+      "targeted": {
+        "bias": 25.018,
+        "mae": 113.442,
+        "optimistic": 0.162,
+        "pessimistic": 0.092
+      },
+      "paired_delta": {
+        "bias": {
+          "mean": 9.348,
+          "ci95": [
+            8.566543011678576,
+            10.129456988321426
+          ]
+        },
+        "mae": {
+          "mean": -0.588,
+          "ci95": [
+            -1.701518135359613,
+            0.5255181353596129
+          ]
+        },
+        "optimistic": {
+          "mean": 0.012,
+          "ci95": [
+            0.002446227533760637,
+            0.021553772466239365
+          ]
+        },
+        "pessimistic": {
+          "mean": -0.016,
+          "ci95": [
+            -0.027009392091685035,
+            -0.004990607908314968
+          ]
+        }
+      }
+    },
+    "material": {
+      "rows": 500,
+      "champion": {
+        "bias": -20.322,
+        "mae": 100.05,
+        "optimistic": 0.08,
+        "pessimistic": 0.136
+      },
+      "control": {
+        "bias": 38.758,
+        "mae": 109.902,
+        "optimistic": 0.19,
+        "pessimistic": 0.056
+      },
+      "targeted": {
+        "bias": 26.282,
+        "mae": 107.038,
+        "optimistic": 0.164,
+        "pessimistic": 0.066
+      },
+      "paired_delta": {
+        "bias": {
+          "mean": -12.476,
+          "ci95": [
+            -13.217079005411247,
+            -11.734920994588755
+          ]
+        },
+        "mae": {
+          "mean": -2.864,
+          "ci95": [
+            -4.143300654522667,
+            -1.5846993454773328
+          ]
+        },
+        "optimistic": {
+          "mean": -0.026,
+          "ci95": [
+            -0.039962781791272876,
+            -0.012037218208727123
+          ]
+        },
+        "pessimistic": {
+          "mean": 0.01,
+          "ci95": [
+            0.0012698160257386976,
+            0.0187301839742613
+          ]
+        }
+      }
+    },
+    "ordinary": {
+      "rows": 500,
+      "champion": {
+        "bias": 8.956,
+        "mae": 69.872,
+        "optimistic": 0.048,
+        "pessimistic": 0.04
+      },
+      "control": {
+        "bias": 14.686,
+        "mae": 72.894,
+        "optimistic": 0.066,
+        "pessimistic": 0.046
+      },
+      "targeted": {
+        "bias": 5.702,
+        "mae": 71.618,
+        "optimistic": 0.06,
+        "pessimistic": 0.048
+      },
+      "paired_delta": {
+        "bias": {
+          "mean": -8.984,
+          "ci95": [
+            -9.62512520661874,
+            -8.34287479338126
+          ]
+        },
+        "mae": {
+          "mean": -1.276,
+          "ci95": [
+            -2.2640965242522,
+            -0.28790347574779995
+          ]
+        },
+        "optimistic": {
+          "mean": -0.006,
+          "ci95": [
+            -0.012776019013206404,
+            0.0007760190132064032
+          ]
+        },
+        "pessimistic": {
+          "mean": 0.002,
+          "ci95": [
+            -0.0019199999999999998,
+            0.00592
+          ]
+        }
+      }
+    },
+    "sound": {
+      "rows": 750,
+      "champion": {
+        "bias": -27.864,
+        "mae": 94.81066666666666,
+        "optimistic": 0.064,
+        "pessimistic": 0.11733333333333333
+      },
+      "control": {
+        "bias": 6.449333333333334,
+        "mae": 97.22266666666667,
+        "optimistic": 0.10666666666666667,
+        "pessimistic": 0.072
+      },
+      "targeted": {
+        "bias": 4.841333333333333,
+        "mae": 96.81733333333334,
+        "optimistic": 0.10666666666666667,
+        "pessimistic": 0.068
+      },
+      "paired_delta": {
+        "bias": {
+          "mean": -1.608,
+          "ci95": [
+            -2.533843556741029,
+            -0.6821564432589714
+          ]
+        },
+        "mae": {
+          "mean": -0.4053333333333333,
+          "ci95": [
+            -1.3261999665464803,
+            0.5155332998798137
+          ]
+        },
+        "optimistic": {
+          "mean": 0.0,
+          "ci95": [
+            -0.0036982777839121538,
+            0.0036982777839121538
+          ]
+        },
+        "pessimistic": {
+          "mean": -0.004,
+          "ci95": [
+            -0.01184,
+            0.0038399999999999997
+          ]
+        }
+      }
+    },
+    "suspicious": {
+      "rows": 1500,
+      "champion": {
+        "bias": 23.411333333333335,
+        "mae": 141.51666666666668,
+        "optimistic": 0.19933333333333333,
+        "pessimistic": 0.13066666666666665
+      },
+      "control": {
+        "bias": 66.56,
+        "mae": 154.236,
+        "optimistic": 0.27,
+        "pessimistic": 0.08666666666666667
+      },
+      "targeted": {
+        "bias": 64.712,
+        "mae": 153.94,
+        "optimistic": 0.2673333333333333,
+        "pessimistic": 0.08933333333333333
+      },
+      "paired_delta": {
+        "bias": {
+          "mean": -1.848,
+          "ci95": [
+            -2.4888153450687693,
+            -1.2071846549312308
+          ]
+        },
+        "mae": {
+          "mean": -0.296,
+          "ci95": [
+            -0.9324214210723372,
+            0.34042142107233725
+          ]
+        },
+        "optimistic": {
+          "mean": -0.0026666666666666666,
+          "ci95": [
+            -0.009581885095038219,
+            0.004248551761704886
+          ]
+        },
+        "pessimistic": {
+          "mean": 0.0026666666666666666,
+          "ci95": [
+            -0.0018592561440497007,
+            0.007192589477383033
+          ]
+        }
+      }
+    }
+  },
+  "losses": {
+    "val_loss": {
+      "rows": 29999,
+      "means": {
+        "champion": 0.007871410245064582,
+        "control": 0.006196590240204555,
+        "targeted": 0.006201963784528894
+      },
+      "paired_delta": {
+        "mean": 5.373544324337548e-06,
+        "ci95": [
+          -4.617560483833673e-07,
+          1.1208844697058463e-05
+        ]
+      }
+    },
+    "endpoint_val_loss": {
+      "rows": 5000,
+      "means": {
+        "champion": 0.00951529696656012,
+        "control": 0.010912849275016585,
+        "targeted": 0.010735304805152765
+      },
+      "paired_delta": {
+        "mean": -0.00017754446986382034,
+        "ci95": [
+          -0.0002077118495779833,
+          -0.00014737709014965737
+        ]
+      }
+    }
+  }
+}

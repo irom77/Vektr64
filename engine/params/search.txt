@@ -53,3 +53,13 @@ se_margin 2 1 6
 # ProbCut
 pc_min_depth 5 3 8
 pc_margin 200 80 400
+# Offline search experiments
+king_retry 0 0 1
+king_lead 3 1 9
+king_window 250 50 500
+corr_hist 0 0 1
+corr_limit 128 16 512
+capt_hist 0 0 1
+capt_limit 511 32 511
+hist_lmr 0 0 1
+hist_threshold 64 1 4096

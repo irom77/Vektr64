@@ -1,0 +1,64 @@
+{
+  "step": 0,
+  "lr": 0,
+  "losses": {
+    "bootstrap": 0.008044799088458326,
+    "independent": 0.008629216420748737,
+    "selfplay": 0.007370833562817694,
+    "endpoints": 0.009541295655071735
+  },
+  "evaluation": {
+    "spread": 180.1548309326172,
+    "all": {
+      "rows": 5000,
+      "mae": 116.06923040777446,
+      "bias": 12.473591046464444,
+      "optimistic": 703,
+      "pessimistic": 516
+    },
+    "groups": {
+      "checking": {
+        "rows": 1250,
+        "mae": 126.64112418632507,
+        "bias": 29.72544488363266,
+        "optimistic": 217,
+        "pessimistic": 115
+      },
+      "defense": {
+        "rows": 500,
+        "mae": 106.21390657114982,
+        "bias": 34.84549851298332,
+        "optimistic": 77,
+        "pessimistic": 32
+      },
+      "material": {
+        "rows": 500,
+        "mae": 101.14888841819763,
+        "bias": -23.783168992996217,
+        "optimistic": 38,
+        "pessimistic": 70
+      },
+      "ordinary": {
+        "rows": 500,
+        "mae": 69.49566808378697,
+        "bias": 5.7802310727834705,
+        "optimistic": 25,
+        "pessimistic": 21
+      },
+      "sound": {
+        "rows": 750,
+        "mae": 94.75687994996707,
+        "bias": -26.735009357055027,
+        "optimistic": 47,
+        "pessimistic": 87
+      },
+      "suspicious": {
+        "rows": 1500,
+        "mae": 141.6985702046156,
+        "bias": 24.560750566124916,
+        "optimistic": 299,
+        "pessimistic": 191
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "inputs": {
+  "state/a26b/build/release/examples/search_trace": "c84211b3e0f23795e4724d6014e034a23bac5b6be2769d60ee63c9a78c6c462a",
+  "state/a26b/build/release/examples/boundary": "46c909bca9ffc8708f5e9c1d52ebc03a92cf51eca32f7ac5772d0f8b9a851d42",
+  "engine/target/release/examples/search_trace": "fe91dfe184189d221e6c873f61770f51d9d3f6c51f5034b6450b081ed44e32bc",
+  "state/pilot/champ.vknn": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+  "tools/stockfish-linux-x86-64-universal": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "regression/a2/quiescence/manifest.json": "dc7bf14523f5fd778a3dca96e4f056d561a1342c7489b297645befcdf3786063"
+ },
+ "evidence": {
+  "ablation.json": "2534641e323b57b3b2d080b8f9aed2f4dd1f247ce37560e7d5d42fe13ee3395b",
+  "branches.json": "6e42f3850a985533430b26bb411766b46042d0e94f836e8c97af5ab5a04eb728",
+  "equal-cost.json": "5c70fe921f2212b4807f97a5d4bc5eca670c4ddce277f7a5040803d21bdbad36",
+  "followup.json": "b13f4dba5c4cd9e29d9ffb7f720cd0aa520fcbca07bbe790289d26f4f198620b",
+  "more-traces.json": "a924f57118f742ed7efc01fb0b21a77090b63bf78a14cf1c973afe29cceb3ac8",
+  "results.json": "f639209a531c02388ea1a3226a91ede796a46b3d4c2a27553fccafd18f603d92",
+  "traces.json": "3bc6de2b17efd831ffe2658312c9dc8a98725f9604a43f694e3bf3424595ad14",
+  "tree.json": "a0ede378184042c6eb165dd4338ae970aa767559a9d939c049c0bb46d3da7c56",
+  "positions.jsonl": "786d57bffc9db8c2381781cab23b99c26e7d21267a3e84115e146367eba74cd6",
+  "matrix.md": "766ce31bdd137e8cb32f973ecaf065ff3974845e870adc117db9f7d03d7a31b7"
+ }
+}

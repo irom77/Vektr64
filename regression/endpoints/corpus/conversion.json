@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "scale": 400,
+  "splits": {
+    "train": {
+      "rows": 100000,
+      "clipped": 0,
+      "source_sha256": "9135558d0a63d64480b0e8c43ae1e7d6aed92ecea7363aecb54688bbea7eeb0b",
+      "sha256": "0b8f0b240c50cbde9b9d5ff979ef84939dfeae567034250c17fe9bf37dc0baca"
+    },
+    "validation": {
+      "rows": 5000,
+      "clipped": 0,
+      "source_sha256": "b68cd14586fda369802efd20d7616fb5d5eb9c8cdabb68e786bbada21dbcf425",
+      "sha256": "d6f25a9d1f42195ed77fa86350574274677ad3b268066d2c6a532de0269cd55f"
+    },
+    "test": {
+      "rows": 5000,
+      "clipped": 0,
+      "source_sha256": "2a8bbdac5b563dde41e3a56867bacc43b3a2ac34367af0cae625f0c660d77637",
+      "sha256": "01f525a1a3efe951880ed598ad01e338456606216c6e716d63910ecfc0beed4a"
+    }
+  },
+  "reserved": "6086bdaa3cda31fc1545f097099cbf30206048985ff1643e1e1afb971f75a9fb"
+}

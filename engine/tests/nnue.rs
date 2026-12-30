@@ -231,3 +231,62 @@ fn the_embedded_network_knows_material() {
     assert!(net.evaluate_board(&no_queen) > 300);
     assert!(net.evaluate_board(&Board::default()).abs() < 150);
 }
+
+fn wide_bytes(qb: i32, weight: i16) -> Vec<u8> {
+    let mut bytes = saturated_bytes();
+    bytes[4..8].copy_from_slice(&2u32.to_le_bytes());
+    bytes.splice(12..12, qb.to_le_bytes());
+    let start = 16 + (INPUTS + 1) * HIDDEN * 2;
+    for i in 0..2 * HIDDEN {
+        let pos = start + i * 2;
+        bytes[pos..pos + 2].copy_from_slice(&weight.to_le_bytes());
+    }
+    bytes
+}
+
+#[test]
+fn wide_extremes_and_cancellation_match_scalar() {
+    for qb in [512, 1024] {
+        let limit = (2 * qb - 1) as i16;
+        for w in [-limit, limit] {
+            let bytes = wide_bytes(qb, w);
+            let net = Network::from_bytes(&bytes).unwrap();
+            for value in [i16::MIN, -1, 0, 1, 31, 181, 254, 255, i16::MAX] {
+                let acc = Accumulator { white: [value; HIDDEN], black: [value; HIDDEN] };
+                let sq = (value.clamp(0, 255) as i64).pow(2);
+                let expected = (2 * HIDDEN as i64 * sq * w as i64 / 255 * 400 / (255 * qb as i64))
+                    .clamp(-20000, 20000) as i32;
+                assert_eq!(net.evaluate_scalar(&acc, Color::White), expected);
+                assert_eq!(net.evaluate(&acc, Color::White), expected);
+            }
+            let mut mixed = bytes;
+            let start = 16 + (INPUTS + 2) * HIDDEN * 2;
+            for i in 0..HIDDEN {
+                let pos = start + 2 * i;
+                mixed[pos..pos + 2].copy_from_slice(&(-w).to_le_bytes());
+            }
+            let net = Network::from_bytes(&mixed).unwrap();
+            let mut acc = Accumulator { white: [255; HIDDEN], black: [255; HIDDEN] };
+            acc.black[0] = 0;
+            for stm in Color::ALL {
+                assert_eq!(net.evaluate(&acc, stm), net.evaluate_scalar(&acc, stm));
+            }
+        }
+    }
+}
+
+#[test]
+fn wide_header_and_weight_bounds_are_strict() {
+    for qb in [0, 64, 256, 2048] {
+        assert!(Network::from_bytes(&wide_bytes(qb, 0)).is_err());
+    }
+    for qb in [512, 1024] {
+        let bytes = wide_bytes(qb, 0);
+        for size in [12, 15, bytes.len() - 1] {
+            assert!(Network::from_bytes(&bytes[..size]).is_err());
+        }
+        for weight in [-2 * qb, 2 * qb] {
+            assert!(Network::from_bytes(&wide_bytes(qb, weight as i16)).is_err());
+        }
+    }
+}

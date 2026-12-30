@@ -1,0 +1,11420 @@
+{
+ "c4": {
+  "fresh_stm": {
+   "raw": 140,
+   "score": 140,
+   "line": [],
+   "end": "3r2k1/pp3p2/6p1/b1q2b2/2P1r3/P4NP1/1Q1BP3/R3KB1R b KQ - 0 21"
+  },
+  "visits": [
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 6,
+    "alpha": -23,
+    "beta": -22,
+    "start": 3481455,
+    "static": -8,
+    "check": false,
+    "excluded": "-",
+    "iir": 5,
+    "generated": 40,
+    "nodes": 856,
+    "bound": "upper",
+    "score": -31,
+    "target": "c3c4",
+    "move": {
+     "rank": 20,
+     "start": 3482206,
+     "alpha": -23,
+     "request": 4,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 1,
+      "score": -140,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -140,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      14,
+      "lower",
+      31
+     ],
+     [
+      13,
+      "upper",
+      -23
+     ],
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 16,
+      "mode": "n",
+      "depth": 2,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3482206,
+      "static": 140,
+      "check": false,
+      "excluded": "-",
+      "stop": "reverse_futility",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 140
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 7,
+    "alpha": -23,
+    "beta": -22,
+    "start": 3482311,
+    "static": -8,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 5,
+     "bound": "Upper",
+     "score": -31,
+     "move": "-"
+    },
+    "iir": 6,
+    "generated": 40,
+    "nodes": 1908,
+    "bound": "upper",
+    "score": -31,
+    "target": "c3c4",
+    "move": {
+     "rank": 20,
+     "start": 3484153,
+     "alpha": -23,
+     "request": 5,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 1,
+      "score": -140,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -140,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      14,
+      "lower",
+      31
+     ],
+     [
+      13,
+      "upper",
+      -23
+     ],
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 16,
+      "mode": "n",
+      "depth": 2,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3484153,
+      "static": 140,
+      "check": false,
+      "excluded": "-",
+      "stop": "reverse_futility",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 140
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4077806,
+    "static": -8,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 6,
+     "bound": "Upper",
+     "score": -31,
+     "move": "-"
+    },
+    "iir": 3,
+    "generated": 40,
+    "stop": "beta",
+    "nodes": 147,
+    "bound": "lower",
+    "score": -16,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 6,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4078210,
+    "static": -8,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 3,
+     "bound": "Lower",
+     "score": -16,
+     "move": "f3d4"
+    },
+    "generated": 40,
+    "stop": "beta",
+    "nodes": 442,
+    "bound": "lower",
+    "score": -16,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 6,
+    "alpha": -46,
+    "beta": 23,
+    "start": 4082140,
+    "static": -8,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 6,
+     "bound": "Lower",
+     "score": -16,
+     "move": "f3d4"
+    },
+    "generated": 40,
+    "nodes": 2373,
+    "bound": "exact",
+    "score": 16,
+    "target": "c3c4",
+    "move": {
+     "rank": 21,
+     "start": 4084493,
+     "alpha": 16,
+     "request": 5,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 1,
+      "score": -140,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -140,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 16,
+      "mode": "n",
+      "depth": 2,
+      "alpha": -17,
+      "beta": -16,
+      "start": 4084493,
+      "static": 140,
+      "check": false,
+      "excluded": "-",
+      "stop": "reverse_futility",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 140
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 16
+ },
+ "Bg5": {
+  "fresh_stm": {
+   "raw": 73,
+   "score": 73,
+   "line": [],
+   "end": "3r2k1/pp2qp2/6p1/b4bB1/4r3/P1P2N2/1Q2P1P1/R3KB1R b KQ - 1 20"
+  },
+  "visits": [
+   {
+    "iteration": 15,
+    "ply": 13,
+    "mode": "n",
+    "depth": 2,
+    "alpha": -5,
+    "beta": -4,
+    "start": 2407089,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "generated": 40,
+    "stop": "beta",
+    "nodes": 116,
+    "bound": "lower",
+    "score": 30,
+    "target": "d2g5",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      12,
+      "upper",
+      3
+     ],
+     [
+      11,
+      "lower",
+      -3
+     ],
+     [
+      10,
+      "upper",
+      3
+     ],
+     [
+      9,
+      "lower",
+      -3
+     ],
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 13,
+    "mode": "n",
+    "depth": 2,
+    "alpha": -1,
+    "beta": 0,
+    "start": 2919703,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Lower",
+     "score": 30,
+     "move": "e1c1"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 30,
+    "target": "d2g5",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      12,
+      "upper",
+      0
+     ],
+     [
+      11,
+      "lower",
+      0
+     ],
+     [
+      10,
+      "upper",
+      0
+     ],
+     [
+      9,
+      "lower",
+      0
+     ],
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 13,
+    "mode": "n",
+    "depth": 8,
+    "alpha": 22,
+    "beta": 23,
+    "start": 3366016,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Lower",
+     "score": 30,
+     "move": "e1c1"
+    },
+    "generated": 40,
+    "nodes": 2969,
+    "bound": "upper",
+    "score": 14,
+    "target": "d2g5",
+    "move": {
+     "rank": 14,
+     "start": 3368404,
+     "alpha": 22,
+     "request": 7,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 172,
+      "score": 7,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 172,
+      "score": 7,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      12,
+      "lower",
+      -14
+     ],
+     [
+      11,
+      "upper",
+      22
+     ],
+     [
+      10,
+      "lower",
+      -22
+     ],
+     [
+      9,
+      "upper",
+      22
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 14,
+      "mode": "n",
+      "depth": 4,
+      "alpha": -23,
+      "beta": -22,
+      "start": 3368404,
+      "static": 73,
+      "check": false,
+      "excluded": "-",
+      "iir": 3,
+      "generated": 50,
+      "stop": "beta",
+      "nodes": 172,
+      "bound": "lower",
+      "score": -7
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 13,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -23,
+    "beta": 23,
+    "start": 3447157,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Upper",
+     "score": 14,
+     "move": "e1c1"
+    },
+    "generated": 40,
+    "nodes": 47942,
+    "bound": "upper",
+    "score": -23,
+    "target": "d2g5",
+    "move": {
+     "rank": 13,
+     "start": 3488241,
+     "alpha": -23,
+     "request": 10,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 123,
+      "score": -33,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 123,
+      "score": -33,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 14,
+      "mode": "n",
+      "depth": 7,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3488241,
+      "static": 73,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 3,
+       "bound": "Lower",
+       "score": -7,
+       "move": "e7c5"
+      },
+      "generated": 50,
+      "stop": "beta",
+      "nodes": 123,
+      "bound": "lower",
+      "score": 33
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 13,
+    "mode": "n",
+    "depth": 8,
+    "alpha": -46,
+    "beta": 23,
+    "start": 4073377,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Upper",
+     "score": -23,
+     "move": "e1c1"
+    },
+    "generated": 40,
+    "nodes": 17968,
+    "bound": "exact",
+    "score": 16,
+    "target": "d2g5",
+    "move": {
+     "rank": 8,
+     "start": 4091311,
+     "alpha": 16,
+     "request": 7,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 1,
+      "score": -33,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -33,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 14,
+      "mode": "n",
+      "depth": 5,
+      "alpha": -17,
+      "beta": -16,
+      "start": 4091311,
+      "static": 73,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 7,
+       "bound": "Lower",
+       "score": 33,
+       "move": "e7c5"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 33
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 14
+ },
+ "Nd4": {
+  "fresh_stm": {
+   "raw": 108,
+   "score": 108,
+   "line": [],
+   "end": "r5k1/pp2qp1p/6p1/b4b2/3Nr2P/P1P5/1Q1BP1P1/R3KB1R b KQ - 6 18"
+  },
+  "visits": [
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 1,
+    "alpha": -49,
+    "beta": -48,
+    "start": 2015209,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "stop": "reverse_futility",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 39,
+    "target": "f3d4",
+    "outcome": "reverse_futility",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      16
+     ],
+     [
+      8,
+      "upper",
+      64
+     ],
+     [
+      7,
+      "lower",
+      -64
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -65,
+    "beta": -64,
+    "start": 2027584,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "iir": 4,
+    "generated": 35,
+    "stop": "beta",
+    "nodes": 102,
+    "bound": "lower",
+    "score": -54,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2027586,
+     "alpha": -65,
+     "request": 3,
+     "extension": 0,
+     "result": {
+      "nodes": 100,
+      "score": -54,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      64
+     ],
+     [
+      7,
+      "lower",
+      -64
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 3,
+      "alpha": 64,
+      "beta": 65,
+      "start": 2027586,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "generated": 47,
+      "nodes": 100,
+      "bound": "upper",
+      "score": 54
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 6,
+    "alpha": -65,
+    "beta": -64,
+    "start": 2040378,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": -54,
+     "move": "f3d4"
+    },
+    "generated": 35,
+    "stop": "beta",
+    "nodes": 117,
+    "bound": "lower",
+    "score": -56,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2040416,
+     "alpha": -65,
+     "request": 5,
+     "extension": 0,
+     "result": {
+      "nodes": 79,
+      "score": -56,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      64
+     ],
+     [
+      7,
+      "lower",
+      -64
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 5,
+      "alpha": 64,
+      "beta": 65,
+      "start": 2040416,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 3,
+       "bound": "Upper",
+       "score": 54,
+       "move": "-"
+      },
+      "iir": 4,
+      "generated": 47,
+      "nodes": 79,
+      "bound": "upper",
+      "score": 56
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -28,
+    "beta": -27,
+    "start": 2098472,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 6,
+     "bound": "Lower",
+     "score": -56,
+     "move": "f3d4"
+    },
+    "generated": 35,
+    "stop": "beta",
+    "nodes": 62,
+    "bound": "lower",
+    "score": -15,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2098474,
+     "alpha": -28,
+     "request": 4,
+     "extension": 0,
+     "result": {
+      "nodes": 60,
+      "score": -15,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      27
+     ],
+     [
+      7,
+      "lower",
+      -27
+     ],
+     [
+      6,
+      "upper",
+      27
+     ],
+     [
+      5,
+      "lower",
+      -27
+     ],
+     [
+      4,
+      "upper",
+      27
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 4,
+      "alpha": 27,
+      "beta": 28,
+      "start": 2098474,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 4,
+       "bound": "Upper",
+       "score": 56,
+       "move": "-"
+      },
+      "iir": 3,
+      "generated": 47,
+      "nodes": 60,
+      "bound": "upper",
+      "score": 15
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 8,
+    "alpha": -5,
+    "beta": -4,
+    "start": 2405635,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 5,
+     "bound": "Lower",
+     "score": -15,
+     "move": "f3d4"
+    },
+    "singular": [
+     6,
+     -31,
+     0
+    ],
+    "generated": 35,
+    "stop": "beta",
+    "nodes": 2378,
+    "bound": "lower",
+    "score": -3,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2405797,
+     "alpha": -5,
+     "request": 7,
+     "extension": 0,
+     "result": {
+      "nodes": 899,
+      "score": -26,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 7,
+      "alpha": 4,
+      "beta": 5,
+      "start": 2405797,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 3,
+       "bound": "Upper",
+       "score": 15,
+       "move": "-"
+      },
+      "iir": 6,
+      "generated": 47,
+      "stop": "beta",
+      "nodes": 899,
+      "bound": "lower",
+      "score": 26
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -32,
+    "beta": -31,
+    "start": 2405732,
+    "static": 39,
+    "check": false,
+    "excluded": "f3d4",
+    "tt": {
+     "depth": 5,
+     "bound": "Lower",
+     "score": -15,
+     "move": "f3d4"
+    },
+    "generated": 35,
+    "stop": "beta",
+    "nodes": 65,
+    "bound": "lower",
+    "score": 6,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2405733,
+     "alpha": -32,
+     "skip": "excluded"
+    },
+    "outcome": "excluded",
+    "ancestors": [
+     [
+      9,
+      "lower",
+      -3
+     ],
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 8,
+    "alpha": -1,
+    "beta": 0,
+    "start": 2919234,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Lower",
+     "score": -3,
+     "move": "h4h5"
+    },
+    "singular": [
+     6,
+     -19,
+     0
+    ],
+    "generated": 35,
+    "stop": "beta",
+    "nodes": 587,
+    "bound": "lower",
+    "score": 0,
+    "target": "f3d4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -20,
+    "beta": -19,
+    "start": 2919236,
+    "static": 39,
+    "check": false,
+    "excluded": "h4h5",
+    "tt": {
+     "depth": 8,
+     "bound": "Lower",
+     "score": -3,
+     "move": "h4h5"
+    },
+    "generated": 35,
+    "stop": "beta",
+    "nodes": 81,
+    "bound": "lower",
+    "score": 6,
+    "target": "f3d4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      9,
+      "lower",
+      0
+     ],
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 3,
+    "alpha": 28,
+    "beta": 29,
+    "start": 3260815,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 35,
+    "nodes": 196,
+    "bound": "upper",
+    "score": 6,
+    "target": "f3d4",
+    "move": {
+     "rank": 5,
+     "start": 3260978,
+     "alpha": 28,
+     "request": 2,
+     "extension": 0,
+     "reduction": 1,
+     "lmr": {
+      "nodes": 1,
+      "score": -26,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -26,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      8,
+      "lower",
+      6
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 10,
+      "mode": "n",
+      "depth": 1,
+      "alpha": -29,
+      "beta": -28,
+      "start": 3260978,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 6,
+       "bound": "Lower",
+       "score": 26,
+       "move": "a8e8"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 26
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 5,
+    "alpha": 28,
+    "beta": 29,
+    "start": 3261011,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 35,
+    "nodes": 540,
+    "bound": "upper",
+    "score": -6,
+    "target": "f3d4",
+    "move": {
+     "rank": 5,
+     "start": 3261355,
+     "alpha": 28,
+     "request": 4,
+     "extension": 0,
+     "reduction": 1,
+     "lmr": {
+      "nodes": 1,
+      "score": -26,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -26,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      8,
+      "lower",
+      6
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 10,
+      "mode": "n",
+      "depth": 3,
+      "alpha": -29,
+      "beta": -28,
+      "start": 3261355,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 6,
+       "bound": "Lower",
+       "score": 26,
+       "move": "a8e8"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 26
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 13,
+    "alpha": 22,
+    "beta": 23,
+    "start": 3365464,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 5,
+     "bound": "Upper",
+     "score": -6,
+     "move": "h4h5"
+    },
+    "generated": 35,
+    "nodes": 80322,
+    "bound": "upper",
+    "score": 22,
+    "target": "f3d4",
+    "move": {
+     "rank": 2,
+     "start": 3388876,
+     "alpha": 22,
+     "request": 12,
+     "extension": 0,
+     "scout": {
+      "nodes": 37854,
+      "score": 22,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 37854,
+      "score": 22,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 10,
+      "mode": "n",
+      "depth": 12,
+      "alpha": -23,
+      "beta": -22,
+      "start": 3388876,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 6,
+       "bound": "Lower",
+       "score": 26,
+       "move": "a8e8"
+      },
+      "generated": 47,
+      "stop": "beta",
+      "nodes": 37854,
+      "bound": "lower",
+      "score": -22
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 13,
+    "alpha": -23,
+    "beta": 23,
+    "start": 3445786,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 13,
+     "bound": "Upper",
+     "score": 22,
+     "move": "h4h5"
+    },
+    "generated": 35,
+    "nodes": 334440,
+    "bound": "upper",
+    "score": -23,
+    "target": "f3d4",
+    "move": {
+     "rank": 2,
+     "start": 3593810,
+     "alpha": -23,
+     "request": 12,
+     "extension": 0,
+     "scout": {
+      "nodes": 54532,
+      "score": -22,
+      "bound": "lower"
+     },
+     "research": true,
+     "result": {
+      "nodes": 144046,
+      "score": -23,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 10,
+      "mode": "n",
+      "depth": 12,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3593810,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 12,
+       "bound": "Lower",
+       "score": -22,
+       "move": "f5g4"
+      },
+      "singular": [
+       -20,
+       -46,
+       0
+      ],
+      "generated": 47,
+      "nodes": 54532,
+      "bound": "upper",
+      "score": 22
+     },
+     {
+      "iteration": 16,
+      "ply": 10,
+      "mode": "n",
+      "depth": 12,
+      "alpha": -23,
+      "beta": 23,
+      "start": 3648342,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 12,
+       "bound": "Upper",
+       "score": 22,
+       "move": "f5g4"
+      },
+      "generated": 47,
+      "stop": "beta",
+      "nodes": 89514,
+      "bound": "lower",
+      "score": 23
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 10,
+    "alpha": -46,
+    "beta": 23,
+    "start": 4073265,
+    "static": 39,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 13,
+     "bound": "Upper",
+     "score": -23,
+     "move": "h4h5"
+    },
+    "generated": 35,
+    "nodes": 26983,
+    "bound": "exact",
+    "score": 16,
+    "target": "f3d4",
+    "move": {
+     "rank": 5,
+     "start": 4100207,
+     "alpha": 16,
+     "request": 9,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 1,
+      "score": -23,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -23,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 10,
+      "mode": "n",
+      "depth": 7,
+      "alpha": -17,
+      "beta": -16,
+      "start": 4100207,
+      "static": 108,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 12,
+       "bound": "Lower",
+       "score": 23,
+       "move": "f5g4"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 23
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 10
+ },
+ "Nxe5": {
+  "fresh_stm": {
+   "raw": -385,
+   "score": -52,
+   "line": [
+    "e7e5"
+   ],
+   "end": "r5k1/pp3p1p/6p1/b3q3/6bP/P1P5/2QBP1P1/R3KB1R w KQ - 0 18"
+  },
+  "visits": [
+   {
+    "iteration": 13,
+    "ply": 7,
+    "mode": "n",
+    "depth": 2,
+    "alpha": 10,
+    "beta": 11,
+    "start": 957637,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 4,
+    "bound": "lower",
+    "score": 52,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 957638,
+     "alpha": 10,
+     "request": 1,
+     "extension": 0,
+     "result": {
+      "nodes": 3,
+      "score": 52,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "lower",
+      9
+     ],
+     [
+      5,
+      "upper",
+      -8
+     ],
+     [
+      4,
+      "lower",
+      8
+     ],
+     [
+      3,
+      "exact",
+      -8
+     ],
+     [
+      2,
+      "exact",
+      8
+     ],
+     [
+      1,
+      "exact",
+      -8
+     ],
+     [
+      0,
+      "exact",
+      8
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 13,
+      "ply": 8,
+      "mode": "n",
+      "depth": 1,
+      "alpha": -11,
+      "beta": -10,
+      "start": 957638,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "qsearch": true,
+      "stop": "razor",
+      "nodes": 3,
+      "bound": "upper",
+      "score": -52
+     }
+    ]
+   },
+   {
+    "iteration": 14,
+    "ply": 7,
+    "mode": "n",
+    "depth": 3,
+    "alpha": 9,
+    "beta": 10,
+    "start": 1159603,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 9,
+    "bound": "lower",
+    "score": 52,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 1159604,
+     "alpha": 9,
+     "request": 2,
+     "extension": 0,
+     "result": {
+      "nodes": 8,
+      "score": 52,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "lower",
+      31
+     ],
+     [
+      5,
+      "upper",
+      -31
+     ],
+     [
+      4,
+      "lower",
+      31
+     ],
+     [
+      3,
+      "upper",
+      -31
+     ],
+     [
+      2,
+      "lower",
+      31
+     ],
+     [
+      1,
+      "upper",
+      -31
+     ],
+     [
+      0,
+      "lower",
+      31
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 14,
+      "ply": 8,
+      "mode": "n",
+      "depth": 2,
+      "alpha": -10,
+      "beta": -9,
+      "start": 1159604,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "generated": 43,
+      "nodes": 8,
+      "bound": "upper",
+      "score": -52
+     }
+    ]
+   },
+   {
+    "iteration": 14,
+    "ply": 7,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -11,
+    "beta": -10,
+    "start": 1247426,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 3,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 52,
+    "target": "f3e5",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "lower",
+      56
+     ],
+     [
+      5,
+      "lower",
+      -52
+     ],
+     [
+      4,
+      "upper",
+      53
+     ],
+     [
+      3,
+      "upper",
+      -54
+     ],
+     [
+      2,
+      "lower",
+      54
+     ],
+     [
+      1,
+      "upper",
+      -54
+     ],
+     [
+      0,
+      "lower",
+      54
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -32,
+    "beta": -31,
+    "start": 2014230,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 3,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 10,
+    "bound": "lower",
+    "score": 52,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 2014232,
+     "alpha": -32,
+     "request": 3,
+     "extension": 0,
+     "result": {
+      "nodes": 8,
+      "score": 52,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 3,
+      "alpha": 31,
+      "beta": 32,
+      "start": 2014232,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 2,
+       "bound": "Upper",
+       "score": -52,
+       "move": "-"
+      },
+      "generated": 43,
+      "nodes": 8,
+      "bound": "upper",
+      "score": -52
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -65,
+    "beta": -64,
+    "start": 2042198,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 3745,
+    "bound": "lower",
+    "score": -62,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 2042392,
+     "alpha": -65,
+     "request": 10,
+     "extension": 0,
+     "result": {
+      "nodes": 3551,
+      "score": -62,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 10,
+      "alpha": 64,
+      "beta": 65,
+      "start": 2042392,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 3,
+       "bound": "Upper",
+       "score": -52,
+       "move": "-"
+      },
+      "iir": 9,
+      "generated": 43,
+      "nodes": 3551,
+      "bound": "upper",
+      "score": 62
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 10,
+    "alpha": -28,
+    "beta": -27,
+    "start": 2099691,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -62,
+     "move": "f3e5"
+    },
+    "singular": [
+     -66,
+     -82,
+     0
+    ],
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 966,
+    "bound": "lower",
+    "score": -27,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 2099750,
+     "alpha": -28,
+     "request": 9,
+     "extension": 0,
+     "result": {
+      "nodes": 907,
+      "score": -27,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      27
+     ],
+     [
+      5,
+      "lower",
+      -27
+     ],
+     [
+      4,
+      "upper",
+      27
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 9,
+      "alpha": 27,
+      "beta": 28,
+      "start": 2099750,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 9,
+       "bound": "Upper",
+       "score": 62,
+       "move": "-"
+      },
+      "iir": 8,
+      "generated": 43,
+      "nodes": 907,
+      "bound": "upper",
+      "score": 27
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -83,
+    "beta": -82,
+    "start": 2099693,
+    "static": 0,
+    "check": false,
+    "excluded": "f3e5",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -62,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 57,
+    "bound": "lower",
+    "score": -66,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 2099694,
+     "alpha": -83,
+     "skip": "excluded"
+    },
+    "outcome": "excluded",
+    "ancestors": [
+     [
+      7,
+      "lower",
+      -27
+     ],
+     [
+      6,
+      "upper",
+      27
+     ],
+     [
+      5,
+      "lower",
+      -27
+     ],
+     [
+      4,
+      "upper",
+      27
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -5,
+    "beta": -4,
+    "start": 2410663,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 10,
+     "bound": "Lower",
+     "score": -27,
+     "move": "f3e5"
+    },
+    "singular": [
+     -54,
+     -49,
+     1
+    ],
+    "generated": 37,
+    "nodes": 34204,
+    "bound": "upper",
+    "score": -5,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 2411154,
+     "alpha": -5,
+     "request": 11,
+     "extension": 1,
+     "result": {
+      "nodes": 13275,
+      "score": -5,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 11,
+      "alpha": 4,
+      "beta": 5,
+      "start": 2411154,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 8,
+       "bound": "Upper",
+       "score": 27,
+       "move": "-"
+      },
+      "iir": 10,
+      "generated": 43,
+      "stop": "beta",
+      "nodes": 13275,
+      "bound": "lower",
+      "score": 5
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -50,
+    "beta": -49,
+    "start": 2410747,
+    "static": 0,
+    "check": false,
+    "excluded": "f3e5",
+    "tt": {
+     "depth": 10,
+     "bound": "Lower",
+     "score": -27,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "nodes": 407,
+    "bound": "upper",
+    "score": -54,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 2410748,
+     "alpha": -50,
+     "skip": "excluded"
+    },
+    "outcome": "excluded",
+    "ancestors": [
+     [
+      7,
+      "upper",
+      -5
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -73,
+    "beta": -4,
+    "start": 2444867,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Upper",
+     "score": -5,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 57728,
+    "bound": "lower",
+    "score": -4,
+    "target": "f3e5",
+    "move": {
+     "rank": 1,
+     "start": 2444869,
+     "alpha": -73,
+     "request": 10,
+     "extension": 0,
+     "result": {
+      "nodes": 15846,
+      "score": -73,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 10,
+      "alpha": 4,
+      "beta": 73,
+      "start": 2444869,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 10,
+       "bound": "Lower",
+       "score": 5,
+       "move": "e7e5"
+      },
+      "singular": [
+       -353,
+       -15,
+       1
+      ],
+      "generated": 43,
+      "stop": "beta",
+      "nodes": 15846,
+      "bound": "lower",
+      "score": 73
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -1,
+    "beta": 0,
+    "start": 2924636,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -4,
+     "move": "h4h5"
+    },
+    "singular": [
+     -58,
+     -26,
+     1
+    ],
+    "generated": 37,
+    "nodes": 52512,
+    "bound": "upper",
+    "score": -2,
+    "target": "f3e5",
+    "move": {
+     "rank": 2,
+     "start": 2975283,
+     "alpha": -1,
+     "request": 10,
+     "extension": 0,
+     "scout": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 10,
+      "alpha": 0,
+      "beta": 1,
+      "start": 2975283,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 10,
+       "bound": "Lower",
+       "score": 73,
+       "move": "e7e5"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 73
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -27,
+    "beta": -26,
+    "start": 2924638,
+    "static": 0,
+    "check": false,
+    "excluded": "h4h5",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -4,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 184,
+    "bound": "upper",
+    "score": -58,
+    "target": "f3e5",
+    "move": {
+     "rank": 2,
+     "start": 2924639,
+     "alpha": -27,
+     "request": 4,
+     "extension": 0,
+     "scout": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      7,
+      "upper",
+      -2
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 4,
+      "alpha": 26,
+      "beta": 27,
+      "start": 2924639,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 10,
+       "bound": "Lower",
+       "score": 73,
+       "move": "e7e5"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 73
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -73,
+    "beta": 0,
+    "start": 2977148,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Upper",
+     "score": -2,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 12771,
+    "bound": "lower",
+    "score": 0,
+    "target": "f3e5",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 6,
+    "alpha": 30,
+    "beta": 31,
+    "start": 3260604,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 114,
+    "bound": "upper",
+    "score": -2,
+    "target": "f3e5",
+    "move": {
+     "rank": 2,
+     "start": 3260682,
+     "alpha": 30,
+     "request": 5,
+     "extension": 0,
+     "scout": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "lower",
+      2
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 8,
+      "mode": "n",
+      "depth": 5,
+      "alpha": -31,
+      "beta": -30,
+      "start": 3260682,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 10,
+       "bound": "Lower",
+       "score": 73,
+       "move": "e7e5"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 73
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 4,
+    "alpha": 1,
+    "beta": 2,
+    "start": 4073075,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 137,
+    "bound": "upper",
+    "score": -8,
+    "target": "f3e5",
+    "move": {
+     "rank": 2,
+     "start": 4073176,
+     "alpha": 1,
+     "request": 3,
+     "extension": 0,
+     "scout": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      6,
+      "lower",
+      8
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 8,
+      "mode": "n",
+      "depth": 3,
+      "alpha": -2,
+      "beta": -1,
+      "start": 4073176,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 10,
+       "bound": "Lower",
+       "score": 73,
+       "move": "e7e5"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 73
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": 15,
+    "beta": 16,
+    "start": 4101965,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "singular": [
+     -23,
+     -22,
+     1
+    ],
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 75801,
+    "bound": "lower",
+    "score": 16,
+    "target": "f3e5",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -23,
+    "beta": -22,
+    "start": 4101966,
+    "static": 0,
+    "check": false,
+    "excluded": "h4h5",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 91,
+    "bound": "upper",
+    "score": -23,
+    "target": "f3e5",
+    "move": {
+     "rank": 2,
+     "start": 4101967,
+     "alpha": -23,
+     "request": 4,
+     "extension": 0,
+     "scout": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -73,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      7,
+      "lower",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 8,
+      "mode": "n",
+      "depth": 4,
+      "alpha": 22,
+      "beta": 23,
+      "start": 4101967,
+      "static": -385,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 10,
+       "bound": "Lower",
+       "score": 73,
+       "move": "e7e5"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 73
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 8
+ },
+ "Nd4alt": {
+  "fresh_stm": {
+   "raw": 102,
+   "score": 102,
+   "line": [],
+   "end": "r5k1/pp2qp1p/6p1/b4b2/3N3P/P1P1r3/1Q1BP1P1/R3KB1R b KQ - 6 18"
+  },
+  "visits": [
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 1,
+    "alpha": -49,
+    "beta": -48,
+    "start": 2015206,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "stop": "reverse_futility",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 11,
+    "target": "f3d4",
+    "outcome": "reverse_futility",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      16
+     ],
+     [
+      8,
+      "upper",
+      64
+     ],
+     [
+      7,
+      "lower",
+      -64
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -65,
+    "beta": -64,
+    "start": 2027255,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "iir": 4,
+    "generated": 31,
+    "stop": "beta",
+    "nodes": 266,
+    "bound": "lower",
+    "score": -64,
+    "target": "f3d4",
+    "move": {
+     "rank": 3,
+     "start": 2027316,
+     "alpha": -65,
+     "request": 3,
+     "extension": 0,
+     "scout": {
+      "nodes": 205,
+      "score": -64,
+      "bound": "lower"
+     },
+     "result": {
+      "nodes": 205,
+      "score": -64,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      64
+     ],
+     [
+      7,
+      "lower",
+      -64
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 3,
+      "alpha": 64,
+      "beta": 65,
+      "start": 2027316,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "generated": 53,
+      "nodes": 205,
+      "bound": "upper",
+      "score": 64
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 7,
+    "alpha": -65,
+    "beta": -64,
+    "start": 2040034,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": -64,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "stop": "beta",
+    "nodes": 341,
+    "bound": "lower",
+    "score": -64,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2040078,
+     "alpha": -65,
+     "request": 6,
+     "extension": 0,
+     "result": {
+      "nodes": 297,
+      "score": -64,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      64
+     ],
+     [
+      7,
+      "lower",
+      -64
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 6,
+      "alpha": 64,
+      "beta": 65,
+      "start": 2040078,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 3,
+       "bound": "Upper",
+       "score": 64,
+       "move": "-"
+      },
+      "iir": 5,
+      "generated": 53,
+      "nodes": 297,
+      "bound": "upper",
+      "score": 64
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 6,
+    "alpha": -28,
+    "beta": -27,
+    "start": 2098309,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 7,
+     "bound": "Lower",
+     "score": -64,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "stop": "beta",
+    "nodes": 122,
+    "bound": "lower",
+    "score": -26,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2098311,
+     "alpha": -28,
+     "request": 5,
+     "extension": 0,
+     "result": {
+      "nodes": 120,
+      "score": -26,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      27
+     ],
+     [
+      7,
+      "lower",
+      -27
+     ],
+     [
+      6,
+      "upper",
+      27
+     ],
+     [
+      5,
+      "lower",
+      -27
+     ],
+     [
+      4,
+      "upper",
+      27
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 5,
+      "alpha": 27,
+      "beta": 28,
+      "start": 2098311,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 5,
+       "bound": "Upper",
+       "score": 64,
+       "move": "-"
+      },
+      "iir": 4,
+      "generated": 53,
+      "nodes": 120,
+      "bound": "upper",
+      "score": 26
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 8,
+    "alpha": -5,
+    "beta": -4,
+    "start": 2361237,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 6,
+     "bound": "Lower",
+     "score": -26,
+     "move": "f3d4"
+    },
+    "singular": [
+     -28,
+     -42,
+     0
+    ],
+    "generated": 31,
+    "nodes": 2908,
+    "bound": "upper",
+    "score": -7,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2361410,
+     "alpha": -5,
+     "request": 7,
+     "extension": 0,
+     "result": {
+      "nodes": 30,
+      "score": -7,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 7,
+      "alpha": 4,
+      "beta": 5,
+      "start": 2361410,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 4,
+       "bound": "Upper",
+       "score": 26,
+       "move": "-"
+      },
+      "iir": 6,
+      "generated": 53,
+      "stop": "beta",
+      "nodes": 30,
+      "bound": "lower",
+      "score": 7
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -43,
+    "beta": -42,
+    "start": 2361274,
+    "static": 11,
+    "check": false,
+    "excluded": "f3d4",
+    "tt": {
+     "depth": 6,
+     "bound": "Lower",
+     "score": -26,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "stop": "beta",
+    "nodes": 136,
+    "bound": "lower",
+    "score": -28,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2361275,
+     "alpha": -43,
+     "skip": "excluded"
+    },
+    "outcome": "excluded",
+    "ancestors": [
+     [
+      9,
+      "upper",
+      -7
+     ],
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 10,
+    "alpha": -5,
+    "beta": -4,
+    "start": 2364145,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Upper",
+     "score": -7,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "nodes": 23855,
+    "bound": "upper",
+    "score": -5,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2364179,
+     "alpha": -5,
+     "request": 9,
+     "extension": 0,
+     "result": {
+      "nodes": 7982,
+      "score": -5,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 9,
+      "alpha": 4,
+      "beta": 5,
+      "start": 2364179,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 6,
+       "bound": "Lower",
+       "score": 7,
+       "move": "a8c8"
+      },
+      "singular": [
+       -13,
+       -11,
+       1
+      ],
+      "generated": 53,
+      "stop": "beta",
+      "nodes": 7982,
+      "bound": "lower",
+      "score": 5
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 10,
+    "alpha": -73,
+    "beta": -4,
+    "start": 2388000,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 10,
+     "bound": "Upper",
+     "score": -5,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "stop": "beta",
+    "nodes": 17635,
+    "bound": "lower",
+    "score": -3,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2388002,
+     "alpha": -73,
+     "request": 9,
+     "extension": 0,
+     "result": {
+      "nodes": 17633,
+      "score": -3,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 9,
+      "alpha": 4,
+      "beta": 73,
+      "start": 2388002,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 9,
+       "bound": "Lower",
+       "score": 5,
+       "move": "f5g4"
+      },
+      "singular": [
+       -14,
+       -13,
+       1
+      ],
+      "generated": 53,
+      "nodes": 17633,
+      "bound": "upper",
+      "score": 3
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 8,
+    "alpha": 37,
+    "beta": 38,
+    "start": 2878893,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 10,
+     "bound": "Lower",
+     "score": -3,
+     "move": "f3d4"
+    },
+    "singular": [
+     12,
+     -19,
+     0
+    ],
+    "generated": 31,
+    "nodes": 237,
+    "bound": "upper",
+    "score": -5,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2879028,
+     "alpha": 37,
+     "request": 7,
+     "extension": 0,
+     "result": {
+      "nodes": 70,
+      "score": -5,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 7,
+      "alpha": -38,
+      "beta": -37,
+      "start": 2879028,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 9,
+       "bound": "Upper",
+       "score": 3,
+       "move": "f5g4"
+      },
+      "generated": 53,
+      "stop": "beta",
+      "nodes": 70,
+      "bound": "lower",
+      "score": 5
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -20,
+    "beta": -19,
+    "start": 2878894,
+    "static": 11,
+    "check": false,
+    "excluded": "f3d4",
+    "tt": {
+     "depth": 10,
+     "bound": "Lower",
+     "score": -3,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "stop": "beta",
+    "nodes": 134,
+    "bound": "lower",
+    "score": 12,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2878895,
+     "alpha": -20,
+     "skip": "excluded"
+    },
+    "outcome": "excluded",
+    "ancestors": [
+     [
+      9,
+      "upper",
+      -5
+     ],
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 10,
+    "alpha": 37,
+    "beta": 38,
+    "start": 2879130,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Upper",
+     "score": -5,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "nodes": 16449,
+    "bound": "upper",
+    "score": 35,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2879131,
+     "alpha": 37,
+     "request": 9,
+     "extension": 0,
+     "result": {
+      "nodes": 12392,
+      "score": 33,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 9,
+      "alpha": -38,
+      "beta": -37,
+      "start": 2879131,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 7,
+       "bound": "Lower",
+       "score": 5,
+       "move": "f5g4"
+      },
+      "singular": [
+       -14,
+       -13,
+       1
+      ],
+      "generated": 53,
+      "stop": "beta",
+      "nodes": 12392,
+      "bound": "lower",
+      "score": -33
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 9,
+    "mode": "n",
+    "depth": 10,
+    "alpha": -73,
+    "beta": 38,
+    "start": 2895579,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 10,
+     "bound": "Upper",
+     "score": 35,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "nodes": 23314,
+    "bound": "exact",
+    "score": 0,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 2895580,
+     "alpha": -73,
+     "request": 9,
+     "extension": 0,
+     "result": {
+      "nodes": 21574,
+      "score": 0,
+      "bound": "exact"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 10,
+      "mode": "n",
+      "depth": 9,
+      "alpha": -38,
+      "beta": 73,
+      "start": 2895580,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 9,
+       "bound": "Lower",
+       "score": -33,
+       "move": "e7e5"
+      },
+      "singular": [
+       -46,
+       -51,
+       0
+      ],
+      "generated": 53,
+      "nodes": 21574,
+      "bound": "exact",
+      "score": 0
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 13,
+    "alpha": -23,
+    "beta": 23,
+    "start": 3261551,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 10,
+     "bound": "Exact",
+     "score": 0,
+     "move": "f3d4"
+    },
+    "singular": [
+     -29,
+     -26,
+     1
+    ],
+    "generated": 31,
+    "stop": "beta",
+    "nodes": 103913,
+    "bound": "lower",
+    "score": 23,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 3262222,
+     "alpha": -23,
+     "request": 13,
+     "extension": 1,
+     "result": {
+      "nodes": 103242,
+      "score": 23,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 10,
+      "mode": "n",
+      "depth": 13,
+      "alpha": -23,
+      "beta": 23,
+      "start": 3262222,
+      "static": 102,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 9,
+       "bound": "Exact",
+       "score": 0,
+       "move": "f5d7"
+      },
+      "generated": 53,
+      "nodes": 103242,
+      "bound": "upper",
+      "score": -23
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 6,
+    "alpha": -27,
+    "beta": -26,
+    "start": 3261552,
+    "static": 11,
+    "check": false,
+    "excluded": "f3d4",
+    "tt": {
+     "depth": 10,
+     "bound": "Exact",
+     "score": 0,
+     "move": "f3d4"
+    },
+    "generated": 31,
+    "nodes": 670,
+    "bound": "upper",
+    "score": -29,
+    "target": "f3d4",
+    "move": {
+     "rank": 1,
+     "start": 3261553,
+     "alpha": -27,
+     "skip": "excluded"
+    },
+    "outcome": "excluded",
+    "ancestors": [
+     [
+      9,
+      "lower",
+      23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 1,
+    "alpha": -3,
+    "beta": -2,
+    "start": 4073254,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 13,
+     "bound": "Lower",
+     "score": 23,
+     "move": "f3d4"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 23,
+    "target": "f3d4",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      8,
+      "upper",
+      -4
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 9,
+    "mode": "n",
+    "depth": 5,
+    "alpha": 15,
+    "beta": 16,
+    "start": 4101820,
+    "static": 11,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 13,
+     "bound": "Lower",
+     "score": 23,
+     "move": "f3d4"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 23,
+    "target": "f3d4",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   }
+  ],
+  "deepest_prefix": 10
+ },
+ "c4early": {
+  "fresh_stm": {
+   "raw": 151,
+   "score": 151,
+   "line": [],
+   "end": "r5k1/pp2qp1p/6p1/b3r3/2P3bP/P4N2/2QBP1P1/R3KB1R b KQ - 0 17"
+  },
+  "visits": [
+   {
+    "iteration": 13,
+    "ply": 7,
+    "mode": "n",
+    "depth": 2,
+    "alpha": 10,
+    "beta": 11,
+    "start": 957637,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 4,
+    "bound": "lower",
+    "score": 52,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "lower",
+      9
+     ],
+     [
+      5,
+      "upper",
+      -8
+     ],
+     [
+      4,
+      "lower",
+      8
+     ],
+     [
+      3,
+      "exact",
+      -8
+     ],
+     [
+      2,
+      "exact",
+      8
+     ],
+     [
+      1,
+      "exact",
+      -8
+     ],
+     [
+      0,
+      "exact",
+      8
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 14,
+    "ply": 7,
+    "mode": "n",
+    "depth": 3,
+    "alpha": 9,
+    "beta": 10,
+    "start": 1159603,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 9,
+    "bound": "lower",
+    "score": 52,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "lower",
+      31
+     ],
+     [
+      5,
+      "upper",
+      -31
+     ],
+     [
+      4,
+      "lower",
+      31
+     ],
+     [
+      3,
+      "upper",
+      -31
+     ],
+     [
+      2,
+      "lower",
+      31
+     ],
+     [
+      1,
+      "upper",
+      -31
+     ],
+     [
+      0,
+      "lower",
+      31
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 14,
+    "ply": 7,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -11,
+    "beta": -10,
+    "start": 1247426,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 3,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 52,
+    "target": "c3c4",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "lower",
+      56
+     ],
+     [
+      5,
+      "lower",
+      -52
+     ],
+     [
+      4,
+      "upper",
+      53
+     ],
+     [
+      3,
+      "upper",
+      -54
+     ],
+     [
+      2,
+      "lower",
+      54
+     ],
+     [
+      1,
+      "upper",
+      -54
+     ],
+     [
+      0,
+      "lower",
+      54
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -32,
+    "beta": -31,
+    "start": 2014230,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 3,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 10,
+    "bound": "lower",
+    "score": 52,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      -52
+     ],
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -65,
+    "beta": -64,
+    "start": 2042198,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": 52,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 3745,
+    "bound": "lower",
+    "score": -62,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      64
+     ],
+     [
+      5,
+      "lower",
+      -64
+     ],
+     [
+      4,
+      "upper",
+      64
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 10,
+    "alpha": -28,
+    "beta": -27,
+    "start": 2099691,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -62,
+     "move": "f3e5"
+    },
+    "singular": [
+     -66,
+     -82,
+     0
+    ],
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 966,
+    "bound": "lower",
+    "score": -27,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      27
+     ],
+     [
+      5,
+      "lower",
+      -27
+     ],
+     [
+      4,
+      "upper",
+      27
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -83,
+    "beta": -82,
+    "start": 2099693,
+    "static": 0,
+    "check": false,
+    "excluded": "f3e5",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -62,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 57,
+    "bound": "lower",
+    "score": -66,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      7,
+      "lower",
+      -27
+     ],
+     [
+      6,
+      "upper",
+      27
+     ],
+     [
+      5,
+      "lower",
+      -27
+     ],
+     [
+      4,
+      "upper",
+      27
+     ],
+     [
+      3,
+      "lower",
+      -27
+     ],
+     [
+      2,
+      "upper",
+      27
+     ],
+     [
+      1,
+      "lower",
+      -27
+     ],
+     [
+      0,
+      "upper",
+      27
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -5,
+    "beta": -4,
+    "start": 2410663,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 10,
+     "bound": "Lower",
+     "score": -27,
+     "move": "f3e5"
+    },
+    "singular": [
+     -54,
+     -49,
+     1
+    ],
+    "generated": 37,
+    "nodes": 34204,
+    "bound": "upper",
+    "score": -5,
+    "target": "c3c4",
+    "move": {
+     "rank": 23,
+     "start": 2443901,
+     "alpha": -5,
+     "request": 10,
+     "extension": 0,
+     "reduction": 4,
+     "lmr": {
+      "nodes": 125,
+      "score": -12,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 125,
+      "score": -12,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 6,
+      "alpha": 4,
+      "beta": 5,
+      "start": 2443901,
+      "static": 151,
+      "check": false,
+      "excluded": "-",
+      "iir": 5,
+      "generated": 52,
+      "stop": "beta",
+      "nodes": 125,
+      "bound": "lower",
+      "score": 12
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -50,
+    "beta": -49,
+    "start": 2410747,
+    "static": 0,
+    "check": false,
+    "excluded": "f3e5",
+    "tt": {
+     "depth": 10,
+     "bound": "Lower",
+     "score": -27,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "nodes": 407,
+    "bound": "upper",
+    "score": -54,
+    "target": "c3c4",
+    "move": {
+     "rank": 23,
+     "start": 2411136,
+     "alpha": -50,
+     "request": 4,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 1,
+      "score": -151,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -151,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      7,
+      "upper",
+      -5
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 2,
+      "alpha": 49,
+      "beta": 50,
+      "start": 2411136,
+      "static": 151,
+      "check": false,
+      "excluded": "-",
+      "stop": "reverse_futility",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 151
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -73,
+    "beta": -4,
+    "start": 2444867,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Upper",
+     "score": -5,
+     "move": "f3e5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 57728,
+    "bound": "lower",
+    "score": -4,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -1,
+    "beta": 0,
+    "start": 2924636,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -4,
+     "move": "h4h5"
+    },
+    "singular": [
+     -58,
+     -26,
+     1
+    ],
+    "generated": 37,
+    "nodes": 52512,
+    "bound": "upper",
+    "score": -2,
+    "target": "c3c4",
+    "move": {
+     "rank": 26,
+     "start": 2976852,
+     "alpha": -1,
+     "request": 10,
+     "extension": 0,
+     "reduction": 4,
+     "lmr": {
+      "nodes": 128,
+      "score": -12,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 128,
+      "score": -12,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 6,
+      "alpha": 0,
+      "beta": 1,
+      "start": 2976852,
+      "static": 151,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 5,
+       "bound": "Lower",
+       "score": 12,
+       "move": "a5d2"
+      },
+      "generated": 52,
+      "stop": "beta",
+      "nodes": 128,
+      "bound": "lower",
+      "score": 12
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -27,
+    "beta": -26,
+    "start": 2924638,
+    "static": 0,
+    "check": false,
+    "excluded": "h4h5",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": -4,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 184,
+    "bound": "upper",
+    "score": -58,
+    "target": "c3c4",
+    "move": {
+     "rank": 26,
+     "start": 2924810,
+     "alpha": -27,
+     "request": 4,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 1,
+      "score": -151,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -151,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      7,
+      "upper",
+      -2
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 15,
+      "ply": 8,
+      "mode": "n",
+      "depth": 1,
+      "alpha": 26,
+      "beta": 27,
+      "start": 2924810,
+      "static": 151,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 5,
+       "bound": "Lower",
+       "score": 12,
+       "move": "a5d2"
+      },
+      "stop": "reverse_futility",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 151
+     }
+    ]
+   },
+   {
+    "iteration": 15,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -73,
+    "beta": 0,
+    "start": 2977148,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Upper",
+     "score": -2,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 12771,
+    "bound": "lower",
+    "score": 0,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 6,
+    "alpha": 30,
+    "beta": 31,
+    "start": 3260604,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 114,
+    "bound": "upper",
+    "score": -2,
+    "target": "c3c4",
+    "move": {
+     "rank": 23,
+     "start": 3260703,
+     "alpha": 30,
+     "request": 5,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 1,
+      "score": -12,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -12,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      6,
+      "lower",
+      2
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 8,
+      "mode": "n",
+      "depth": 2,
+      "alpha": -31,
+      "beta": -30,
+      "start": 3260703,
+      "static": 151,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 6,
+       "bound": "Lower",
+       "score": 12,
+       "move": "a5d2"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 12
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 4,
+    "alpha": 1,
+    "beta": 2,
+    "start": 4073075,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 137,
+    "bound": "upper",
+    "score": -8,
+    "target": "c3c4",
+    "move": {
+     "rank": 26,
+     "start": 4073200,
+     "alpha": 1,
+     "request": 3,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 1,
+      "score": -12,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -12,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      6,
+      "lower",
+      8
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 8,
+      "mode": "n",
+      "depth": 1,
+      "alpha": -2,
+      "beta": -1,
+      "start": 4073200,
+      "static": 151,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 6,
+       "bound": "Lower",
+       "score": 12,
+       "move": "a5d2"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 12
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 11,
+    "alpha": 15,
+    "beta": 16,
+    "start": 4101965,
+    "static": 0,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "singular": [
+     -23,
+     -22,
+     1
+    ],
+    "generated": 37,
+    "stop": "beta",
+    "nodes": 75801,
+    "bound": "lower",
+    "score": 16,
+    "target": "c3c4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 7,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -23,
+    "beta": -22,
+    "start": 4101966,
+    "static": 0,
+    "check": false,
+    "excluded": "h4h5",
+    "tt": {
+     "depth": 11,
+     "bound": "Lower",
+     "score": 0,
+     "move": "h4h5"
+    },
+    "generated": 37,
+    "nodes": 91,
+    "bound": "upper",
+    "score": -23,
+    "target": "c3c4",
+    "move": {
+     "rank": 32,
+     "start": 4102051,
+     "alpha": -23,
+     "request": 4,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 1,
+      "score": -151,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -151,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      7,
+      "lower",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 8,
+      "mode": "n",
+      "depth": 1,
+      "alpha": 22,
+      "beta": 23,
+      "start": 4102051,
+      "static": 151,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 6,
+       "bound": "Lower",
+       "score": 12,
+       "move": "a5d2"
+      },
+      "stop": "reverse_futility",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 151
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 8
+ },
+ "Rc1": {
+  "fresh_stm": {
+   "raw": 55,
+   "score": 55,
+   "line": [],
+   "end": "3r2k1/pp2qp2/6p1/b4b2/4r3/P1P2N2/1Q1BP1P1/2R1KB1R b K - 1 20"
+  },
+  "visits": [
+   {
+    "iteration": 15,
+    "ply": 13,
+    "mode": "n",
+    "depth": 2,
+    "alpha": -5,
+    "beta": -4,
+    "start": 2407089,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "generated": 40,
+    "stop": "beta",
+    "nodes": 116,
+    "bound": "lower",
+    "score": 30,
+    "target": "a1c1",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      12,
+      "upper",
+      3
+     ],
+     [
+      11,
+      "lower",
+      -3
+     ],
+     [
+      10,
+      "upper",
+      3
+     ],
+     [
+      9,
+      "lower",
+      -3
+     ],
+     [
+      8,
+      "upper",
+      4
+     ],
+     [
+      7,
+      "lower",
+      -4
+     ],
+     [
+      6,
+      "upper",
+      4
+     ],
+     [
+      5,
+      "lower",
+      -4
+     ],
+     [
+      4,
+      "upper",
+      4
+     ],
+     [
+      3,
+      "lower",
+      -4
+     ],
+     [
+      2,
+      "upper",
+      4
+     ],
+     [
+      1,
+      "lower",
+      -4
+     ],
+     [
+      0,
+      "upper",
+      4
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 15,
+    "ply": 13,
+    "mode": "n",
+    "depth": 2,
+    "alpha": -1,
+    "beta": 0,
+    "start": 2919703,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Lower",
+     "score": 30,
+     "move": "e1c1"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 30,
+    "target": "a1c1",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      12,
+      "upper",
+      0
+     ],
+     [
+      11,
+      "lower",
+      0
+     ],
+     [
+      10,
+      "upper",
+      0
+     ],
+     [
+      9,
+      "lower",
+      0
+     ],
+     [
+      8,
+      "exact",
+      0
+     ],
+     [
+      7,
+      "exact",
+      0
+     ],
+     [
+      6,
+      "exact",
+      0
+     ],
+     [
+      5,
+      "exact",
+      0
+     ],
+     [
+      4,
+      "exact",
+      0
+     ],
+     [
+      3,
+      "exact",
+      0
+     ],
+     [
+      2,
+      "exact",
+      0
+     ],
+     [
+      1,
+      "exact",
+      0
+     ],
+     [
+      0,
+      "exact",
+      0
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 13,
+    "mode": "n",
+    "depth": 8,
+    "alpha": 22,
+    "beta": 23,
+    "start": 3366016,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Lower",
+     "score": 30,
+     "move": "e1c1"
+    },
+    "generated": 40,
+    "nodes": 2969,
+    "bound": "upper",
+    "score": 14,
+    "target": "a1c1",
+    "move": {
+     "rank": 8,
+     "start": 3367576,
+     "alpha": 22,
+     "request": 7,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 506,
+      "score": -78,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 506,
+      "score": -78,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      12,
+      "lower",
+      -14
+     ],
+     [
+      11,
+      "upper",
+      22
+     ],
+     [
+      10,
+      "lower",
+      -22
+     ],
+     [
+      9,
+      "upper",
+      22
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 14,
+      "mode": "n",
+      "depth": 5,
+      "alpha": -23,
+      "beta": -22,
+      "start": 3367576,
+      "static": 55,
+      "check": false,
+      "excluded": "-",
+      "iir": 4,
+      "generated": 51,
+      "stop": "beta",
+      "nodes": 506,
+      "bound": "lower",
+      "score": 78
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 13,
+    "mode": "n",
+    "depth": 11,
+    "alpha": -23,
+    "beta": 23,
+    "start": 3447157,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Upper",
+     "score": 14,
+     "move": "e1c1"
+    },
+    "generated": 40,
+    "nodes": 47942,
+    "bound": "upper",
+    "score": -23,
+    "target": "a1c1",
+    "move": {
+     "rank": 7,
+     "start": 3478933,
+     "alpha": -23,
+     "request": 10,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 898,
+      "score": -30,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 898,
+      "score": -30,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 14,
+      "mode": "n",
+      "depth": 8,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3478933,
+      "static": 55,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 4,
+       "bound": "Lower",
+       "score": 78,
+       "move": "d8d3"
+      },
+      "generated": 51,
+      "stop": "beta",
+      "nodes": 898,
+      "bound": "lower",
+      "score": 30
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 13,
+    "mode": "n",
+    "depth": 8,
+    "alpha": -46,
+    "beta": 23,
+    "start": 4073377,
+    "static": 45,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 11,
+     "bound": "Upper",
+     "score": -23,
+     "move": "e1c1"
+    },
+    "generated": 40,
+    "nodes": 17968,
+    "bound": "exact",
+    "score": 16,
+    "target": "a1c1",
+    "move": {
+     "rank": 10,
+     "start": 4091313,
+     "alpha": 16,
+     "request": 7,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 1,
+      "score": -30,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -30,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 14,
+      "mode": "n",
+      "depth": 5,
+      "alpha": -17,
+      "beta": -16,
+      "start": 4091313,
+      "static": 55,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 8,
+       "bound": "Lower",
+       "score": 30,
+       "move": "d8d3"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 30
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 14
+ },
+ "Nxf5": {
+  "fresh_stm": {
+   "raw": -260,
+   "score": 41,
+   "line": [
+    "e5f5"
+   ],
+   "end": "3r2k1/pp3p2/6p1/b4q2/4r3/P1P3P1/1Q1BP3/R3KB1R w KQ - 0 23"
+  },
+  "visits": [
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 2,
+    "alpha": -23,
+    "beta": -22,
+    "start": 3481692,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "generated": 42,
+    "nodes": 161,
+    "bound": "upper",
+    "score": -41,
+    "target": "d4f5",
+    "move": {
+     "rank": 1,
+     "start": 3481693,
+     "alpha": -23,
+     "request": 1,
+     "extension": 0,
+     "result": {
+      "nodes": 8,
+      "score": -41,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      16,
+      "lower",
+      41
+     ],
+     [
+      15,
+      "upper",
+      -31
+     ],
+     [
+      14,
+      "lower",
+      31
+     ],
+     [
+      13,
+      "upper",
+      -23
+     ],
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 18,
+      "mode": "n",
+      "depth": 1,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3481693,
+      "static": -260,
+      "check": false,
+      "excluded": "-",
+      "qsearch": true,
+      "generated": 48,
+      "stop": "beta",
+      "nodes": 8,
+      "bound": "lower",
+      "score": 41
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -23,
+    "beta": -22,
+    "start": 3482358,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Upper",
+     "score": -41,
+     "move": "-"
+    },
+    "generated": 42,
+    "stop": "beta",
+    "nodes": 73,
+    "bound": "lower",
+    "score": -16,
+    "target": "d4f5",
+    "move": {
+     "rank": 1,
+     "start": 3482359,
+     "alpha": -23,
+     "request": 2,
+     "extension": 0,
+     "result": {
+      "nodes": 72,
+      "score": -16,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      16,
+      "upper",
+      16
+     ],
+     [
+      15,
+      "upper",
+      -31
+     ],
+     [
+      14,
+      "lower",
+      31
+     ],
+     [
+      13,
+      "upper",
+      -23
+     ],
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 18,
+      "mode": "n",
+      "depth": 2,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3482359,
+      "static": -260,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 1,
+       "bound": "Lower",
+       "score": 41,
+       "move": "e5f5"
+      },
+      "generated": 48,
+      "nodes": 72,
+      "bound": "upper",
+      "score": 16
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -23,
+    "beta": -22,
+    "start": 3482853,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 3,
+     "bound": "Lower",
+     "score": -16,
+     "move": "d4f5"
+    },
+    "generated": 42,
+    "stop": "beta",
+    "nodes": 91,
+    "bound": "lower",
+    "score": -16,
+    "target": "d4f5",
+    "move": {
+     "rank": 1,
+     "start": 3482854,
+     "alpha": -23,
+     "request": 3,
+     "extension": 0,
+     "result": {
+      "nodes": 90,
+      "score": -16,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      16,
+      "lower",
+      45
+     ],
+     [
+      15,
+      "upper",
+      -31
+     ],
+     [
+      14,
+      "lower",
+      31
+     ],
+     [
+      13,
+      "upper",
+      -23
+     ],
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 18,
+      "mode": "n",
+      "depth": 3,
+      "alpha": 22,
+      "beta": 23,
+      "start": 3482854,
+      "static": -260,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 2,
+       "bound": "Upper",
+       "score": 16,
+       "move": "e5f5"
+      },
+      "generated": 48,
+      "nodes": 90,
+      "bound": "upper",
+      "score": 16
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 0,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4077815,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "qsearch": true,
+    "nodes": 1,
+    "bound": "lower",
+    "score": -24,
+    "target": "d4f5",
+    "outcome": "qsearch",
+    "ancestors": [
+     [
+      16,
+      "upper",
+      24
+     ],
+     [
+      15,
+      "lower",
+      -16
+     ],
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "q",
+    "depth": 0,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4077815,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "stop": "stand_pat",
+    "nodes": 1,
+    "bound": "lower",
+    "score": -24,
+    "target": "d4f5",
+    "outcome": "stand_pat",
+    "ancestors": [
+     [
+      17,
+      "lower",
+      -24
+     ],
+     [
+      16,
+      "upper",
+      24
+     ],
+     [
+      15,
+      "lower",
+      -16
+     ],
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 1,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4077905,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": -16,
+     "move": "d4f5"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": -16,
+    "target": "d4f5",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      16,
+      "upper",
+      16
+     ],
+     [
+      15,
+      "lower",
+      -16
+     ],
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4078383,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": -16,
+     "move": "d4f5"
+    },
+    "stop": "tt",
+    "nodes": 1,
+    "bound": "lower",
+    "score": -16,
+    "target": "d4f5",
+    "outcome": "tt",
+    "ancestors": [
+     [
+      16,
+      "upper",
+      16
+     ],
+     [
+      15,
+      "lower",
+      -16
+     ],
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 4,
+    "alpha": 22,
+    "beta": 23,
+    "start": 4082707,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": -16,
+     "move": "d4f5"
+    },
+    "generated": 42,
+    "nodes": 371,
+    "bound": "upper",
+    "score": 21,
+    "target": "d4f5",
+    "move": {
+     "rank": 1,
+     "start": 4082708,
+     "alpha": 22,
+     "request": 3,
+     "extension": 0,
+     "result": {
+      "nodes": 127,
+      "score": 1,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      16,
+      "exact",
+      -16
+     ],
+     [
+      15,
+      "exact",
+      16
+     ],
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 18,
+      "mode": "n",
+      "depth": 3,
+      "alpha": -23,
+      "beta": -22,
+      "start": 4082708,
+      "static": -260,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 3,
+       "bound": "Upper",
+       "score": 16,
+       "move": "e5f5"
+      },
+      "generated": 48,
+      "stop": "beta",
+      "nodes": 127,
+      "bound": "lower",
+      "score": -1
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 17,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -46,
+    "beta": 23,
+    "start": 4083078,
+    "static": -24,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Upper",
+     "score": 21,
+     "move": "d4f5"
+    },
+    "generated": 42,
+    "nodes": 984,
+    "bound": "exact",
+    "score": 16,
+    "target": "d4f5",
+    "move": {
+     "rank": 1,
+     "start": 4083079,
+     "alpha": -46,
+     "request": 3,
+     "extension": 0,
+     "result": {
+      "nodes": 155,
+      "score": -16,
+      "bound": "exact"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      16,
+      "exact",
+      -16
+     ],
+     [
+      15,
+      "exact",
+      16
+     ],
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 18,
+      "mode": "n",
+      "depth": 3,
+      "alpha": -23,
+      "beta": 46,
+      "start": 4083079,
+      "static": -260,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 3,
+       "bound": "Lower",
+       "score": -1,
+       "move": "d8d2"
+      },
+      "generated": 48,
+      "nodes": 155,
+      "bound": "exact",
+      "score": 16
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 18
+ },
+ "Qf6": {
+  "fresh_stm": {
+   "raw": 2,
+   "score": 2,
+   "line": [],
+   "end": "3r2k1/pp3p2/5qp1/b4b2/4r3/P1P2NP1/1Q1BP3/R3KB1R w KQ - 1 21"
+  },
+  "visits": [
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -23,
+    "beta": -22,
+    "start": 3368082,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "iir": 4,
+    "generated": 51,
+    "stop": "beta",
+    "nodes": 51,
+    "bound": "lower",
+    "score": 91,
+    "target": "e7f6",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      13,
+      "upper",
+      14
+     ],
+     [
+      12,
+      "lower",
+      -14
+     ],
+     [
+      11,
+      "upper",
+      22
+     ],
+     [
+      10,
+      "lower",
+      -22
+     ],
+     [
+      9,
+      "upper",
+      22
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 8,
+    "alpha": 22,
+    "beta": 23,
+    "start": 3479961,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": 91,
+     "move": "d8d3"
+    },
+    "generated": 51,
+    "stop": "beta",
+    "nodes": 4258,
+    "bound": "lower",
+    "score": 31,
+    "target": "e7f6",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      13,
+      "upper",
+      -23
+     ],
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 5,
+    "alpha": 45,
+    "beta": 46,
+    "start": 4077804,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Lower",
+     "score": 31,
+     "move": "e7c5"
+    },
+    "generated": 51,
+    "nodes": 404,
+    "bound": "upper",
+    "score": 42,
+    "target": "e7f6",
+    "move": {
+     "rank": 7,
+     "start": 4077959,
+     "alpha": 45,
+     "request": 4,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 72,
+      "score": 30,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 72,
+      "score": 30,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 15,
+      "mode": "n",
+      "depth": 2,
+      "alpha": -46,
+      "beta": -45,
+      "start": 4077959,
+      "static": 2,
+      "check": false,
+      "excluded": "-",
+      "generated": 41,
+      "stop": "beta",
+      "nodes": 72,
+      "bound": "lower",
+      "score": -30
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 7,
+    "alpha": 45,
+    "beta": 46,
+    "start": 4078208,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 5,
+     "bound": "Upper",
+     "score": 42,
+     "move": "e7c5"
+    },
+    "generated": 51,
+    "nodes": 3930,
+    "bound": "upper",
+    "score": 42,
+    "target": "e7f6",
+    "move": {
+     "rank": 7,
+     "start": 4079014,
+     "alpha": 45,
+     "request": 6,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 266,
+      "score": 14,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 266,
+      "score": 14,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 15,
+      "mode": "n",
+      "depth": 4,
+      "alpha": -46,
+      "beta": -45,
+      "start": 4079014,
+      "static": 2,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 2,
+       "bound": "Lower",
+       "score": -30,
+       "move": "e1f2"
+      },
+      "generated": 41,
+      "stop": "beta",
+      "nodes": 266,
+      "bound": "lower",
+      "score": -14
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 7,
+    "alpha": -23,
+    "beta": 46,
+    "start": 4082138,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 7,
+     "bound": "Upper",
+     "score": 42,
+     "move": "e7c5"
+    },
+    "generated": 51,
+    "nodes": 9172,
+    "bound": "exact",
+    "score": -16,
+    "target": "e7f6",
+    "move": {
+     "rank": 7,
+     "start": 4085266,
+     "alpha": -16,
+     "request": 6,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 651,
+      "score": -10,
+      "bound": "lower"
+     },
+     "restore": true,
+     "scout": {
+      "nodes": 1490,
+      "score": -16,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1490,
+      "score": -16,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 15,
+      "mode": "n",
+      "depth": 4,
+      "alpha": 15,
+      "beta": 16,
+      "start": 4085266,
+      "static": 2,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 4,
+       "bound": "Lower",
+       "score": -14,
+       "move": "e1f2"
+      },
+      "generated": 41,
+      "nodes": 651,
+      "bound": "upper",
+      "score": 10
+     },
+     {
+      "iteration": 16,
+      "ply": 15,
+      "mode": "n",
+      "depth": 6,
+      "alpha": 15,
+      "beta": 16,
+      "start": 4085917,
+      "static": 2,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 4,
+       "bound": "Upper",
+       "score": 10,
+       "move": "e1f2"
+      },
+      "generated": 41,
+      "stop": "beta",
+      "nodes": 839,
+      "bound": "lower",
+      "score": 16
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 15
+ },
+ "Nd4good": {
+  "fresh_stm": {
+   "raw": 135,
+   "score": 135,
+   "line": [],
+   "end": "3r2k1/pp3p2/5qp1/b4b2/3Nr3/P1P3P1/1Q1BP3/R3KB1R b KQ - 2 21"
+  },
+  "visits": [
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 2,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4077959,
+    "static": 2,
+    "check": false,
+    "excluded": "-",
+    "generated": 41,
+    "stop": "beta",
+    "nodes": 72,
+    "bound": "lower",
+    "score": -30,
+    "target": "f3d4",
+    "move": {
+     "rank": 2,
+     "start": 4077962,
+     "alpha": -46,
+     "request": 1,
+     "extension": 0,
+     "scout": {
+      "nodes": 1,
+      "score": -135,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -135,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 16,
+      "mode": "n",
+      "depth": 1,
+      "alpha": 45,
+      "beta": 46,
+      "start": 4077962,
+      "static": 135,
+      "check": false,
+      "excluded": "-",
+      "stop": "reverse_futility",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 135
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 4,
+    "alpha": -46,
+    "beta": -45,
+    "start": 4079014,
+    "static": 2,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 2,
+     "bound": "Lower",
+     "score": -30,
+     "move": "e1f2"
+    },
+    "generated": 41,
+    "stop": "beta",
+    "nodes": 266,
+    "bound": "lower",
+    "score": -14,
+    "target": "f3d4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 4,
+    "alpha": 15,
+    "beta": 16,
+    "start": 4085266,
+    "static": 2,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": -14,
+     "move": "e1f2"
+    },
+    "generated": 41,
+    "nodes": 651,
+    "bound": "upper",
+    "score": 10,
+    "target": "f3d4",
+    "move": {
+     "rank": 3,
+     "start": 4085490,
+     "alpha": 15,
+     "request": 3,
+     "extension": 0,
+     "scout": {
+      "nodes": 7,
+      "score": -7,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 7,
+      "score": -7,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 16,
+      "mode": "n",
+      "depth": 3,
+      "alpha": -16,
+      "beta": -15,
+      "start": 4085490,
+      "static": 135,
+      "check": false,
+      "excluded": "-",
+      "stop": "null",
+      "nodes": 7,
+      "bound": "lower",
+      "score": 7
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 15,
+    "mode": "n",
+    "depth": 6,
+    "alpha": 15,
+    "beta": 16,
+    "start": 4085917,
+    "static": 2,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Upper",
+     "score": 10,
+     "move": "e1f2"
+    },
+    "generated": 41,
+    "stop": "beta",
+    "nodes": 839,
+    "bound": "lower",
+    "score": 16,
+    "target": "f3d4",
+    "move": {
+     "rank": 3,
+     "start": 4086073,
+     "alpha": 15,
+     "request": 5,
+     "extension": 0,
+     "scout": {
+      "nodes": 683,
+      "score": 16,
+      "bound": "lower"
+     },
+     "result": {
+      "nodes": 683,
+      "score": 16,
+      "bound": "lower"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 16,
+      "mode": "n",
+      "depth": 5,
+      "alpha": -16,
+      "beta": -15,
+      "start": 4086073,
+      "static": 135,
+      "check": false,
+      "excluded": "-",
+      "iir": 4,
+      "generated": 46,
+      "nodes": 683,
+      "bound": "upper",
+      "score": -16
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 16
+ },
+ "Bg4draw": {
+  "fresh_stm": {
+   "raw": -107,
+   "score": -107,
+   "line": [],
+   "end": "3r2k1/pp3p2/5qp1/b7/3Nr1b1/P1P3P1/1Q1BP3/R3KB1R w KQ - 3 22"
+  },
+  "visits": [
+   {
+    "iteration": 16,
+    "ply": 16,
+    "mode": "n",
+    "depth": 1,
+    "alpha": 45,
+    "beta": 46,
+    "start": 4077962,
+    "static": 135,
+    "check": false,
+    "excluded": "-",
+    "stop": "reverse_futility",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 135,
+    "target": "f5g4",
+    "outcome": "reverse_futility",
+    "ancestors": [
+     [
+      15,
+      "lower",
+      -30
+     ],
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 16,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -16,
+    "beta": -15,
+    "start": 4085490,
+    "static": 135,
+    "check": false,
+    "excluded": "-",
+    "stop": "null",
+    "nodes": 7,
+    "bound": "lower",
+    "score": 7,
+    "target": "f5g4",
+    "outcome": "null",
+    "ancestors": [
+     [
+      15,
+      "upper",
+      10
+     ],
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 16,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -16,
+    "beta": -15,
+    "start": 4086073,
+    "static": 135,
+    "check": false,
+    "excluded": "-",
+    "iir": 4,
+    "generated": 46,
+    "nodes": 683,
+    "bound": "upper",
+    "score": -16,
+    "target": "f5g4",
+    "move": {
+     "rank": 10,
+     "start": 4086504,
+     "alpha": -16,
+     "request": 3,
+     "extension": 0,
+     "reduction": 2,
+     "lmr": {
+      "nodes": 4,
+      "score": -76,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 4,
+      "score": -76,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      15,
+      "lower",
+      16
+     ],
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 17,
+      "mode": "n",
+      "depth": 1,
+      "alpha": 15,
+      "beta": 16,
+      "start": 4086504,
+      "static": -107,
+      "check": false,
+      "excluded": "-",
+      "generated": 40,
+      "stop": "beta",
+      "nodes": 4,
+      "bound": "lower",
+      "score": 76
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 17
+ },
+ "Bg4late": {
+  "fresh_stm": {
+   "raw": 30,
+   "score": 30,
+   "line": [],
+   "end": "3r2k1/pp2qp2/6p1/b7/4r1b1/P1P2NP1/1Q1BP3/R3KB1R w KQ - 1 21"
+  },
+  "visits": [
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -23,
+    "beta": -22,
+    "start": 3368082,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "iir": 4,
+    "generated": 51,
+    "stop": "beta",
+    "nodes": 51,
+    "bound": "lower",
+    "score": 91,
+    "target": "f5g4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      13,
+      "upper",
+      14
+     ],
+     [
+      12,
+      "lower",
+      -14
+     ],
+     [
+      11,
+      "upper",
+      22
+     ],
+     [
+      10,
+      "lower",
+      -22
+     ],
+     [
+      9,
+      "upper",
+      22
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 8,
+    "alpha": 22,
+    "beta": 23,
+    "start": 3479961,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 4,
+     "bound": "Lower",
+     "score": 91,
+     "move": "d8d3"
+    },
+    "generated": 51,
+    "stop": "beta",
+    "nodes": 4258,
+    "bound": "lower",
+    "score": 31,
+    "target": "f5g4",
+    "outcome": "beta",
+    "ancestors": [
+     [
+      13,
+      "upper",
+      -23
+     ],
+     [
+      12,
+      "lower",
+      23
+     ],
+     [
+      11,
+      "upper",
+      -23
+     ],
+     [
+      10,
+      "lower",
+      23
+     ],
+     [
+      9,
+      "upper",
+      -23
+     ],
+     [
+      8,
+      "lower",
+      23
+     ],
+     [
+      7,
+      "upper",
+      -23
+     ],
+     [
+      6,
+      "lower",
+      23
+     ],
+     [
+      5,
+      "upper",
+      -23
+     ],
+     [
+      4,
+      "lower",
+      23
+     ],
+     [
+      3,
+      "upper",
+      -23
+     ],
+     [
+      2,
+      "lower",
+      23
+     ],
+     [
+      1,
+      "upper",
+      -23
+     ],
+     [
+      0,
+      "lower",
+      23
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 5,
+    "alpha": 45,
+    "beta": 46,
+    "start": 4077804,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 8,
+     "bound": "Lower",
+     "score": 31,
+     "move": "e7c5"
+    },
+    "generated": 51,
+    "nodes": 404,
+    "bound": "upper",
+    "score": 42,
+    "target": "f5g4",
+    "move": {
+     "rank": 47,
+     "start": 4078138,
+     "alpha": 45,
+     "request": 4,
+     "extension": 0,
+     "reduction": 3,
+     "lmr": {
+      "nodes": 4,
+      "score": -37,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 4,
+      "score": -37,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 15,
+      "mode": "n",
+      "depth": 1,
+      "alpha": -46,
+      "beta": -45,
+      "start": 4078138,
+      "static": 30,
+      "check": false,
+      "excluded": "-",
+      "generated": 40,
+      "stop": "beta",
+      "nodes": 4,
+      "bound": "lower",
+      "score": 37
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 7,
+    "alpha": 45,
+    "beta": 46,
+    "start": 4078208,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 5,
+     "bound": "Upper",
+     "score": 42,
+     "move": "e7c5"
+    },
+    "generated": 51,
+    "nodes": 3930,
+    "bound": "upper",
+    "score": 42,
+    "target": "f5g4",
+    "move": {
+     "rank": 47,
+     "start": 4081365,
+     "alpha": 45,
+     "request": 6,
+     "extension": 0,
+     "reduction": 4,
+     "lmr": {
+      "nodes": 74,
+      "score": 34,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 74,
+      "score": 34,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 15,
+      "mode": "n",
+      "depth": 2,
+      "alpha": -46,
+      "beta": -45,
+      "start": 4081365,
+      "static": 30,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 1,
+       "bound": "Lower",
+       "score": 37,
+       "move": "e1f2"
+      },
+      "generated": 40,
+      "stop": "beta",
+      "nodes": 74,
+      "bound": "lower",
+      "score": -34
+     }
+    ]
+   },
+   {
+    "iteration": 16,
+    "ply": 14,
+    "mode": "n",
+    "depth": 7,
+    "alpha": -23,
+    "beta": 46,
+    "start": 4082138,
+    "static": 84,
+    "check": false,
+    "excluded": "-",
+    "tt": {
+     "depth": 7,
+     "bound": "Upper",
+     "score": 42,
+     "move": "e7c5"
+    },
+    "generated": 51,
+    "nodes": 9172,
+    "bound": "exact",
+    "score": -16,
+    "target": "f5g4",
+    "move": {
+     "rank": 47,
+     "start": 4091040,
+     "alpha": -16,
+     "request": 6,
+     "extension": 0,
+     "reduction": 4,
+     "lmr": {
+      "nodes": 65,
+      "score": -21,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 65,
+      "score": -21,
+      "bound": "upper"
+     }
+    },
+    "outcome": "reduced_only",
+    "ancestors": [
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 15,
+      "mode": "n",
+      "depth": 2,
+      "alpha": 15,
+      "beta": 16,
+      "start": 4091040,
+      "static": 30,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 2,
+       "bound": "Lower",
+       "score": -34,
+       "move": "e1f2"
+      },
+      "generated": 40,
+      "stop": "beta",
+      "nodes": 65,
+      "bound": "lower",
+      "score": 21
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 15
+ },
+ "Qe5": {
+  "fresh_stm": {
+   "raw": -24,
+   "score": -24,
+   "line": [],
+   "end": "3r2k1/pp3p2/6p1/b3qb2/3Nr3/P1P3P1/1Q1BP3/R3KB1R w KQ - 3 22"
+  },
+  "visits": [
+   {
+    "iteration": 16,
+    "ply": 16,
+    "mode": "n",
+    "depth": 1,
+    "alpha": 45,
+    "beta": 46,
+    "start": 4077962,
+    "static": 135,
+    "check": false,
+    "excluded": "-",
+    "stop": "reverse_futility",
+    "nodes": 1,
+    "bound": "lower",
+    "score": 135,
+    "target": "f6e5",
+    "outcome": "reverse_futility",
+    "ancestors": [
+     [
+      15,
+      "lower",
+      -30
+     ],
+     [
+      14,
+      "upper",
+      42
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 16,
+    "mode": "n",
+    "depth": 3,
+    "alpha": -16,
+    "beta": -15,
+    "start": 4085490,
+    "static": 135,
+    "check": false,
+    "excluded": "-",
+    "stop": "null",
+    "nodes": 7,
+    "bound": "lower",
+    "score": 7,
+    "target": "f6e5",
+    "outcome": "null",
+    "ancestors": [
+     [
+      15,
+      "upper",
+      10
+     ],
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": []
+   },
+   {
+    "iteration": 16,
+    "ply": 16,
+    "mode": "n",
+    "depth": 5,
+    "alpha": -16,
+    "beta": -15,
+    "start": 4086073,
+    "static": 135,
+    "check": false,
+    "excluded": "-",
+    "iir": 4,
+    "generated": 46,
+    "nodes": 683,
+    "bound": "upper",
+    "score": -16,
+    "target": "f6e5",
+    "move": {
+     "rank": 2,
+     "start": 4086265,
+     "alpha": -16,
+     "request": 3,
+     "extension": 0,
+     "scout": {
+      "nodes": 1,
+      "score": -16,
+      "bound": "upper"
+     },
+     "result": {
+      "nodes": 1,
+      "score": -16,
+      "bound": "upper"
+     }
+    },
+    "outcome": "full_depth",
+    "ancestors": [
+     [
+      15,
+      "lower",
+      16
+     ],
+     [
+      14,
+      "exact",
+      -16
+     ],
+     [
+      13,
+      "exact",
+      16
+     ],
+     [
+      12,
+      "exact",
+      -16
+     ],
+     [
+      11,
+      "exact",
+      16
+     ],
+     [
+      10,
+      "exact",
+      -16
+     ],
+     [
+      9,
+      "exact",
+      16
+     ],
+     [
+      8,
+      "exact",
+      -16
+     ],
+     [
+      7,
+      "exact",
+      16
+     ],
+     [
+      6,
+      "exact",
+      -16
+     ],
+     [
+      5,
+      "exact",
+      16
+     ],
+     [
+      4,
+      "exact",
+      -16
+     ],
+     [
+      3,
+      "exact",
+      16
+     ],
+     [
+      2,
+      "exact",
+      -16
+     ],
+     [
+      1,
+      "exact",
+      16
+     ],
+     [
+      0,
+      "exact",
+      -16
+     ]
+    ],
+    "children": [
+     {
+      "iteration": 16,
+      "ply": 17,
+      "mode": "n",
+      "depth": 3,
+      "alpha": 15,
+      "beta": 16,
+      "start": 4086265,
+      "static": -24,
+      "check": false,
+      "excluded": "-",
+      "tt": {
+       "depth": 4,
+       "bound": "Exact",
+       "score": 16,
+       "move": "e1f2"
+      },
+      "stop": "tt",
+      "nodes": 1,
+      "bound": "lower",
+      "score": 16
+     }
+    ]
+   }
+  ],
+  "deepest_prefix": 17
+ }
+}

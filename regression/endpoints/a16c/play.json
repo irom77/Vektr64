@@ -1,0 +1,1789 @@
+{
+  "engine": "5fbd01adf95cdbd6c1c41d230296c9cf45af8fc2e464a77b57465600cab22f38",
+  "book": "5835239f88cc2c7511b177c32392a69f3ede21819cf0616f80a7f907cd21d17e",
+  "fastchess": "091bf93dcf08e15d14b77bc2374d0a423982b32200e8add69f17bace3a34b31f",
+  "pilot": {
+    "champion-250000": {
+      "net": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+      "dataset": "b740db77ab858bb1de30dd6051c7dbe1ec7fc86ccdb4f4ad9aa959262861e328",
+      "solved": 28,
+      "results": {
+        "0eWhFDmd": {
+          "move": "h6h5",
+          "score": -190,
+          "loss": 138,
+          "solved": false
+        },
+        "2rKoZACn": {
+          "move": "d4d3",
+          "score": -138,
+          "loss": 138,
+          "solved": false
+        },
+        "6RuG8xVS": {
+          "move": "d8g8",
+          "score": -18,
+          "loss": 14,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "e8c8",
+          "score": -232,
+          "loss": 219,
+          "solved": false
+        },
+        "DjGm7wui": {
+          "move": "c5e5",
+          "score": -30,
+          "loss": 0,
+          "solved": true
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3d4",
+          "score": -297,
+          "loss": 298,
+          "solved": false
+        },
+        "QOkSxdq2": {
+          "move": "d2d1",
+          "score": -40,
+          "loss": 0,
+          "solved": true
+        },
+        "WI9RmWj0": {
+          "move": "d5e6",
+          "score": -1,
+          "loss": 0,
+          "solved": true
+        },
+        "WZmrvI9O": {
+          "move": "c7c6",
+          "score": -50,
+          "loss": 0,
+          "solved": true
+        },
+        "WuJmED1e": {
+          "move": "a5d5",
+          "score": -213,
+          "loss": 180,
+          "solved": false
+        },
+        "cFtEsB38": {
+          "move": "c7b5",
+          "score": -437,
+          "loss": 411,
+          "solved": false
+        },
+        "oQ58U50d": {
+          "move": "f2f1",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "zSKk41us": {
+          "move": "f6d7",
+          "score": -27,
+          "loss": 0,
+          "solved": true
+        },
+        "3BA5pCh8": {
+          "move": "g7g6",
+          "score": -411,
+          "loss": 337,
+          "solved": false
+        },
+        "JBFUe61J": {
+          "move": "b1c3",
+          "score": -364,
+          "loss": 287,
+          "solved": false
+        },
+        "0Q8CPWW9": {
+          "move": "d2e1",
+          "score": -310,
+          "loss": 191,
+          "solved": false
+        },
+        "152jZWiF": {
+          "move": "h4h7",
+          "score": -208,
+          "loss": 237,
+          "solved": false
+        },
+        "1jdnp9Cd": {
+          "move": "f5f4",
+          "score": -98,
+          "loss": 0,
+          "solved": true
+        },
+        "698X9qOq": {
+          "move": "c3e4",
+          "score": -147,
+          "loss": 128,
+          "solved": false
+        },
+        "1S0Uq9RN": {
+          "move": "d1c1",
+          "score": -108,
+          "loss": 0,
+          "solved": true
+        },
+        "5ZBGEUUA": {
+          "move": "b7b5",
+          "score": -144,
+          "loss": 79,
+          "solved": false
+        },
+        "7hTpFy6v": {
+          "move": "e5g6",
+          "score": -91,
+          "loss": 93,
+          "solved": false
+        },
+        "7KExXSH1": {
+          "move": "c6b4",
+          "score": -119,
+          "loss": 90,
+          "solved": false
+        },
+        "0IM1wCFx": {
+          "move": "b2b4",
+          "score": -189,
+          "loss": 85,
+          "solved": false
+        },
+        "91gbuJil": {
+          "move": "d7b7",
+          "score": -216,
+          "loss": 73,
+          "solved": false
+        },
+        "51v5F5fk": {
+          "move": "e1f1",
+          "score": -33,
+          "loss": 12,
+          "solved": true
+        },
+        "F6MNjCxH": {
+          "move": "f4f5",
+          "score": -389,
+          "loss": 263,
+          "solved": false
+        },
+        "3Dy4xUlS": {
+          "move": "b2b3",
+          "score": -121,
+          "loss": 62,
+          "solved": false
+        },
+        "4snK1Yj7": {
+          "move": "g8h8",
+          "score": -139,
+          "loss": 59,
+          "solved": false
+        },
+        "70H0h3il": {
+          "move": "g4h5",
+          "score": -70,
+          "loss": 12,
+          "solved": true
+        },
+        "5v08bKbI": {
+          "move": "f5g4",
+          "score": -109,
+          "loss": 41,
+          "solved": true
+        },
+        "4zLNF3Xi": {
+          "move": "e1g1",
+          "score": -51,
+          "loss": 30,
+          "solved": true
+        },
+        "FhTzF1AT": {
+          "move": "h3h4",
+          "score": -43,
+          "loss": 26,
+          "solved": true
+        },
+        "EoKH90Hj": {
+          "move": "c4b3",
+          "score": -81,
+          "loss": 24,
+          "solved": true
+        },
+        "1snySZjW": {
+          "move": "h8f6",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "DEUk65Sn": {
+          "move": "g1e1",
+          "score": -128,
+          "loss": 21,
+          "solved": true
+        },
+        "Azak0ntu": {
+          "move": "c8e8",
+          "score": -238,
+          "loss": 137,
+          "solved": false
+        },
+        "C01cpsBe": {
+          "move": "b8b7",
+          "score": -107,
+          "loss": 2,
+          "solved": true
+        },
+        "01E9b2mF": {
+          "move": "f3g5",
+          "score": 90,
+          "loss": 0,
+          "solved": true
+        },
+        "040qetyd": {
+          "move": "g3e3",
+          "score": -79,
+          "loss": 41,
+          "solved": true
+        },
+        "05VYvT6U": {
+          "move": "e5e4",
+          "score": 107,
+          "loss": 0,
+          "solved": true
+        },
+        "0GCkA9Hi": {
+          "move": "f6f7",
+          "score": 1042,
+          "loss": 0,
+          "solved": true
+        },
+        "0ZksX4Lb": {
+          "move": "h6g5",
+          "score": 5,
+          "loss": 0,
+          "solved": true
+        },
+        "0q8pFO5h": {
+          "move": "a2a4",
+          "score": 31,
+          "loss": 5,
+          "solved": true
+        },
+        "0zhBghsX": {
+          "move": "f1b1",
+          "score": 110,
+          "loss": 0,
+          "solved": true
+        },
+        "1xLcBFNt": {
+          "move": "b7c6",
+          "score": -13,
+          "loss": 8,
+          "solved": true
+        },
+        "2bHVdIOZ": {
+          "move": "d8d4",
+          "score": 32,
+          "loss": 0,
+          "solved": true
+        },
+        "3s5Qlv3q": {
+          "move": "f6f5",
+          "score": 9,
+          "loss": 11,
+          "solved": true
+        }
+      }
+    },
+    "champion-5000000": {
+      "net": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+      "dataset": "49469747bcc5b2f56ff2a838498660e108129a1647e2ec82f47d19c9f3880cc0",
+      "solved": 0,
+      "results": {
+        "0eWhFDmd": {
+          "move": "h6h5",
+          "score": -190,
+          "loss": 138,
+          "solved": false
+        },
+        "78hy7M9P": {
+          "move": "e8c8",
+          "score": -232,
+          "loss": 219,
+          "solved": false
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3d4",
+          "score": -297,
+          "loss": 298,
+          "solved": false
+        },
+        "WuJmED1e": {
+          "move": "a5a6",
+          "score": -99,
+          "loss": 66,
+          "solved": false
+        }
+      }
+    },
+    "Q1-targeted-250000": {
+      "net": "02595a5b0663556eaf333f0fb266ca03c832214cc320e950f640bac468d8b21c",
+      "dataset": "b740db77ab858bb1de30dd6051c7dbe1ec7fc86ccdb4f4ad9aa959262861e328",
+      "solved": 35,
+      "results": {
+        "0eWhFDmd": {
+          "move": "h6h5",
+          "score": -190,
+          "loss": 138,
+          "solved": false
+        },
+        "2rKoZACn": {
+          "move": "f8b8",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "6RuG8xVS": {
+          "move": "d8g8",
+          "score": -18,
+          "loss": 14,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "h7h6",
+          "score": -209,
+          "loss": 196,
+          "solved": false
+        },
+        "DjGm7wui": {
+          "move": "c5e5",
+          "score": -30,
+          "loss": 0,
+          "solved": true
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3e1",
+          "score": -25,
+          "loss": 26,
+          "solved": true
+        },
+        "QOkSxdq2": {
+          "move": "d6d7",
+          "score": -246,
+          "loss": 206,
+          "solved": false
+        },
+        "WI9RmWj0": {
+          "move": "d5e6",
+          "score": -1,
+          "loss": 0,
+          "solved": true
+        },
+        "WZmrvI9O": {
+          "move": "c7c6",
+          "score": -50,
+          "loss": 0,
+          "solved": true
+        },
+        "WuJmED1e": {
+          "move": "a5d5",
+          "score": -213,
+          "loss": 180,
+          "solved": false
+        },
+        "cFtEsB38": {
+          "move": "c7b5",
+          "score": -437,
+          "loss": 411,
+          "solved": false
+        },
+        "oQ58U50d": {
+          "move": "f3h3",
+          "score": -23,
+          "loss": 23,
+          "solved": true
+        },
+        "zSKk41us": {
+          "move": "f6d7",
+          "score": -27,
+          "loss": 0,
+          "solved": true
+        },
+        "3BA5pCh8": {
+          "move": "g7g6",
+          "score": -411,
+          "loss": 337,
+          "solved": false
+        },
+        "JBFUe61J": {
+          "move": "b1c3",
+          "score": -364,
+          "loss": 287,
+          "solved": false
+        },
+        "0Q8CPWW9": {
+          "move": "b2c2",
+          "score": -218,
+          "loss": 99,
+          "solved": false
+        },
+        "152jZWiF": {
+          "move": "g7h7",
+          "score": -163,
+          "loss": 192,
+          "solved": false
+        },
+        "1jdnp9Cd": {
+          "move": "f5f4",
+          "score": -98,
+          "loss": 0,
+          "solved": true
+        },
+        "698X9qOq": {
+          "move": "d2e4",
+          "score": -19,
+          "loss": 0,
+          "solved": true
+        },
+        "1S0Uq9RN": {
+          "move": "d1c1",
+          "score": -108,
+          "loss": 0,
+          "solved": true
+        },
+        "5ZBGEUUA": {
+          "move": "b7b5",
+          "score": -144,
+          "loss": 79,
+          "solved": false
+        },
+        "7hTpFy6v": {
+          "move": "f5c8",
+          "score": -9,
+          "loss": 11,
+          "solved": true
+        },
+        "7KExXSH1": {
+          "move": "f5f4",
+          "score": -29,
+          "loss": 0,
+          "solved": true
+        },
+        "0IM1wCFx": {
+          "move": "b2b4",
+          "score": -189,
+          "loss": 85,
+          "solved": false
+        },
+        "91gbuJil": {
+          "move": "d7c7",
+          "score": -143,
+          "loss": 0,
+          "solved": true
+        },
+        "51v5F5fk": {
+          "move": "e1f1",
+          "score": -33,
+          "loss": 12,
+          "solved": true
+        },
+        "F6MNjCxH": {
+          "move": "f4f5",
+          "score": -389,
+          "loss": 263,
+          "solved": false
+        },
+        "3Dy4xUlS": {
+          "move": "f1e2",
+          "score": -59,
+          "loss": 0,
+          "solved": true
+        },
+        "4snK1Yj7": {
+          "move": "g8h8",
+          "score": -139,
+          "loss": 59,
+          "solved": false
+        },
+        "70H0h3il": {
+          "move": "g4h4",
+          "score": -108,
+          "loss": 50,
+          "solved": true
+        },
+        "5v08bKbI": {
+          "move": "f5g4",
+          "score": -109,
+          "loss": 41,
+          "solved": true
+        },
+        "4zLNF3Xi": {
+          "move": "e1g1",
+          "score": -51,
+          "loss": 30,
+          "solved": true
+        },
+        "FhTzF1AT": {
+          "move": "h3h4",
+          "score": -43,
+          "loss": 26,
+          "solved": true
+        },
+        "EoKH90Hj": {
+          "move": "c4b3",
+          "score": -81,
+          "loss": 24,
+          "solved": true
+        },
+        "1snySZjW": {
+          "move": "h8f6",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "DEUk65Sn": {
+          "move": "g1e1",
+          "score": -128,
+          "loss": 21,
+          "solved": true
+        },
+        "Azak0ntu": {
+          "move": "d7f5",
+          "score": -105,
+          "loss": 4,
+          "solved": true
+        },
+        "C01cpsBe": {
+          "move": "c7e8",
+          "score": -106,
+          "loss": 1,
+          "solved": true
+        },
+        "01E9b2mF": {
+          "move": "f3g5",
+          "score": 90,
+          "loss": 0,
+          "solved": true
+        },
+        "040qetyd": {
+          "move": "g3e3",
+          "score": -79,
+          "loss": 41,
+          "solved": true
+        },
+        "05VYvT6U": {
+          "move": "e5e4",
+          "score": 107,
+          "loss": 0,
+          "solved": true
+        },
+        "0GCkA9Hi": {
+          "move": "f6f7",
+          "score": 1042,
+          "loss": 0,
+          "solved": true
+        },
+        "0ZksX4Lb": {
+          "move": "h6g5",
+          "score": 5,
+          "loss": 0,
+          "solved": true
+        },
+        "0q8pFO5h": {
+          "move": "c2b3",
+          "score": 36,
+          "loss": 0,
+          "solved": true
+        },
+        "0zhBghsX": {
+          "move": "f1b1",
+          "score": 110,
+          "loss": 0,
+          "solved": true
+        },
+        "1xLcBFNt": {
+          "move": "b7c6",
+          "score": -13,
+          "loss": 8,
+          "solved": true
+        },
+        "2bHVdIOZ": {
+          "move": "d8d4",
+          "score": 32,
+          "loss": 0,
+          "solved": true
+        },
+        "3s5Qlv3q": {
+          "move": "f6f5",
+          "score": 9,
+          "loss": 11,
+          "solved": true
+        }
+      }
+    },
+    "Q1-targeted-5000000": {
+      "net": "02595a5b0663556eaf333f0fb266ca03c832214cc320e950f640bac468d8b21c",
+      "dataset": "49469747bcc5b2f56ff2a838498660e108129a1647e2ec82f47d19c9f3880cc0",
+      "solved": 1,
+      "results": {
+        "0eWhFDmd": {
+          "move": "a6a7",
+          "score": -96,
+          "loss": 44,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "e8c8",
+          "score": -232,
+          "loss": 219,
+          "solved": false
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3d4",
+          "score": -297,
+          "loss": 298,
+          "solved": false
+        },
+        "WuJmED1e": {
+          "move": "h3g2",
+          "score": -295,
+          "loss": 262,
+          "solved": false
+        }
+      }
+    },
+    "Q3-targeted-250000": {
+      "net": "86512a3826ab0894c632963d265b944c973a72b21b3c172a0f1a50b74c6aa20d",
+      "dataset": "b740db77ab858bb1de30dd6051c7dbe1ec7fc86ccdb4f4ad9aa959262861e328",
+      "solved": 31,
+      "results": {
+        "0eWhFDmd": {
+          "move": "a6a7",
+          "score": -96,
+          "loss": 44,
+          "solved": true
+        },
+        "2rKoZACn": {
+          "move": "f8b8",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "6RuG8xVS": {
+          "move": "c6b5",
+          "score": -4,
+          "loss": 0,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "e8c8",
+          "score": -232,
+          "loss": 219,
+          "solved": false
+        },
+        "DjGm7wui": {
+          "move": "c5f5",
+          "score": -404,
+          "loss": 374,
+          "solved": false
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "h2h3",
+          "score": -6,
+          "loss": 7,
+          "solved": true
+        },
+        "QOkSxdq2": {
+          "move": "d6d7",
+          "score": -246,
+          "loss": 206,
+          "solved": false
+        },
+        "WI9RmWj0": {
+          "move": "e2h5",
+          "score": -370,
+          "loss": 369,
+          "solved": false
+        },
+        "WZmrvI9O": {
+          "move": "c7c6",
+          "score": -50,
+          "loss": 0,
+          "solved": true
+        },
+        "WuJmED1e": {
+          "move": "a5d5",
+          "score": -213,
+          "loss": 180,
+          "solved": false
+        },
+        "cFtEsB38": {
+          "move": "c7a6",
+          "score": -534,
+          "loss": 508,
+          "solved": false
+        },
+        "oQ58U50d": {
+          "move": "g4g5",
+          "score": -49,
+          "loss": 49,
+          "solved": true
+        },
+        "zSKk41us": {
+          "move": "f6d7",
+          "score": -27,
+          "loss": 0,
+          "solved": true
+        },
+        "3BA5pCh8": {
+          "move": "g7g6",
+          "score": -411,
+          "loss": 337,
+          "solved": false
+        },
+        "JBFUe61J": {
+          "move": "b1c3",
+          "score": -364,
+          "loss": 287,
+          "solved": false
+        },
+        "0Q8CPWW9": {
+          "move": "d2e1",
+          "score": -310,
+          "loss": 191,
+          "solved": false
+        },
+        "152jZWiF": {
+          "move": "g7h7",
+          "score": -163,
+          "loss": 192,
+          "solved": false
+        },
+        "1jdnp9Cd": {
+          "move": "f5f4",
+          "score": -98,
+          "loss": 0,
+          "solved": true
+        },
+        "698X9qOq": {
+          "move": "c3e4",
+          "score": -147,
+          "loss": 128,
+          "solved": false
+        },
+        "1S0Uq9RN": {
+          "move": "d1c1",
+          "score": -108,
+          "loss": 0,
+          "solved": true
+        },
+        "5ZBGEUUA": {
+          "move": "b7b5",
+          "score": -144,
+          "loss": 79,
+          "solved": false
+        },
+        "7hTpFy6v": {
+          "move": "e5g6",
+          "score": -91,
+          "loss": 93,
+          "solved": false
+        },
+        "7KExXSH1": {
+          "move": "f5f4",
+          "score": -29,
+          "loss": 0,
+          "solved": true
+        },
+        "0IM1wCFx": {
+          "move": "b2b4",
+          "score": -189,
+          "loss": 85,
+          "solved": false
+        },
+        "91gbuJil": {
+          "move": "d7b7",
+          "score": -216,
+          "loss": 73,
+          "solved": false
+        },
+        "51v5F5fk": {
+          "move": "e1f1",
+          "score": -33,
+          "loss": 12,
+          "solved": true
+        },
+        "F6MNjCxH": {
+          "move": "a2a3",
+          "score": -133,
+          "loss": 7,
+          "solved": true
+        },
+        "3Dy4xUlS": {
+          "move": "b2b4",
+          "score": -124,
+          "loss": 65,
+          "solved": false
+        },
+        "4snK1Yj7": {
+          "move": "g8h8",
+          "score": -139,
+          "loss": 59,
+          "solved": false
+        },
+        "70H0h3il": {
+          "move": "g4h4",
+          "score": -108,
+          "loss": 50,
+          "solved": true
+        },
+        "5v08bKbI": {
+          "move": "f5g4",
+          "score": -109,
+          "loss": 41,
+          "solved": true
+        },
+        "4zLNF3Xi": {
+          "move": "e1g1",
+          "score": -51,
+          "loss": 30,
+          "solved": true
+        },
+        "FhTzF1AT": {
+          "move": "h3h4",
+          "score": -43,
+          "loss": 26,
+          "solved": true
+        },
+        "EoKH90Hj": {
+          "move": "c4b3",
+          "score": -81,
+          "loss": 24,
+          "solved": true
+        },
+        "1snySZjW": {
+          "move": "h8f6",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "DEUk65Sn": {
+          "move": "g1e1",
+          "score": -128,
+          "loss": 21,
+          "solved": true
+        },
+        "Azak0ntu": {
+          "move": "d7f5",
+          "score": -105,
+          "loss": 4,
+          "solved": true
+        },
+        "C01cpsBe": {
+          "move": "b8b7",
+          "score": -107,
+          "loss": 2,
+          "solved": true
+        },
+        "01E9b2mF": {
+          "move": "f3g5",
+          "score": 90,
+          "loss": 0,
+          "solved": true
+        },
+        "040qetyd": {
+          "move": "g3e3",
+          "score": -79,
+          "loss": 41,
+          "solved": true
+        },
+        "05VYvT6U": {
+          "move": "e5e4",
+          "score": 107,
+          "loss": 0,
+          "solved": true
+        },
+        "0GCkA9Hi": {
+          "move": "f6f7",
+          "score": 1042,
+          "loss": 0,
+          "solved": true
+        },
+        "0ZksX4Lb": {
+          "move": "h6g5",
+          "score": 5,
+          "loss": 0,
+          "solved": true
+        },
+        "0q8pFO5h": {
+          "move": "a2a4",
+          "score": 31,
+          "loss": 5,
+          "solved": true
+        },
+        "0zhBghsX": {
+          "move": "f1b1",
+          "score": 110,
+          "loss": 0,
+          "solved": true
+        },
+        "1xLcBFNt": {
+          "move": "b7c6",
+          "score": -13,
+          "loss": 8,
+          "solved": true
+        },
+        "2bHVdIOZ": {
+          "move": "d8d4",
+          "score": 32,
+          "loss": 0,
+          "solved": true
+        },
+        "3s5Qlv3q": {
+          "move": "f6f5",
+          "score": 9,
+          "loss": 11,
+          "solved": true
+        }
+      }
+    },
+    "Q3-targeted-5000000": {
+      "net": "86512a3826ab0894c632963d265b944c973a72b21b3c172a0f1a50b74c6aa20d",
+      "dataset": "49469747bcc5b2f56ff2a838498660e108129a1647e2ec82f47d19c9f3880cc0",
+      "solved": 2,
+      "results": {
+        "0eWhFDmd": {
+          "move": "a6a7",
+          "score": -96,
+          "loss": 44,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "e8c8",
+          "score": -232,
+          "loss": 219,
+          "solved": false
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h6",
+          "score": -13,
+          "loss": 0,
+          "solved": true
+        },
+        "MjDoR8E4": {
+          "move": "f3d4",
+          "score": -297,
+          "loss": 298,
+          "solved": false
+        },
+        "WuJmED1e": {
+          "move": "a5a6",
+          "score": -99,
+          "loss": 66,
+          "solved": false
+        }
+      }
+    },
+    "Q1-control-250000": {
+      "net": "f8570d4cdc3020b11ef79ceb832f092f7be06ad13594edebc73c70356414d6ac",
+      "dataset": "b740db77ab858bb1de30dd6051c7dbe1ec7fc86ccdb4f4ad9aa959262861e328",
+      "solved": 33,
+      "results": {
+        "0eWhFDmd": {
+          "move": "a6a8",
+          "score": -96,
+          "loss": 44,
+          "solved": true
+        },
+        "2rKoZACn": {
+          "move": "f8b8",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "6RuG8xVS": {
+          "move": "a6b5",
+          "score": -4,
+          "loss": 0,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "e4f2",
+          "score": -430,
+          "loss": 417,
+          "solved": false
+        },
+        "DjGm7wui": {
+          "move": "c5e5",
+          "score": -30,
+          "loss": 0,
+          "solved": true
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3d2",
+          "score": -8,
+          "loss": 9,
+          "solved": true
+        },
+        "QOkSxdq2": {
+          "move": "d6d7",
+          "score": -246,
+          "loss": 206,
+          "solved": false
+        },
+        "WI9RmWj0": {
+          "move": "d5e6",
+          "score": -1,
+          "loss": 0,
+          "solved": true
+        },
+        "WZmrvI9O": {
+          "move": "c7c5",
+          "score": -236,
+          "loss": 186,
+          "solved": false
+        },
+        "WuJmED1e": {
+          "move": "a5d5",
+          "score": -213,
+          "loss": 180,
+          "solved": false
+        },
+        "cFtEsB38": {
+          "move": "c7b5",
+          "score": -437,
+          "loss": 411,
+          "solved": false
+        },
+        "oQ58U50d": {
+          "move": "f2f1",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "zSKk41us": {
+          "move": "f6d7",
+          "score": -27,
+          "loss": 0,
+          "solved": true
+        },
+        "3BA5pCh8": {
+          "move": "g7g6",
+          "score": -411,
+          "loss": 337,
+          "solved": false
+        },
+        "JBFUe61J": {
+          "move": "b1c3",
+          "score": -364,
+          "loss": 287,
+          "solved": false
+        },
+        "0Q8CPWW9": {
+          "move": "d2e1",
+          "score": -310,
+          "loss": 191,
+          "solved": false
+        },
+        "152jZWiF": {
+          "move": "g7h7",
+          "score": -163,
+          "loss": 192,
+          "solved": false
+        },
+        "1jdnp9Cd": {
+          "move": "f5f4",
+          "score": -98,
+          "loss": 0,
+          "solved": true
+        },
+        "698X9qOq": {
+          "move": "d2e4",
+          "score": -19,
+          "loss": 0,
+          "solved": true
+        },
+        "1S0Uq9RN": {
+          "move": "d1c1",
+          "score": -108,
+          "loss": 0,
+          "solved": true
+        },
+        "5ZBGEUUA": {
+          "move": "b7b5",
+          "score": -144,
+          "loss": 79,
+          "solved": false
+        },
+        "7hTpFy6v": {
+          "move": "e5g6",
+          "score": -91,
+          "loss": 93,
+          "solved": false
+        },
+        "7KExXSH1": {
+          "move": "f5f4",
+          "score": -29,
+          "loss": 0,
+          "solved": true
+        },
+        "0IM1wCFx": {
+          "move": "b2b4",
+          "score": -189,
+          "loss": 85,
+          "solved": false
+        },
+        "91gbuJil": {
+          "move": "d7b7",
+          "score": -216,
+          "loss": 73,
+          "solved": false
+        },
+        "51v5F5fk": {
+          "move": "e1f1",
+          "score": -33,
+          "loss": 12,
+          "solved": true
+        },
+        "F6MNjCxH": {
+          "move": "a2a3",
+          "score": -133,
+          "loss": 7,
+          "solved": true
+        },
+        "3Dy4xUlS": {
+          "move": "b2b4",
+          "score": -124,
+          "loss": 65,
+          "solved": false
+        },
+        "4snK1Yj7": {
+          "move": "g8h8",
+          "score": -139,
+          "loss": 59,
+          "solved": false
+        },
+        "70H0h3il": {
+          "move": "g4h5",
+          "score": -70,
+          "loss": 12,
+          "solved": true
+        },
+        "5v08bKbI": {
+          "move": "f5g4",
+          "score": -109,
+          "loss": 41,
+          "solved": true
+        },
+        "4zLNF3Xi": {
+          "move": "e1g1",
+          "score": -51,
+          "loss": 30,
+          "solved": true
+        },
+        "FhTzF1AT": {
+          "move": "h3h4",
+          "score": -43,
+          "loss": 26,
+          "solved": true
+        },
+        "EoKH90Hj": {
+          "move": "c4b3",
+          "score": -81,
+          "loss": 24,
+          "solved": true
+        },
+        "1snySZjW": {
+          "move": "h8f6",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "DEUk65Sn": {
+          "move": "g1e1",
+          "score": -128,
+          "loss": 21,
+          "solved": true
+        },
+        "Azak0ntu": {
+          "move": "d7f5",
+          "score": -105,
+          "loss": 4,
+          "solved": true
+        },
+        "C01cpsBe": {
+          "move": "b8b7",
+          "score": -107,
+          "loss": 2,
+          "solved": true
+        },
+        "01E9b2mF": {
+          "move": "f3g5",
+          "score": 90,
+          "loss": 0,
+          "solved": true
+        },
+        "040qetyd": {
+          "move": "g3e3",
+          "score": -79,
+          "loss": 41,
+          "solved": true
+        },
+        "05VYvT6U": {
+          "move": "e5e4",
+          "score": 107,
+          "loss": 0,
+          "solved": true
+        },
+        "0GCkA9Hi": {
+          "move": "f6f7",
+          "score": 1042,
+          "loss": 0,
+          "solved": true
+        },
+        "0ZksX4Lb": {
+          "move": "h6g5",
+          "score": 5,
+          "loss": 0,
+          "solved": true
+        },
+        "0q8pFO5h": {
+          "move": "a2a4",
+          "score": 31,
+          "loss": 5,
+          "solved": true
+        },
+        "0zhBghsX": {
+          "move": "f1b1",
+          "score": 110,
+          "loss": 0,
+          "solved": true
+        },
+        "1xLcBFNt": {
+          "move": "b7c6",
+          "score": -13,
+          "loss": 8,
+          "solved": true
+        },
+        "2bHVdIOZ": {
+          "move": "d8d4",
+          "score": 32,
+          "loss": 0,
+          "solved": true
+        },
+        "3s5Qlv3q": {
+          "move": "f6f5",
+          "score": 9,
+          "loss": 11,
+          "solved": true
+        }
+      }
+    },
+    "Q1-control-5000000": {
+      "net": "f8570d4cdc3020b11ef79ceb832f092f7be06ad13594edebc73c70356414d6ac",
+      "dataset": "49469747bcc5b2f56ff2a838498660e108129a1647e2ec82f47d19c9f3880cc0",
+      "solved": 1,
+      "results": {
+        "0eWhFDmd": {
+          "move": "a6a7",
+          "score": -96,
+          "loss": 44,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "e8c8",
+          "score": -232,
+          "loss": 219,
+          "solved": false
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3d4",
+          "score": -297,
+          "loss": 298,
+          "solved": false
+        },
+        "WuJmED1e": {
+          "move": "a5a6",
+          "score": -99,
+          "loss": 66,
+          "solved": false
+        }
+      }
+    },
+    "Q3-control-250000": {
+      "net": "361216ab648393700d80ee0ad638f70fd16a21d4c9ab885d9e8e3e4b2b512c1e",
+      "dataset": "b740db77ab858bb1de30dd6051c7dbe1ec7fc86ccdb4f4ad9aa959262861e328",
+      "solved": 31,
+      "results": {
+        "0eWhFDmd": {
+          "move": "h6h5",
+          "score": -190,
+          "loss": 138,
+          "solved": false
+        },
+        "2rKoZACn": {
+          "move": "f8b8",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "6RuG8xVS": {
+          "move": "d8g8",
+          "score": -18,
+          "loss": 14,
+          "solved": true
+        },
+        "78hy7M9P": {
+          "move": "e4c3",
+          "score": -13,
+          "loss": 0,
+          "solved": true
+        },
+        "DjGm7wui": {
+          "move": "c5e5",
+          "score": -30,
+          "loss": 0,
+          "solved": true
+        },
+        "EKhq7AAT": {
+          "move": "b2b4",
+          "score": -230,
+          "loss": 230,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3d4",
+          "score": -297,
+          "loss": 298,
+          "solved": false
+        },
+        "QOkSxdq2": {
+          "move": "d2d1",
+          "score": -40,
+          "loss": 0,
+          "solved": true
+        },
+        "WI9RmWj0": {
+          "move": "d5e6",
+          "score": -1,
+          "loss": 0,
+          "solved": true
+        },
+        "WZmrvI9O": {
+          "move": "c7c6",
+          "score": -50,
+          "loss": 0,
+          "solved": true
+        },
+        "WuJmED1e": {
+          "move": "a5d5",
+          "score": -213,
+          "loss": 180,
+          "solved": false
+        },
+        "cFtEsB38": {
+          "move": "c7a6",
+          "score": -534,
+          "loss": 508,
+          "solved": false
+        },
+        "oQ58U50d": {
+          "move": "f2f1",
+          "score": 0,
+          "loss": 0,
+          "solved": true
+        },
+        "zSKk41us": {
+          "move": "f6d7",
+          "score": -27,
+          "loss": 0,
+          "solved": true
+        },
+        "3BA5pCh8": {
+          "move": "g7g6",
+          "score": -411,
+          "loss": 337,
+          "solved": false
+        },
+        "JBFUe61J": {
+          "move": "b1c3",
+          "score": -364,
+          "loss": 287,
+          "solved": false
+        },
+        "0Q8CPWW9": {
+          "move": "d2e1",
+          "score": -310,
+          "loss": 191,
+          "solved": false
+        },
+        "152jZWiF": {
+          "move": "h4h6",
+          "score": -104,
+          "loss": 133,
+          "solved": false
+        },
+        "1jdnp9Cd": {
+          "move": "f5f4",
+          "score": -98,
+          "loss": 0,
+          "solved": true
+        },
+        "698X9qOq": {
+          "move": "c3e4",
+          "score": -147,
+          "loss": 128,
+          "solved": false
+        },
+        "1S0Uq9RN": {
+          "move": "d1c1",
+          "score": -108,
+          "loss": 0,
+          "solved": true
+        },
+        "5ZBGEUUA": {
+          "move": "b7b5",
+          "score": -144,
+          "loss": 79,
+          "solved": false
+        },
+        "7hTpFy6v": {
+          "move": "e5g6",
+          "score": -91,
+          "loss": 93,
+          "solved": false
+        },
+        "7KExXSH1": {
+          "move": "f5f4",
+          "score": -29,
+          "loss": 0,
+          "solved": true
+        },
+        "0IM1wCFx": {
+          "move": "b1a2",
+          "score": -155,
+          "loss": 51,
+          "solved": false
+        },
+        "91gbuJil": {
+          "move": "d7b7",
+          "score": -216,
+          "loss": 73,
+          "solved": false
+        },
+        "51v5F5fk": {
+          "move": "g1f2",
+          "score": -21,
+          "loss": 0,
+          "solved": true
+        },
+        "F6MNjCxH": {
+          "move": "d3d1",
+          "score": -175,
+          "loss": 49,
+          "solved": true
+        },
+        "3Dy4xUlS": {
+          "move": "b2b3",
+          "score": -121,
+          "loss": 62,
+          "solved": false
+        },
+        "4snK1Yj7": {
+          "move": "a8d8",
+          "score": -135,
+          "loss": 55,
+          "solved": false
+        },
+        "70H0h3il": {
+          "move": "g4h4",
+          "score": -108,
+          "loss": 50,
+          "solved": true
+        },
+        "5v08bKbI": {
+          "move": "f5g4",
+          "score": -109,
+          "loss": 41,
+          "solved": true
+        },
+        "4zLNF3Xi": {
+          "move": "e1g1",
+          "score": -51,
+          "loss": 30,
+          "solved": true
+        },
+        "FhTzF1AT": {
+          "move": "h3h4",
+          "score": -43,
+          "loss": 26,
+          "solved": true
+        },
+        "EoKH90Hj": {
+          "move": "c4b3",
+          "score": -81,
+          "loss": 24,
+          "solved": true
+        },
+        "1snySZjW": {
+          "move": "h8d8",
+          "score": -26,
+          "loss": 20,
+          "solved": true
+        },
+        "DEUk65Sn": {
+          "move": "g1e1",
+          "score": -128,
+          "loss": 21,
+          "solved": true
+        },
+        "Azak0ntu": {
+          "move": "d7f5",
+          "score": -105,
+          "loss": 4,
+          "solved": true
+        },
+        "C01cpsBe": {
+          "move": "c7e8",
+          "score": -106,
+          "loss": 1,
+          "solved": true
+        },
+        "01E9b2mF": {
+          "move": "f3g5",
+          "score": 90,
+          "loss": 0,
+          "solved": true
+        },
+        "040qetyd": {
+          "move": "f4c1",
+          "score": -135,
+          "loss": 97,
+          "solved": false
+        },
+        "05VYvT6U": {
+          "move": "e5e4",
+          "score": 107,
+          "loss": 0,
+          "solved": true
+        },
+        "0GCkA9Hi": {
+          "move": "g1h2",
+          "score": 881,
+          "loss": 161,
+          "solved": false
+        },
+        "0ZksX4Lb": {
+          "move": "h6g5",
+          "score": 5,
+          "loss": 0,
+          "solved": true
+        },
+        "0q8pFO5h": {
+          "move": "a2a4",
+          "score": 31,
+          "loss": 5,
+          "solved": true
+        },
+        "0zhBghsX": {
+          "move": "f1b1",
+          "score": 110,
+          "loss": 0,
+          "solved": true
+        },
+        "1xLcBFNt": {
+          "move": "b7c6",
+          "score": -13,
+          "loss": 8,
+          "solved": true
+        },
+        "2bHVdIOZ": {
+          "move": "d8d4",
+          "score": 32,
+          "loss": 0,
+          "solved": true
+        },
+        "3s5Qlv3q": {
+          "move": "f6f5",
+          "score": 9,
+          "loss": 11,
+          "solved": true
+        }
+      }
+    },
+    "Q3-control-5000000": {
+      "net": "361216ab648393700d80ee0ad638f70fd16a21d4c9ab885d9e8e3e4b2b512c1e",
+      "dataset": "49469747bcc5b2f56ff2a838498660e108129a1647e2ec82f47d19c9f3880cc0",
+      "solved": 1,
+      "results": {
+        "0eWhFDmd": {
+          "move": "h6h5",
+          "score": -190,
+          "loss": 138,
+          "solved": false
+        },
+        "78hy7M9P": {
+          "move": "e8c8",
+          "score": -232,
+          "loss": 219,
+          "solved": false
+        },
+        "EKhq7AAT": {
+          "move": "h2h4",
+          "score": -55,
+          "loss": 55,
+          "solved": false
+        },
+        "IlN7RdAL": {
+          "move": "g5h4",
+          "score": -212,
+          "loss": 199,
+          "solved": false
+        },
+        "MjDoR8E4": {
+          "move": "f3d2",
+          "score": -8,
+          "loss": 9,
+          "solved": true
+        },
+        "WuJmED1e": {
+          "move": "a5a6",
+          "score": -99,
+          "loss": 66,
+          "solved": false
+        }
+      }
+    }
+  },
+  "games": {
+    "Q1-targeted": {
+      "wdl": [
+        106,
+        177,
+        117
+      ],
+      "pairs": 200,
+      "score": 0.48625,
+      "elo": -9.556888220144554,
+      "ci95": [
+        -35.58408268193529,
+        16.363311361254112
+      ],
+      "pgn": "e0f4c2700c3109f2c23f601af5bb54bd9cbde0952988e0c2bf3be6412a3fefeb"
+    },
+    "Q3-targeted": {
+      "wdl": [
+        81,
+        209,
+        110
+      ],
+      "pairs": 200,
+      "score": 0.46375,
+      "elo": -25.233353027871342,
+      "ci95": [
+        -46.841849302452886,
+        -3.8182288176741497
+      ],
+      "pgn": "f958985fa4bda9e82d1a677093e885d54f1a834af3d2131af0105e3ecf5d7cce"
+    }
+  }
+}

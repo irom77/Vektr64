@@ -1,0 +1,22 @@
+{
+  "screen": {
+    "B1": {"lr": 0.001},
+    "B2": {"lr": 0.0001},
+    "B3": {"lr": 0.00003},
+    "B4": {"lr": 0.00001},
+    "B5": {"lr": 0.00003, "subset": true}
+  },
+  "qat": {
+    "Q1-control": {"qat": true, "seed": 1, "lr": 0.00003},
+    "Q1-targeted": {"qat": true, "seed": 1, "lr": 0.00003, "endpoint_share": 0.01},
+    "Q3-control": {"qat": true, "seed": 3, "lr": 0.00003},
+    "Q3-targeted": {"qat": true, "seed": 3, "lr": 0.00003, "endpoint_share": 0.01}
+  },
+  "confirm": {
+    "B6": {"seed": 2},
+    "B7": {"restore_adam": true},
+    "B8": {"endpoint_share": 0.01},
+    "B9-control": {"seed": 3},
+    "B9-targeted": {"seed": 3, "endpoint_share": 0.01}
+  }
+}

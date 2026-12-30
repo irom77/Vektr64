@@ -37,6 +37,7 @@ pub struct History {
     history: Box<[[[i32; 64]; 64]; 2]>,
     /// Cutoff counts by an earlier move's piece and square, then this move's piece and square.
     cont: Box<[i32]>,
+    captures: Box<[i32]>,
 }
 
 impl Default for History {
@@ -50,6 +51,7 @@ impl History {
         History {
             killers: [[None; 2]; MAX_PLY],
             history: Box::new([[[0; 64]; 64]; 2]),
+            captures: vec![0; 12 * 64 * 6].into_boxed_slice(),
             cont: vec![0; CONT_SIZE].into_boxed_slice(),
         }
     }
@@ -58,6 +60,7 @@ impl History {
         self.killers = [[None; 2]; MAX_PLY];
         self.history.iter_mut().flatten().flatten().for_each(|c| *c = 0);
         self.cont.fill(0);
+        self.captures.fill(0);
     }
 
     /// Higher is searched earlier: table move, captures by most valuable victim
@@ -238,5 +241,37 @@ mod tests {
         assert!(down >= -max && down < -max * 9 / 10, "{down}");
         assert_eq!(gravity(max, max, max), max);
         assert_eq!(gravity(-max, -max, max), -max);
+    }
+}
+
+fn capture_index(b: &Board, m: Move) -> usize {
+    (piece_to(b,m).0 * 64 + m.to as usize) * 6 + b.piece_on(m.to).unwrap_or(Piece::Pawn) as usize
+}
+
+impl History {
+    pub(crate) fn break_tie(&self, b: &Board, m: Move, score: i32) -> i32 {
+        // Twice the maximum history plus one fits below the primary score stride.
+        score * 1024 + if is_capture(b,m) { self.captures[capture_index(b,m)] } else { 0 }
+    }
+
+    pub(crate) fn capture_cutoff(&mut self, b: &Board, m: Move, earlier: &[Move], depth: i32, limit: i32) {
+        let bonus = (depth * depth).min(limit);
+        let winner = capture_index(b,m);
+        for &failed in earlier {
+            if is_capture(b,failed) {
+                let idx = capture_index(b,failed);
+                if idx != winner {
+                    self.captures[idx] = gravity(self.captures[idx], -bonus, limit);
+                }
+            }
+        }
+        self.captures[winner] = gravity(self.captures[winner], bonus, limit);
+    }
+
+    pub(crate) fn adjust_lmr(&self, b: &Board, m: Move, r: i32, depth: i32, threshold: i32) -> i32 {
+        let h = self.history[b.side_to_move() as usize][m.from as usize][m.to as usize];
+        if h >= threshold && r > 0 { r - 1 }
+        else if h <= -threshold && r + 1 < depth { r + 1 }
+        else { r }
     }
 }

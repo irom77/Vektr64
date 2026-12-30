@@ -1,0 +1,128 @@
+{
+  "package_sha256": "fdbdd3e0c54cb78173ada3a97fe129101536217763036dcc6cf49ebe8ad76eee",
+  "rental": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "rate": 0.5,
+    "outcome": "gone",
+    "seconds": 184.18338395201135,
+    "elapsed_s": 185.90147122205235,
+    "estimated_usd": 0.03
+  },
+  "status": {
+    "ok": true,
+    "result": {
+      "probe": "gpu",
+      "settings": {
+        "minutes": null,
+        "batch": 4000,
+        "lr": 3e-05,
+        "lr_end": 1e-05,
+        "score_weight": 0.75,
+        "holdout": 0.01,
+        "checkpoint_s": 600,
+        "seed": 1,
+        "hidden": 512,
+        "steps": 300,
+        "endpoint_share": 0.01,
+        "restore_adam": false
+      },
+      "device": "cuda",
+      "initial": "883961eb754f8050a748def79d3d54fdff7354cd7d84b3ece1662176b2628d70",
+      "prepared": "d57824f9daee915d4c812dead0631e80a852a0ca07d5633bdc2b7358046660b7",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "peak_allocated_bytes": 11214162432,
+      "peak_reserved_bytes": 11330912256,
+      "pool": 89099564,
+      "warmup": 50,
+      "measured_steps": 250,
+      "measured_seconds": 0.7706600308883935,
+      "positions_per_second": 1297589.027482365,
+      "validation_seconds": 0.17901083384640515,
+      "initial_validation_seconds": 0.4375684531405568,
+      "load_seconds": 10.942724349210039,
+      "fit_seconds": 2.4357753328513354,
+      "export_checks": 256,
+      "endpoint_samples": 12000,
+      "base_samples": 1188000,
+      "network": "6fa604bfb4987a8c",
+      "train_loss": 0.007583165541291237,
+      "restore_seconds": 39.94763292791322,
+      "prepare_seconds": 89.90795362298377,
+      "validation": {
+        "step": 300,
+        "lr": 1.000054830634488e-05,
+        "losses": {
+          "bootstrap": 0.008044998301900195,
+          "independent": 0.00863311218998717,
+          "selfplay": 0.007371952932407882,
+          "endpoints": 0.009524458087980747
+        },
+        "evaluation": {
+          "spread": 180.0634002685547,
+          "all": {
+            "rows": 5000,
+            "mae": 116.00160794301033,
+            "bias": 12.323210290813446,
+            "optimistic": 700,
+            "pessimistic": 520
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.53650698447227,
+              "bias": 30.01045817322731,
+              "optimistic": 219,
+              "pessimistic": 120
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.00830592381955,
+              "bias": 34.14453415238857,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.9878346862793,
+              "bias": -23.315302576065065,
+              "optimistic": 38,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.55275770616531,
+              "bias": 5.9951167778968815,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.93800403507551,
+              "bias": -27.116900031963983,
+              "optimistic": 46,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.57296920001508,
+              "bias": 24.018986389597256,
+              "optimistic": 295,
+              "pessimistic": 192
+            }
+          }
+        },
+        "drift": {
+          "selfplay": 0.00015183349057834583,
+          "independent": 0.00045142754912386174,
+          "endpoint_mae": -0.0005826042493454198,
+          "spread": -0.000507511586501419,
+          "suspicious_bias_cp": -0.5417644052902872,
+          "sound_mae_cp": 0.18112395238875934,
+          "severe_pessimism": 4
+        }
+      }
+    }
+  }
+}
