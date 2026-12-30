@@ -67,6 +67,10 @@ SWITCH_OF = (
     ("razor_", "razoring"),
     ("se_", "singular"),
     ("pc_", "probcut"),
+    ("king_", "king_retry"),
+    ("corr_", "corr_hist"),
+    ("capt_", "capt_hist"),
+    ("hist_", "hist_lmr"),
 )
 
 

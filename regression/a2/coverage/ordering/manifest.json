@@ -1,0 +1,24 @@
+{
+ "inputs": {
+  "regression/a2/screen.json": "c37d7039837959be6f6925eb26a0672a364b7cbe1fe34648882f0a48852009c0",
+  "regression/compensation/positions-v1.jsonl": "2b8e38001c74b263b3142ac077c730ed02ad0710138548297a4e24f71db630d6",
+  "state/pilot/champ.vknn": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+  "tools/stockfish-linux-x86-64-universal": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "engine/target/release/vektr": "5661fc79d5888c6c91e7daf3b3dda59a94089e14c8609f0a5afc5bff0075ce68",
+  "state/a26b/order-build/release/examples/search_trace": "18b5ccb3c4d7644db1678c06861dbe4f4bcdce543260d4139d80c0558e8ff97a",
+  "regression/a2/coverage/positions.jsonl": "786d57bffc9db8c2381781cab23b99c26e7d21267a3e84115e146367eba74cd6",
+  "regression/a2/traces.json": "e5287444af42486e6a32f0499250579f5b9f45ac86155b972d2e1c4aa0979adc",
+  "regression/a2/coverage/tree.json": "a0ede378184042c6eb165dd4338ae970aa767559a9d939c049c0bb46d3da7c56",
+  "regression/a2/coverage/branches.json": "6e42f3850a985533430b26bb411766b46042d0e94f836e8c97af5ab5a04eb728",
+  "regression/a2/coverage/traces.json": "3bc6de2b17efd831ffe2658312c9dc8a98725f9604a43f694e3bf3424595ad14",
+  "regression/a2/coverage/more-traces.json": "a924f57118f742ed7efc01fb0b21a77090b63bf78a14cf1c973afe29cceb3ac8"
+ },
+ "evidence": {
+  "confirmed.json": "6652e3844b5a269976caf18f21c25e382ef0478ac1f68db0ab1335978db9d6ea",
+  "features.json": "140c69d086374914e7759a1ee69c71de03cfac4f6e4e7d7b1b95de2168721997",
+  "killers.json": "020ef97b9c00bad2c70af89294d8513b1aab94762fb47d639c56195a5a1d7ea0",
+  "labels.json": "69236df3e7296baa91dab365cc37df66680509cb6bb898ecb34bf37081cd7e0d",
+  "metrics.json": "cbd959cdc8b3202e317258f7b197b4cc7789c5d3426572dd666b62e8a6e46bf8",
+  "snapshots.jsonl": "c2feb148579c64a695d0ac1cb9be214c18bc0ad243d3ba6cb33954b0bcfc5b49"
+ }
+}

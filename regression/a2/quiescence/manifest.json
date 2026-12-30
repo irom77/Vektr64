@@ -1,0 +1,11 @@
+{
+  "regression/compensation/positions-v1.jsonl": "2b8e38001c74b263b3142ac077c730ed02ad0710138548297a4e24f71db630d6",
+  "regression/pilot-v1.jsonl": "0322f153f5cff941773e4f619c5a4fd1755eee7da128dcfb33a9efb79944338d",
+  "regression/compensation/champion.json": "f1e6f2af290d9ce27550a88132d414a132b48a1b95d9105a9090e7e5e2c7400e",
+  "regression/a2/lines.jsonl": "f7f4f6aad19d0219f8789cced00667185edcd73f83b42233378ad4083e054f32",
+  "regression/a2/extra-offers.jsonl": "eb571a3dd81f4e1e772580bcefac071fc1acfa9a30287a5dc1252fb46a78230b",
+  "regression/a2/stress.jsonl": "0f6a39643ad736d91777e12066bd51ac4d407cb21791784c204921f11322117a",
+  "regression/a2/screen.json": "c37d7039837959be6f6925eb26a0672a364b7cbe1fe34648882f0a48852009c0",
+  "regression/a2/quiescence/positions.jsonl": "667146863f2070b1adff219679e587fd5c36396cd2dd48138c066c151cd109ba",
+  "state/pilot/champ.vknn": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245"
+}

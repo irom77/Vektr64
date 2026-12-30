@@ -21,6 +21,30 @@ All are read-only. Run them in `/home/irom/Vektr64`.
 
 | Question | Command |
 |---|---|
+| A2.6B.5 defensive ordering | `cat regression/a2/coverage/ordering/README.md` |
+| A2.6B.1–4 defensive coverage | `cat regression/a2/coverage/README.md` |
+| A2.6A.6 search interactions | `cat regression/a2/quiescence/interactions.md` |
+| A2.6A.5 capture horizons | `cat regression/a2/quiescence/captures.md` |
+| A2.6A.4 quiet-check tests | `cat regression/a2/quiescence/checks.md` |
+| A2.6A quiescence and immediate mate tests | `cat regression/a2/quiescence/README.md` |
+| A2.5 selective reduction decision | `cat regression/a2/assessment.md` |
+| A2.4 independent search tests | `cat regression/a2/interventions.md` |
+| A2.3 defensive search traces | `cat regression/a2/tracing.md` |
+| A2.1 and A2.2 baseline and defensive lines | `cat regression/a2/README.md` |
+| A1.6C.6 QAT and offline matches | `cat regression/endpoints/a16c/qat.md` |
+| A1.6C.5 engine benchmarks | `cat regression/endpoints/a16c/benchmark.md` |
+| A1.6C precision sweep | `cat regression/endpoints/a16c/README.md` |
+| A1.6B.8 confirmation | `cat regression/endpoints/a16b/confirm.md` |
+| A1.6B.7 learning-rate screen | `cat regression/endpoints/a16b/screen.md` |
+| A1.6B.6 CPU and GPU results | `cat regression/endpoints/a16b/benchmark.md` |
+| A1.6B preparation and champion baseline | `cat regression/endpoints/a16b/README.md` |
+| A1.6 matched training results | `cat regression/endpoints/a16/README.md` |
+| A1.5 conversion and sampling checks | `cat regression/endpoints/corpus/trainer.md` |
+| A1.4 split sizes, sampling and checks | `cat regression/endpoints/corpus/README.md` |
+| A1 intermediate training data | `cat regression/endpoints/intermediate/README.md` |
+| Quiescence endpoints | `cat regression/endpoints/README.md` |
+| Material and attacking compensation pilot | `cat regression/compensation/README.md` |
+| Offline regression results and scoring | `cat regression/README.md` |
 | Overall state: service, bot threads, book and tablebases, champion, gate, shards, spend, round, rating | `/home/irom/.local/bin/uv run --project ops vektr-ops status` |
 | What the next training round waits for | `/home/irom/.local/bin/uv run --project ops vektr-ops round --dry-run` |
 | Are the services running? | `systemctl is-active vektr64 vektr64-worker vektr64-page vektr64-sync.timer vektr64-round.timer` |
@@ -40,6 +64,22 @@ All are read-only. Run them in `/home/irom/Vektr64`.
 
 `vektr-ops status` takes a few seconds and reads the Hugging Face store. Run it when asked, not on
 a short timer: the machine is shared and has little memory to spare.
+
+A1.4 uses 100,000 training positions and reserves 5,000 each for validation and test. Use the saved report only. The corpus audit, rebuild, A1.5 conversion and fixed-step training belong on a development machine. A1.6B has a frozen champion baseline and a completed RTX 3090 benchmark. The benchmark measured throughput only. The A5000 confirmation found slightly lower overall validation error with 1% targeting and inconsistent effects on suspicious sacrifice bias. A1.6C.5 benchmarked QB 512 and 1024 locally. QB 64 remains the default. A1.6C.6 compares quantization-aware training at QB 64 across two seeds. Its short offline matches cannot establish a Lichess rating change. The champion remains unchanged. Read the saved reports only. The A1.6B launcher can spend money. The A1.5 smoke test measures pipeline behavior only. A1.6 compares a control with 1% endpoint training on validation positions. These results do not measure Elo.
+
+The A1 intermediate collection is a separate training dataset. Its label statistics do not measure playing strength. Never start a collection on the playing machine.
+
+A2.6B.5 found no quiet move ordering rule that improved both samples. Use the saved report only.
+
+A2.6B tested simultaneous corrections in one game. Three avoided the sacrifice at depth 16, but all required more than 5M nodes. Use the saved report only.
+
+A2.6A.6 recovered one decision only by giving a known defensive move ten extra plies. No general rule qualified. A2.6A.5 found that one extra ply still favored the bishop capture. The unconditional extension improved endpoint accuracy at a large search cost. A2.6A.4 compared five quiet-check variants. None improved mean absolute error on the finite sacrifice endpoints. A2.6A found a missed mate. The exhaustive check slowed search and lost a drawing move in a control game. The champion stays unchanged. Use the saved report only.
+
+Experiment A1 measures the positions where capture search stops. The report distinguishes the frequency of score jumps in archived matches from errors measured in a selected sample. Use the saved report only.
+
+Experiment A compares Vektr64 scores with Stockfish in a selected sample. A positive gap means Vektr64 scored the mover more favorably. Keep constructed lines separate from moves played on Lichess.
+
+The regression pilot measures fixed positions at a fixed node budget. Its saved scores are historical and do not determine promotion. Leave CPU-intensive reruns to the owner.
 
 ## Reading `vektr-ops status`
 
@@ -203,6 +243,30 @@ To answer, run these read-only commands in /home/irom/Vektr64 (uv is at /home/ir
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/LEADERBOARD.md   (place among bots)
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/next-round.svg | grep -o '<text[^>]*>[^<]*' | sed 's/<[^>]*>//'   (next training, as of the daily update)
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/stats/rating.svg | grep -o 'training run [0-9-]*'   (training days)
+- cat regression/a2/coverage/ordering/README.md (saved results only, no engine replays on the box)
+- cat regression/a2/coverage/README.md (saved results only, never replay on the box)
+- cat regression/a2/quiescence/interactions.md (saved results only, no searches on the box)
+- cat regression/a2/quiescence/captures.md (saved results only, never run searches on the box)
+- cat regression/a2/quiescence/checks.md (saved results only, no benchmarking on the box)
+- cat regression/a2/quiescence/README.md (saved diagnostic only, never run on the box)
+- cat regression/a2/assessment.md (saved decision only, never run the screen on the box)
+- cat regression/a2/interventions.md (saved results only, never replay on the box)
+- cat regression/a2/tracing.md (saved traces only, never build or trace on the box)
+- cat regression/a2/README.md (saved search investigation only, never run the replay on the box)
+- cat regression/endpoints/a16c/qat.md (saved offline QAT results only)
+- cat regression/endpoints/a16c/benchmark.md (local benchmark results only)
+- cat regression/endpoints/a16c/README.md    (saved precision simulation only)
+- cat regression/endpoints/a16b/confirm.md    (saved A1.6B.8 results only)
+- cat regression/endpoints/a16b/screen.md     (saved A1.6B.7 results only)
+- cat regression/endpoints/a16b/benchmark.md  (saved measurements only, never rent a pod)
+- cat regression/endpoints/a16b/README.md     (A1.6B baseline only, never launch or restore on the box)
+- cat regression/endpoints/a16/README.md      (saved A1.6 results only, no training or deployment)
+- cat regression/endpoints/corpus/trainer.md  (saved A1.5 checks only, never train on the box)
+- cat regression/endpoints/corpus/README.md   (saved A1.4 collection report only)
+- cat regression/endpoints/intermediate/README.md   (training data inventory only)
+- cat regression/endpoints/README.md   (saved Experiment A1 results only)
+- cat regression/compensation/README.md   (saved Experiment A findings only)
+- cat regression/README.md   (saved offline pilot results only)
 - curl -s https://raw.githubusercontent.com/irom77/Vektr64/main/docs/bench.md   (anchor ratings)
 - /home/irom/.local/bin/uv run --project ops vektr-ops opponents [--groups [--members]]   (past opponents; results per engine family)
 `vektr-ops status` also prints `bot threads: <n>, ponder on|off` (the setting for how many cores

@@ -11,3 +11,5 @@ site/
 state/
 bot/book/
 bot/syzygy/
+# 62 MB; kept in the private data repo as endpoints/corpus/train.jsonl
+regression/endpoints/corpus/train.jsonl

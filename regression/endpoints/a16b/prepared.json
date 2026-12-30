@@ -1,0 +1,32 @@
+{
+  "archive": "b2227d25fe64a69a80f74dc0e419136e804bb249feea7cf3997d6376b6c336f3",
+  "reserved": 217944,
+  "earlier": [
+    "0322f153f5cff941773e4f619c5a4fd1755eee7da128dcfb33a9efb79944338d",
+    "2b8e38001c74b263b3142ac077c730ed02ad0710138548297a4e24f71db630d6",
+    "e01c8b9cbc74a870297bed34f9456dff79e46e25136f160b200b864f10ee46b5",
+    "5e4e0c4836912441da2db0f807c4440964c10eb81fe7605eb374f6ea3c0b8e8d"
+  ],
+  "excluded_validation": 5,
+  "subset": 2969946,
+  "bootstrap_train": 29699215,
+  "files": {
+    "train": {
+      "rows": 89099564,
+      "sha256": "2ee14f2bbe81965b5ea2edba4a96bdda9065101bae60bd674303553c44f0eca8"
+    },
+    "bootstrap": {
+      "rows": 29965,
+      "sha256": "d7485d30c8de66fb4c57b0cd4fade6704b27f527af26fac97fe74bc77057cc30"
+    },
+    "independent": {
+      "rows": 270410,
+      "sha256": "b4a7b9d51ca14139a61ad9845066e0521b67748030ae101160f23e0fc8a002e6"
+    },
+    "selfplay": {
+      "rows": 599620,
+      "sha256": "8f3a0db2ef2ba9b8e680593e4657f8157b20674aa7a9d80d0bcad2187767ee60"
+    }
+  },
+  "excluded": 441
+}

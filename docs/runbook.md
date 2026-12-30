@@ -41,6 +41,11 @@ Lichess); **spends money** (rents a GPU). Add a row here for every new command.
 | Command | What it does | Effect | More |
 |---|---|---|---|
 | `status` | Service state, book and tablebases, champion, open gate, self-play count, spend, round, Lichess rating | reads only | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64) |
+| `corpus [DIRECTORY]` | Audit A1.4 train, validation and test splits on a development machine. Add `--binary` and `--net` for trace replay or include `--build ARCHIVE` and a destination to collect or resume | reads by default, build writes caches and dataset | [A1.4 corpus](../regression/endpoints/corpus/README.md) |
+| `collection [DIRECTORY]` | Audit 10,000 A1 training examples. Use `--inventory ARCHIVE` for batch counts or `--build ARCHIVE` with a destination, `--binary` and `--net` to build or resume on a development machine | reads by default, build writes caches and dataset | [A1 collection](../regression/endpoints/intermediate/README.md) |
+| `endpoints [DIRECTORY]` | Show the saved Experiment A1 results. Use `--binary` with `--net` to replay traces or `--verify` to repeat Stockfish labels. `--build ARCHIVE` creates a fresh sample from match PGNs | reads only by default, build writes a new directory | [Quiescence endpoints](../regression/endpoints/README.md) |
+| `compensation [BINARY]` | Show the saved 100-position Experiment A report. Pass a local diagnostic binary for a new run, `--verify` to recheck Stockfish references, or `--compare FILE` to compare reports | reads only, intensive with a binary or verification | [Compensation pilot](../regression/compensation/README.md) |
+| `regression BINARY` | Run the 50-position Lichess pilot locally. Use `--compare REPORT` for changes or `--json` to save results via stdout | reads only, CPU intensive | [Regression pilot](../regression/README.md) |
 | `opponents` | Past opponents with Vektr64's record and their bio; `--groups` totals per engine family | reads only (`--csv` writes a file) | [Opponents](#opponents-and-engine-families) |
 | `round` | One step of the automatic training round, or starts one when due; run by a timer every 30 minutes. `--dry-run` says what it would do | **spends money** (within the monthly cap), **plays the bot** after a passed gate; `--dry-run` reads only | [Automatic rounds](#automatic-rounds) |
 | `play` | Builds the engine and plays on Lichess through lichess-bot; the `vektr64` service runs it. `--dry-run` prints the bridge settings | **plays the bot** | [Everyday commands](#everyday-commands-on-the-box-in-homeiromvektr64), [Changing how it plays](#changing-how-it-plays) |
@@ -66,6 +71,88 @@ Spending money and changing what the bot plays need the owner's go-ahead each ti
 `CLAUDE.md`); the box's automatic rounds are the one exception, within the monthly cap.
 
 ## Training a network
+
+For A1.5 on a development machine use the [endpoint trainer guide](../regression/endpoints/corpus/trainer.md).
+It covers `vektr_trainer.endpoints` and the fixed-step `vektr_trainer.train` options.
+The automated round continues to use its existing time budget.
+See [A1.6 matched training](../regression/endpoints/a16/README.md) for the local two-run script and validation comparison.
+
+For [A1.6B](../regression/endpoints/a16b/README.md), the local archive restore,
+split preparation and B0 report are separate from paid training. Preview with
+`uv run --project ops python -m vektr_ops.a16b plan`. Its explicit launch action
+spends money and requires a separately approved reservation for each batch.
+
+For the [A1.6B.6 benchmark](../regression/endpoints/a16b/benchmark.md) use
+`uv run --project ops python -m vektr_ops.a16b_probe preview` on a development
+machine. Preview is offline. The separate launch action spends money, stages
+a private allowlisted package and requires fresh approval.
+
+Use `uv run --project ops python -m vektr_ops.a16b_probe preview --screen` for
+the offline [A1.6B.7 screen preview and audit instructions](../regression/endpoints/a16b/screen.md).
+The paid screen uses one private package for five arms and requires separate approval.
+
+Use `uv run --project ops python -m vektr_ops.a16b_probe preview --confirm B3`
+for the offline [A1.6B.8 confirmation preview](../regression/endpoints/a16b/confirm.md).
+The audit reuses the saved B3 control and checks both matched pairs.
+Each new paid batch requires separate approval.
+
+The [A1.6C precision sweep](../regression/endpoints/a16c/README.md) runs locally
+with the seven saved checkpoints. Use the reproduction commands there on the
+development machine. The [A1.6C.5 benchmark](../regression/endpoints/a16c/benchmark.md)
+builds the local precision example and compares QB 64, 512 and 1024. It
+writes isolated exports under state/a16c. Older engines require VKNN v1.
+
+Read the saved [A2 champion replay and defensive resources](../regression/a2/README.md)
+with `cat regression/a2/README.md`. On the development machine only,
+`uv run --project ops python regression/a2/investigate.py --jobs 4` repeats
+the CPU searches with the pinned inputs listed there. It rewrites the local
+reports and caches analysis in `state/a2/`.
+
+Read [A2.3 search traces](../regression/a2/tracing.md) with
+`cat regression/a2/tracing.md`. On a development machine build both examples
+as documented there, then run
+`uv run --project ops python regression/a2/trace_search.py --jobs 4`.
+The feature build and raw logs stay in `state/a23/`. Benchmark the ordinary
+release binary with tracing disabled.
+
+Read [A2.4 independent replays](../regression/a2/interventions.md) with
+`cat regression/a2/interventions.md`. On the development machine use the
+build commands there, then run `uv run --project ops python regression/a2/interventions.py --jobs 6`,
+followed by `check_moves.py` and `leaves.py` in the same directory.
+These replace the local reports and cache diagnostics under `state/a24/`.
+
+Read [A2.5 decision and reproduction](../regression/a2/assessment.md) with
+`cat regression/a2/assessment.md`. On the development machine follow the
+linked commands to build the offline example, run paired searches and score
+moves. To regenerate the case tables from saved reports alone, run
+`uv run --project ops python regression/a2/assess.py`.
+
+Read [A2.6A quiescence diagnostics](../regression/a2/quiescence/README.md)
+with `cat regression/a2/quiescence/README.md`. Follow the linked development
+commands to rebuild the feature-only examples, replay the frozen dataset
+and check changed moves. Recompute the summary alone with
+`uv run --project ops python regression/a2/quiescence/classify.py`.
+For A2.6A.4 follow the [quiet-check commands](../regression/a2/quiescence/checks.md).
+Read the saved results with `cat regression/a2/quiescence/checks.md`.
+Read `cat regression/a2/quiescence/captures.md` for A2.6A.5. The
+[capture replay instructions](../regression/a2/quiescence/captures.md)
+cover the offline boundary example, the matched search and scoring scripts.
+Read `cat regression/a2/quiescence/interactions.md` for A2.6A.6.
+The [interaction report](../regression/a2/quiescence/interactions.md)
+includes local replay commands and the frozen comparison matrix.
+Read `cat regression/a2/coverage/README.md` for A2.6B.1–4 and
+`cat regression/a2/coverage/matrix.md` for all comparisons.
+The [defensive coverage report](../regression/a2/coverage/README.md)
+lists the local replay sequence and trace-only options.
+For A2.6B.5, read `cat regression/a2/coverage/ordering/README.md`.
+The [ordering report](../regression/a2/coverage/ordering/README.md)
+includes the offline picker trace and reproduction steps.
+Keep these searches off the playing machine.
+
+Preview [A1.6C.6 QAT](../regression/endpoints/a16c/qat.md) offline with
+`uv run --project ops python -m vektr_ops.a16b_probe preview --qat`.
+The paid launch needs separate approval for a $0.30 reservation. Audit the
+saved artifacts and run fixed-node games locally using the linked instructions.
 
 Training uses rented GPU pods ("bursts"). Needs `HF_TOKEN` and `RUNPOD_API_KEY` in `.env` on the
 laptop, and some credit in the RunPod account.
@@ -440,7 +527,7 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
   the commit given by `--ref` (default `HEAD`) and takes the parameters, their start values and
   their ranges from that same commit, not from edits you have not committed.
 - Numbers that belong to a technique that is switched off (`null_*`, `lmr_*`, `asp_*`, `rfp_*`,
-  `lmp_*`, `fut_*`, `iir_*`, `razor_*`, `se_*`, `pc_*` while the switch they belong to is 0) are not tuned, because they would only drift at
+  `lmp_*`, `fut_*`, `iir_*`, `razor_*`, `se_*`, `pc_*`, `king_*`, `corr_*`, `capt_*`, `hist_*` while the switch they belong to is 0) are not tuned, because they would only drift at
   random. The command prints one line saying what it left out. To tune one anyway, name it
   with `--only`.
 - It reads the champion's speed on the box from the store, so the `.env` must be on the laptop,

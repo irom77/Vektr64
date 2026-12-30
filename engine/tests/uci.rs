@@ -450,3 +450,25 @@ fn without_a_release_the_name_shows_the_crate_version_and_commit() {
     let prefix = format!("id name Vektr64 {} (", env!("CARGO_PKG_VERSION"));
     assert!(first.starts_with(&prefix) && first.ends_with(')'), "{first}");
 }
+
+#[test]
+fn wide_evalfiles_load_and_scale_through_uci() {
+    use vektr::nnue::{HIDDEN, INPUTS};
+    for qb in [512i32, 1024] {
+        let mut bytes = b"VKNN".to_vec();
+        bytes.extend(2u32.to_le_bytes());
+        bytes.extend((HIDDEN as u32).to_le_bytes());
+        bytes.extend(qb.to_le_bytes());
+        bytes.resize(16 + (INPUTS + 3) * HIDDEN * 2, 0);
+        bytes.extend((255 * qb).to_le_bytes());
+        let path = std::env::temp_dir().join(format!("vektr-wide-{}-{qb}.vknn", std::process::id()));
+        std::fs::write(&path, bytes).unwrap();
+        let (out, status) = session(
+            &format!("setoption name EvalFile value {}\nposition startpos\ngo depth 2\n", path.display()),
+            500,
+        );
+        std::fs::remove_file(path).unwrap();
+        assert!(status.success() && !out.contains("info string error"), "{out}");
+        assert_eq!(last_cp(&out), 400, "{out}");
+    }
+}

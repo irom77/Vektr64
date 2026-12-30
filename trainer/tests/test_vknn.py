@@ -130,3 +130,46 @@ def test_saturated_network_matches_the_engine_formula():
     h = 256
     net = QNet(np.zeros((768, h), np.int16), np.full(h, 255, np.int16), np.full(2 * h, 127, np.int16), 0)
     assert evaluate(net, START) == (2 * h * 255 * 127) * 400 // (255 * 64)
+
+
+@pytest.mark.parametrize("qb", [512, 1024])
+def test_wide_export_and_warm_start(tmp_path, qb):
+    from vektr_trainer import model, train
+    import torch
+    net = model.Net(128)
+    with torch.no_grad():
+        net.out.weight.fill_(-1.5)
+        net.out.bias.fill_(.25)
+    q = model.quantise(net, qb)
+    path = tmp_path / "wide.vknn"
+    write(path, q)
+    assert path.stat().st_size == file_size(128) + 4
+    back = read(path)
+    assert back.qb == qb and back.out_w[0] == -1.5 * qb
+    restored = model.Net(128)
+    train._initialise(restored, path)
+    assert torch.equal(restored.out.weight, net.out.weight)
+    assert torch.equal(restored.out.bias, net.out.bias)
+    back.out_w.fill(0)
+    assert evaluate(back, START) == 100
+    back.out_w[0] = 2 * qb
+    with pytest.raises(ValueError):
+        write(path, back)
+    data = bytearray(path.read_bytes())
+    data[12:16] = (64).to_bytes(4, "little")
+    path.write_bytes(data)
+    with pytest.raises(ValueError):
+        read(path)
+
+
+def test_unsupported_scale_and_truncated_wide_header(tmp_path):
+    from vektr_trainer import model
+    with pytest.raises(ValueError, match="unsupported output scale"):
+        model.quantise(model.Net(128), 256)
+    net = zero_net()
+    net.qb = 512
+    path = tmp_path / "wide.vknn"
+    write(path, net)
+    path.write_bytes(path.read_bytes()[:15])
+    with pytest.raises(ValueError, match="truncated"):
+        read(path)

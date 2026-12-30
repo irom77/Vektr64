@@ -7,25 +7,27 @@ use cozy_chess::{BitBoard, Board, Color, Piece};
 use std::sync::{Arc, OnceLock};
 
 include!(concat!(env!("OUT_DIR"), "/net_shape.rs"));
-// The AVX2 loop's 32-bit lanes hold at most 2 * 255 * 255 * 127 * (HIDDEN / 8), below 2^31 up to 1024.
+// The QB 64 AVX2 loop's 32-bit lanes hold at most 2 * 255 * 255 * 127 * (HIDDEN / 8), below 2^31 up to 1024.
 const _: () = assert!(HIDDEN % 16 == 0 && HIDDEN >= 16 && HIDDEN <= 1024);
 pub const INPUTS: usize = 768;
 const QA: i32 = 255;
-const QB: i64 = 64;
+#[path = "net_header.rs"]
+mod net_header;
 const SCALE: i64 = 400;
 const MAX_FT: i32 = 505;
-const MAX_OUT_W: i32 = 127;
-const MAGIC: &[u8; 4] = b"VKNN";
-const FILE_SIZE: usize = 12 + INPUTS * HIDDEN * 2 + HIDDEN * 2 + 2 * HIDDEN * 2 + 4;
-
 pub const DEFAULT_NET: &[u8] = include_bytes!("../nets/default.vknn");
 pub const DEFAULT_CHECK: &str = include_str!("../nets/default.check");
 
+// Keep output vectors aligned even when header metadata changes.
+#[repr(C, align(32))]
 pub struct Network {
-    ft_w: Vec<i16>, // INPUTS x HIDDEN, feature-major
-    ft_b: [i16; HIDDEN],
     out_w: [i16; 2 * HIDDEN],
+    ft_b: [i16; HIDDEN],
+    ft_w: Vec<i16>, // INPUTS x HIDDEN, feature-major
     out_b: i32,
+    qb: i64,
+    square_offset: i64,
+    wide_simd_safe: bool,
 }
 
 fn u32_at(bytes: &[u8], pos: usize) -> u32 {
@@ -38,21 +40,10 @@ fn i16s(bytes: &[u8]) -> impl Iterator<Item = i16> + '_ {
 
 impl Network {
     pub fn from_bytes(bytes: &[u8]) -> Result<Network, String> {
-        if bytes.len() < 12 || &bytes[..4] != MAGIC {
-            return Err("not a VKNN file".into());
-        }
-        let version = u32_at(bytes, 4);
-        if version != 1 {
-            return Err(format!("unsupported VKNN version {version}"));
-        }
-        let hidden = u32_at(bytes, 8);
-        if hidden as usize != HIDDEN {
+        let (hidden, mut pos, qb) = net_header::parse(bytes)?;
+        if hidden != HIDDEN {
             return Err(format!("unsupported hidden size {hidden}"));
         }
-        if bytes.len() != FILE_SIZE {
-            return Err(format!("wrong file length {}, expected {FILE_SIZE}", bytes.len()));
-        }
-        let mut pos = 12;
         let ft_w: Vec<i16> = i16s(&bytes[pos..pos + INPUTS * HIDDEN * 2]).collect();
         pos += INPUTS * HIDDEN * 2;
         let mut ft_b = [0i16; HIDDEN];
@@ -69,10 +60,20 @@ impl Network {
         if ft_w.iter().chain(ft_b.iter()).any(|&v| (v as i32).abs() > MAX_FT) {
             return Err(format!("feature weights outside +-{MAX_FT}"));
         }
-        if out_w.iter().any(|&v| (v as i32).abs() > MAX_OUT_W) {
-            return Err(format!("output weights outside +-{MAX_OUT_W}"));
+        let max_out_w = (2 * qb - 1) as i32;
+        if out_w.iter().any(|&v| (v as i32).abs() > max_out_w) {
+            return Err(format!("output weights outside +-{max_out_w}"));
         }
-        Ok(Network { ft_w, ft_b, out_w, out_b })
+        let square_offset = 32768 * out_w.iter().map(|&w| w as i64).sum::<i64>();
+        // Each signed madd lane receives one adjacent pair per 16 weights.
+        // A centered square has magnitude <= 32768. Bound every partial sum
+        // by the sum of magnitudes, even when the final dot product cancels.
+        let mut lane_weights = [0i32; 8];
+        for (i, &weight) in out_w.iter().enumerate() {
+            lane_weights[(i % 16) / 2] += (weight as i32).abs();
+        }
+        let wide_simd_safe = lane_weights.iter().all(|&sum| sum <= i32::MAX / 32768);
+        Ok(Network { ft_w, ft_b, out_w, out_b, qb, square_offset, wide_simd_safe })
     }
 
     pub fn load(path: &str) -> Result<Network, String> {
@@ -97,7 +98,15 @@ impl Network {
         {
             if is_x86_feature_detected!("avx2") {
                 // SAFETY: AVX2 support was just detected.
-                return unsafe { self.evaluate_avx2(acc, stm) };
+                return unsafe {
+                    if self.qb == 64 {
+                        self.evaluate_avx2::<false>(acc, stm)
+                    } else if self.wide_simd_safe {
+                        self.evaluate_avx2::<true>(acc, stm)
+                    } else {
+                        self.evaluate_scalar(acc, stm)
+                    }
+                };
             }
         }
         self.evaluate_scalar(acc, stm)
@@ -110,8 +119,9 @@ impl Network {
         }
     }
 
-    fn finish(&self, sum: i64) -> i32 {
-        let cp = ((sum / QA as i64 + self.out_b as i64) * SCALE) / (QA as i64 * QB);
+    #[inline(always)]
+    fn finish(&self, sum: i64, qb: i64) -> i32 {
+        let cp = ((sum / QA as i64 + self.out_b as i64) * SCALE) / (QA as i64 * qb);
         cp.clamp(-20000, 20000) as i32
     }
 
@@ -123,12 +133,12 @@ impl Network {
             let t = (them[j] as i32).clamp(0, QA);
             sum += (u * u * self.out_w[j] as i32 + t * t * self.out_w[HIDDEN + j] as i32) as i64;
         }
-        self.finish(sum)
+        self.finish(sum, self.qb)
     }
 
     #[cfg(target_arch = "x86_64")]
     #[target_feature(enable = "avx2")]
-    unsafe fn evaluate_avx2(&self, acc: &Accumulator, stm: Color) -> i32 {
+    unsafe fn evaluate_avx2<const WIDE: bool>(&self, acc: &Accumulator, stm: Color) -> i32 {
         use std::arch::x86_64::*;
         let (us, them) = Self::halves(acc, stm);
         let zero = _mm256_setzero_si256();
@@ -139,13 +149,26 @@ impl Network {
                 let v = _mm256_loadu_si256(acc_half.as_ptr().add(i * 16) as *const __m256i);
                 let c = _mm256_min_epi16(_mm256_max_epi16(v, zero), max);
                 let w = _mm256_loadu_si256(self.out_w.as_ptr().add(half * HIDDEN + i * 16) as *const __m256i);
-                // 255 * 127 fits in 16 bits; madd with c then adds pairs in 32 bits.
-                total = _mm256_add_epi32(total, _mm256_madd_epi16(_mm256_mullo_epi16(c, w), c));
+                let pair = if WIDE {
+                    // c² fits u16. Flipping bit 15 represents c² - 32768 as i16.
+                    let sq = _mm256_xor_si256(_mm256_mullo_epi16(c, c), _mm256_set1_epi16(i16::MIN));
+                    _mm256_madd_epi16(sq, w)
+                } else {
+                    // In v1, 255 * 127 fits i16.
+                    _mm256_madd_epi16(_mm256_mullo_epi16(c, w), c)
+                };
+                total = _mm256_add_epi32(total, pair);
             }
         }
         let mut lanes = [0i32; 8];
         _mm256_storeu_si256(lanes.as_mut_ptr() as *mut __m256i, total);
-        self.finish(lanes.iter().map(|&l| l as i64).sum())
+        let sum = lanes.iter().map(|&l| l as i64).sum::<i64>();
+        if !WIDE {
+            return self.finish(sum, 64);
+        }
+        // Restore 32768 * sum(weights) once, before either signed division.
+        let sum = sum + self.square_offset;
+        if self.qb == 512 { self.finish(sum, 512) } else { self.finish(sum, 1024) }
     }
 
     pub fn evaluate_board(&self, board: &Board) -> i32 {

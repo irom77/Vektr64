@@ -1,0 +1,8434 @@
+[
+ {
+  "group": "B7",
+  "policy": "d4",
+  "first": 16,
+  "targets": [
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3395921,
+     "rank": 2,
+     "depth": 12,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 47170,
+     "qentries": 15482,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3448939,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 31017,
+     "qentries": 10204,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3647020,
+     "rank": 3,
+     "depth": 14,
+     "alpha": -23,
+     "beta": -22,
+     "score": -22,
+     "nodes": 240141,
+     "qentries": 72694,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3897168,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 673277,
+     "qentries": 200004,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4579793,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 22,
+     "beta": 23,
+     "score": 0,
+     "nodes": 421423,
+     "qentries": 122266,
+     "aborted": true
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3448940
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3647021
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3897169
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4579794
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 15,
+    "nodes": 3254027,
+    "score": 0,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e3",
+     "f3d4",
+     "f5d7",
+     "b2b7",
+     "a8e8",
+     "h1h3",
+     "e3h3",
+     "g2h3",
+     "e7h4",
+     "e1d1",
+     "d7a4",
+     "d1c1"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3395921,
+     "rank": 2,
+     "depth": 12,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 47170,
+     "qentries": 15482,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3448939,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 31017,
+     "qentries": 10204,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3647020,
+     "rank": 3,
+     "depth": 14,
+     "alpha": -23,
+     "beta": -22,
+     "score": -22,
+     "nodes": 240141,
+     "qentries": 72694,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3897168,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 673277,
+     "qentries": 200004,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4579793,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 1043675,
+     "qentries": 305622,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5666618,
+     "rank": 2,
+     "depth": 8,
+     "alpha": 15,
+     "beta": 16,
+     "score": 4,
+     "nodes": 371,
+     "qentries": 130,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5672637,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 4691,
+     "qentries": 1002,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5697599,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 74936,
+     "qentries": 18309,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 5810588,
+     "rank": 6,
+     "depth": 6,
+     "alpha": 28,
+     "beta": 29,
+     "score": 23,
+     "nodes": 408,
+     "qentries": 152,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 5812978,
+     "rank": 6,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 19,
+     "nodes": 3498,
+     "qentries": 940,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 6046745,
+     "rank": 6,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 177697,
+     "qentries": 53502,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 7710516,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 571802,
+     "qentries": 163744,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 8295076,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 16223,
+     "qentries": 4168,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 8316848,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 41,
+     "beta": 42,
+     "score": 37,
+     "nodes": 509,
+     "qentries": 180,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 8317714,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 41,
+     "beta": 42,
+     "score": 41,
+     "nodes": 86942,
+     "qentries": 23188,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 8404968,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -23,
+     "beta": 42,
+     "score": 17,
+     "nodes": 46688,
+     "qentries": 13985,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3448940
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3647021
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3897169
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4579794
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     5810588
+    ],
+    [
+     16,
+     "h5branch",
+     "Internal",
+     5810589
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     5812978
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     6046745
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     6046746
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     7710517
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     8316849
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     8317715
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     8404969
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 8647016,
+    "score": -17,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "f3d4",
+     "f5g4",
+     "e1f2",
+     "e7e5",
+     "e2e3",
+     "a5c7",
+     "f2g1",
+     "e4e3",
+     "f1c4",
+     "a8f8",
+     "a1f1",
+     "e3e4",
+     "h4h5",
+     "a7a6",
+     "h1h4"
+    ]
+   }
+  }
+ },
+ {
+  "group": "B7",
+  "policy": "d6",
+  "first": 16,
+  "targets": [
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3395921,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 88524,
+     "qentries": 27598,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3490102,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 93131,
+     "qentries": 31031,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3734405,
+     "rank": 2,
+     "depth": 16,
+     "alpha": -23,
+     "beta": -22,
+     "score": -22,
+     "nodes": 417635,
+     "qentries": 113572,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4161302,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 573534,
+     "qentries": 154798,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4742872,
+     "rank": 1,
+     "depth": 19,
+     "alpha": 22,
+     "beta": 23,
+     "score": 0,
+     "nodes": 258344,
+     "qentries": 71109,
+     "aborted": true
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3490103
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3734406
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4161303
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4742873
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 15,
+    "nodes": 3254027,
+    "score": 0,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e3",
+     "f3d4",
+     "f5d7",
+     "b2b7",
+     "a8e8",
+     "h1h3",
+     "e3h3",
+     "g2h3",
+     "e7h4",
+     "e1d1",
+     "d7a4",
+     "d1c1"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3395921,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 88524,
+     "qentries": 27598,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3490102,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 93131,
+     "qentries": 31031,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3734405,
+     "rank": 2,
+     "depth": 16,
+     "alpha": -23,
+     "beta": -22,
+     "score": -22,
+     "nodes": 417635,
+     "qentries": 113572,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4161302,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 573534,
+     "qentries": 154798,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4742872,
+     "rank": 1,
+     "depth": 19,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 1969864,
+     "qentries": 564798,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 6760293,
+     "rank": 2,
+     "depth": 10,
+     "alpha": 15,
+     "beta": 16,
+     "score": 11,
+     "nodes": 843,
+     "qentries": 250,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6807287,
+     "rank": 5,
+     "depth": 8,
+     "alpha": 28,
+     "beta": 29,
+     "score": -8,
+     "nodes": 921,
+     "qentries": 269,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6809244,
+     "rank": 5,
+     "depth": 13,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 10847,
+     "qentries": 3819,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6840710,
+     "rank": 5,
+     "depth": 18,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 633715,
+     "qentries": 189896,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 7773376,
+     "rank": 5,
+     "depth": 18,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 231414,
+     "qentries": 64543,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 8131279,
+     "rank": 5,
+     "depth": 10,
+     "alpha": -47,
+     "beta": -46,
+     "score": -46,
+     "nodes": 8271,
+     "qentries": 2408,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 9472212,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 911397,
+     "qentries": 261571,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 10395620,
+     "rank": 2,
+     "depth": 9,
+     "alpha": 4,
+     "beta": 5,
+     "score": 4,
+     "nodes": 443,
+     "qentries": 107,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 10397457,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 41,
+     "beta": 42,
+     "score": 39,
+     "nodes": 5077,
+     "qentries": 1322,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 10405001,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 51297,
+     "qentries": 13307,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 10461204,
+     "rank": 1,
+     "depth": 12,
+     "alpha": 41,
+     "beta": 42,
+     "score": 41,
+     "nodes": 7199,
+     "qentries": 2697,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 10469152,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 41,
+     "beta": 42,
+     "score": 41,
+     "nodes": 262504,
+     "qentries": 73064,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 10732254,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 42,
+     "score": 42,
+     "nodes": 318188,
+     "qentries": 89595,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 11063736,
+     "rank": 1,
+     "depth": 12,
+     "alpha": 41,
+     "beta": 42,
+     "score": 37,
+     "nodes": 37066,
+     "qentries": 11083,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 11101234,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 371936,
+     "qentries": 107552,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 11504143,
+     "rank": 6,
+     "depth": 10,
+     "alpha": 0,
+     "beta": 1,
+     "score": 1,
+     "nodes": 10488,
+     "qentries": 2506,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 11515055,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 41,
+     "beta": 42,
+     "score": 22,
+     "nodes": 2635,
+     "qentries": 634,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 11528340,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 10,
+     "beta": 42,
+     "score": 10,
+     "nodes": 20584,
+     "qentries": 5926,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3395922
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3490103
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3734406
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4161303
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4742873
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6807287
+    ],
+    [
+     16,
+     "h5branch",
+     "Internal",
+     6807288
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6809244
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6840710
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     7773376
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     7773377
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     8131279
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     8131280
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     9472213
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     10461205
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     10469153
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     10732255
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     11504143
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     11504144
+    ],
+    [
+     16,
+     "castle",
+     "Table",
+     11515056
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     11515056
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     11528341
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 11667024,
+    "score": -10,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8g4",
+     "f3e5",
+     "e7e5",
+     "e1f2",
+     "a8d8",
+     "e2e3",
+     "a5c7",
+     "f2g1",
+     "c7b6",
+     "f1d3",
+     "e5g3",
+     "a1f1",
+     "b6c7",
+     "a3a4"
+    ]
+   }
+  }
+ },
+ {
+  "group": "B7",
+  "policy": "d4",
+  "first": 16,
+  "targets": [
+   "c4",
+   "Bg5",
+   "Nd4",
+   "Nxe5",
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 3260682,
+     "rank": 2,
+     "depth": 9,
+     "alpha": 30,
+     "beta": 31,
+     "score": -73,
+     "nodes": 45,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3261022,
+     "rank": 5,
+     "depth": 6,
+     "alpha": 28,
+     "beta": 29,
+     "score": -26,
+     "nodes": 2,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3261443,
+     "rank": 5,
+     "depth": 8,
+     "alpha": 28,
+     "beta": 29,
+     "score": 10,
+     "nodes": 512,
+     "qentries": 140,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 3368985,
+     "rank": 14,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 21,
+     "nodes": 12495,
+     "qentries": 3393,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3401611,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 21,
+     "nodes": 25294,
+     "qentries": 6375,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "c4",
+     "start": 3469673,
+     "rank": 20,
+     "depth": 8,
+     "alpha": -23,
+     "beta": -22,
+     "score": -22,
+     "nodes": 2077,
+     "qentries": 556,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 3481620,
+     "rank": 13,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 140927,
+     "qentries": 41292,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 3676937,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 969141,
+     "qentries": 285553,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 4680789,
+     "rank": 2,
+     "depth": 8,
+     "alpha": 15,
+     "beta": 16,
+     "score": 4,
+     "nodes": 360,
+     "qentries": 127,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 4685730,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 3655,
+     "qentries": 686,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 4718797,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 44976,
+     "qentries": 9663,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 4798874,
+     "rank": 5,
+     "depth": 6,
+     "alpha": 28,
+     "beta": 29,
+     "score": 23,
+     "nodes": 390,
+     "qentries": 164,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 4800555,
+     "rank": 5,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 15,
+     "nodes": 2717,
+     "qentries": 719,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 4809712,
+     "rank": 2,
+     "depth": 9,
+     "alpha": -29,
+     "beta": -28,
+     "score": -73,
+     "nodes": 45,
+     "qentries": 0,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "Nxe5",
+     "Table",
+     3260683
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3261022
+    ],
+    [
+     16,
+     "Nd4",
+     "Table",
+     3261023
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3261023
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3261443
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3261444
+    ],
+    [
+     16,
+     "Bg5",
+     "Reduction",
+     3368985
+    ],
+    [
+     16,
+     "Bg5",
+     "Internal",
+     3368986
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3368986
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3401612
+    ],
+    [
+     16,
+     "c4",
+     "Reduction",
+     3469673
+    ],
+    [
+     16,
+     "c4",
+     "Internal",
+     3469674
+    ],
+    [
+     16,
+     "c4",
+     "Null",
+     3469674
+    ],
+    [
+     16,
+     "Bg5",
+     "Reduction",
+     3481620
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3481621
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3542922
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     3676938
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     4798874
+    ],
+    [
+     16,
+     "h5branch",
+     "Internal",
+     4798875
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     4800555
+    ],
+    [
+     16,
+     "Nxe5",
+     "Table",
+     4809713
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 15,
+    "nodes": 3254027,
+    "score": 0,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e3",
+     "f3d4",
+     "f5d7",
+     "b2b7",
+     "a8e8",
+     "h1h3",
+     "e3h3",
+     "g2h3",
+     "e7h4",
+     "e1d1",
+     "d7a4",
+     "d1c1"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 3260682,
+     "rank": 2,
+     "depth": 9,
+     "alpha": 30,
+     "beta": 31,
+     "score": -73,
+     "nodes": 45,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3261022,
+     "rank": 5,
+     "depth": 6,
+     "alpha": 28,
+     "beta": 29,
+     "score": -26,
+     "nodes": 2,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3261443,
+     "rank": 5,
+     "depth": 8,
+     "alpha": 28,
+     "beta": 29,
+     "score": 10,
+     "nodes": 512,
+     "qentries": 140,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 3368985,
+     "rank": 14,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 21,
+     "nodes": 12495,
+     "qentries": 3393,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3401611,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 21,
+     "nodes": 25294,
+     "qentries": 6375,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "c4",
+     "start": 3469673,
+     "rank": 20,
+     "depth": 8,
+     "alpha": -23,
+     "beta": -22,
+     "score": -22,
+     "nodes": 2077,
+     "qentries": 556,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 3481620,
+     "rank": 13,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 140927,
+     "qentries": 41292,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 3676937,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 969141,
+     "qentries": 285553,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 4680789,
+     "rank": 2,
+     "depth": 8,
+     "alpha": 15,
+     "beta": 16,
+     "score": 4,
+     "nodes": 360,
+     "qentries": 127,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 4685730,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 3655,
+     "qentries": 686,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 4718797,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 44976,
+     "qentries": 9663,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 4798874,
+     "rank": 5,
+     "depth": 6,
+     "alpha": 28,
+     "beta": 29,
+     "score": 23,
+     "nodes": 390,
+     "qentries": 164,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 4800555,
+     "rank": 5,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 15,
+     "nodes": 2717,
+     "qentries": 719,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 4809712,
+     "rank": 2,
+     "depth": 9,
+     "alpha": -29,
+     "beta": -28,
+     "score": -73,
+     "nodes": 45,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 5048259,
+     "rank": 3,
+     "depth": 19,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 519687,
+     "qentries": 137380,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 5015226,
+     "rank": 2,
+     "depth": 17,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 567859,
+     "qentries": 152574,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 5998087,
+     "rank": 5,
+     "depth": 10,
+     "alpha": -55,
+     "beta": -54,
+     "score": -54,
+     "nodes": 14713,
+     "qentries": 4456,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 5696367,
+     "rank": 2,
+     "depth": 17,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 869282,
+     "qentries": 240775,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 8110845,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 516629,
+     "qentries": 148530,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 8643015,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 17650,
+     "qentries": 4433,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 8666562,
+     "rank": 5,
+     "depth": 6,
+     "alpha": 6,
+     "beta": 7,
+     "score": 7,
+     "nodes": 1378,
+     "qentries": 538,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 8668001,
+     "rank": 1,
+     "depth": 7,
+     "alpha": 41,
+     "beta": 42,
+     "score": 13,
+     "nodes": 67,
+     "qentries": 1,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 8668146,
+     "rank": 2,
+     "depth": 11,
+     "alpha": 41,
+     "beta": 42,
+     "score": 21,
+     "nodes": 88,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 8668311,
+     "rank": 2,
+     "depth": 8,
+     "alpha": 0,
+     "beta": 1,
+     "score": 1,
+     "nodes": 2413,
+     "qentries": 724,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 8671264,
+     "rank": 1,
+     "depth": 12,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 7000,
+     "qentries": 1277,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 8715664,
+     "rank": 6,
+     "depth": 10,
+     "alpha": -8,
+     "beta": -7,
+     "score": -8,
+     "nodes": 1015,
+     "qentries": 240,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 8856800,
+     "rank": 6,
+     "depth": 18,
+     "alpha": 41,
+     "beta": 42,
+     "score": 40,
+     "nodes": 35114,
+     "qentries": 10286,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 8715614,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 41,
+     "beta": 42,
+     "score": 40,
+     "nodes": 176375,
+     "qentries": 50401,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 8892072,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -23,
+     "beta": 42,
+     "score": 42,
+     "nodes": 138138,
+     "qentries": 36070,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "Nxe5",
+     "Table",
+     3260683
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3261022
+    ],
+    [
+     16,
+     "Nd4",
+     "Table",
+     3261023
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3261023
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3261443
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3261444
+    ],
+    [
+     16,
+     "Bg5",
+     "Reduction",
+     3368985
+    ],
+    [
+     16,
+     "Bg5",
+     "Internal",
+     3368986
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3368986
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3401612
+    ],
+    [
+     16,
+     "c4",
+     "Reduction",
+     3469673
+    ],
+    [
+     16,
+     "c4",
+     "Internal",
+     3469674
+    ],
+    [
+     16,
+     "c4",
+     "Null",
+     3469674
+    ],
+    [
+     16,
+     "Bg5",
+     "Reduction",
+     3481620
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3481621
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3542922
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     3676938
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     4798874
+    ],
+    [
+     16,
+     "h5branch",
+     "Internal",
+     4798875
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     4800555
+    ],
+    [
+     16,
+     "Nxe5",
+     "Table",
+     4809713
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     5048260
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     5998087
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     5998088
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     8110846
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     8666562
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     8666563
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     8668002
+    ],
+    [
+     16,
+     "Nd4",
+     "Table",
+     8668147
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     8668147
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     8668312
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     8671265
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     8715664
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     8715665
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     8856800
+    ],
+    [
+     16,
+     "castle",
+     "Table",
+     8856801
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     8856801
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 10543171,
+    "score": -42,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e3",
+     "f3d4",
+     "f5d7",
+     "b2b7",
+     "a8e8",
+     "h1h3",
+     "e3h3",
+     "g2h3",
+     "e7h4",
+     "e1d1",
+     "d7a4",
+     "d1c1",
+     "a5b6",
+     "e2e3",
+     "b6d4",
+     "e3d4",
+     "h4f2"
+    ]
+   }
+  }
+ },
+ {
+  "group": "B7",
+  "policy": "d6",
+  "first": 16,
+  "targets": [
+   "c4",
+   "Bg5",
+   "Nd4",
+   "Nxe5",
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 3267231,
+     "rank": 4,
+     "depth": 16,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 42150,
+     "qentries": 9652,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 3260682,
+     "rank": 2,
+     "depth": 11,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 50838,
+     "qentries": 12661,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3311833,
+     "rank": 5,
+     "depth": 8,
+     "alpha": 28,
+     "beta": 29,
+     "score": 10,
+     "nodes": 512,
+     "qentries": 139,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3312774,
+     "rank": 3,
+     "depth": 6,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 1263,
+     "qentries": 393,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3314189,
+     "rank": 3,
+     "depth": 8,
+     "alpha": 30,
+     "beta": 31,
+     "score": 27,
+     "nodes": 2116,
+     "qentries": 704,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3319290,
+     "rank": 3,
+     "depth": 14,
+     "alpha": 28,
+     "beta": 29,
+     "score": 28,
+     "nodes": 30084,
+     "qentries": 9444,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3312635,
+     "rank": 5,
+     "depth": 10,
+     "alpha": 28,
+     "beta": 29,
+     "score": 28,
+     "nodes": 38371,
+     "qentries": 12225,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 3458638,
+     "rank": 17,
+     "depth": 13,
+     "alpha": 22,
+     "beta": 23,
+     "score": 24,
+     "nodes": 39583,
+     "qentries": 10730,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 3525852,
+     "rank": 1,
+     "depth": 19,
+     "alpha": 22,
+     "beta": 23,
+     "score": 0,
+     "nodes": 1475364,
+     "qentries": 421543,
+     "aborted": true
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "castle",
+     "Reduction",
+     3267231
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     3267232
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3311833
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3311834
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3312635
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3312636
+    ],
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3312775
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3312775
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3314190
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3319291
+    ],
+    [
+     16,
+     "Bg5",
+     "Reduction",
+     3458638
+    ],
+    [
+     16,
+     "Bg5",
+     "Internal",
+     3458639
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3458639
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     3525853
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 15,
+    "nodes": 3254027,
+    "score": 0,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e3",
+     "f3d4",
+     "f5d7",
+     "b2b7",
+     "a8e8",
+     "h1h3",
+     "e3h3",
+     "g2h3",
+     "e7h4",
+     "e1d1",
+     "d7a4",
+     "d1c1"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 3267231,
+     "rank": 4,
+     "depth": 16,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 42150,
+     "qentries": 9652,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 3260682,
+     "rank": 2,
+     "depth": 11,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 50838,
+     "qentries": 12661,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3311833,
+     "rank": 5,
+     "depth": 8,
+     "alpha": 28,
+     "beta": 29,
+     "score": 10,
+     "nodes": 512,
+     "qentries": 139,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3312774,
+     "rank": 3,
+     "depth": 6,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 1263,
+     "qentries": 393,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3314189,
+     "rank": 3,
+     "depth": 8,
+     "alpha": 30,
+     "beta": 31,
+     "score": 27,
+     "nodes": 2116,
+     "qentries": 704,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3319290,
+     "rank": 3,
+     "depth": 14,
+     "alpha": 28,
+     "beta": 29,
+     "score": 28,
+     "nodes": 30084,
+     "qentries": 9444,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 3312635,
+     "rank": 5,
+     "depth": 10,
+     "alpha": 28,
+     "beta": 29,
+     "score": 28,
+     "nodes": 38371,
+     "qentries": 12225,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 3458638,
+     "rank": 17,
+     "depth": 13,
+     "alpha": 22,
+     "beta": 23,
+     "score": 24,
+     "nodes": 39583,
+     "qentries": 10730,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 3525852,
+     "rank": 1,
+     "depth": 19,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 2234345,
+     "qentries": 633262,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5790444,
+     "rank": 2,
+     "depth": 10,
+     "alpha": 15,
+     "beta": 16,
+     "score": 9,
+     "nodes": 608,
+     "qentries": 245,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5798450,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 7292,
+     "qentries": 1821,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5863289,
+     "rank": 2,
+     "depth": 18,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 158641,
+     "qentries": 39243,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6058120,
+     "rank": 5,
+     "depth": 8,
+     "alpha": 28,
+     "beta": 29,
+     "score": 16,
+     "nodes": 906,
+     "qentries": 204,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6060011,
+     "rank": 5,
+     "depth": 13,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 16025,
+     "qentries": 5434,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 6139640,
+     "rank": 5,
+     "depth": 16,
+     "alpha": -29,
+     "beta": -28,
+     "score": -28,
+     "nodes": 194691,
+     "qentries": 51755,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 6134357,
+     "rank": 2,
+     "depth": 11,
+     "alpha": -29,
+     "beta": -28,
+     "score": -28,
+     "nodes": 200897,
+     "qentries": 53870,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 8011649,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 962368,
+     "qentries": 274198,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 8993785,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 41,
+     "beta": 42,
+     "score": 41,
+     "nodes": 15159,
+     "qentries": 4421,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 9010011,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 62867,
+     "qentries": 16632,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 9079507,
+     "rank": 3,
+     "depth": 12,
+     "alpha": 6,
+     "beta": 7,
+     "score": 6,
+     "nodes": 27029,
+     "qentries": 7878,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4",
+     "start": 9079274,
+     "rank": 4,
+     "depth": 8,
+     "alpha": 6,
+     "beta": 7,
+     "score": 6,
+     "nodes": 27679,
+     "qentries": 8060,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Bg5",
+     "start": 9107108,
+     "rank": 1,
+     "depth": 9,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 2703,
+     "qentries": 603,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 9113895,
+     "rank": 5,
+     "depth": 12,
+     "alpha": 41,
+     "beta": 42,
+     "score": 22,
+     "nodes": 498,
+     "qentries": 218,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 9114618,
+     "rank": 5,
+     "depth": 10,
+     "alpha": 0,
+     "beta": 1,
+     "score": 0,
+     "nodes": 2033,
+     "qentries": 634,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 9181831,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -2,
+     "beta": -1,
+     "score": -1,
+     "nodes": 74889,
+     "qentries": 20051,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 9181694,
+     "rank": 2,
+     "depth": 10,
+     "alpha": -2,
+     "beta": -1,
+     "score": -1,
+     "nodes": 75382,
+     "qentries": 20159,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 9269493,
+     "rank": 1,
+     "depth": 21,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 1815075,
+     "qentries": 445321,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 9268900,
+     "rank": 2,
+     "depth": 17,
+     "alpha": 41,
+     "beta": 42,
+     "score": 42,
+     "nodes": 1829258,
+     "qentries": 447655,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "castle",
+     "Reduction",
+     3267231
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     3267232
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3311833
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3311834
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     3312635
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     3312636
+    ],
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3312775
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3312775
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3314190
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3319291
+    ],
+    [
+     16,
+     "Bg5",
+     "Reduction",
+     3458638
+    ],
+    [
+     16,
+     "Bg5",
+     "Internal",
+     3458639
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     3458639
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     3525853
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6058120
+    ],
+    [
+     16,
+     "h5branch",
+     "Internal",
+     6058121
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6060011
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     6139640
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     6139641
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     8011650
+    ],
+    [
+     16,
+     "Nd4",
+     "Reduction",
+     9079274
+    ],
+    [
+     16,
+     "Nd4",
+     "Null",
+     9079275
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     9079508
+    ],
+    [
+     16,
+     "Bg5",
+     "Internal",
+     9107109
+    ],
+    [
+     16,
+     "Bg5",
+     "Null",
+     9107109
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     9113895
+    ],
+    [
+     16,
+     "h5branch",
+     "Table",
+     9113896
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     9114618
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     9181832
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     9269494
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 11905583,
+    "score": -27,
+    "pv": [
+     "d8e7",
+     "h2h4",
+     "e8d8",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "c8f5",
+     "c2b2",
+     "a8c8",
+     "g5f3",
+     "c6a5",
+     "f3d4",
+     "a5c4",
+     "d4f5",
+     "g6f5",
+     "f1c4",
+     "c8c4"
+    ]
+   }
+  }
+ },
+ {
+  "group": "B7",
+  "policy": "d4",
+  "first": 16,
+  "targets": [
+   "Nd4alt",
+   "c4early",
+   "Rc1",
+   "Nxf5",
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 3260703,
+     "rank": 23,
+     "depth": 9,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 1335,
+     "qentries": 522,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 3263555,
+     "rank": 1,
+     "depth": 17,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 313498,
+     "qentries": 77326,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 3580444,
+     "rank": 9,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 20,
+     "nodes": 8792,
+     "qentries": 2764,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3611247,
+     "rank": 2,
+     "depth": 12,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 37164,
+     "qentries": 12633,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3656303,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 196333,
+     "qentries": 62550,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 3899757,
+     "rank": 12,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 23,
+     "score": -23,
+     "nodes": 64992,
+     "qentries": 20368,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4054549,
+     "rank": 3,
+     "depth": 8,
+     "alpha": -45,
+     "beta": -44,
+     "score": -43,
+     "nodes": 4221,
+     "qentries": 945,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4116743,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 22,
+     "beta": 23,
+     "score": 0,
+     "nodes": 884473,
+     "qentries": 262393,
+     "aborted": true
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "c4early",
+     "Reduction",
+     3260703
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     3260704
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     3263556
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     3580444
+    ],
+    [
+     16,
+     "Rc1",
+     "Internal",
+     3580445
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     3580445
+    ],
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3611248
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3611248
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3656304
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     3899757
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     3899758
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4054550
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4116744
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 15,
+    "nodes": 3254027,
+    "score": 0,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e3",
+     "f3d4",
+     "f5d7",
+     "b2b7",
+     "a8e8",
+     "h1h3",
+     "e3h3",
+     "g2h3",
+     "e7h4",
+     "e1d1",
+     "d7a4",
+     "d1c1"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 3260703,
+     "rank": 23,
+     "depth": 9,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 1335,
+     "qentries": 522,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 3263555,
+     "rank": 1,
+     "depth": 17,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 313498,
+     "qentries": 77326,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 3580444,
+     "rank": 9,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 20,
+     "nodes": 8792,
+     "qentries": 2764,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3611247,
+     "rank": 2,
+     "depth": 12,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 37164,
+     "qentries": 12633,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 3656303,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 196333,
+     "qentries": 62550,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 3899757,
+     "rank": 12,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 23,
+     "score": -23,
+     "nodes": 64992,
+     "qentries": 20368,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4054549,
+     "rank": 3,
+     "depth": 8,
+     "alpha": -45,
+     "beta": -44,
+     "score": -43,
+     "nodes": 4221,
+     "qentries": 945,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4116743,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 1037655,
+     "qentries": 305893,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5197403,
+     "rank": 2,
+     "depth": 8,
+     "alpha": 15,
+     "beta": 16,
+     "score": 4,
+     "nodes": 364,
+     "qentries": 128,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5204094,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 3482,
+     "qentries": 716,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 5226979,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 70385,
+     "qentries": 16786,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 5331400,
+     "rank": 6,
+     "depth": 6,
+     "alpha": 28,
+     "beta": 29,
+     "score": 23,
+     "nodes": 364,
+     "qentries": 152,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 5334080,
+     "rank": 6,
+     "depth": 11,
+     "alpha": 22,
+     "beta": 23,
+     "score": 21,
+     "nodes": 4243,
+     "qentries": 1246,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 5344861,
+     "rank": 35,
+     "depth": 9,
+     "alpha": -29,
+     "beta": -28,
+     "score": -39,
+     "nodes": 417,
+     "qentries": 182,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 5570286,
+     "rank": 6,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 185406,
+     "qentries": 58293,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 7048037,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -23,
+     "beta": 46,
+     "score": 46,
+     "nodes": 172319,
+     "qentries": 43494,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 7220395,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 45,
+     "beta": 46,
+     "score": 45,
+     "nodes": 424245,
+     "qentries": 127393,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 7650511,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 46,
+     "score": 46,
+     "nodes": 296429,
+     "qentries": 88261,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 7981893,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 45,
+     "beta": 46,
+     "score": 46,
+     "nodes": 15127,
+     "qentries": 3905,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 8073338,
+     "rank": 3,
+     "depth": 10,
+     "alpha": 45,
+     "beta": 46,
+     "score": 22,
+     "nodes": 667,
+     "qentries": 187,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 8074354,
+     "rank": 3,
+     "depth": 7,
+     "alpha": 2,
+     "beta": 3,
+     "score": 5,
+     "nodes": 2965,
+     "qentries": 1000,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 8091376,
+     "rank": 2,
+     "depth": 13,
+     "alpha": 45,
+     "beta": 46,
+     "score": 22,
+     "nodes": 1713,
+     "qentries": 428,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 8116409,
+     "rank": 3,
+     "depth": 10,
+     "alpha": 45,
+     "beta": 46,
+     "score": 21,
+     "nodes": 187,
+     "qentries": 51,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 8132628,
+     "rank": 3,
+     "depth": 14,
+     "alpha": 45,
+     "beta": 46,
+     "score": 45,
+     "nodes": 15660,
+     "qentries": 5098,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 8164864,
+     "rank": 3,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 46,
+     "score": 46,
+     "nodes": 447552,
+     "qentries": 140306,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 8638704,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 45,
+     "beta": 46,
+     "score": 46,
+     "nodes": 128860,
+     "qentries": 38083,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 10237388,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -23,
+     "beta": 92,
+     "score": 92,
+     "nodes": 467833,
+     "qentries": 127534,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 10705492,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 91,
+     "beta": 92,
+     "score": 91,
+     "nodes": 519156,
+     "qentries": 161600,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 11225908,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -23,
+     "beta": 92,
+     "score": 56,
+     "nodes": 302685,
+     "qentries": 87726,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 11555906,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 55,
+     "beta": 56,
+     "score": 56,
+     "nodes": 13910,
+     "qentries": 3942,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 11576138,
+     "rank": 3,
+     "depth": 10,
+     "alpha": 55,
+     "beta": 56,
+     "score": 22,
+     "nodes": 326,
+     "qentries": 130,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 11577514,
+     "rank": 3,
+     "depth": 13,
+     "alpha": 55,
+     "beta": 56,
+     "score": 22,
+     "nodes": 761,
+     "qentries": 167,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 11597937,
+     "rank": 3,
+     "depth": 13,
+     "alpha": 47,
+     "beta": 56,
+     "score": 22,
+     "nodes": 381,
+     "qentries": 26,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "c4early",
+     "Reduction",
+     3260703
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     3260704
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     3263556
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     3580444
+    ],
+    [
+     16,
+     "Rc1",
+     "Internal",
+     3580445
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     3580445
+    ],
+    [
+     16,
+     "Kf2",
+     "Internal",
+     3611248
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3611248
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     3656304
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     3899757
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     3899758
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4054550
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4116744
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     5331400
+    ],
+    [
+     16,
+     "h5branch",
+     "Internal",
+     5331401
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     5334080
+    ],
+    [
+     16,
+     "c4early",
+     "Reduction",
+     5344861
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     5344862
+    ],
+    [
+     16,
+     "castle",
+     "Reduction",
+     5570286
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     5570287
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     7048038
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     7220396
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     7650512
+    ],
+    [
+     16,
+     "Kf2",
+     "Table",
+     8073339
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     8073339
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     8074355
+    ],
+    [
+     16,
+     "Kf2",
+     "Table",
+     8091377
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     8091377
+    ],
+    [
+     16,
+     "h5branch",
+     "Table",
+     8116410
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     8638705
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     10237389
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     10705493
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     11225909
+    ],
+    [
+     16,
+     "Kf2",
+     "Table",
+     11576139
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     11576139
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     11577515
+    ],
+    [
+     16,
+     "Kf2",
+     "Table",
+     11597938
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     11597938
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 11693781,
+    "score": -31,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "f3d4",
+     "e4h4",
+     "d4f5",
+     "g6f5",
+     "h1h4",
+     "e7h4",
+     "e1d1",
+     "a8d8",
+     "d1c2",
+     "h4e4",
+     "c2c1",
+     "a5b6",
+     "b2b4",
+     "b6e3"
+    ]
+   }
+  }
+ },
+ {
+  "group": "B7",
+  "policy": "d6",
+  "first": 16,
+  "targets": [
+   "Nd4alt",
+   "c4early",
+   "Rc1",
+   "Nxf5",
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 3260703,
+     "rank": 23,
+     "depth": 11,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 791,
+     "qentries": 278,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 3263011,
+     "rank": 1,
+     "depth": 19,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 710985,
+     "qentries": 177579,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 3978216,
+     "rank": 12,
+     "depth": 13,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 39646,
+     "qentries": 13706,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4043886,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 60032,
+     "qentries": 21217,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4111339,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 46335,
+     "qentries": 15539,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4268689,
+     "rank": 1,
+     "depth": 19,
+     "alpha": 22,
+     "beta": 23,
+     "score": 0,
+     "nodes": 732527,
+     "qentries": 206028,
+     "aborted": true
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "c4early",
+     "Reduction",
+     3260703
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     3260704
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     3263012
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     3978216
+    ],
+    [
+     16,
+     "Rc1",
+     "Internal",
+     3978217
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     3978217
+    ],
+    [
+     16,
+     "Kf2",
+     "Internal",
+     4043887
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4043887
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4111340
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4268690
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 15,
+    "nodes": 3254027,
+    "score": 0,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e3",
+     "f3d4",
+     "f5d7",
+     "b2b7",
+     "a8e8",
+     "h1h3",
+     "e3h3",
+     "g2h3",
+     "e7h4",
+     "e1d1",
+     "d7a4",
+     "d1c1"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 3260703,
+     "rank": 23,
+     "depth": 11,
+     "alpha": 30,
+     "beta": 31,
+     "score": 30,
+     "nodes": 791,
+     "qentries": 278,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 3263011,
+     "rank": 1,
+     "depth": 19,
+     "alpha": -23,
+     "beta": 23,
+     "score": 23,
+     "nodes": 710985,
+     "qentries": 177579,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 3978216,
+     "rank": 12,
+     "depth": 13,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 39646,
+     "qentries": 13706,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4043886,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 60032,
+     "qentries": 21217,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 4111339,
+     "rank": 2,
+     "depth": 16,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 46335,
+     "qentries": 15539,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 4268689,
+     "rank": 1,
+     "depth": 19,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 2288538,
+     "qentries": 661054,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 6594361,
+     "rank": 2,
+     "depth": 10,
+     "alpha": 15,
+     "beta": 16,
+     "score": 9,
+     "nodes": 590,
+     "qentries": 199,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6646032,
+     "rank": 5,
+     "depth": 8,
+     "alpha": 28,
+     "beta": 29,
+     "score": 16,
+     "nodes": 982,
+     "qentries": 276,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6648103,
+     "rank": 5,
+     "depth": 13,
+     "alpha": 22,
+     "beta": 23,
+     "score": 22,
+     "nodes": 11269,
+     "qentries": 4060,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6678697,
+     "rank": 5,
+     "depth": 18,
+     "alpha": 22,
+     "beta": 23,
+     "score": 23,
+     "nodes": 885049,
+     "qentries": 264159,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 7567464,
+     "rank": 34,
+     "depth": 11,
+     "alpha": -29,
+     "beta": -28,
+     "score": -28,
+     "nodes": 17067,
+     "qentries": 5968,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 8578656,
+     "rank": 1,
+     "depth": 17,
+     "alpha": -23,
+     "beta": 46,
+     "score": 46,
+     "nodes": 330657,
+     "qentries": 80805,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 8909352,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 45,
+     "beta": 46,
+     "score": 46,
+     "nodes": 997329,
+     "qentries": 289146,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 9909257,
+     "rank": 2,
+     "depth": 9,
+     "alpha": 2,
+     "beta": 3,
+     "score": 4,
+     "nodes": 2091,
+     "qentries": 462,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Re8",
+     "start": 9913043,
+     "rank": 2,
+     "depth": 15,
+     "alpha": 45,
+     "beta": 46,
+     "score": 46,
+     "nodes": 33341,
+     "qentries": 9772,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 9956604,
+     "rank": 11,
+     "depth": 10,
+     "alpha": 45,
+     "beta": 46,
+     "score": 22,
+     "nodes": 891,
+     "qentries": 399,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 9958504,
+     "rank": 11,
+     "depth": 8,
+     "alpha": 6,
+     "beta": 7,
+     "score": 6,
+     "nodes": 332,
+     "qentries": 114,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 9959778,
+     "rank": 11,
+     "depth": 13,
+     "alpha": 45,
+     "beta": 46,
+     "score": 45,
+     "nodes": 120480,
+     "qentries": 38421,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rc1",
+     "start": 10082046,
+     "rank": 10,
+     "depth": 13,
+     "alpha": -23,
+     "beta": 46,
+     "score": -23,
+     "nodes": 18510,
+     "qentries": 5872,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 10120889,
+     "rank": 2,
+     "depth": 9,
+     "alpha": -41,
+     "beta": -40,
+     "score": -40,
+     "nodes": 20203,
+     "qentries": 5591,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Kf2",
+     "start": 10163767,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 3,
+     "beta": 46,
+     "score": 3,
+     "nodes": 71747,
+     "qentries": 21107,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     16,
+     "c4early",
+     "Reduction",
+     3260703
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     3260704
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     3263012
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     3978216
+    ],
+    [
+     16,
+     "Rc1",
+     "Internal",
+     3978217
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     3978217
+    ],
+    [
+     16,
+     "Kf2",
+     "Internal",
+     4043887
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4043887
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     4111340
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     4268690
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6646032
+    ],
+    [
+     16,
+     "h5branch",
+     "Internal",
+     6646033
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6648103
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6678697
+    ],
+    [
+     16,
+     "c4early",
+     "Reduction",
+     7567464
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     7567465
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     8578657
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     8909353
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     9956604
+    ],
+    [
+     16,
+     "Rc1",
+     "Table",
+     9956605
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     9956605
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     9958504
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     9958505
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     9959778
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     9959779
+    ],
+    [
+     16,
+     "Rc1",
+     "Reduction",
+     10082046
+    ],
+    [
+     16,
+     "Rc1",
+     "Null",
+     10082047
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     10120890
+    ],
+    [
+     16,
+     "Kf2",
+     "Null",
+     10163768
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 10380634,
+    "score": -3,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "f3d4",
+     "f5g4",
+     "e1c1",
+     "a8c8",
+     "c1b1",
+     "e7e5",
+     "h1h3",
+     "g4h3",
+     "g2h3",
+     "c8c4"
+    ]
+   }
+  }
+ },
+ {
+  "group": "B7",
+  "policy": "d4",
+  "first": 1,
+  "targets": [
+   "c4",
+   "Bg5",
+   "Nd4",
+   "Nxe5",
+   "Nd4alt",
+   "c4early",
+   "Rc1",
+   "Nxf5",
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 10,
+     "key": "Rd8",
+     "start": 102208,
+     "rank": 4,
+     "depth": 5,
+     "alpha": 14,
+     "beta": 15,
+     "score": -35,
+     "nodes": 149,
+     "qentries": 40,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Rd8",
+     "start": 659052,
+     "rank": 4,
+     "depth": 6,
+     "alpha": -4,
+     "beta": -3,
+     "score": -35,
+     "nodes": 70,
+     "qentries": 3,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "castle",
+     "start": 680775,
+     "rank": 5,
+     "depth": 8,
+     "alpha": -49,
+     "beta": -48,
+     "score": -53,
+     "nodes": 1928,
+     "qentries": 677,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 680654,
+     "rank": 1,
+     "depth": 7,
+     "alpha": -49,
+     "beta": -48,
+     "score": -53,
+     "nodes": 2365,
+     "qentries": 811,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "c4early",
+     "start": 683431,
+     "rank": 24,
+     "depth": 7,
+     "alpha": -49,
+     "beta": -48,
+     "score": -57,
+     "nodes": 235,
+     "qentries": 50,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "castle",
+     "start": 683730,
+     "rank": 1,
+     "depth": 10,
+     "alpha": -49,
+     "beta": -48,
+     "score": -47,
+     "nodes": 13747,
+     "qentries": 4734,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 683684,
+     "rank": 1,
+     "depth": 8,
+     "alpha": -49,
+     "beta": -48,
+     "score": -47,
+     "nodes": 13897,
+     "qentries": 4739,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Rd8",
+     "start": 700330,
+     "rank": 3,
+     "depth": 8,
+     "alpha": -49,
+     "beta": -48,
+     "score": -52,
+     "nodes": 1844,
+     "qentries": 782,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 788669,
+     "rank": 1,
+     "depth": 8,
+     "alpha": -31,
+     "beta": -30,
+     "score": -30,
+     "nodes": 2796,
+     "qentries": 861,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 788666,
+     "rank": 1,
+     "depth": 6,
+     "alpha": -31,
+     "beta": -30,
+     "score": -30,
+     "nodes": 2841,
+     "qentries": 861,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 794575,
+     "rank": 5,
+     "depth": 8,
+     "alpha": -54,
+     "beta": -53,
+     "score": -62,
+     "nodes": 8244,
+     "qentries": 3107,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1016165,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 18265,
+     "qentries": 5048,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1016033,
+     "rank": 1,
+     "depth": 10,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 18831,
+     "qentries": 5224,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1040991,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 37785,
+     "qentries": 9805,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1040230,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 40200,
+     "qentries": 10346,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1085115,
+     "rank": 6,
+     "depth": 10,
+     "alpha": -77,
+     "beta": -76,
+     "score": -75,
+     "nodes": 24237,
+     "qentries": 7806,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1110453,
+     "rank": 1,
+     "depth": 7,
+     "alpha": -77,
+     "beta": -76,
+     "score": -75,
+     "nodes": 283,
+     "qentries": 67,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1111484,
+     "rank": 1,
+     "depth": 10,
+     "alpha": -77,
+     "beta": -8,
+     "score": -8,
+     "nodes": 41719,
+     "qentries": 13481,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1156993,
+     "rank": 1,
+     "depth": 8,
+     "alpha": -9,
+     "beta": -8,
+     "score": -8,
+     "nodes": 699,
+     "qentries": 166,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1159306,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -9,
+     "beta": -8,
+     "score": -8,
+     "nodes": 51998,
+     "qentries": 16089,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1159018,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -9,
+     "beta": -8,
+     "score": -8,
+     "nodes": 53119,
+     "qentries": 16348,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1435598,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -77,
+     "beta": 38,
+     "score": 38,
+     "nodes": 297852,
+     "qentries": 91762,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1808869,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 2115,
+     "qentries": 643,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1812436,
+     "rank": 1,
+     "depth": 12,
+     "alpha": 37,
+     "beta": 38,
+     "score": 38,
+     "nodes": 17201,
+     "qentries": 4483,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1830977,
+     "rank": 3,
+     "depth": 9,
+     "alpha": 37,
+     "beta": 38,
+     "score": 12,
+     "nodes": 687,
+     "qentries": 129,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1832562,
+     "rank": 3,
+     "depth": 12,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 12736,
+     "qentries": 2944,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1848296,
+     "rank": 3,
+     "depth": 12,
+     "alpha": -77,
+     "beta": 38,
+     "score": 38,
+     "nodes": 129649,
+     "qentries": 38120,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 1980556,
+     "rank": 4,
+     "depth": 7,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 577,
+     "qentries": 227,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 1981580,
+     "rank": 4,
+     "depth": 9,
+     "alpha": 37,
+     "beta": 38,
+     "score": 34,
+     "nodes": 1706,
+     "qentries": 641,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 1979575,
+     "rank": 2,
+     "depth": 8,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 3758,
+     "qentries": 1272,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 1992975,
+     "rank": 4,
+     "depth": 13,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 3873,
+     "qentries": 1080,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 1984945,
+     "rank": 2,
+     "depth": 12,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 13395,
+     "qentries": 4484,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 2018999,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 71601,
+     "qentries": 22340,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 2099910,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -77,
+     "beta": 38,
+     "score": 28,
+     "nodes": 519522,
+     "qentries": 153398,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 2018772,
+     "rank": 2,
+     "depth": 12,
+     "alpha": -77,
+     "beta": 38,
+     "score": 28,
+     "nodes": 627044,
+     "qentries": 186563,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "c4early",
+     "start": 2649783,
+     "rank": 32,
+     "depth": 7,
+     "alpha": -29,
+     "beta": -28,
+     "score": -57,
+     "nodes": 52,
+     "qentries": 2,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 2650025,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 27,
+     "beta": 28,
+     "score": 27,
+     "nodes": 186945,
+     "qentries": 51786,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 2649843,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 27,
+     "beta": 28,
+     "score": 27,
+     "nodes": 196954,
+     "qentries": 55429,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "c4early",
+     "start": 2850159,
+     "rank": 32,
+     "depth": 13,
+     "alpha": 27,
+     "beta": 28,
+     "score": 24,
+     "nodes": 2501,
+     "qentries": 592,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 2852922,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -77,
+     "beta": 28,
+     "score": 28,
+     "nodes": 517905,
+     "qentries": 144784,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 2852876,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -77,
+     "beta": 28,
+     "score": 28,
+     "nodes": 521960,
+     "qentries": 145756,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "castle",
+     "start": 3763985,
+     "rank": 1,
+     "depth": 9,
+     "alpha": 52,
+     "beta": 53,
+     "score": 31,
+     "nodes": 312,
+     "qentries": 24,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Nxe5",
+     "start": 3763983,
+     "rank": 1,
+     "depth": 7,
+     "alpha": 52,
+     "beta": 53,
+     "score": 31,
+     "nodes": 346,
+     "qentries": 24,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "c4early",
+     "start": 3764345,
+     "rank": 18,
+     "depth": 7,
+     "alpha": 52,
+     "beta": 53,
+     "score": 24,
+     "nodes": 2,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Rd8",
+     "start": 3765113,
+     "rank": 1,
+     "depth": 7,
+     "alpha": 50,
+     "beta": 51,
+     "score": -108,
+     "nodes": 14,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Kf2",
+     "start": 3767580,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 5,
+     "beta": 51,
+     "score": 0,
+     "nodes": 1233636,
+     "qentries": 349800,
+     "aborted": true
+    },
+    {
+     "iteration": 15,
+     "key": "Nd4",
+     "start": 3765345,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 5,
+     "beta": 51,
+     "score": 0,
+     "nodes": 1235871,
+     "qentries": 350608,
+     "aborted": true
+    }
+   ],
+   "bypass": [
+    [
+     10,
+     "Rd8",
+     "Internal",
+     102209
+    ],
+    [
+     10,
+     "Rd8",
+     "Null",
+     102209
+    ],
+    [
+     13,
+     "Rd8",
+     "Reduction",
+     659052
+    ],
+    [
+     13,
+     "Rd8",
+     "Null",
+     659053
+    ],
+    [
+     13,
+     "Nxe5",
+     "Internal",
+     680655
+    ],
+    [
+     13,
+     "castle",
+     "Reduction",
+     680775
+    ],
+    [
+     13,
+     "castle",
+     "Internal",
+     680776
+    ],
+    [
+     13,
+     "castle",
+     "Null",
+     680776
+    ],
+    [
+     13,
+     "c4early",
+     "Reduction",
+     683431
+    ],
+    [
+     13,
+     "c4early",
+     "Internal",
+     683432
+    ],
+    [
+     13,
+     "c4early",
+     "Null",
+     683432
+    ],
+    [
+     13,
+     "castle",
+     "Null",
+     683731
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     788670
+    ],
+    [
+     14,
+     "Rd8",
+     "Reduction",
+     794575
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1016166
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1040992
+    ],
+    [
+     14,
+     "Rd8",
+     "Reduction",
+     1085115
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1110454
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1156994
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1159307
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1808870
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Internal",
+     1830978
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1830978
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1832563
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1848297
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1869740
+    ],
+    [
+     14,
+     "Nd4",
+     "Internal",
+     1979576
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     1979576
+    ],
+    [
+     14,
+     "Kf2",
+     "Reduction",
+     1980556
+    ],
+    [
+     14,
+     "Kf2",
+     "Internal",
+     1980557
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     1980557
+    ],
+    [
+     14,
+     "Kf2",
+     "Reduction",
+     1981580
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     1981581
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     1984946
+    ],
+    [
+     14,
+     "Kf2",
+     "Reduction",
+     1992975
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     1992976
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     2018773
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     2019000
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     2099599
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     2099911
+    ],
+    [
+     14,
+     "c4early",
+     "Reduction",
+     2649783
+    ],
+    [
+     14,
+     "c4early",
+     "Table",
+     2649784
+    ],
+    [
+     14,
+     "c4early",
+     "Null",
+     2649784
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     2650026
+    ],
+    [
+     14,
+     "c4early",
+     "Reduction",
+     2850159
+    ],
+    [
+     14,
+     "c4early",
+     "Null",
+     2850160
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     2852923
+    ],
+    [
+     15,
+     "castle",
+     "Null",
+     3763986
+    ],
+    [
+     15,
+     "c4early",
+     "Reduction",
+     3764345
+    ],
+    [
+     15,
+     "c4early",
+     "Table",
+     3764346
+    ],
+    [
+     15,
+     "c4early",
+     "Null",
+     3764346
+    ],
+    [
+     15,
+     "Rd8",
+     "Null",
+     3765114
+    ],
+    [
+     15,
+     "Nd4",
+     "Null",
+     3765346
+    ],
+    [
+     15,
+     "Kf2",
+     "Null",
+     3767581
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 14,
+    "nodes": 3762906,
+    "score": -28,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "f3d4",
+     "f5g4",
+     "e1f2",
+     "a8e8",
+     "f2g1",
+     "e7c7",
+     "d2e1",
+     "c7c5",
+     "b2b5",
+     "c5c7",
+     "e1f2",
+     "c7c3",
+     "a1b1",
+     "a5b6",
+     "e2e3",
+     "e4e3",
+     "d4f3"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 10,
+     "key": "Rd8",
+     "start": 102208,
+     "rank": 4,
+     "depth": 5,
+     "alpha": 14,
+     "beta": 15,
+     "score": -35,
+     "nodes": 149,
+     "qentries": 40,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Rd8",
+     "start": 659052,
+     "rank": 4,
+     "depth": 6,
+     "alpha": -4,
+     "beta": -3,
+     "score": -35,
+     "nodes": 70,
+     "qentries": 3,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "castle",
+     "start": 680775,
+     "rank": 5,
+     "depth": 8,
+     "alpha": -49,
+     "beta": -48,
+     "score": -53,
+     "nodes": 1928,
+     "qentries": 677,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 680654,
+     "rank": 1,
+     "depth": 7,
+     "alpha": -49,
+     "beta": -48,
+     "score": -53,
+     "nodes": 2365,
+     "qentries": 811,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "c4early",
+     "start": 683431,
+     "rank": 24,
+     "depth": 7,
+     "alpha": -49,
+     "beta": -48,
+     "score": -57,
+     "nodes": 235,
+     "qentries": 50,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "castle",
+     "start": 683730,
+     "rank": 1,
+     "depth": 10,
+     "alpha": -49,
+     "beta": -48,
+     "score": -47,
+     "nodes": 13747,
+     "qentries": 4734,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 683684,
+     "rank": 1,
+     "depth": 8,
+     "alpha": -49,
+     "beta": -48,
+     "score": -47,
+     "nodes": 13897,
+     "qentries": 4739,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Rd8",
+     "start": 700330,
+     "rank": 3,
+     "depth": 8,
+     "alpha": -49,
+     "beta": -48,
+     "score": -52,
+     "nodes": 1844,
+     "qentries": 782,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 788669,
+     "rank": 1,
+     "depth": 8,
+     "alpha": -31,
+     "beta": -30,
+     "score": -30,
+     "nodes": 2796,
+     "qentries": 861,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 788666,
+     "rank": 1,
+     "depth": 6,
+     "alpha": -31,
+     "beta": -30,
+     "score": -30,
+     "nodes": 2841,
+     "qentries": 861,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 794575,
+     "rank": 5,
+     "depth": 8,
+     "alpha": -54,
+     "beta": -53,
+     "score": -62,
+     "nodes": 8244,
+     "qentries": 3107,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1016165,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 18265,
+     "qentries": 5048,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1016033,
+     "rank": 1,
+     "depth": 10,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 18831,
+     "qentries": 5224,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1040991,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 37785,
+     "qentries": 9805,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1040230,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 40200,
+     "qentries": 10346,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1085115,
+     "rank": 6,
+     "depth": 10,
+     "alpha": -77,
+     "beta": -76,
+     "score": -75,
+     "nodes": 24237,
+     "qentries": 7806,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1110453,
+     "rank": 1,
+     "depth": 7,
+     "alpha": -77,
+     "beta": -76,
+     "score": -75,
+     "nodes": 283,
+     "qentries": 67,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1111484,
+     "rank": 1,
+     "depth": 10,
+     "alpha": -77,
+     "beta": -8,
+     "score": -8,
+     "nodes": 41719,
+     "qentries": 13481,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1156993,
+     "rank": 1,
+     "depth": 8,
+     "alpha": -9,
+     "beta": -8,
+     "score": -8,
+     "nodes": 699,
+     "qentries": 166,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1159306,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -9,
+     "beta": -8,
+     "score": -8,
+     "nodes": 51998,
+     "qentries": 16089,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1159018,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -9,
+     "beta": -8,
+     "score": -8,
+     "nodes": 53119,
+     "qentries": 16348,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1435598,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -77,
+     "beta": 38,
+     "score": 38,
+     "nodes": 297852,
+     "qentries": 91762,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1808869,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 2115,
+     "qentries": 643,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1812436,
+     "rank": 1,
+     "depth": 12,
+     "alpha": 37,
+     "beta": 38,
+     "score": 38,
+     "nodes": 17201,
+     "qentries": 4483,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1830977,
+     "rank": 3,
+     "depth": 9,
+     "alpha": 37,
+     "beta": 38,
+     "score": 12,
+     "nodes": 687,
+     "qentries": 129,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1832562,
+     "rank": 3,
+     "depth": 12,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 12736,
+     "qentries": 2944,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1848296,
+     "rank": 3,
+     "depth": 12,
+     "alpha": -77,
+     "beta": 38,
+     "score": 38,
+     "nodes": 129649,
+     "qentries": 38120,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 1980556,
+     "rank": 4,
+     "depth": 7,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 577,
+     "qentries": 227,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 1981580,
+     "rank": 4,
+     "depth": 9,
+     "alpha": 37,
+     "beta": 38,
+     "score": 34,
+     "nodes": 1706,
+     "qentries": 641,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 1979575,
+     "rank": 2,
+     "depth": 8,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 3758,
+     "qentries": 1272,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 1992975,
+     "rank": 4,
+     "depth": 13,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 3873,
+     "qentries": 1080,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 1984945,
+     "rank": 2,
+     "depth": 12,
+     "alpha": 37,
+     "beta": 38,
+     "score": 37,
+     "nodes": 13395,
+     "qentries": 4484,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 2018999,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -77,
+     "beta": -76,
+     "score": -76,
+     "nodes": 71601,
+     "qentries": 22340,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 2099910,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -77,
+     "beta": 38,
+     "score": 28,
+     "nodes": 519522,
+     "qentries": 153398,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 2018772,
+     "rank": 2,
+     "depth": 12,
+     "alpha": -77,
+     "beta": 38,
+     "score": 28,
+     "nodes": 627044,
+     "qentries": 186563,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "c4early",
+     "start": 2649783,
+     "rank": 32,
+     "depth": 7,
+     "alpha": -29,
+     "beta": -28,
+     "score": -57,
+     "nodes": 52,
+     "qentries": 2,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 2650025,
+     "rank": 1,
+     "depth": 17,
+     "alpha": 27,
+     "beta": 28,
+     "score": 27,
+     "nodes": 186945,
+     "qentries": 51786,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 2649843,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 27,
+     "beta": 28,
+     "score": 27,
+     "nodes": 196954,
+     "qentries": 55429,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "c4early",
+     "start": 2850159,
+     "rank": 32,
+     "depth": 13,
+     "alpha": 27,
+     "beta": 28,
+     "score": 24,
+     "nodes": 2501,
+     "qentries": 592,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 2852922,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -77,
+     "beta": 28,
+     "score": 28,
+     "nodes": 517905,
+     "qentries": 144784,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 2852876,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -77,
+     "beta": 28,
+     "score": 28,
+     "nodes": 521960,
+     "qentries": 145756,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "castle",
+     "start": 3763985,
+     "rank": 1,
+     "depth": 9,
+     "alpha": 52,
+     "beta": 53,
+     "score": 31,
+     "nodes": 312,
+     "qentries": 24,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Nxe5",
+     "start": 3763983,
+     "rank": 1,
+     "depth": 7,
+     "alpha": 52,
+     "beta": 53,
+     "score": 31,
+     "nodes": 346,
+     "qentries": 24,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "c4early",
+     "start": 3764345,
+     "rank": 18,
+     "depth": 7,
+     "alpha": 52,
+     "beta": 53,
+     "score": 24,
+     "nodes": 2,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Rd8",
+     "start": 3765113,
+     "rank": 1,
+     "depth": 7,
+     "alpha": 50,
+     "beta": 51,
+     "score": -108,
+     "nodes": 14,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Kf2",
+     "start": 3767580,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 5,
+     "beta": 51,
+     "score": 51,
+     "nodes": 1407700,
+     "qentries": 392522,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Nd4",
+     "start": 3765345,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 5,
+     "beta": 51,
+     "score": 51,
+     "nodes": 1478074,
+     "qentries": 411787,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Rd8",
+     "start": 5243456,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 50,
+     "beta": 51,
+     "score": 51,
+     "nodes": 447401,
+     "qentries": 127526,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Re8",
+     "start": 5694457,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 50,
+     "beta": 51,
+     "score": 48,
+     "nodes": 6478,
+     "qentries": 1493,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Re8",
+     "start": 5703926,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 50,
+     "beta": 51,
+     "score": 48,
+     "nodes": 3190,
+     "qentries": 450,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Re8",
+     "start": 5710815,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 5,
+     "beta": 51,
+     "score": 51,
+     "nodes": 32916,
+     "qentries": 9661,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Nd4alt",
+     "start": 5780448,
+     "rank": 1,
+     "depth": 9,
+     "alpha": 50,
+     "beta": 51,
+     "score": 37,
+     "nodes": 642,
+     "qentries": 168,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Nd4alt",
+     "start": 5781122,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 50,
+     "beta": 51,
+     "score": 49,
+     "nodes": 49382,
+     "qentries": 13480,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "Nd4alt",
+     "start": 5833944,
+     "rank": 1,
+     "depth": 13,
+     "alpha": 5,
+     "beta": 51,
+     "score": 51,
+     "nodes": 180084,
+     "qentries": 48476,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "h5branch",
+     "start": 6014702,
+     "rank": 3,
+     "depth": 9,
+     "alpha": 50,
+     "beta": 51,
+     "score": 39,
+     "nodes": 776,
+     "qentries": 193,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "h5branch",
+     "start": 6020315,
+     "rank": 3,
+     "depth": 13,
+     "alpha": 50,
+     "beta": 51,
+     "score": 50,
+     "nodes": 8290,
+     "qentries": 3096,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "h5branch",
+     "start": 6067719,
+     "rank": 3,
+     "depth": 13,
+     "alpha": 5,
+     "beta": 51,
+     "score": 5,
+     "nodes": 13031,
+     "qentries": 4556,
+     "aborted": false
+    },
+    {
+     "iteration": 15,
+     "key": "h5branch",
+     "start": 6129774,
+     "rank": 3,
+     "depth": 13,
+     "alpha": -18,
+     "beta": 51,
+     "score": -18,
+     "nodes": 14691,
+     "qentries": 5063,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 6554642,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 32,
+     "beta": 33,
+     "score": 27,
+     "nodes": 544,
+     "qentries": 18,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 6554639,
+     "rank": 1,
+     "depth": 8,
+     "alpha": 32,
+     "beta": 33,
+     "score": 27,
+     "nodes": 615,
+     "qentries": 23,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 6555287,
+     "rank": 35,
+     "depth": 8,
+     "alpha": 32,
+     "beta": 33,
+     "score": 24,
+     "nodes": 7,
+     "qentries": 1,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 6556630,
+     "rank": 4,
+     "depth": 9,
+     "alpha": -23,
+     "beta": -22,
+     "score": -24,
+     "nodes": 1443,
+     "qentries": 338,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 6683105,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 26,
+     "beta": 27,
+     "score": 27,
+     "nodes": 620868,
+     "qentries": 176840,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 7304127,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 26,
+     "beta": 27,
+     "score": 27,
+     "nodes": 232432,
+     "qentries": 51110,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 7593771,
+     "rank": 34,
+     "depth": 9,
+     "alpha": 1,
+     "beta": 2,
+     "score": 2,
+     "nodes": 5725,
+     "qentries": 1579,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 7599866,
+     "rank": 1,
+     "depth": 19,
+     "alpha": 26,
+     "beta": 27,
+     "score": 27,
+     "nodes": 1262370,
+     "qentries": 325456,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 7599496,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 26,
+     "beta": 27,
+     "score": 27,
+     "nodes": 1273974,
+     "qentries": 327196,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "h5branch",
+     "start": 10168873,
+     "rank": 6,
+     "depth": 8,
+     "alpha": 4,
+     "beta": 5,
+     "score": -18,
+     "nodes": 12,
+     "qentries": 0,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Rd8",
+     "start": 10229450,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 49,
+     "beta": 50,
+     "score": 50,
+     "nodes": 297662,
+     "qentries": 89618,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nd4alt",
+     "start": 10571044,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 49,
+     "beta": 50,
+     "score": 50,
+     "nodes": 14364,
+     "qentries": 3129,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "c4early",
+     "start": 10586767,
+     "rank": 19,
+     "depth": 8,
+     "alpha": 2,
+     "beta": 3,
+     "score": 6,
+     "nodes": 1086,
+     "qentries": 193,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "castle",
+     "start": 10587977,
+     "rank": 1,
+     "depth": 18,
+     "alpha": 49,
+     "beta": 50,
+     "score": 50,
+     "nodes": 175766,
+     "qentries": 43205,
+     "aborted": false
+    },
+    {
+     "iteration": 16,
+     "key": "Nxe5",
+     "start": 10587853,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 49,
+     "beta": 50,
+     "score": 50,
+     "nodes": 178136,
+     "qentries": 43425,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     10,
+     "Rd8",
+     "Internal",
+     102209
+    ],
+    [
+     10,
+     "Rd8",
+     "Null",
+     102209
+    ],
+    [
+     13,
+     "Rd8",
+     "Reduction",
+     659052
+    ],
+    [
+     13,
+     "Rd8",
+     "Null",
+     659053
+    ],
+    [
+     13,
+     "Nxe5",
+     "Internal",
+     680655
+    ],
+    [
+     13,
+     "castle",
+     "Reduction",
+     680775
+    ],
+    [
+     13,
+     "castle",
+     "Internal",
+     680776
+    ],
+    [
+     13,
+     "castle",
+     "Null",
+     680776
+    ],
+    [
+     13,
+     "c4early",
+     "Reduction",
+     683431
+    ],
+    [
+     13,
+     "c4early",
+     "Internal",
+     683432
+    ],
+    [
+     13,
+     "c4early",
+     "Null",
+     683432
+    ],
+    [
+     13,
+     "castle",
+     "Null",
+     683731
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     788670
+    ],
+    [
+     14,
+     "Rd8",
+     "Reduction",
+     794575
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1016166
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1040992
+    ],
+    [
+     14,
+     "Rd8",
+     "Reduction",
+     1085115
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1110454
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1156994
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1159307
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1808870
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Internal",
+     1830978
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1830978
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1832563
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1848297
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1869740
+    ],
+    [
+     14,
+     "Nd4",
+     "Internal",
+     1979576
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     1979576
+    ],
+    [
+     14,
+     "Kf2",
+     "Reduction",
+     1980556
+    ],
+    [
+     14,
+     "Kf2",
+     "Internal",
+     1980557
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     1980557
+    ],
+    [
+     14,
+     "Kf2",
+     "Reduction",
+     1981580
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     1981581
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     1984946
+    ],
+    [
+     14,
+     "Kf2",
+     "Reduction",
+     1992975
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     1992976
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     2018773
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     2019000
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     2099599
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     2099911
+    ],
+    [
+     14,
+     "c4early",
+     "Reduction",
+     2649783
+    ],
+    [
+     14,
+     "c4early",
+     "Table",
+     2649784
+    ],
+    [
+     14,
+     "c4early",
+     "Null",
+     2649784
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     2650026
+    ],
+    [
+     14,
+     "c4early",
+     "Reduction",
+     2850159
+    ],
+    [
+     14,
+     "c4early",
+     "Null",
+     2850160
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     2852923
+    ],
+    [
+     15,
+     "castle",
+     "Null",
+     3763986
+    ],
+    [
+     15,
+     "c4early",
+     "Reduction",
+     3764345
+    ],
+    [
+     15,
+     "c4early",
+     "Table",
+     3764346
+    ],
+    [
+     15,
+     "c4early",
+     "Null",
+     3764346
+    ],
+    [
+     15,
+     "Rd8",
+     "Null",
+     3765114
+    ],
+    [
+     15,
+     "Nd4",
+     "Null",
+     3765346
+    ],
+    [
+     15,
+     "Kf2",
+     "Null",
+     3767581
+    ],
+    [
+     15,
+     "Rd8",
+     "Null",
+     5243457
+    ],
+    [
+     15,
+     "Re8",
+     "Table",
+     5703927
+    ],
+    [
+     15,
+     "Nd4alt",
+     "Null",
+     5780449
+    ],
+    [
+     15,
+     "Nd4alt",
+     "Null",
+     5781123
+    ],
+    [
+     15,
+     "Nd4alt",
+     "Null",
+     5833945
+    ],
+    [
+     15,
+     "h5branch",
+     "Internal",
+     6014703
+    ],
+    [
+     15,
+     "h5branch",
+     "Null",
+     6014703
+    ],
+    [
+     15,
+     "h5branch",
+     "Null",
+     6020316
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     6554643
+    ],
+    [
+     16,
+     "c4early",
+     "Reduction",
+     6555287
+    ],
+    [
+     16,
+     "c4early",
+     "Table",
+     6555288
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     6555288
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     6556630
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     6683106
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     7304128
+    ],
+    [
+     16,
+     "c4early",
+     "Reduction",
+     7593771
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     7593772
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     7599867
+    ],
+    [
+     16,
+     "h5branch",
+     "Reduction",
+     10168873
+    ],
+    [
+     16,
+     "h5branch",
+     "Table",
+     10168874
+    ],
+    [
+     16,
+     "Rd8",
+     "Null",
+     10229451
+    ],
+    [
+     16,
+     "Nd4alt",
+     "Null",
+     10571045
+    ],
+    [
+     16,
+     "c4early",
+     "Reduction",
+     10586767
+    ],
+    [
+     16,
+     "c4early",
+     "Null",
+     10586768
+    ],
+    [
+     16,
+     "castle",
+     "Null",
+     10587978
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 11639851,
+    "score": -28,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8c7",
+     "e2e4",
+     "c8g4",
+     "f1e2",
+     "g4e2",
+     "e1e2",
+     "h7h6",
+     "g5h3",
+     "a8d8",
+     "h3f2",
+     "c7c4",
+     "e2f3",
+     "a5b6",
+     "a1e1",
+     "b6f2",
+     "f3f2",
+     "d8d3"
+    ]
+   }
+  }
+ },
+ {
+  "group": "B7",
+  "policy": "d6",
+  "first": 1,
+  "targets": [
+   "c4",
+   "Bg5",
+   "Nd4",
+   "Nxe5",
+   "Nd4alt",
+   "c4early",
+   "Rc1",
+   "Nxf5",
+   "castle",
+   "Kf2",
+   "Rd8",
+   "h5branch",
+   "Re8"
+  ],
+  "fixed": {
+   "events": [
+    {
+     "iteration": 10,
+     "key": "Rd8",
+     "start": 102208,
+     "rank": 4,
+     "depth": 7,
+     "alpha": 14,
+     "beta": 15,
+     "score": 3,
+     "nodes": 753,
+     "qentries": 363,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "castle",
+     "start": 1032864,
+     "rank": 5,
+     "depth": 10,
+     "alpha": 19,
+     "beta": 20,
+     "score": 18,
+     "nodes": 8718,
+     "qentries": 2918,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 1032761,
+     "rank": 1,
+     "depth": 7,
+     "alpha": 19,
+     "beta": 20,
+     "score": 18,
+     "nodes": 9339,
+     "qentries": 3185,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "c4early",
+     "start": 1042122,
+     "rank": 24,
+     "depth": 7,
+     "alpha": 19,
+     "beta": 20,
+     "score": -2,
+     "nodes": 111,
+     "qentries": 8,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 1142768,
+     "rank": 1,
+     "depth": 7,
+     "alpha": -89,
+     "beta": -88,
+     "score": -86,
+     "nodes": 1622,
+     "qentries": 403,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1186505,
+     "rank": 2,
+     "depth": 11,
+     "alpha": -60,
+     "beta": -59,
+     "score": -59,
+     "nodes": 31903,
+     "qentries": 10306,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1221604,
+     "rank": 1,
+     "depth": 9,
+     "alpha": -60,
+     "beta": -59,
+     "score": -12,
+     "nodes": 1056,
+     "qentries": 331,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1222947,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -60,
+     "beta": -59,
+     "score": -59,
+     "nodes": 115804,
+     "qentries": 32625,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1341579,
+     "rank": 1,
+     "depth": 11,
+     "alpha": -60,
+     "beta": -59,
+     "score": -47,
+     "nodes": 2592,
+     "qentries": 954,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1345726,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -60,
+     "beta": -59,
+     "score": -59,
+     "nodes": 86286,
+     "qentries": 25679,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1443744,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -60,
+     "beta": -14,
+     "score": -14,
+     "nodes": 343317,
+     "qentries": 101872,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1794360,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 5586,
+     "qentries": 1942,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1800375,
+     "rank": 3,
+     "depth": 12,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 23655,
+     "qentries": 6860,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 1824106,
+     "rank": 2,
+     "depth": 11,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 10549,
+     "qentries": 2901,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1839267,
+     "rank": 4,
+     "depth": 12,
+     "alpha": -90,
+     "beta": -89,
+     "score": -89,
+     "nodes": 32543,
+     "qentries": 7858,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1907093,
+     "rank": 2,
+     "depth": 20,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 637235,
+     "qentries": 161470,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1838908,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 714377,
+     "qentries": 182024,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 2798888,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -60,
+     "beta": 9,
+     "score": 9,
+     "nodes": 281838,
+     "qentries": 78739,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 3080873,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 24951,
+     "qentries": 6327,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 3115863,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 18597,
+     "qentries": 5200,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3138394,
+     "rank": 2,
+     "depth": 10,
+     "alpha": 8,
+     "beta": 9,
+     "score": 7,
+     "nodes": 12494,
+     "qentries": 3981,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3153791,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 8,
+     "beta": 9,
+     "score": 8,
+     "nodes": 14007,
+     "qentries": 4415,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 3134465,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 8,
+     "beta": 9,
+     "score": 8,
+     "nodes": 36260,
+     "qentries": 12163,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 3171191,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 8,
+     "beta": 9,
+     "score": 8,
+     "nodes": 188117,
+     "qentries": 56366,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3363746,
+     "rank": 3,
+     "depth": 8,
+     "alpha": 36,
+     "beta": 37,
+     "score": 8,
+     "nodes": 233,
+     "qentries": 107,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3364105,
+     "rank": 3,
+     "depth": 10,
+     "alpha": 36,
+     "beta": 37,
+     "score": 8,
+     "nodes": 970,
+     "qentries": 352,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 3363384,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -60,
+     "beta": 9,
+     "score": 9,
+     "nodes": 95112,
+     "qentries": 28026,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "c4early",
+     "start": 3458782,
+     "rank": 33,
+     "depth": 9,
+     "alpha": -35,
+     "beta": -34,
+     "score": -39,
+     "nodes": 1659,
+     "qentries": 621,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 3461622,
+     "rank": 1,
+     "depth": 21,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 751124,
+     "qentries": 173754,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 3460448,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 755971,
+     "qentries": 174712,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 4329803,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -60,
+     "beta": 55,
+     "score": 0,
+     "nodes": 671413,
+     "qentries": 206382,
+     "aborted": true
+    }
+   ],
+   "bypass": [
+    [
+     10,
+     "Rd8",
+     "Internal",
+     102209
+    ],
+    [
+     10,
+     "Rd8",
+     "Null",
+     102209
+    ],
+    [
+     13,
+     "Nxe5",
+     "Internal",
+     1032762
+    ],
+    [
+     13,
+     "castle",
+     "Reduction",
+     1032864
+    ],
+    [
+     13,
+     "castle",
+     "Internal",
+     1032865
+    ],
+    [
+     13,
+     "castle",
+     "Null",
+     1032865
+    ],
+    [
+     13,
+     "c4early",
+     "Internal",
+     1042123
+    ],
+    [
+     13,
+     "c4early",
+     "Null",
+     1042123
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1221605
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1341580
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1794361
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Internal",
+     1800376
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1800376
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     1824107
+    ],
+    [
+     14,
+     "castle",
+     "Reduction",
+     1839267
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1907094
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     3080874
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Internal",
+     3115864
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     3115864
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     3134466
+    ],
+    [
+     14,
+     "Kf2",
+     "Internal",
+     3138395
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3138395
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3153792
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     3171192
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     3363385
+    ],
+    [
+     14,
+     "Kf2",
+     "Table",
+     3363747
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3363747
+    ],
+    [
+     14,
+     "Kf2",
+     "Table",
+     3364106
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3364106
+    ],
+    [
+     14,
+     "c4early",
+     "Reduction",
+     3458782
+    ],
+    [
+     14,
+     "c4early",
+     "Null",
+     3458783
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     3461623
+    ]
+   ],
+   "references": [],
+   "total": 5001216,
+   "root": {
+    "depth": 13,
+    "nodes": 1157247,
+    "score": 37,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "c2b2",
+     "c8g4",
+     "e1c1",
+     "a8d8",
+     "c3c4",
+     "a5d2",
+     "d1d2",
+     "d8d2",
+     "c1d2"
+    ]
+   }
+  },
+  "matched": {
+   "events": [
+    {
+     "iteration": 10,
+     "key": "Rd8",
+     "start": 102208,
+     "rank": 4,
+     "depth": 7,
+     "alpha": 14,
+     "beta": 15,
+     "score": 3,
+     "nodes": 753,
+     "qentries": 363,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "castle",
+     "start": 1032864,
+     "rank": 5,
+     "depth": 10,
+     "alpha": 19,
+     "beta": 20,
+     "score": 18,
+     "nodes": 8718,
+     "qentries": 2918,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 1032761,
+     "rank": 1,
+     "depth": 7,
+     "alpha": 19,
+     "beta": 20,
+     "score": 18,
+     "nodes": 9339,
+     "qentries": 3185,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "c4early",
+     "start": 1042122,
+     "rank": 24,
+     "depth": 7,
+     "alpha": 19,
+     "beta": 20,
+     "score": -2,
+     "nodes": 111,
+     "qentries": 8,
+     "aborted": false
+    },
+    {
+     "iteration": 13,
+     "key": "Nxe5",
+     "start": 1142768,
+     "rank": 1,
+     "depth": 7,
+     "alpha": -89,
+     "beta": -88,
+     "score": -86,
+     "nodes": 1622,
+     "qentries": 403,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1186505,
+     "rank": 2,
+     "depth": 11,
+     "alpha": -60,
+     "beta": -59,
+     "score": -59,
+     "nodes": 31903,
+     "qentries": 10306,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1221604,
+     "rank": 1,
+     "depth": 9,
+     "alpha": -60,
+     "beta": -59,
+     "score": -12,
+     "nodes": 1056,
+     "qentries": 331,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1222947,
+     "rank": 1,
+     "depth": 13,
+     "alpha": -60,
+     "beta": -59,
+     "score": -59,
+     "nodes": 115804,
+     "qentries": 32625,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1341579,
+     "rank": 1,
+     "depth": 11,
+     "alpha": -60,
+     "beta": -59,
+     "score": -47,
+     "nodes": 2592,
+     "qentries": 954,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1345726,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -60,
+     "beta": -59,
+     "score": -59,
+     "nodes": 86286,
+     "qentries": 25679,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 1443744,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -60,
+     "beta": -14,
+     "score": -14,
+     "nodes": 343317,
+     "qentries": 101872,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 1794360,
+     "rank": 1,
+     "depth": 12,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 5586,
+     "qentries": 1942,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 1800375,
+     "rank": 3,
+     "depth": 12,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 23655,
+     "qentries": 6860,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 1824106,
+     "rank": 2,
+     "depth": 11,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 10549,
+     "qentries": 2901,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1839267,
+     "rank": 4,
+     "depth": 12,
+     "alpha": -90,
+     "beta": -89,
+     "score": -89,
+     "nodes": 32543,
+     "qentries": 7858,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 1907093,
+     "rank": 2,
+     "depth": 20,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 637235,
+     "qentries": 161470,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 1838908,
+     "rank": 1,
+     "depth": 16,
+     "alpha": -15,
+     "beta": -14,
+     "score": -14,
+     "nodes": 714377,
+     "qentries": 182024,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 2798888,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -60,
+     "beta": 9,
+     "score": 9,
+     "nodes": 281838,
+     "qentries": 78739,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 3080873,
+     "rank": 1,
+     "depth": 15,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 24951,
+     "qentries": 6327,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 3115863,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 18597,
+     "qentries": 5200,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3138394,
+     "rank": 2,
+     "depth": 10,
+     "alpha": 8,
+     "beta": 9,
+     "score": 7,
+     "nodes": 12494,
+     "qentries": 3981,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3153791,
+     "rank": 2,
+     "depth": 14,
+     "alpha": 8,
+     "beta": 9,
+     "score": 8,
+     "nodes": 14007,
+     "qentries": 4415,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 3134465,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 8,
+     "beta": 9,
+     "score": 8,
+     "nodes": 36260,
+     "qentries": 12163,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 3171191,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 8,
+     "beta": 9,
+     "score": 8,
+     "nodes": 188117,
+     "qentries": 56366,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3363746,
+     "rank": 3,
+     "depth": 8,
+     "alpha": 36,
+     "beta": 37,
+     "score": 8,
+     "nodes": 233,
+     "qentries": 107,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Kf2",
+     "start": 3364105,
+     "rank": 3,
+     "depth": 10,
+     "alpha": 36,
+     "beta": 37,
+     "score": 8,
+     "nodes": 970,
+     "qentries": 352,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 3363384,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -60,
+     "beta": 9,
+     "score": 9,
+     "nodes": 95112,
+     "qentries": 28026,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "c4early",
+     "start": 3458782,
+     "rank": 33,
+     "depth": 9,
+     "alpha": -35,
+     "beta": -34,
+     "score": -39,
+     "nodes": 1659,
+     "qentries": 621,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 3461622,
+     "rank": 1,
+     "depth": 21,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 751124,
+     "qentries": 173754,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 3460448,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 8,
+     "beta": 9,
+     "score": 9,
+     "nodes": 755971,
+     "qentries": 174712,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Rd8",
+     "start": 4329803,
+     "rank": 1,
+     "depth": 15,
+     "alpha": -60,
+     "beta": 55,
+     "score": 55,
+     "nodes": 716520,
+     "qentries": 218592,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Re8",
+     "start": 5089355,
+     "rank": 1,
+     "depth": 12,
+     "alpha": 54,
+     "beta": 55,
+     "score": 55,
+     "nodes": 9631,
+     "qentries": 2116,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 5099237,
+     "rank": 1,
+     "depth": 11,
+     "alpha": 54,
+     "beta": 55,
+     "score": 53,
+     "nodes": 427,
+     "qentries": 91,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4",
+     "start": 5099740,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 54,
+     "beta": 55,
+     "score": 54,
+     "nodes": 10768,
+     "qentries": 2933,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 5119948,
+     "rank": 1,
+     "depth": 10,
+     "alpha": 54,
+     "beta": 55,
+     "score": 54,
+     "nodes": 3017,
+     "qentries": 623,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 5123060,
+     "rank": 1,
+     "depth": 14,
+     "alpha": 54,
+     "beta": 55,
+     "score": 54,
+     "nodes": 73851,
+     "qentries": 18821,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nd4alt",
+     "start": 5202199,
+     "rank": 1,
+     "depth": 14,
+     "alpha": -60,
+     "beta": 55,
+     "score": 55,
+     "nodes": 161811,
+     "qentries": 43154,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "c4early",
+     "start": 5368713,
+     "rank": 32,
+     "depth": 9,
+     "alpha": -12,
+     "beta": -11,
+     "score": -39,
+     "nodes": 150,
+     "qentries": 11,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "castle",
+     "start": 5369855,
+     "rank": 1,
+     "depth": 21,
+     "alpha": 54,
+     "beta": 55,
+     "score": 55,
+     "nodes": 866484,
+     "qentries": 217007,
+     "aborted": false
+    },
+    {
+     "iteration": 14,
+     "key": "Nxe5",
+     "start": 5368868,
+     "rank": 1,
+     "depth": 16,
+     "alpha": 54,
+     "beta": 55,
+     "score": 55,
+     "nodes": 875893,
+     "qentries": 219129,
+     "aborted": false
+    }
+   ],
+   "bypass": [
+    [
+     10,
+     "Rd8",
+     "Internal",
+     102209
+    ],
+    [
+     10,
+     "Rd8",
+     "Null",
+     102209
+    ],
+    [
+     13,
+     "Nxe5",
+     "Internal",
+     1032762
+    ],
+    [
+     13,
+     "castle",
+     "Reduction",
+     1032864
+    ],
+    [
+     13,
+     "castle",
+     "Internal",
+     1032865
+    ],
+    [
+     13,
+     "castle",
+     "Null",
+     1032865
+    ],
+    [
+     13,
+     "c4early",
+     "Internal",
+     1042123
+    ],
+    [
+     13,
+     "c4early",
+     "Null",
+     1042123
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1221605
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1341580
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     1794361
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Internal",
+     1800376
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     1800376
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     1824107
+    ],
+    [
+     14,
+     "castle",
+     "Reduction",
+     1839267
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     1907094
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     3080874
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Internal",
+     3115864
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     3115864
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     3134466
+    ],
+    [
+     14,
+     "Kf2",
+     "Internal",
+     3138395
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3138395
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3153792
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     3171192
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     3363385
+    ],
+    [
+     14,
+     "Kf2",
+     "Table",
+     3363747
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3363747
+    ],
+    [
+     14,
+     "Kf2",
+     "Table",
+     3364106
+    ],
+    [
+     14,
+     "Kf2",
+     "Null",
+     3364106
+    ],
+    [
+     14,
+     "c4early",
+     "Reduction",
+     3458782
+    ],
+    [
+     14,
+     "c4early",
+     "Null",
+     3458783
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     3461623
+    ],
+    [
+     14,
+     "Re8",
+     "Internal",
+     5089356
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     5099238
+    ],
+    [
+     14,
+     "Nd4",
+     "Null",
+     5099741
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Internal",
+     5119949
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     5119949
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     5123061
+    ],
+    [
+     14,
+     "Nd4alt",
+     "Null",
+     5202200
+    ],
+    [
+     14,
+     "c4early",
+     "Reduction",
+     5368713
+    ],
+    [
+     14,
+     "c4early",
+     "Table",
+     5368714
+    ],
+    [
+     14,
+     "c4early",
+     "Null",
+     5368714
+    ],
+    [
+     14,
+     "castle",
+     "Null",
+     5369856
+    ]
+   ],
+   "references": [],
+   "root": {
+    "depth": 16,
+    "nodes": 9260828,
+    "score": -21,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8c7",
+     "e2e4",
+     "e5c5",
+     "f1e2",
+     "c5c3",
+     "c2a4",
+     "c3c1",
+     "a1c1",
+     "c7c1",
+     "e1f2",
+     "a5b6",
+     "f2f3",
+     "c8g4",
+     "f3g4",
+     "c1d2"
+    ]
+   }
+  }
+ }
+]

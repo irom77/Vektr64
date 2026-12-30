@@ -1,0 +1,8313 @@
+{
+ "inputs": {
+  "positions.jsonl": "667146863f2070b1adff219679e587fd5c36396cd2dd48138c066c151cd109ba",
+  "paths.json": "cf80fabd86b8150470e3381a8a69e7af2756fead8027592835cac6d5c3830d9b",
+  "champ.vknn": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245"
+ },
+ "trace": "60e26d3b75c1e1d20b2e6a25456162a21ca0e4520aae2abf28bf883d745d3ebf",
+ "plain": "7e5a05ad56356caba43bf1fa55e9c2d6f6eb410990634fae95dc9e4baf72b633",
+ "rows": [
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "base"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -140,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -17,
+     "beta": -16,
+     "score": 140,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2373
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677508,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "base+mate"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -140,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -17,
+     "beta": -16,
+     "score": 140,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2373
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677508,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "base+full"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -140,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -17,
+     "beta": -16,
+     "score": 140,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2373
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677508,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "rfp"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 16,
+     "entries": 1,
+     "hits": 0,
+     "score": -91,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -17,
+     "beta": -16,
+     "score": 91,
+     "bound": "lower",
+     "nodes": 16,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2388
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677523,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "rfp+mate"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 6,
+     "entries": 1,
+     "hits": 1,
+     "score": -91,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -17,
+     "beta": -16,
+     "score": 91,
+     "bound": "lower",
+     "nodes": 6,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2378
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677513,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "rfp+full"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 16,
+     "entries": 1,
+     "hits": 1,
+     "score": -91,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -17,
+     "beta": -16,
+     "score": 91,
+     "bound": "lower",
+     "nodes": 16,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2388
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677523,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 149,
+     "entries": 59,
+     "hits": 0,
+     "score": 9,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 5,
+     "alpha": -17,
+     "beta": -16,
+     "score": -9,
+     "bound": "lower",
+     "nodes": 149,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2521
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677547,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+mate"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 149,
+     "entries": 59,
+     "hits": 2,
+     "score": 9,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 5,
+     "alpha": -17,
+     "beta": -16,
+     "score": -9,
+     "bound": "lower",
+     "nodes": 149,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2521
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677547,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+full"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 937,
+     "entries": 59,
+     "hits": 59,
+     "score": 15,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 5,
+     "alpha": -17,
+     "beta": -16,
+     "score": -15,
+     "bound": "lower",
+     "nodes": 937,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 3309
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4678335,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+rfp"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 149,
+     "entries": 59,
+     "hits": 0,
+     "score": 9,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 5,
+     "alpha": -17,
+     "beta": -16,
+     "score": -9,
+     "bound": "lower",
+     "nodes": 149,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2521
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677547,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+rfp+mate"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 149,
+     "entries": 59,
+     "hits": 2,
+     "score": 9,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 5,
+     "alpha": -17,
+     "beta": -16,
+     "score": -9,
+     "bound": "lower",
+     "nodes": 149,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2521
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677547,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+rfp+full"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 937,
+     "entries": 59,
+     "hits": 59,
+     "score": 15,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 5,
+     "alpha": -17,
+     "beta": -16,
+     "score": -15,
+     "bound": "lower",
+     "nodes": 937,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 3309
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4678335,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "wide"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -140,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -17,
+     "beta": -16,
+     "score": 140,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2373
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677508,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+wide"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 248,
+     "entries": 127,
+     "hits": 0,
+     "score": 9,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 5,
+     "alpha": -23,
+     "beta": -16,
+     "score": -9,
+     "bound": "lower",
+     "nodes": 248,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2620
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677646,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+d1"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 285,
+     "entries": 83,
+     "hits": 0,
+     "score": 16,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 6,
+     "alpha": -17,
+     "beta": -16,
+     "score": -16,
+     "bound": "lower",
+     "nodes": 285,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2657
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4676972,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+d2"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 286,
+     "entries": 83,
+     "hits": 0,
+     "score": 16,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 7,
+     "alpha": -17,
+     "beta": -16,
+     "score": -16,
+     "bound": "lower",
+     "nodes": 286,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2658
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4676973,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -23
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+d2+full"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 10971,
+     "entries": 498,
+     "hits": 498,
+     "score": 23,
+     "bound": "lower",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 7,
+     "alpha": -17,
+     "beta": -16,
+     "score": -17,
+     "bound": "upper",
+     "nodes": 9453
+    },
+    {
+     "depth": 7,
+     "alpha": -23,
+     "beta": -16,
+     "score": -23,
+     "bound": "upper",
+     "nodes": 1518
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "lower",
+    "score": 23,
+    "nodes": 13324
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4691500,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7f6",
+     "f3d4",
+     "f6e5"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+d4"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 611,
+     "entries": 160,
+     "hits": 0,
+     "score": 16,
+     "bound": "upper",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 9,
+     "alpha": -17,
+     "beta": -16,
+     "score": -16,
+     "bound": "lower",
+     "nodes": 611,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 16,
+    "nodes": 2983
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4677546,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7c5",
+     "f3d4",
+     "c5e5",
+     "e1f2",
+     "a5b6",
+     "e2e3",
+     "d8d6"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -26
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+d6"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 6661,
+     "entries": 1830,
+     "hits": 0,
+     "score": 26,
+     "bound": "lower",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 11,
+     "alpha": -17,
+     "beta": -16,
+     "score": -26,
+     "bound": "upper",
+     "nodes": 6661
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "lower",
+    "score": 26,
+    "nodes": 9014
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4687317,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7f6",
+     "f3d4",
+     "f6e5"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     14,
+     "e7c5",
+     -16,
+     "exact",
+     -23
+    ],
+    [
+     13,
+     "g2g3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     12,
+     "h7g6",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     11,
+     "h5g6",
+     16,
+     "exact",
+     16
+    ],
+    [
+     10,
+     "a8d8",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     9,
+     "h4h5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     8,
+     "e5e4",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     7,
+     "c2b2",
+     16,
+     "exact",
+     16
+    ],
+    [
+     6,
+     "c8f5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     5,
+     "g5f3",
+     16,
+     "exact",
+     16
+    ],
+    [
+     4,
+     "d8e7",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     3,
+     "h2h4",
+     16,
+     "exact",
+     16
+    ],
+    [
+     2,
+     "e8e5",
+     -16,
+     "exact",
+     -16
+    ],
+    [
+     1,
+     "f4e5",
+     16,
+     "exact",
+     16
+    ],
+    [
+     0,
+     "c6e5",
+     -16,
+     "exact",
+     -16
+    ]
+   ],
+   "game": "iapMXt4j",
+   "modes": {
+    "c3c4": "lmr+d8"
+   },
+   "moves": {
+    "c3c4": {
+     "start": 4084493,
+     "nodes": 26804,
+     "entries": 5460,
+     "hits": 0,
+     "score": 23,
+     "bound": "lower",
+     "alpha": 16
+    }
+   },
+   "target_children": [
+    {
+     "depth": 13,
+     "alpha": -17,
+     "beta": -16,
+     "score": -19,
+     "bound": "upper",
+     "nodes": 13067
+    },
+    {
+     "depth": 13,
+     "alpha": -23,
+     "beta": -16,
+     "score": -23,
+     "bound": "upper",
+     "nodes": 13737
+    }
+   ],
+   "bypass": [
+    "Reduction"
+   ],
+   "fork": {
+    "bound": "lower",
+    "score": 23,
+    "nodes": 29157
+   },
+   "root": {
+    "depth": 16,
+    "nodes": 4708800,
+    "score": -16,
+    "pv": [
+     "c6e5",
+     "f4e5",
+     "e8e5",
+     "h2h4",
+     "d8e7",
+     "g5f3",
+     "c8f5",
+     "c2b2",
+     "e5e4",
+     "h4h5",
+     "a8d8",
+     "h5g6",
+     "h7g6",
+     "g2g3",
+     "e7f6",
+     "f3d4",
+     "f6e5"
+    ]
+   },
+   "total": 5001216
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "base"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 1,
+     "entries": 1,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -89,
+     "beta": -88,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 71
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170795,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "full"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 54,
+     "entries": 1,
+     "hits": 1,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -89,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 54
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 124
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170848,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d1"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 1,
+     "alpha": -89,
+     "beta": -88,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 71
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170795,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d2"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -89,
+     "beta": -88,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 71
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170795,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "full",
+    "f5g7": "base"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 69,
+     "entries": 1,
+     "hits": 1,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164609,
+     "nodes": 1,
+     "entries": 1,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -102,
+     "beta": -101,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 136
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171555,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "full",
+    "f5g7": "full"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 69,
+     "entries": 1,
+     "hits": 1,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164609,
+     "nodes": 54,
+     "entries": 1,
+     "hits": 1,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -102,
+     "beta": -101,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 54
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 189
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171608,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "full",
+    "f5g7": "d1"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 69,
+     "entries": 1,
+     "hits": 1,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164609,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 1,
+     "alpha": -102,
+     "beta": -101,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 136
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171555,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "full",
+    "f5g7": "d2"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 69,
+     "entries": 1,
+     "hits": 1,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164609,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -102,
+     "beta": -101,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 136
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171555,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d1",
+    "f5g7": "base"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 72,
+     "entries": 44,
+     "hits": 0,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164612,
+     "nodes": 1,
+     "entries": 1,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -102,
+     "beta": -101,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 139
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171558,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7",
+     "d5d3"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d1",
+    "f5g7": "full"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 72,
+     "entries": 44,
+     "hits": 0,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164612,
+     "nodes": 54,
+     "entries": 1,
+     "hits": 1,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -102,
+     "beta": -101,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 54
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 192
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171611,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7",
+     "d5d3"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d1",
+    "f5g7": "d1"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 72,
+     "entries": 44,
+     "hits": 0,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164612,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 1,
+     "alpha": -102,
+     "beta": -101,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 139
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171558,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7",
+     "d5d3"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     9,
+     "f2f3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     8,
+     "d8d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     7,
+     "a1d1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     6,
+     "d6b8",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     5,
+     "g1h1",
+     101,
+     "exact",
+     101
+    ],
+    [
+     4,
+     "d5f4",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     3,
+     "d4f5",
+     101,
+     "exact",
+     101
+    ],
+    [
+     2,
+     "f6d5",
+     -101,
+     "exact",
+     -101
+    ],
+    [
+     1,
+     "g2h3",
+     101,
+     "exact",
+     101
+    ],
+    [
+     0,
+     "g4h3",
+     -101,
+     "exact",
+     -101
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d1",
+    "f5g7": "d2"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 72,
+     "entries": 44,
+     "hits": 0,
+     "score": 101,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164612,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 101
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -102,
+     "beta": -101,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 101,
+    "nodes": 139
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171558,
+    "score": -101,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7",
+     "d5d3"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "base"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 1,
+     "entries": 1,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -71,
+     "beta": -70,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 254
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 204211,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "full"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 50,
+     "entries": 1,
+     "hits": 1,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -71,
+     "beta": -70,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 50
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 303
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 204260,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d1"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 1,
+     "alpha": -71,
+     "beta": -70,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 254
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 204211,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d2"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 1,
+     "entries": 0,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -71,
+     "beta": -70,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1,
+     "stop": "reverse_futility"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 254
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 204211,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "wide"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 1,
+     "entries": 1,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -139,
+     "beta": -88,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 71
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170795,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "wide+full"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 60,
+     "entries": 1,
+     "hits": 1,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -139,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 60
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 130
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170854,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "wide+d2"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 139,
+     "entries": 50,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -139,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 139,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 209
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170933,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "mate"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 1,
+     "entries": 1,
+     "hits": 0,
+     "score": -19,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 0,
+     "alpha": -89,
+     "beta": -88,
+     "score": 19,
+     "bound": "lower",
+     "nodes": 1
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 71
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170795,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d1+rfp"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 73,
+     "entries": 37,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 1,
+     "alpha": -89,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 73,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 143
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170867,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d2+rfp"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 90,
+     "entries": 13,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -89,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 90,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 160
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 170884,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d2+rfp+full"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 466,
+     "entries": 14,
+     "hits": 14,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -89,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 466,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 536
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171260,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d4"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 209,
+     "entries": 62,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 4,
+     "alpha": -89,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 209,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 279
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171003,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d6"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 358,
+     "entries": 35,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 6,
+     "alpha": -89,
+     "beta": -88,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 358,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 428
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 171152,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     9,
+     "f2f3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     8,
+     "d8d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     7,
+     "a1d1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     6,
+     "d6b8",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     5,
+     "g1h1",
+     88,
+     "exact",
+     88
+    ],
+    [
+     4,
+     "d5f4",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     3,
+     "d4f5",
+     88,
+     "exact",
+     88
+    ],
+    [
+     2,
+     "f6d5",
+     -88,
+     "exact",
+     -88
+    ],
+    [
+     1,
+     "g2h3",
+     88,
+     "exact",
+     88
+    ],
+    [
+     0,
+     "g4h3",
+     -88,
+     "exact",
+     -88
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d8"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 1262,
+     "entries": 297,
+     "hits": 0,
+     "score": 87,
+     "bound": "upper",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 8,
+     "alpha": -89,
+     "beta": -88,
+     "score": -87,
+     "bound": "lower",
+     "nodes": 1262,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "exact",
+    "score": 88,
+    "nodes": 1332
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 172047,
+    "score": -88,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "d4f5",
+     "d5f4",
+     "g1h1",
+     "d6b8",
+     "a1d1",
+     "d8d5",
+     "f2f3",
+     "c8d8",
+     "b2g7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -139,
+     "upper",
+     -140
+    ],
+    [
+     9,
+     "f2f3",
+     139,
+     "lower",
+     139
+    ],
+    [
+     8,
+     "d8d5",
+     -40,
+     "lower",
+     -139
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     40
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "base",
+    "f5g7": "d10"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 4,
+     "entries": 1,
+     "hits": 0,
+     "score": 88,
+     "bound": "exact",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164544,
+     "nodes": 8466,
+     "entries": 1939,
+     "hits": 0,
+     "score": 140,
+     "bound": "lower",
+     "alpha": 88
+    }
+   },
+   "target_children": [
+    {
+     "depth": 10,
+     "alpha": -89,
+     "beta": -88,
+     "score": -91,
+     "bound": "upper",
+     "nodes": 2980
+    },
+    {
+     "depth": 10,
+     "alpha": -139,
+     "beta": -88,
+     "score": -140,
+     "bound": "upper",
+     "nodes": 5486
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "lower",
+    "score": 140,
+    "nodes": 8471
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 217882,
+    "score": -103,
+    "pv": [
+     "g4d7"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d1+rfp"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 69,
+     "entries": 37,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 1,
+     "alpha": -71,
+     "beta": -70,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 69,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 322
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 204098,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d2+rfp"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 86,
+     "entries": 12,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -71,
+     "beta": -70,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 86,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 339
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 203818,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d2+rfp+full"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 418,
+     "entries": 13,
+     "hits": 13,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 2,
+     "alpha": -71,
+     "beta": -70,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 418,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [
+    "Futility"
+   ],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 671
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 204150,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d4"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 204,
+     "entries": 62,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 4,
+     "alpha": -71,
+     "beta": -70,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 204,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 457
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 203839,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     9,
+     "f2f3",
+     56,
+     "upper",
+     56
+    ],
+    [
+     8,
+     "d8d5",
+     -56,
+     "lower",
+     -56
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     56
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d6"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 358,
+     "entries": 36,
+     "hits": 0,
+     "score": 39,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 6,
+     "alpha": -71,
+     "beta": -70,
+     "score": -39,
+     "bound": "lower",
+     "nodes": 358,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "upper",
+    "score": 56,
+    "nodes": 611
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 204059,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -68,
+     "lower",
+     -68
+    ],
+    [
+     9,
+     "f2f3",
+     68,
+     "upper",
+     68
+    ],
+    [
+     8,
+     "d8d5",
+     -68,
+     "lower",
+     -68
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     68
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d8"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 1287,
+     "entries": 335,
+     "hits": 0,
+     "score": 68,
+     "bound": "upper",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 8,
+     "alpha": -71,
+     "beta": -70,
+     "score": -68,
+     "bound": "lower",
+     "nodes": 1287,
+     "stop": "beta"
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "upper",
+    "score": 68,
+    "nodes": 1540
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 205338,
+    "score": -63,
+    "pv": [
+     "g4h3",
+     "g2h3",
+     "f6d5",
+     "f1e1",
+     "e8e1",
+     "d2e1",
+     "d5f4",
+     "e1e4",
+     "d8h4",
+     "e4f3",
+     "d6e5",
+     "a1e1",
+     "c8e8"
+    ]
+   },
+   "total": 251904
+  },
+  {
+   "ancestors": [
+    [
+     10,
+     "c8d8",
+     -139,
+     "upper",
+     -140
+    ],
+    [
+     9,
+     "f2f3",
+     139,
+     "lower",
+     139
+    ],
+    [
+     8,
+     "d8d5",
+     -40,
+     "lower",
+     -139
+    ],
+    [
+     7,
+     "a1d1",
+     70,
+     "upper",
+     40
+    ],
+    [
+     6,
+     "d6b8",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     5,
+     "g1h1",
+     70,
+     "upper",
+     70
+    ],
+    [
+     4,
+     "d5f4",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     3,
+     "d4f5",
+     70,
+     "upper",
+     70
+    ],
+    [
+     2,
+     "f6d5",
+     -70,
+     "lower",
+     -70
+    ],
+    [
+     1,
+     "g2h3",
+     70,
+     "upper",
+     70
+    ],
+    [
+     0,
+     "g4h3",
+     -70,
+     "lower",
+     -70
+    ]
+   ],
+   "game": "ngTq7rqG",
+   "modes": {
+    "b2g7": "d2",
+    "f5g7": "d10"
+   },
+   "moves": {
+    "b2g7": {
+     "start": 164540,
+     "nodes": 153,
+     "entries": 117,
+     "hits": 0,
+     "score": 48,
+     "bound": "upper",
+     "alpha": 70
+    },
+    "f5g7": {
+     "start": 164693,
+     "nodes": 8584,
+     "entries": 1849,
+     "hits": 0,
+     "score": 140,
+     "bound": "lower",
+     "alpha": 70
+    }
+   },
+   "target_children": [
+    {
+     "depth": 10,
+     "alpha": -71,
+     "beta": -70,
+     "score": -74,
+     "bound": "upper",
+     "nodes": 3176
+    },
+    {
+     "depth": 10,
+     "alpha": -139,
+     "beta": -70,
+     "score": -140,
+     "bound": "upper",
+     "nodes": 5408
+    }
+   ],
+   "bypass": [],
+   "fork": {
+    "bound": "lower",
+    "score": 140,
+    "nodes": 8738
+   },
+   "root": {
+    "depth": 11,
+    "nodes": 218219,
+    "score": -103,
+    "pv": [
+     "g4d7"
+    ]
+   },
+   "total": 251904
+  }
+ ]
+}

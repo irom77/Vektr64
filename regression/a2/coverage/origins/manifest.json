@@ -1,0 +1,70 @@
+{
+  "summary": {
+    "miss": {
+      "positions": 39,
+      "with_reads": 16,
+      "reads": {
+        "verification": 9,
+        "ordinary": 13
+      },
+      "writers": 16,
+      "optimistic": 15
+    },
+    "correct": {
+      "positions": 83,
+      "with_reads": 5,
+      "reads": {
+        "ordinary": 5
+      },
+      "writers": 5,
+      "optimistic": 2
+    },
+    "disagree": {
+      "positions": 41,
+      "with_reads": 14,
+      "reads": {
+        "verification": 7,
+        "ordinary": 8
+      },
+      "writers": 14,
+      "optimistic": 7
+    },
+    "case": {
+      "positions": 1,
+      "with_reads": 1,
+      "reads": {
+        "earlier": 2,
+        "verification": 1
+      },
+      "writers": 1,
+      "optimistic": 1
+    }
+  },
+  "margin": 50,
+  "limits": [
+    250000,
+    1000000
+  ],
+  "inputs": {
+    "ordering/manifest.json": "29aae81d12afa1f0dff359f71decc1992451996c58933e1ecab0bf6560250dc1",
+    "ordering/snapshots.jsonl": "c2feb148579c64a695d0ac1cb9be214c18bc0ad243d3ba6cb33954b0bcfc5b49",
+    "ordering/confirmed.json": "6652e3844b5a269976caf18f21c25e382ef0478ac1f68db0ab1335978db9d6ea",
+    "ordering/features.json": "140c69d086374914e7759a1ee69c71de03cfac4f6e4e7d7b1b95de2168721997",
+    "ordering/labels.json": "69236df3e7296baa91dab365cc37df66680509cb6bb898ecb34bf37081cd7e0d",
+    "positions.jsonl": "786d57bffc9db8c2381781cab23b99c26e7d21267a3e84115e146367eba74cd6",
+    "../traces.json": "e5287444af42486e6a32f0499250579f5b9f45ac86155b972d2e1c4aa0979adc",
+    "tt_origin.py": "f1725f8dd02ef4d64f66a8e7d763aee16eadc3e6d845d945c3efe0bdebd0888c",
+    "tt_compare.py": "931e8937ecc49c5d9fd8cbf4182f1541cf7ea91b384886c90143a84b7a39ae87",
+    "../trace_search.py": "df61faea419ae683c5270ddef775c900612ef1dfb869bba4eaabd9f6cab30000"
+  },
+  "tools": {
+    "state/a26c/build/release/examples/search_trace": "2af66d894530449ec9edb75df0fd32e453fd69bc609dbaf293767a225a3adf2b",
+    "state/pilot/champ.vknn": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+    "tools/stockfish-linux-x86-64-universal": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+  },
+  "evidence": {
+    "writes.jsonl": "94f197bd9f13b11f8d43153e4fe74dc8a704a584a58866597c4cf7f641724ecc",
+    "references.json": "a061b63b3ff0e647f93ca19e2cce1b2bc43cb6600ee6a734994ca202f6427048",
+    "comparison.jsonl": "7d8fa2fec0e57fa363b3c27db3b1ac4a3b7779d7223ab37d183e72bce0b3a9a6"
+  }
+}

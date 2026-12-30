@@ -177,3 +177,17 @@ def test_a_width_that_is_not_allowed_is_refused_before_training(shards, tmp_path
     with pytest.raises(ValueError, match="unsupported hidden size 100"):
         train(shards, tmp_path, cfg(0.1, hidden=100), device="cpu", clock=fake_clock())
     assert not tmp_path.exists() or not any(tmp_path.iterdir())
+
+
+def test_qat_fixed_step_checkpoint_is_isolated(shards, tmp_path):
+    config = Config(batch=128, steps=4, hidden=64, qat=True)
+    info = train(shards, tmp_path, config, device="cpu")
+    assert info["experiment"]["settings"]["qat"]
+    assert vknn.read(tmp_path / "net.vknn").qb == 64
+    assert train(shards, tmp_path, config, device="cpu")["net"] == info["net"]
+    config.qat = False
+    assert "qat" not in config.settings()
+    with pytest.raises(ValueError, match="different data or settings"):
+        train(shards, tmp_path, config, device="cpu")
+    with pytest.raises(ValueError, match="fixed-step"):
+        train(shards, tmp_path, Config(minutes=1, qat=True), device="cpu")

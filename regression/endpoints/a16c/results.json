@@ -1,0 +1,4485 @@
+{
+  "qa": 255,
+  "rows": 5000,
+  "engine": "4084302030d2fe8e26ef8bfbbd4d49fb8c6a77091791c7d9fd569eca65fd4147",
+  "validation": {
+    "rows": 5000,
+    "clipped": 0,
+    "source_sha256": "b68cd14586fda369802efd20d7616fb5d5eb9c8cdabb68e786bbada21dbcf425",
+    "sha256": "d6f25a9d1f42195ed77fa86350574274677ad3b268066d2c6a532de0269cd55f"
+  },
+  "networks": {
+    "B0": {
+      "checkpoint": "883961eb754f8050a748def79d3d54fdff7354cd7d84b3ece1662176b2628d70",
+      "export": "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245",
+      "rust_matches": 5000,
+      "metrics": {
+        "float": {
+          "spread": 180.1548381443618,
+          "all": {
+            "rows": 5000,
+            "mae": 116.06923172953232,
+            "bias": 12.473592850536228,
+            "optimistic": 703,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.64112577934917,
+              "bias": 29.72544708011882,
+              "optimistic": 217,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.21389763027433,
+              "bias": 34.84550216277209,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.1488863340297,
+              "bias": -23.783171645584538,
+              "optimistic": 38,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.49567774316469,
+              "bias": 5.780232900123377,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.75687890517897,
+              "bias": -26.73500927258216,
+              "optimistic": 47,
+              "pessimistic": 87
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.698574260571,
+              "bias": 24.560753765542508,
+              "optimistic": 299,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C0": {
+          "spread": 179.90162792770943,
+          "all": {
+            "rows": 5000,
+            "mae": 116.0476,
+            "bias": 12.7616,
+            "optimistic": 703,
+            "pessimistic": 523
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 127.1072,
+              "bias": 31.64,
+              "optimistic": 218,
+              "pessimistic": 118
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.02,
+              "bias": 31.444,
+              "optimistic": 74,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.05,
+              "bias": -20.322,
+              "optimistic": 40,
+              "pessimistic": 68
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.872,
+              "bias": 8.956,
+              "optimistic": 24,
+              "pessimistic": 20
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.81066666666666,
+              "bias": -27.864,
+              "optimistic": 48,
+              "pessimistic": 88
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.51666666666668,
+              "bias": 23.411333333333335,
+              "optimistic": 299,
+              "pessimistic": 196
+            }
+          }
+        },
+        "C1": {
+          "spread": 179.70103962971388,
+          "all": {
+            "rows": 5000,
+            "mae": 115.7752,
+            "bias": 12.5584,
+            "optimistic": 705,
+            "pessimistic": 511
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.5704,
+              "bias": 30.444,
+              "optimistic": 218,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.664,
+              "bias": 33.024,
+              "optimistic": 78,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.742,
+              "bias": -22.078,
+              "optimistic": 39,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.376,
+              "bias": 7.504,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.396,
+              "bias": -27.337333333333333,
+              "optimistic": 46,
+              "pessimistic": 83
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.31666666666666,
+              "bias": 24.01,
+              "optimistic": 299,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C2": {
+          "spread": 179.88386480159915,
+          "all": {
+            "rows": 5000,
+            "mae": 115.9118,
+            "bias": 12.3722,
+            "optimistic": 703,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.384,
+              "bias": 29.128,
+              "optimistic": 215,
+              "pessimistic": 119
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.078,
+              "bias": 35.71,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.938,
+              "bias": -24.17,
+              "optimistic": 38,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.338,
+              "bias": 4.938,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.45333333333333,
+              "bias": -26.706666666666667,
+              "optimistic": 48,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.708,
+              "bias": 24.828,
+              "optimistic": 300,
+              "pessimistic": 189
+            }
+          }
+        },
+        "C3": {
+          "spread": 179.86356763680632,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8396,
+            "bias": 12.4664,
+            "optimistic": 700,
+            "pessimistic": 517
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.4488,
+              "bias": 29.8072,
+              "optimistic": 214,
+              "pessimistic": 118
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.852,
+              "bias": 34.644,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.966,
+              "bias": -23.482,
+              "optimistic": 39,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.36,
+              "bias": 6.188,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.35733333333333,
+              "bias": -26.992,
+              "optimistic": 47,
+              "pessimistic": 86
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.52,
+              "bias": 24.428,
+              "optimistic": 298,
+              "pessimistic": 190
+            }
+          }
+        },
+        "C4": {
+          "spread": 179.857108616368,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8792,
+            "bias": 12.4612,
+            "optimistic": 704,
+            "pessimistic": 517
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.4352,
+              "bias": 29.6816,
+              "optimistic": 216,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.94,
+              "bias": 34.852,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.902,
+              "bias": -23.534,
+              "optimistic": 39,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.382,
+              "bias": 5.83,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.47466666666666,
+              "bias": -26.922666666666668,
+              "optimistic": 48,
+              "pessimistic": 86
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.58933333333334,
+              "bias": 24.548,
+              "optimistic": 299,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C5": {
+          "spread": 179.82824152129163,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8616,
+            "bias": 12.486,
+            "optimistic": 701,
+            "pessimistic": 517
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.4624,
+              "bias": 29.7904,
+              "optimistic": 215,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.89,
+              "bias": 34.574,
+              "optimistic": 76,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.874,
+              "bias": -23.362,
+              "optimistic": 39,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.372,
+              "bias": 6.14,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.44133333333333,
+              "bias": -26.966666666666665,
+              "optimistic": 48,
+              "pessimistic": 86
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.554,
+              "bias": 24.494,
+              "optimistic": 298,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C6": {
+          "spread": 180.19241034145423,
+          "all": {
+            "rows": 5000,
+            "mae": 116.06265219644698,
+            "bias": 12.35290008415787,
+            "optimistic": 709,
+            "pessimistic": 518
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.61935049858694,
+              "bias": 29.694269196965713,
+              "optimistic": 216,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.18399572788643,
+              "bias": 35.0623399037023,
+              "optimistic": 78,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.10714435678221,
+              "bias": -24.037217942583354,
+              "optimistic": 39,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.6230870095303,
+              "bias": 5.7379863729967795,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.7231354679826,
+              "bias": -27.085790443866706,
+              "optimistic": 48,
+              "pessimistic": 87
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.6930718072765,
+              "bias": 24.386301726949597,
+              "optimistic": 303,
+              "pessimistic": 190
+            }
+          }
+        }
+      }
+    },
+    "B3": {
+      "checkpoint": "b161e723363871e34a74c604f164fca9cac528a1f60e3d6de8c9c5764a439ee9",
+      "export": "fa4dcbd208a602b46d07eed9193b5275cc756930c2225251e70d6274e10a4fce",
+      "rust_matches": 5000,
+      "metrics": {
+        "float": {
+          "spread": 180.4946880589211,
+          "all": {
+            "rows": 5000,
+            "mae": 116.08966892479943,
+            "bias": 12.114992471898907,
+            "optimistic": 704,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.50476010197872,
+              "bias": 29.440193662902214,
+              "optimistic": 219,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.25076818163971,
+              "bias": 35.330016534445825,
+              "optimistic": 78,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.26868779946217,
+              "bias": -24.9001358136858,
+              "optimistic": 38,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.58221474289564,
+              "bias": 5.385487592360671,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 95.0170639109324,
+              "bias": -27.23273986110792,
+              "optimistic": 47,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.6691741342171,
+              "bias": 24.194394013424898,
+              "optimistic": 297,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C0": {
+          "spread": 180.2744847862836,
+          "all": {
+            "rows": 5000,
+            "mae": 115.9452,
+            "bias": 12.538,
+            "optimistic": 696,
+            "pessimistic": 518
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.8904,
+              "bias": 31.628,
+              "optimistic": 218,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.654,
+              "bias": 31.73,
+              "optimistic": 75,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.51,
+              "bias": -21.658,
+              "optimistic": 42,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.886,
+              "bias": 8.682,
+              "optimistic": 24,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.948,
+              "bias": -27.886666666666667,
+              "optimistic": 48,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.25133333333332,
+              "bias": 23.128666666666668,
+              "optimistic": 289,
+              "pessimistic": 194
+            }
+          }
+        },
+        "C1": {
+          "spread": 180.03882097992087,
+          "all": {
+            "rows": 5000,
+            "mae": 115.7724,
+            "bias": 12.4256,
+            "optimistic": 696,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.4576,
+              "bias": 30.2032,
+              "optimistic": 216,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.506,
+              "bias": 33.282,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.816,
+              "bias": -22.564,
+              "optimistic": 40,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.462,
+              "bias": 7.49,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.716,
+              "bias": -27.350666666666665,
+              "optimistic": 46,
+              "pessimistic": 83
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.24066666666667,
+              "bias": 23.855333333333334,
+              "optimistic": 292,
+              "pessimistic": 193
+            }
+          }
+        },
+        "C2": {
+          "spread": 180.30712092604662,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8708,
+            "bias": 12.5272,
+            "optimistic": 707,
+            "pessimistic": 512
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.568,
+              "bias": 30.3664,
+              "optimistic": 222,
+              "pessimistic": 113
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.56,
+              "bias": 34.084,
+              "optimistic": 78,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.94,
+              "bias": -23.26,
+              "optimistic": 40,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.616,
+              "bias": 6.7,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.736,
+              "bias": -27.133333333333333,
+              "optimistic": 47,
+              "pessimistic": 81
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.356,
+              "bias": 24.177333333333333,
+              "optimistic": 295,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C3": {
+          "spread": 180.13765927634344,
+          "all": {
+            "rows": 5000,
+            "mae": 115.897,
+            "bias": 12.2882,
+            "optimistic": 700,
+            "pessimistic": 514
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3264,
+              "bias": 29.2928,
+              "optimistic": 215,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.852,
+              "bias": 35.752,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.14,
+              "bias": -24.68,
+              "optimistic": 39,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.386,
+              "bias": 5.158,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.672,
+              "bias": -26.786666666666665,
+              "optimistic": 48,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.58933333333334,
+              "bias": 24.533333333333335,
+              "optimistic": 294,
+              "pessimistic": 189
+            }
+          }
+        },
+        "C4": {
+          "spread": 180.14426497671246,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8796,
+            "bias": 12.2336,
+            "optimistic": 702,
+            "pessimistic": 512
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3232,
+              "bias": 29.28,
+              "optimistic": 216,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.87,
+              "bias": 35.706,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.166,
+              "bias": -24.746,
+              "optimistic": 38,
+              "pessimistic": 72
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.402,
+              "bias": 5.142,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.64266666666667,
+              "bias": -26.864,
+              "optimistic": 48,
+              "pessimistic": 79
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.52866666666668,
+              "bias": 24.44333333333333,
+              "optimistic": 296,
+              "pessimistic": 189
+            }
+          }
+        },
+        "C5": {
+          "spread": 180.14080621558236,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8784,
+            "bias": 12.268,
+            "optimistic": 702,
+            "pessimistic": 512
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3264,
+              "bias": 29.3456,
+              "optimistic": 215,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.814,
+              "bias": 35.662,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.128,
+              "bias": -24.7,
+              "optimistic": 39,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.368,
+              "bias": 5.212,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.68533333333333,
+              "bias": -26.826666666666668,
+              "optimistic": 48,
+              "pessimistic": 79
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.54333333333332,
+              "bias": 24.46066666666667,
+              "optimistic": 296,
+              "pessimistic": 190
+            }
+          }
+        },
+        "C6": {
+          "spread": 180.5005160882371,
+          "all": {
+            "rows": 5000,
+            "mae": 116.06216445783686,
+            "bias": 12.207014187460162,
+            "optimistic": 705,
+            "pessimistic": 518
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.53417223470667,
+              "bias": 29.503002277812147,
+              "optimistic": 218,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.02825007027177,
+              "bias": 35.651873489223576,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.31353536653702,
+              "bias": -24.94006533581222,
+              "optimistic": 39,
+              "pessimistic": 72
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.64333457402148,
+              "bias": 5.291353759392804,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.94620203112939,
+              "bias": -27.02476514968798,
+              "optimistic": 48,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.62726364469253,
+              "bias": 24.2822073305997,
+              "optimistic": 296,
+              "pessimistic": 191
+            }
+          }
+        }
+      }
+    },
+    "B6": {
+      "checkpoint": "4e52c815271dd13c0f66d40c16fc2206ade02bd72430de2c90fc9db361a3ce89",
+      "export": "f42ca31e39e404e3bbd06e25c2739079baa264389ac5f492be8acca6a0410ecb",
+      "rust_matches": 5000,
+      "metrics": {
+        "float": {
+          "spread": 180.44820189235503,
+          "all": {
+            "rows": 5000,
+            "mae": 116.07783659385748,
+            "bias": 12.081169765220661,
+            "optimistic": 705,
+            "pessimistic": 520
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.63836680832952,
+              "bias": 29.54501265459786,
+              "optimistic": 220,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.276923723411,
+              "bias": 34.87595998564814,
+              "optimistic": 78,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.15437740235711,
+              "bias": -24.635003882536296,
+              "optimistic": 36,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.40645935568463,
+              "bias": 5.50554803506883,
+              "optimistic": 25,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.97624542689093,
+              "bias": -27.25640174074029,
+              "optimistic": 48,
+              "pessimistic": 86
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.62677343198726,
+              "bias": 24.029088162880583,
+              "optimistic": 298,
+              "pessimistic": 194
+            }
+          }
+        },
+        "C0": {
+          "spread": 180.3445763425116,
+          "all": {
+            "rows": 5000,
+            "mae": 116.0856,
+            "bias": 12.3492,
+            "optimistic": 699,
+            "pessimistic": 522
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.9976,
+              "bias": 30.8344,
+              "optimistic": 219,
+              "pessimistic": 121
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.162,
+              "bias": 32.574,
+              "optimistic": 74,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.224,
+              "bias": -22.376,
+              "optimistic": 37,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.626,
+              "bias": 7.294,
+              "optimistic": 24,
+              "pessimistic": 20
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 95.068,
+              "bias": -28.001333333333335,
+              "optimistic": 50,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.58266666666665,
+              "bias": 23.638666666666666,
+              "optimistic": 295,
+              "pessimistic": 195
+            }
+          }
+        },
+        "C1": {
+          "spread": 179.952117933188,
+          "all": {
+            "rows": 5000,
+            "mae": 115.754,
+            "bias": 12.532,
+            "optimistic": 699,
+            "pessimistic": 515
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.6064,
+              "bias": 30.8624,
+              "optimistic": 220,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.716,
+              "bias": 32.1,
+              "optimistic": 77,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.604,
+              "bias": -21.42,
+              "optimistic": 38,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.28,
+              "bias": 8.064,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.77733333333333,
+              "bias": -27.881333333333334,
+              "optimistic": 47,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.086,
+              "bias": 23.747333333333334,
+              "optimistic": 292,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C2": {
+          "spread": 180.36094508235425,
+          "all": {
+            "rows": 5000,
+            "mae": 115.809,
+            "bias": 12.3294,
+            "optimistic": 697,
+            "pessimistic": 513
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.5976,
+              "bias": 30.6744,
+              "optimistic": 218,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.498,
+              "bias": 32.846,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.818,
+              "bias": -22.71,
+              "optimistic": 38,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.39,
+              "bias": 7.658,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.88,
+              "bias": -27.992,
+              "optimistic": 48,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.19,
+              "bias": 23.600666666666665,
+              "optimistic": 291,
+              "pessimistic": 193
+            }
+          }
+        },
+        "C3": {
+          "spread": 180.0529809778222,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8462,
+            "bias": 12.2718,
+            "optimistic": 696,
+            "pessimistic": 514
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.408,
+              "bias": 29.6192,
+              "optimistic": 216,
+              "pessimistic": 118
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.864,
+              "bias": 34.46,
+              "optimistic": 78,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.97,
+              "bias": -23.886,
+              "optimistic": 37,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.278,
+              "bias": 6.078,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.67466666666667,
+              "bias": -27.298666666666666,
+              "optimistic": 49,
+              "pessimistic": 83
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.43933333333334,
+              "bias": 24.322,
+              "optimistic": 291,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C4": {
+          "spread": 180.0604551739221,
+          "all": {
+            "rows": 5000,
+            "mae": 115.872,
+            "bias": 12.2488,
+            "optimistic": 697,
+            "pessimistic": 513
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3056,
+              "bias": 29.4032,
+              "optimistic": 216,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.992,
+              "bias": 34.912,
+              "optimistic": 78,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.96,
+              "bias": -24.048,
+              "optimistic": 36,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.238,
+              "bias": 5.462,
+              "optimistic": 25,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.73333333333333,
+              "bias": -27.197333333333333,
+              "optimistic": 47,
+              "pessimistic": 83
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.55533333333332,
+              "bias": 24.483333333333334,
+              "optimistic": 295,
+              "pessimistic": 190
+            }
+          }
+        },
+        "C5": {
+          "spread": 180.059178266591,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8646,
+            "bias": 12.1994,
+            "optimistic": 698,
+            "pessimistic": 513
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.2864,
+              "bias": 29.3024,
+              "optimistic": 216,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.0,
+              "bias": 35.096,
+              "optimistic": 78,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.008,
+              "bias": -24.356,
+              "optimistic": 36,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.22,
+              "bias": 5.236,
+              "optimistic": 25,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.69733333333333,
+              "bias": -27.150666666666666,
+              "optimistic": 48,
+              "pessimistic": 83
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.552,
+              "bias": 24.496,
+              "optimistic": 295,
+              "pessimistic": 190
+            }
+          }
+        },
+        "C6": {
+          "spread": 180.42175741636154,
+          "all": {
+            "rows": 5000,
+            "mae": 116.0576546627752,
+            "bias": 12.135627759698737,
+            "optimistic": 703,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.5191199221591,
+              "bias": 29.48955238548022,
+              "optimistic": 217,
+              "pessimistic": 118
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.20983629189973,
+              "bias": 35.10518924903906,
+              "optimistic": 78,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.18806745838071,
+              "bias": -24.58347994424757,
+              "optimistic": 36,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.46802939594524,
+              "bias": 5.342075346351632,
+              "optimistic": 25,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.98033753757633,
+              "bias": -27.377182793476493,
+              "optimistic": 51,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.6474357899214,
+              "bias": 24.27812872411948,
+              "optimistic": 296,
+              "pessimistic": 191
+            }
+          }
+        }
+      }
+    },
+    "B7": {
+      "checkpoint": "703aa448e2e715596119e41236b249f5a8f0794e3913b23ce113c5de9a8c97c0",
+      "export": "465452d80d7a2bc8dba3b573b23255e4d05520f68f21db64073f1381b91dfab2",
+      "rust_matches": 5000,
+      "metrics": {
+        "float": {
+          "spread": 180.53835846924835,
+          "all": {
+            "rows": 5000,
+            "mae": 116.0940712883906,
+            "bias": 12.10921052549677,
+            "optimistic": 703,
+            "pessimistic": 517
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.48176589085902,
+              "bias": 29.419739767754606,
+              "optimistic": 217,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.23902196193501,
+              "bias": 35.374621934911815,
+              "optimistic": 78,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.27822223510795,
+              "bias": -24.85653396575749,
+              "optimistic": 39,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.58467061002484,
+              "bias": 5.435952816345655,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 95.05156062510237,
+              "bias": -27.29876343126016,
+              "optimistic": 48,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.68568080401235,
+              "bias": 24.178953398990473,
+              "optimistic": 296,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C0": {
+          "spread": 180.20450940240093,
+          "all": {
+            "rows": 5000,
+            "mae": 115.984,
+            "bias": 12.546,
+            "optimistic": 697,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.8592,
+              "bias": 31.5104,
+              "optimistic": 217,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.712,
+              "bias": 32.092,
+              "optimistic": 75,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.518,
+              "bias": -21.842,
+              "optimistic": 42,
+              "pessimistic": 68
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.862,
+              "bias": 8.214,
+              "optimistic": 24,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.98666666666666,
+              "bias": -27.762666666666668,
+              "optimistic": 47,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.37333333333333,
+              "bias": 23.288,
+              "optimistic": 292,
+              "pessimistic": 195
+            }
+          }
+        },
+        "C1": {
+          "spread": 179.89632758619615,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8402,
+            "bias": 12.5402,
+            "optimistic": 696,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.4896,
+              "bias": 30.3264,
+              "optimistic": 217,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.58,
+              "bias": 33.3,
+              "optimistic": 75,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.828,
+              "bias": -22.328,
+              "optimistic": 40,
+              "pessimistic": 68
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.426,
+              "bias": 7.458,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.88266666666667,
+              "bias": -27.27466666666667,
+              "optimistic": 47,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.34,
+              "bias": 24.022666666666666,
+              "optimistic": 292,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C2": {
+          "spread": 180.26311868588093,
+          "all": {
+            "rows": 5000,
+            "mae": 115.9314,
+            "bias": 12.583,
+            "optimistic": 706,
+            "pessimistic": 511
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.5472,
+              "bias": 30.3088,
+              "optimistic": 222,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.618,
+              "bias": 34.438,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.012,
+              "bias": -23.288,
+              "optimistic": 39,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.526,
+              "bias": 6.478,
+              "optimistic": 24,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.87333333333333,
+              "bias": -26.972,
+              "optimistic": 47,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.49333333333334,
+              "bias": 24.296,
+              "optimistic": 295,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C3": {
+          "spread": 180.08669125274082,
+          "all": {
+            "rows": 5000,
+            "mae": 115.9574,
+            "bias": 12.339,
+            "optimistic": 700,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3144,
+              "bias": 29.2808,
+              "optimistic": 215,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.902,
+              "bias": 35.89,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.194,
+              "bias": -24.662,
+              "optimistic": 38,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.35,
+              "bias": 4.978,
+              "optimistic": 24,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.84533333333333,
+              "bias": -26.72533333333333,
+              "optimistic": 48,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.69133333333335,
+              "bias": 24.69,
+              "optimistic": 296,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C4": {
+          "spread": 180.06302473511877,
+          "all": {
+            "rows": 5000,
+            "mae": 115.9398,
+            "bias": 12.2818,
+            "optimistic": 697,
+            "pessimistic": 514
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3224,
+              "bias": 29.2504,
+              "optimistic": 214,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.904,
+              "bias": 35.932,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.212,
+              "bias": -24.76,
+              "optimistic": 38,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.29,
+              "bias": 4.938,
+              "optimistic": 24,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.792,
+              "bias": -26.794666666666668,
+              "optimistic": 47,
+              "pessimistic": 80
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.666,
+              "bias": 24.591333333333335,
+              "optimistic": 295,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C5": {
+          "spread": 180.10361348679268,
+          "all": {
+            "rows": 5000,
+            "mae": 115.9478,
+            "bias": 12.341,
+            "optimistic": 698,
+            "pessimistic": 510
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3496,
+              "bias": 29.3736,
+              "optimistic": 214,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.852,
+              "bias": 35.752,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.17,
+              "bias": -24.562,
+              "optimistic": 38,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.378,
+              "bias": 5.186,
+              "optimistic": 24,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.81733333333334,
+              "bias": -26.772,
+              "optimistic": 47,
+              "pessimistic": 80
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.65933333333334,
+              "bias": 24.586,
+              "optimistic": 296,
+              "pessimistic": 189
+            }
+          }
+        },
+        "C6": {
+          "spread": 180.45909082030508,
+          "all": {
+            "rows": 5000,
+            "mae": 116.12003016365927,
+            "bias": 12.276435729516175,
+            "optimistic": 703,
+            "pessimistic": 520
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.5566868138452,
+              "bias": 29.615050198793504,
+              "optimistic": 218,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.03260961746867,
+              "bias": 35.662496796613475,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.35424344532153,
+              "bias": -24.768573726294363,
+              "optimistic": 38,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.62687376553505,
+              "bias": 5.346099781030418,
+              "optimistic": 24,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 95.09324163929956,
+              "bias": -27.01467043731085,
+              "optimistic": 47,
+              "pessimistic": 83
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.71833177156836,
+              "bias": 24.336238200931582,
+              "optimistic": 297,
+              "pessimistic": 194
+            }
+          }
+        }
+      }
+    },
+    "B8": {
+      "checkpoint": "7dd113d04800ae2cc1296ac97a5c84788b74d60951995eed01f5c43a27e8eeaa",
+      "export": "6454832a857e481f9e2926581100ed01498d288251c5e2a75a3844c869a0ff67",
+      "rust_matches": 5000,
+      "metrics": {
+        "float": {
+          "spread": 180.0972660908381,
+          "all": {
+            "rows": 5000,
+            "mae": 115.80166556008263,
+            "bias": 12.173850231821131,
+            "optimistic": 701,
+            "pessimistic": 514
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.40749724064295,
+              "bias": 29.536693742680438,
+              "optimistic": 219,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.86404983071212,
+              "bias": 34.18969561336268,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.90181296819947,
+              "bias": -23.513605366647226,
+              "optimistic": 39,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.53923311150706,
+              "bias": 6.2009573522888966,
+              "optimistic": 25,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.6801011634285,
+              "bias": -27.300046096774196,
+              "optimistic": 47,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.22422161455248,
+              "bias": 23.989929835889058,
+              "optimistic": 294,
+              "pessimistic": 189
+            }
+          }
+        },
+        "C0": {
+          "spread": 180.02521151394322,
+          "all": {
+            "rows": 5000,
+            "mae": 115.768,
+            "bias": 12.4952,
+            "optimistic": 695,
+            "pessimistic": 515
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.8104,
+              "bias": 31.3368,
+              "optimistic": 219,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.482,
+              "bias": 31.358,
+              "optimistic": 75,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.386,
+              "bias": -21.162,
+              "optimistic": 41,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.92,
+              "bias": 8.916,
+              "optimistic": 24,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.708,
+              "bias": -27.876,
+              "optimistic": 48,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 140.93466666666666,
+              "bias": 23.104,
+              "optimistic": 288,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C1": {
+          "spread": 179.69273118020104,
+          "all": {
+            "rows": 5000,
+            "mae": 115.6034,
+            "bias": 12.3486,
+            "optimistic": 694,
+            "pessimistic": 515
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.244,
+              "bias": 29.5336,
+              "optimistic": 216,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.498,
+              "bias": 33.354,
+              "optimistic": 76,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.8,
+              "bias": -22.476,
+              "optimistic": 40,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.36,
+              "bias": 7.144,
+              "optimistic": 25,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.508,
+              "bias": -27.086666666666666,
+              "optimistic": 46,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.00133333333332,
+              "bias": 24.086666666666666,
+              "optimistic": 291,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C2": {
+          "spread": 179.92282452207112,
+          "all": {
+            "rows": 5000,
+            "mae": 115.656,
+            "bias": 12.5712,
+            "optimistic": 703,
+            "pessimistic": 507
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.4112,
+              "bias": 30.1488,
+              "optimistic": 221,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.472,
+              "bias": 33.54,
+              "optimistic": 78,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.794,
+              "bias": -22.414,
+              "optimistic": 40,
+              "pessimistic": 67
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.596,
+              "bias": 6.932,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.46133333333333,
+              "bias": -26.946666666666665,
+              "optimistic": 46,
+              "pessimistic": 80
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 140.99266666666668,
+              "bias": 24.234,
+              "optimistic": 293,
+              "pessimistic": 189
+            }
+          }
+        },
+        "C3": {
+          "spread": 179.8086406693516,
+          "all": {
+            "rows": 5000,
+            "mae": 115.6376,
+            "bias": 12.4348,
+            "optimistic": 699,
+            "pessimistic": 511
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3008,
+              "bias": 29.7792,
+              "optimistic": 218,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.516,
+              "bias": 33.876,
+              "optimistic": 77,
+              "pessimistic": 33
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.788,
+              "bias": -22.776,
+              "optimistic": 40,
+              "pessimistic": 68
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.398,
+              "bias": 6.622,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.5,
+              "bias": -27.025333333333332,
+              "optimistic": 47,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.05733333333333,
+              "bias": 24.238666666666667,
+              "optimistic": 292,
+              "pessimistic": 189
+            }
+          }
+        },
+        "C4": {
+          "spread": 179.83232743375146,
+          "all": {
+            "rows": 5000,
+            "mae": 115.5996,
+            "bias": 12.48,
+            "optimistic": 697,
+            "pessimistic": 510
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.3192,
+              "bias": 30.0504,
+              "optimistic": 216,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.46,
+              "bias": 33.444,
+              "optimistic": 78,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.728,
+              "bias": -22.452,
+              "optimistic": 40,
+              "pessimistic": 67
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.412,
+              "bias": 7.044,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.46666666666667,
+              "bias": -27.101333333333333,
+              "optimistic": 46,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 140.966,
+              "bias": 24.096666666666668,
+              "optimistic": 292,
+              "pessimistic": 190
+            }
+          }
+        },
+        "C5": {
+          "spread": 179.74263451680017,
+          "all": {
+            "rows": 5000,
+            "mae": 115.642,
+            "bias": 12.3928,
+            "optimistic": 697,
+            "pessimistic": 513
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.2216,
+              "bias": 29.3928,
+              "optimistic": 215,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.578,
+              "bias": 34.53,
+              "optimistic": 78,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.898,
+              "bias": -23.35,
+              "optimistic": 40,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.35,
+              "bias": 5.906,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.43733333333333,
+              "bias": -26.749333333333333,
+              "optimistic": 47,
+              "pessimistic": 82
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.128,
+              "bias": 24.494666666666667,
+              "optimistic": 292,
+              "pessimistic": 190
+            }
+          }
+        },
+        "C6": {
+          "spread": 180.13641864076396,
+          "all": {
+            "rows": 5000,
+            "mae": 115.82217069836258,
+            "bias": 12.311359328384825,
+            "optimistic": 703,
+            "pessimistic": 514
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.44120744104185,
+              "bias": 29.633016831106005,
+              "optimistic": 217,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.7715421776128,
+              "bias": 34.43347646053,
+              "optimistic": 79,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 101.0469738460995,
+              "bias": -23.581147931484114,
+              "optimistic": 40,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.62087755372949,
+              "bias": 6.126138893848886,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.73260773866558,
+              "bias": -27.037529344828236,
+              "optimistic": 47,
+              "pessimistic": 83
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.1934610651938,
+              "bias": 24.202959266810286,
+              "optimistic": 295,
+              "pessimistic": 190
+            }
+          }
+        }
+      }
+    },
+    "B9-control": {
+      "checkpoint": "68e61097c83ee009aa607bd6916f03f7c779dfed416fca87068868545bc92041",
+      "export": "56151c1796054ff1380984149675a326e486e44a0648e0f09fea9047735019e5",
+      "rust_matches": 5000,
+      "metrics": {
+        "float": {
+          "spread": 180.250125312414,
+          "all": {
+            "rows": 5000,
+            "mae": 116.1605087508928,
+            "bias": 12.529993042190826,
+            "optimistic": 707,
+            "pessimistic": 520
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 127.03383758135955,
+              "bias": 30.088017599291618,
+              "optimistic": 221,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.27336142147232,
+              "bias": 34.531076224466034,
+              "optimistic": 77,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.75505657357986,
+              "bias": -23.625565337390352,
+              "optimistic": 39,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.70852662233773,
+              "bias": 6.318087842964829,
+              "optimistic": 24,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 95.02645961441395,
+              "bias": -27.029648080006833,
+              "optimistic": 48,
+              "pessimistic": 86
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.5812865055061,
+              "bias": 24.466919937882988,
+              "optimistic": 298,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C0": {
+          "spread": 180.06190179768734,
+          "all": {
+            "rows": 5000,
+            "mae": 116.079,
+            "bias": 12.6098,
+            "optimistic": 706,
+            "pessimistic": 527
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 127.2696,
+              "bias": 31.2904,
+              "optimistic": 220,
+              "pessimistic": 119
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.57,
+              "bias": 31.698,
+              "optimistic": 73,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.12,
+              "bias": -21.456,
+              "optimistic": 41,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 70.164,
+              "bias": 9.06,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.944,
+              "bias": -28.152,
+              "optimistic": 48,
+              "pessimistic": 88
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.44866666666667,
+              "bias": 23.599333333333334,
+              "optimistic": 299,
+              "pessimistic": 196
+            }
+          }
+        },
+        "C1": {
+          "spread": 179.78936817331552,
+          "all": {
+            "rows": 5000,
+            "mae": 115.798,
+            "bias": 12.6052,
+            "optimistic": 699,
+            "pessimistic": 521
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.9176,
+              "bias": 31.0056,
+              "optimistic": 221,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.326,
+              "bias": 31.538,
+              "optimistic": 74,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.146,
+              "bias": -21.206,
+              "optimistic": 38,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.722,
+              "bias": 8.882,
+              "optimistic": 26,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.78933333333333,
+              "bias": -27.946666666666665,
+              "optimistic": 45,
+              "pessimistic": 87
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.10266666666666,
+              "bias": 23.748,
+              "optimistic": 295,
+              "pessimistic": 195
+            }
+          }
+        },
+        "C2": {
+          "spread": 179.57144154413862,
+          "all": {
+            "rows": 5000,
+            "mae": 115.7332,
+            "bias": 13.2124,
+            "optimistic": 709,
+            "pessimistic": 515
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 127.0376,
+              "bias": 31.6952,
+              "optimistic": 224,
+              "pessimistic": 114
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.14,
+              "bias": 31.124,
+              "optimistic": 74,
+              "pessimistic": 32
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.016,
+              "bias": -19.812,
+              "optimistic": 40,
+              "pessimistic": 68
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.888,
+              "bias": 9.68,
+              "optimistic": 26,
+              "pessimistic": 22
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.588,
+              "bias": -27.361333333333334,
+              "optimistic": 48,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 140.93733333333333,
+              "bias": 24.312,
+              "optimistic": 297,
+              "pessimistic": 195
+            }
+          }
+        },
+        "C3": {
+          "spread": 179.66869806663595,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8528,
+            "bias": 12.5488,
+            "optimistic": 706,
+            "pessimistic": 519
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.6144,
+              "bias": 29.6944,
+              "optimistic": 216,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.722,
+              "bias": 34.454,
+              "optimistic": 76,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.354,
+              "bias": -23.118,
+              "optimistic": 39,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.53,
+              "bias": 6.25,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.652,
+              "bias": -27.073333333333334,
+              "optimistic": 49,
+              "pessimistic": 87
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.46933333333334,
+              "bias": 24.758666666666667,
+              "optimistic": 301,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C4": {
+          "spread": 179.7978905041992,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8968,
+            "bias": 12.51,
+            "optimistic": 704,
+            "pessimistic": 518
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.6696,
+              "bias": 29.5048,
+              "optimistic": 218,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.768,
+              "bias": 34.752,
+              "optimistic": 75,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.498,
+              "bias": -23.55,
+              "optimistic": 38,
+              "pessimistic": 70
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.554,
+              "bias": 6.126,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.66933333333333,
+              "bias": -26.917333333333332,
+              "optimistic": 49,
+              "pessimistic": 86
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.49,
+              "bias": 24.795333333333332,
+              "optimistic": 299,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C5": {
+          "spread": 179.75497527011598,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8618,
+            "bias": 12.5906,
+            "optimistic": 704,
+            "pessimistic": 518
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.6816,
+              "bias": 29.9088,
+              "optimistic": 219,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.67,
+              "bias": 34.106,
+              "optimistic": 75,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.406,
+              "bias": -22.918,
+              "optimistic": 39,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.578,
+              "bias": 6.662,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.67466666666667,
+              "bias": -27.109333333333332,
+              "optimistic": 48,
+              "pessimistic": 87
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.416,
+              "bias": 24.649333333333335,
+              "optimistic": 298,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C6": {
+          "spread": 180.11507267815693,
+          "all": {
+            "rows": 5000,
+            "mae": 116.05976501591196,
+            "bias": 12.503962437888735,
+            "optimistic": 706,
+            "pessimistic": 522
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.88320833083964,
+              "bias": 29.92954181690832,
+              "optimistic": 219,
+              "pessimistic": 116
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.9127493239666,
+              "bias": 34.375308749710165,
+              "optimistic": 75,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.60345157979388,
+              "bias": -23.411653681136425,
+              "optimistic": 39,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.80728777115013,
+              "bias": 6.491557364006263,
+              "optimistic": 26,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.96262566370956,
+              "bias": -27.21820942084169,
+              "optimistic": 48,
+              "pessimistic": 88
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.5407340538486,
+              "bias": 24.52929051176635,
+              "optimistic": 299,
+              "pessimistic": 193
+            }
+          }
+        }
+      }
+    },
+    "B9-targeted": {
+      "checkpoint": "0a649de51b818ebd6f68dd1bc591be89ef052521ecdc2d26596cb157a787043e",
+      "export": "734f7ac48bb664aa12d1140f8165acd8ccf750499eeec471c273944d9238f4b6",
+      "rust_matches": 5000,
+      "metrics": {
+        "float": {
+          "spread": 179.86462829859985,
+          "all": {
+            "rows": 5000,
+            "mae": 115.86696744440687,
+            "bias": 12.396150213946447,
+            "optimistic": 702,
+            "pessimistic": 517
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.72580858229192,
+              "bias": 29.489016078447726,
+              "optimistic": 220,
+              "pessimistic": 118
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.07891695009647,
+              "bias": 34.389491776017245,
+              "optimistic": 75,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.45892032941757,
+              "bias": -23.28692134279353,
+              "optimistic": 38,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.5926377592017,
+              "bias": 6.099008855623392,
+              "optimistic": 24,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.59985602900738,
+              "bias": -26.93103842079448,
+              "optimistic": 47,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.27496463537065,
+              "bias": 24.477980095229917,
+              "optimistic": 298,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C0": {
+          "spread": 179.32428101916372,
+          "all": {
+            "rows": 5000,
+            "mae": 115.8232,
+            "bias": 12.3108,
+            "optimistic": 703,
+            "pessimistic": 526
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.5976,
+              "bias": 28.9288,
+              "optimistic": 216,
+              "pessimistic": 125
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 106.008,
+              "bias": 34.144,
+              "optimistic": 76,
+              "pessimistic": 30
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.122,
+              "bias": -23.082,
+              "optimistic": 39,
+              "pessimistic": 71
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.636,
+              "bias": 5.684,
+              "optimistic": 24,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.26933333333334,
+              "bias": -26.946666666666665,
+              "optimistic": 47,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.52266666666668,
+              "bias": 24.82,
+              "optimistic": 301,
+              "pessimistic": 192
+            }
+          }
+        },
+        "C1": {
+          "spread": 179.55766434201576,
+          "all": {
+            "rows": 5000,
+            "mae": 115.5602,
+            "bias": 12.4214,
+            "optimistic": 695,
+            "pessimistic": 517
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.7232,
+              "bias": 30.1856,
+              "optimistic": 218,
+              "pessimistic": 115
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.27,
+              "bias": 31.994,
+              "optimistic": 74,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 99.998,
+              "bias": -21.47,
+              "optimistic": 38,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.462,
+              "bias": 8.354,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.27333333333333,
+              "bias": -27.718666666666667,
+              "optimistic": 45,
+              "pessimistic": 86
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 140.88466666666667,
+              "bias": 23.816666666666666,
+              "optimistic": 295,
+              "pessimistic": 193
+            }
+          }
+        },
+        "C2": {
+          "spread": 179.40626290784834,
+          "all": {
+            "rows": 5000,
+            "mae": 115.5044,
+            "bias": 12.992,
+            "optimistic": 707,
+            "pessimistic": 513
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.8376,
+              "bias": 30.9592,
+              "optimistic": 224,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.156,
+              "bias": 31.468,
+              "optimistic": 75,
+              "pessimistic": 31
+            },
+            "material": {
+              "rows": 500,
+              "mae": 99.826,
+              "bias": -19.938,
+              "optimistic": 40,
+              "pessimistic": 66
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.6,
+              "bias": 8.968,
+              "optimistic": 25,
+              "pessimistic": 21
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.14933333333333,
+              "bias": -27.197333333333333,
+              "optimistic": 47,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 140.71466666666666,
+              "bias": 24.273333333333333,
+              "optimistic": 296,
+              "pessimistic": 194
+            }
+          }
+        },
+        "C3": {
+          "spread": 179.446995838214,
+          "all": {
+            "rows": 5000,
+            "mae": 115.614,
+            "bias": 12.5112,
+            "optimistic": 699,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.516,
+              "bias": 29.4024,
+              "optimistic": 216,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.598,
+              "bias": 34.07,
+              "optimistic": 75,
+              "pessimistic": 30
+            },
+            "material": {
+              "rows": 500,
+              "mae": 99.976,
+              "bias": -22.44,
+              "optimistic": 37,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.356,
+              "bias": 6.44,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.26666666666667,
+              "bias": -26.976,
+              "optimistic": 48,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.17333333333335,
+              "bias": 24.666666666666668,
+              "optimistic": 298,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C4": {
+          "spread": 179.46889779390744,
+          "all": {
+            "rows": 5000,
+            "mae": 115.6112,
+            "bias": 12.5024,
+            "optimistic": 698,
+            "pessimistic": 514
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.5432,
+              "bias": 29.4264,
+              "optimistic": 218,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.51,
+              "bias": 33.894,
+              "optimistic": 74,
+              "pessimistic": 30
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.076,
+              "bias": -22.532,
+              "optimistic": 37,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.424,
+              "bias": 6.728,
+              "optimistic": 25,
+              "pessimistic": 23
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.25866666666667,
+              "bias": -26.96,
+              "optimistic": 48,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.11866666666666,
+              "bias": 24.602666666666668,
+              "optimistic": 296,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C5": {
+          "spread": 179.44448082223093,
+          "all": {
+            "rows": 5000,
+            "mae": 115.6166,
+            "bias": 12.4138,
+            "optimistic": 698,
+            "pessimistic": 515
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.4608,
+              "bias": 29.1552,
+              "optimistic": 217,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.616,
+              "bias": 34.428,
+              "optimistic": 75,
+              "pessimistic": 30
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.12,
+              "bias": -22.996,
+              "optimistic": 36,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.322,
+              "bias": 6.026,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.232,
+              "bias": -26.866666666666667,
+              "optimistic": 48,
+              "pessimistic": 84
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.20266666666666,
+              "bias": 24.697333333333333,
+              "optimistic": 297,
+              "pessimistic": 191
+            }
+          }
+        },
+        "C6": {
+          "spread": 179.80497515404412,
+          "all": {
+            "rows": 5000,
+            "mae": 115.79973098307588,
+            "bias": 12.377113912903534,
+            "optimistic": 704,
+            "pessimistic": 516
+          },
+          "groups": {
+            "checking": {
+              "rows": 1250,
+              "mae": 126.68220334755776,
+              "bias": 29.355447286839887,
+              "optimistic": 220,
+              "pessimistic": 117
+            },
+            "defense": {
+              "rows": 500,
+              "mae": 105.78834093348996,
+              "bias": 34.3689314489652,
+              "optimistic": 75,
+              "pessimistic": 30
+            },
+            "material": {
+              "rows": 500,
+              "mae": 100.311009018876,
+              "bias": -23.19087183996303,
+              "optimistic": 36,
+              "pessimistic": 69
+            },
+            "ordinary": {
+              "rows": 500,
+              "mae": 69.58131840325947,
+              "bias": 6.218190590899937,
+              "optimistic": 25,
+              "pessimistic": 24
+            },
+            "sound": {
+              "rows": 750,
+              "mae": 94.52669146436774,
+              "bias": -27.06043493144772,
+              "optimistic": 48,
+              "pessimistic": 85
+            },
+            "suspicious": {
+              "rows": 1500,
+              "mae": 141.27369863656241,
+              "bias": 24.52564103640169,
+              "optimistic": 300,
+              "pessimistic": 191
+            }
+          }
+        }
+      }
+    }
+  },
+  "levels": {
+    "C0": {
+      "qb": 64,
+      "pooled": {
+        "mean": 5.771371691128266,
+        "p95": 14.479077485178975,
+        "p99": 19.890968075578463,
+        "maximum": 42.00598896409923
+      },
+      "reduction": 0.0,
+      "by_network": {
+        "B0": {
+          "mean": 5.981594135508656,
+          "p95": 14.352529579399791,
+          "p99": 20.053141536131466,
+          "maximum": 33.895706355561856
+        },
+        "B3": {
+          "mean": 6.060317061943949,
+          "p95": 14.966061818787571,
+          "p99": 20.38059335168686,
+          "maximum": 31.623740766707165
+        },
+        "B6": {
+          "mean": 5.742196190564416,
+          "p95": 14.67730103383455,
+          "p99": 19.788277728805824,
+          "maximum": 34.70592462940752
+        },
+        "B7": {
+          "mean": 5.916379223662149,
+          "p95": 14.8786352782139,
+          "p99": 20.514531371349612,
+          "maximum": 31.889477757878495
+        },
+        "B8": {
+          "mean": 5.793231212422022,
+          "p95": 14.441871390617175,
+          "p99": 19.95639376956311,
+          "maximum": 34.483412097682915
+        },
+        "B9-control": {
+          "mean": 5.602530866332539,
+          "p95": 14.291728294915494,
+          "p99": 19.19071058077274,
+          "maximum": 35.01874142897873
+        },
+        "B9-targeted": {
+          "mean": 5.303353147464127,
+          "p95": 13.921203978291647,
+          "p99": 19.014460677877594,
+          "maximum": 42.00598896409923
+        }
+      },
+      "reduction_by_network": {
+        "B0": 0.0,
+        "B3": 0.0,
+        "B6": 0.0,
+        "B7": 0.0,
+        "B8": 0.0,
+        "B9-control": 0.0,
+        "B9-targeted": 0.0
+      },
+      "changes_vs_c0": {
+        "B0": {
+          "sound_mae": 0.0,
+          "optimistic": 0,
+          "pessimistic": 0
+        },
+        "B3": {
+          "sound_mae": 0.0,
+          "optimistic": 0,
+          "pessimistic": 0
+        },
+        "B6": {
+          "sound_mae": 0.0,
+          "optimistic": 0,
+          "pessimistic": 0
+        },
+        "B7": {
+          "sound_mae": 0.0,
+          "optimistic": 0,
+          "pessimistic": 0
+        },
+        "B8": {
+          "sound_mae": 0.0,
+          "optimistic": 0,
+          "pessimistic": 0
+        },
+        "B9-control": {
+          "sound_mae": 0.0,
+          "optimistic": 0,
+          "pessimistic": 0
+        },
+        "B9-targeted": {
+          "sound_mae": 0.0,
+          "optimistic": 0,
+          "pessimistic": 0
+        }
+      },
+      "pairs": {
+        "B8": {
+          "mae_delta": -0.1772,
+          "mae_ci95": [
+            -0.26249803848861475,
+            -0.09190196151138527
+          ],
+          "suspicious_delta": -0.024666666666666667,
+          "bias_drift": 0.17979751086917656,
+          "retained_fraction": 0.6152705895441528,
+          "crossings": {
+            "changed": 7,
+            "total_bias_cp": 0.06994150688963555,
+            "weights": {
+              "24": {
+                "control": 12,
+                "targeted": 11,
+                "bias_cp": -0.040264148937102145
+              },
+              "438": {
+                "control": 3,
+                "targeted": 4,
+                "bias_cp": -0.2700243271485546
+              },
+              "447": {
+                "control": 5,
+                "targeted": 5,
+                "bias_cp": -0.016473582018434584
+              },
+              "618": {
+                "control": 8,
+                "targeted": 7,
+                "bias_cp": 0.03370242878850815
+              },
+              "754": {
+                "control": -22,
+                "targeted": -21,
+                "bias_cp": -0.054327429330090785
+              },
+              "862": {
+                "control": 13,
+                "targeted": 12,
+                "bias_cp": 0.1646647601407506
+              }
+            }
+          }
+        },
+        "B9-targeted": {
+          "mae_delta": -0.2558,
+          "mae_ci95": [
+            -0.3707202143961217,
+            -0.14087978560387837
+          ],
+          "suspicious_delta": 1.2206666666666666,
+          "bias_drift": 1.209606509319733,
+          "retained_fraction": 0.8714276129048012,
+          "crossings": {
+            "changed": 7,
+            "total_bias_cp": 1.2580502666120086,
+            "weights": {
+              "190": {
+                "control": -25,
+                "targeted": -24,
+                "bias_cp": -0.02705076293585989
+              },
+              "321": {
+                "control": -22,
+                "targeted": -23,
+                "bias_cp": 0.021022836594494217
+              },
+              "447": {
+                "control": 5,
+                "targeted": 4,
+                "bias_cp": 1.0827275004301349
+              },
+              "534": {
+                "control": 17,
+                "targeted": 16,
+                "bias_cp": 0.025238523824389406
+              },
+              "862": {
+                "control": 13,
+                "targeted": 12,
+                "bias_cp": 0.16324100718558726
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "error_halved": false,
+        "sound_stable": true,
+        "drift": false,
+        "improvement": true
+      }
+    },
+    "C1": {
+      "qb": 128,
+      "pooled": {
+        "mean": 3.9563667169899763,
+        "p95": 9.889828888811017,
+        "p99": 13.795978019374138,
+        "maximum": 27.443915100790917
+      },
+      "reduction": 0.3144841592733162,
+      "by_network": {
+        "B0": {
+          "mean": 3.6706348299921534,
+          "p95": 9.299293561823497,
+          "p99": 12.819691331735386,
+          "maximum": 21.661787788906054
+        },
+        "B3": {
+          "mean": 4.015953803690934,
+          "p95": 9.869886558348636,
+          "p99": 13.59808105109955,
+          "maximum": 21.718919749002964
+        },
+        "B6": {
+          "mean": 4.2247295196565995,
+          "p95": 10.341309897544132,
+          "p99": 14.220508535123193,
+          "maximum": 20.292434566496127
+        },
+        "B7": {
+          "mean": 3.9019704638138872,
+          "p95": 9.882550123455314,
+          "p99": 13.198616631607079,
+          "maximum": 20.730917646917067
+        },
+        "B8": {
+          "mean": 3.6458362801945534,
+          "p95": 9.25471256835601,
+          "p99": 12.535696022624743,
+          "maximum": 22.491792784853715
+        },
+        "B9-control": {
+          "mean": 4.217620511819768,
+          "p95": 10.620752934295993,
+          "p99": 14.71655514342318,
+          "maximum": 27.443915100790917
+        },
+        "B9-targeted": {
+          "mean": 4.017821609761939,
+          "p95": 10.086110051112183,
+          "p99": 14.182408102189086,
+          "maximum": 26.05077824119809
+        }
+      },
+      "reduction_by_network": {
+        "B0": 0.3863450533692865,
+        "B3": 0.33733602340555613,
+        "B6": 0.26426590463790134,
+        "B7": 0.3404799935392535,
+        "B8": 0.3706730930439923,
+        "B9-control": 0.24719370362333126,
+        "B9-targeted": 0.2423997614258222
+      },
+      "changes_vs_c0": {
+        "B0": {
+          "sound_mae": -0.41466666666666185,
+          "optimistic": 2,
+          "pessimistic": -12
+        },
+        "B3": {
+          "sound_mae": -0.23199999999999932,
+          "optimistic": 0,
+          "pessimistic": -2
+        },
+        "B6": {
+          "sound_mae": -0.29066666666666663,
+          "optimistic": 0,
+          "pessimistic": -7
+        },
+        "B7": {
+          "sound_mae": -0.1039999999999992,
+          "optimistic": -1,
+          "pessimistic": 0
+        },
+        "B8": {
+          "sound_mae": -0.20000000000000284,
+          "optimistic": -1,
+          "pessimistic": 0
+        },
+        "B9-control": {
+          "sound_mae": -0.15466666666667095,
+          "optimistic": -7,
+          "pessimistic": -6
+        },
+        "B9-targeted": {
+          "sound_mae": 0.003999999999990678,
+          "optimistic": -8,
+          "pessimistic": -9
+        }
+      },
+      "pairs": {
+        "B8": {
+          "mae_delta": -0.169,
+          "mae_ci95": [
+            -0.23645831158011776,
+            -0.10154168841988227
+          ],
+          "suspicious_delta": 0.23133333333333334,
+          "bias_drift": 0.43579751086917656,
+          "retained_fraction": 0.5867986999602812,
+          "crossings": {
+            "changed": 8,
+            "total_bias_cp": 0.3042944160271467,
+            "weights": {
+              "340": {
+                "control": 17,
+                "targeted": 16,
+                "bias_cp": 0.0709613259980484
+              },
+              "431": {
+                "control": -18,
+                "targeted": -18,
+                "bias_cp": 0.02372091106284998
+              },
+              "447": {
+                "control": 9,
+                "targeted": 9,
+                "bias_cp": -0.014856223310245453
+              },
+              "810": {
+                "control": -10,
+                "targeted": -10,
+                "bias_cp": 0.027184774857216366
+              },
+              "836": {
+                "control": -4,
+                "targeted": -4,
+                "bias_cp": 0.015635951507004434
+              },
+              "862": {
+                "control": 25,
+                "targeted": 25,
+                "bias_cp": -0.003174884867579543
+              },
+              "943": {
+                "control": 22,
+                "targeted": 22,
+                "bias_cp": 0.015169858867413528
+              }
+            }
+          }
+        },
+        "B9-targeted": {
+          "mae_delta": -0.2378,
+          "mae_ci95": [
+            -0.31594498501495666,
+            -0.15965501498504336
+          ],
+          "suspicious_delta": 0.06866666666666667,
+          "bias_drift": 0.057606509319733205,
+          "retained_fraction": 0.8101074524971138,
+          "crossings": {
+            "changed": 19,
+            "total_bias_cp": 0.06136594647872636,
+            "weights": {
+              "223": {
+                "control": 26,
+                "targeted": 27,
+                "bias_cp": -0.03682914055583875
+              },
+              "359": {
+                "control": -8,
+                "targeted": -9,
+                "bias_cp": 0.07254745558807518
+              },
+              "421": {
+                "control": -33,
+                "targeted": -32,
+                "bias_cp": -0.06587171544543477
+              },
+              "447": {
+                "control": 9,
+                "targeted": 9,
+                "bias_cp": -0.019834559034173742
+              },
+              "538": {
+                "control": 14,
+                "targeted": 13,
+                "bias_cp": 0.04850826700803455
+              },
+              "698": {
+                "control": 18,
+                "targeted": 17,
+                "bias_cp": 0.051328021632544914
+              },
+              "862": {
+                "control": 25,
+                "targeted": 25,
+                "bias_cp": -0.0032487083084534697
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "error_halved": false,
+        "sound_stable": false,
+        "drift": false,
+        "improvement": true
+      }
+    },
+    "C2": {
+      "qb": 256,
+      "pooled": {
+        "mean": 3.399255539190353,
+        "p95": 8.598477048211503,
+        "p99": 11.795815307843078,
+        "maximum": 22.829509175817353
+      },
+      "reduction": 0.41101427509587063,
+      "by_network": {
+        "B0": {
+          "mean": 2.9441664351616854,
+          "p95": 7.633868122119973,
+          "p99": 10.664617294279816,
+          "maximum": 21.46804517363023
+        },
+        "B3": {
+          "mean": 3.2781571813042314,
+          "p95": 8.252102980145617,
+          "p99": 11.416138279196574,
+          "maximum": 18.409537590337564
+        },
+        "B6": {
+          "mean": 3.383989144143558,
+          "p95": 8.579836857889477,
+          "p99": 11.60526406758084,
+          "maximum": 19.528893628759576
+        },
+        "B7": {
+          "mean": 3.087224369340387,
+          "p95": 7.968278595237177,
+          "p99": 10.696660737632701,
+          "maximum": 17.302809347733728
+        },
+        "B8": {
+          "mean": 3.170298425032737,
+          "p95": 8.063365177223638,
+          "p99": 11.284931713115869,
+          "maximum": 19.243627167442156
+        },
+        "B9-control": {
+          "mean": 4.036853461857566,
+          "p95": 9.708744354314868,
+          "p99": 12.969750290284278,
+          "maximum": 22.829509175817353
+        },
+        "B9-targeted": {
+          "mean": 3.8940997574923064,
+          "p95": 9.362828704323269,
+          "p99": 12.590645060202187,
+          "maximum": 21.05077824119809
+        }
+      },
+      "reduction_by_network": {
+        "B0": 0.5077956864903,
+        "B3": 0.4590782713515805,
+        "B6": 0.4106803334751722,
+        "B7": 0.47819024903048013,
+        "B8": 0.4527581743613328,
+        "B9-control": 0.279458952003932,
+        "B9-targeted": 0.26572874760295284
+      },
+      "changes_vs_c0": {
+        "B0": {
+          "sound_mae": -0.3573333333333295,
+          "optimistic": 0,
+          "pessimistic": -7
+        },
+        "B3": {
+          "sound_mae": -0.21199999999998909,
+          "optimistic": 11,
+          "pessimistic": -6
+        },
+        "B6": {
+          "sound_mae": -0.1880000000000024,
+          "optimistic": -2,
+          "pessimistic": -9
+        },
+        "B7": {
+          "sound_mae": -0.11333333333332973,
+          "optimistic": 9,
+          "pessimistic": -5
+        },
+        "B8": {
+          "sound_mae": -0.2466666666666697,
+          "optimistic": 8,
+          "pessimistic": -8
+        },
+        "B9-control": {
+          "sound_mae": -0.35600000000000875,
+          "optimistic": 3,
+          "pessimistic": -12
+        },
+        "B9-targeted": {
+          "sound_mae": -0.12000000000000455,
+          "optimistic": 4,
+          "pessimistic": -13
+        }
+      },
+      "pairs": {
+        "B8": {
+          "mae_delta": -0.2148,
+          "mae_ci95": [
+            -0.2857789172510121,
+            -0.1438210827489879
+          ],
+          "suspicious_delta": 0.056666666666666664,
+          "bias_drift": 0.26113084420250987,
+          "retained_fraction": 0.7458246198311739,
+          "crossings": {
+            "changed": 30,
+            "total_bias_cp": 0.1382424488350411,
+            "weights": {
+              "141": {
+                "control": -42,
+                "targeted": -41,
+                "bias_cp": -0.03907085572807022
+              },
+              "162": {
+                "control": -27,
+                "targeted": -26,
+                "bias_cp": -0.10713758961524654
+              },
+              "447": {
+                "control": 18,
+                "targeted": 18,
+                "bias_cp": -0.014856223310245453
+              },
+              "452": {
+                "control": 37,
+                "targeted": 36,
+                "bias_cp": 0.03234100439235917
+              },
+              "727": {
+                "control": 33,
+                "targeted": 32,
+                "bias_cp": 0.13349877274068492
+              },
+              "862": {
+                "control": 50,
+                "targeted": 50,
+                "bias_cp": -0.003174884867579543
+              },
+              "1000": {
+                "control": 54,
+                "targeted": 53,
+                "bias_cp": 0.029550546884445077
+              }
+            }
+          }
+        },
+        "B9-targeted": {
+          "mae_delta": -0.2288,
+          "mae_ci95": [
+            -0.3031038442243233,
+            -0.1544961557756767
+          ],
+          "suspicious_delta": -0.03866666666666667,
+          "bias_drift": -0.04972682401360013,
+          "retained_fraction": 0.7794473722932701,
+          "crossings": {
+            "changed": 26,
+            "total_bias_cp": -0.0335475963894013,
+            "weights": {
+              "289": {
+                "control": -49,
+                "targeted": -48,
+                "bias_cp": -0.045417324992276055
+              },
+              "374": {
+                "control": 30,
+                "targeted": 31,
+                "bias_cp": -0.08755886135626248
+              },
+              "447": {
+                "control": 18,
+                "targeted": 18,
+                "bias_cp": -0.019834559034173742
+              },
+              "645": {
+                "control": -30,
+                "targeted": -31,
+                "bias_cp": 0.03567504250439531
+              },
+              "662": {
+                "control": -16,
+                "targeted": -17,
+                "bias_cp": 0.025188726490191368
+              },
+              "862": {
+                "control": 50,
+                "targeted": 50,
+                "bias_cp": -0.0032487083084534697
+              },
+              "888": {
+                "control": 36,
+                "targeted": 35,
+                "bias_cp": 0.05816189971655191
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "error_halved": false,
+        "sound_stable": true,
+        "drift": false,
+        "improvement": true
+      }
+    },
+    "C3": {
+      "qb": 512,
+      "pooled": {
+        "mean": 2.8449960658473152,
+        "p95": 7.281544980661356,
+        "p99": 10.27575574089354,
+        "maximum": 20.22904964112709
+      },
+      "reduction": 0.5070502788408804,
+      "by_network": {
+        "B0": {
+          "mean": 2.7362894250364813,
+          "p95": 6.8682978712481235,
+          "p99": 10.123602276930646,
+          "maximum": 16.46804517363023
+        },
+        "B3": {
+          "mean": 2.817397958190995,
+          "p95": 7.109124274202544,
+          "p99": 10.068084591578444,
+          "maximum": 17.342646794404374
+        },
+        "B6": {
+          "mean": 2.837900938251507,
+          "p95": 7.303938548519138,
+          "p99": 10.424082172302198,
+          "maximum": 16.280925875916523
+        },
+        "B7": {
+          "mean": 2.766746623173575,
+          "p95": 7.180494002700088,
+          "p99": 10.059086552818506,
+          "maximum": 16.193330272088446
+        },
+        "B8": {
+          "mean": 2.876731843425043,
+          "p95": 7.363070428021691,
+          "p99": 10.4057267044997,
+          "maximum": 20.22904964112709
+        },
+        "B9-control": {
+          "mean": 2.9292752099634773,
+          "p95": 7.485591303532856,
+          "p99": 10.386966675813696,
+          "maximum": 15.829509175817353
+        },
+        "B9-targeted": {
+          "mean": 2.950630462890129,
+          "p95": 7.4255574926936125,
+          "p99": 10.442974935433847,
+          "maximum": 19.699520437370722
+        }
+      },
+      "reduction_by_network": {
+        "B0": 0.5425484639967476,
+        "B3": 0.5351071685864457,
+        "B6": 0.5057812648556401,
+        "B7": 0.5323581334833705,
+        "B8": 0.5034322404987621,
+        "B9-control": 0.4771514374750774,
+        "B9-targeted": 0.44362926985146844
+      },
+      "changes_vs_c0": {
+        "B0": {
+          "sound_mae": -0.45333333333333314,
+          "optimistic": -3,
+          "pessimistic": -6
+        },
+        "B3": {
+          "sound_mae": -0.27599999999999625,
+          "optimistic": 4,
+          "pessimistic": -4
+        },
+        "B6": {
+          "sound_mae": -0.39333333333333087,
+          "optimistic": -3,
+          "pessimistic": -8
+        },
+        "B7": {
+          "sound_mae": -0.14133333333333553,
+          "optimistic": 3,
+          "pessimistic": 0
+        },
+        "B8": {
+          "sound_mae": -0.2079999999999984,
+          "optimistic": 4,
+          "pessimistic": -4
+        },
+        "B9-control": {
+          "sound_mae": -0.2920000000000016,
+          "optimistic": 0,
+          "pessimistic": -8
+        },
+        "B9-targeted": {
+          "sound_mae": -0.0026666666666699257,
+          "optimistic": -4,
+          "pessimistic": -10
+        }
+      },
+      "pairs": {
+        "B8": {
+          "mae_delta": -0.2594,
+          "mae_ci95": [
+            -0.3400653969214613,
+            -0.17873460307853872
+          ],
+          "suspicious_delta": -0.2946666666666667,
+          "bias_drift": -0.09020248913082346,
+          "retained_fraction": 0.9006839217141831,
+          "crossings": {
+            "changed": 68,
+            "total_bias_cp": -0.20787756109703642,
+            "weights": {
+              "431": {
+                "control": -71,
+                "targeted": -71,
+                "bias_cp": 0.02355422036696379
+              },
+              "447": {
+                "control": 36,
+                "targeted": 36,
+                "bias_cp": -0.014856223310245453
+              },
+              "766": {
+                "control": -27,
+                "targeted": -26,
+                "bias_cp": -0.1101528098040875
+              },
+              "810": {
+                "control": -41,
+                "targeted": -41,
+                "bias_cp": 0.02727896939777769
+              },
+              "839": {
+                "control": 61,
+                "targeted": 60,
+                "bias_cp": 0.021276477935389646
+              },
+              "862": {
+                "control": 100,
+                "targeted": 100,
+                "bias_cp": -0.003174884867579543
+              },
+              "943": {
+                "control": 87,
+                "targeted": 88,
+                "bias_cp": -0.18159087418397696
+              }
+            }
+          }
+        },
+        "B9-targeted": {
+          "mae_delta": -0.2388,
+          "mae_ci95": [
+            -0.30778205029275163,
+            -0.16981794970724837
+          ],
+          "suspicious_delta": -0.092,
+          "bias_drift": -0.10306015734693347,
+          "retained_fraction": 0.8135141280753186,
+          "crossings": {
+            "changed": 59,
+            "total_bias_cp": -0.09892354954844271,
+            "weights": {
+              "222": {
+                "control": -40,
+                "targeted": -41,
+                "bias_cp": 0.09521070826895402
+              },
+              "447": {
+                "control": 36,
+                "targeted": 36,
+                "bias_cp": -0.019834559034173742
+              },
+              "499": {
+                "control": 64,
+                "targeted": 64,
+                "bias_cp": -0.020662304849880075
+              },
+              "727": {
+                "control": 65,
+                "targeted": 64,
+                "bias_cp": 0.05668028403666788
+              },
+              "862": {
+                "control": 100,
+                "targeted": 100,
+                "bias_cp": -0.0032487083084534697
+              },
+              "943": {
+                "control": 87,
+                "targeted": 88,
+                "bias_cp": -0.18871687574580925
+              },
+              "996": {
+                "control": 29,
+                "targeted": 30,
+                "bias_cp": -0.029533678873386135
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "error_halved": true,
+        "sound_stable": true,
+        "drift": true,
+        "improvement": true
+      }
+    },
+    "C4": {
+      "qb": 1024,
+      "pooled": {
+        "mean": 2.8020345010591803,
+        "p95": 7.169523622541526,
+        "p99": 10.207465897422452,
+        "maximum": 19.699520437370722
+      },
+      "reduction": 0.5144941876873987,
+      "by_network": {
+        "B0": {
+          "mean": 2.676181924477435,
+          "p95": 6.760563373416743,
+          "p99": 9.786467982407661,
+          "maximum": 19.46804517363023
+        },
+        "B3": {
+          "mean": 2.821439134140204,
+          "p95": 7.186857094272551,
+          "p99": 10.214206575672906,
+          "maximum": 17.409537590337564
+        },
+        "B6": {
+          "mean": 2.717254256334004,
+          "p95": 6.904721719509009,
+          "p99": 10.00778702698534,
+          "maximum": 17.047365681996155
+        },
+        "B7": {
+          "mean": 2.754923090656506,
+          "p95": 7.166458986408156,
+          "p99": 9.920586706912525,
+          "maximum": 16.302809347733728
+        },
+        "B8": {
+          "mean": 2.8880871242004513,
+          "p95": 7.455395609063753,
+          "p99": 10.441649423524613,
+          "maximum": 18.243627167442156
+        },
+        "B9-control": {
+          "mean": 2.8687133032478256,
+          "p95": 7.354364064290581,
+          "p99": 10.353161452001716,
+          "maximum": 15.75476692857762
+        },
+        "B9-targeted": {
+          "mean": 2.8876426743578367,
+          "p95": 7.282180517239493,
+          "p99": 10.436244337693806,
+          "maximum": 19.699520437370722
+        }
+      },
+      "reduction_by_network": {
+        "B0": 0.5525972067227425,
+        "B3": 0.5344403427573837,
+        "B6": 0.5267918116766892,
+        "B7": 0.5343565740954566,
+        "B8": 0.5014721459748184,
+        "B9-control": 0.487961178315523,
+        "B9-targeted": 0.45550624405644113
+      },
+      "changes_vs_c0": {
+        "B0": {
+          "sound_mae": -0.3359999999999985,
+          "optimistic": 1,
+          "pessimistic": -6
+        },
+        "B3": {
+          "sound_mae": -0.3053333333333228,
+          "optimistic": 6,
+          "pessimistic": -6
+        },
+        "B6": {
+          "sound_mae": -0.33466666666666356,
+          "optimistic": -2,
+          "pessimistic": -9
+        },
+        "B7": {
+          "sound_mae": -0.194666666666663,
+          "optimistic": 0,
+          "pessimistic": -2
+        },
+        "B8": {
+          "sound_mae": -0.24133333333332985,
+          "optimistic": 2,
+          "pessimistic": -5
+        },
+        "B9-control": {
+          "sound_mae": -0.2746666666666755,
+          "optimistic": -2,
+          "pessimistic": -9
+        },
+        "B9-targeted": {
+          "sound_mae": -0.010666666666665492,
+          "optimistic": -5,
+          "pessimistic": -12
+        }
+      },
+      "pairs": {
+        "B8": {
+          "mae_delta": -0.28,
+          "mae_ci95": [
+            -0.36825498275109503,
+            -0.19174501724890503
+          ],
+          "suspicious_delta": -0.3466666666666667,
+          "bias_drift": -0.14220248913082345,
+          "retained_fraction": 0.9722108638395193,
+          "crossings": {
+            "changed": 110,
+            "total_bias_cp": -0.29167149852494867,
+            "weights": {
+              "254": {
+                "control": 39,
+                "targeted": 40,
+                "bias_cp": -0.03847962153998305
+              },
+              "298": {
+                "control": 88,
+                "targeted": 89,
+                "bias_cp": -0.05083337329198776
+              },
+              "431": {
+                "control": -143,
+                "targeted": -142,
+                "bias_cp": -0.05665660399546092
+              },
+              "447": {
+                "control": 72,
+                "targeted": 72,
+                "bias_cp": -0.014856223310245453
+              },
+              "836": {
+                "control": -36,
+                "targeted": -35,
+                "bias_cp": -0.05655448406264826
+              },
+              "862": {
+                "control": 200,
+                "targeted": 200,
+                "bias_cp": -0.003174884867579543
+              },
+              "883": {
+                "control": 94,
+                "targeted": 95,
+                "bias_cp": -0.04497175595993479
+              }
+            }
+          }
+        },
+        "B9-targeted": {
+          "mae_delta": -0.2856,
+          "mae_ci95": [
+            -0.3564736660634474,
+            -0.21472633393655266
+          ],
+          "suspicious_delta": -0.19266666666666668,
+          "bias_drift": -0.20372682401360015,
+          "retained_fraction": 0.9729465451353058,
+          "crossings": {
+            "changed": 116,
+            "total_bias_cp": -0.17943043792470822,
+            "weights": {
+              "84": {
+                "control": -157,
+                "targeted": -156,
+                "bias_cp": -0.018182977180060525
+              },
+              "447": {
+                "control": 72,
+                "targeted": 72,
+                "bias_cp": -0.019834559034173742
+              },
+              "499": {
+                "control": 127,
+                "targeted": 127,
+                "bias_cp": -0.020675336696605692
+              },
+              "752": {
+                "control": -89,
+                "targeted": -88,
+                "bias_cp": -0.03224800804757345
+              },
+              "810": {
+                "control": -82,
+                "targeted": -81,
+                "bias_cp": -0.06244288184871035
+              },
+              "862": {
+                "control": 200,
+                "targeted": 200,
+                "bias_cp": -0.0032487083084534697
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "error_halved": true,
+        "sound_stable": true,
+        "drift": true,
+        "improvement": true
+      }
+    },
+    "C5": {
+      "qb": 2048,
+      "pooled": {
+        "mean": 2.780821915859848,
+        "p95": 7.140886941765733,
+        "p99": 10.15606285512102,
+        "maximum": 20.699520437370722
+      },
+      "reduction": 0.5181696718417013,
+      "by_network": {
+        "B0": {
+          "mean": 2.6753079898672056,
+          "p95": 6.748320683184304,
+          "p99": 9.897707295345452,
+          "maximum": 18.46804517363023
+        },
+        "B3": {
+          "mean": 2.8009606951591173,
+          "p95": 7.162115367629196,
+          "p99": 10.140492779614675,
+          "maximum": 17.409537590337564
+        },
+        "B6": {
+          "mean": 2.716299369872079,
+          "p95": 6.87937175336887,
+          "p99": 9.985384752017008,
+          "maximum": 17.047365681996155
+        },
+        "B7": {
+          "mean": 2.71684680699978,
+          "p95": 7.04330448850741,
+          "p99": 9.86373142393084,
+          "maximum": 16.302809347733728
+        },
+        "B8": {
+          "mean": 2.838253993820912,
+          "p95": 7.307034220731639,
+          "p99": 10.191991822282752,
+          "maximum": 17.243627167442156
+        },
+        "B9-control": {
+          "mean": 2.8587807161015766,
+          "p95": 7.278220764041826,
+          "p99": 10.313961687871883,
+          "maximum": 16.75476692857762
+        },
+        "B9-targeted": {
+          "mean": 2.8593038391982626,
+          "p95": 7.3199056017080455,
+          "p99": 10.243939841836141,
+          "maximum": 20.699520437370722
+        }
+      },
+      "reduction_by_network": {
+        "B0": 0.5527433106860725,
+        "B3": 0.5378194463210706,
+        "B6": 0.5269581045775646,
+        "B7": 0.5407923149797533,
+        "B8": 0.5100741037687151,
+        "B9-control": 0.4897340533577538,
+        "B9-targeted": 0.46084981337411424
+      },
+      "changes_vs_c0": {
+        "B0": {
+          "sound_mae": -0.36933333333332996,
+          "optimistic": -2,
+          "pessimistic": -6
+        },
+        "B3": {
+          "sound_mae": -0.26266666666666083,
+          "optimistic": 6,
+          "pessimistic": -6
+        },
+        "B6": {
+          "sound_mae": -0.3706666666666649,
+          "optimistic": -1,
+          "pessimistic": -9
+        },
+        "B7": {
+          "sound_mae": -0.16933333333332712,
+          "optimistic": 1,
+          "pessimistic": -6
+        },
+        "B8": {
+          "sound_mae": -0.2706666666666706,
+          "optimistic": 2,
+          "pessimistic": -2
+        },
+        "B9-control": {
+          "sound_mae": -0.26933333333333564,
+          "optimistic": -2,
+          "pessimistic": -9
+        },
+        "B9-targeted": {
+          "sound_mae": -0.03733333333333633,
+          "optimistic": -5,
+          "pessimistic": -11
+        }
+      },
+      "pairs": {
+        "B8": {
+          "mae_delta": -0.2364,
+          "mae_ci95": [
+            -0.30676702434490055,
+            -0.16603297565509942
+          ],
+          "suspicious_delta": 0.034,
+          "bias_drift": 0.23846417753584323,
+          "retained_fraction": 0.8208237436130797,
+          "crossings": {
+            "changed": 217,
+            "total_bias_cp": 0.1197998986940697,
+            "weights": {
+              "431": {
+                "control": -285,
+                "targeted": -284,
+                "bias_cp": -0.016551191814248568
+              },
+              "447": {
+                "control": 145,
+                "targeted": 144,
+                "bias_cp": 0.01954361689544467
+              },
+              "769": {
+                "control": -452,
+                "targeted": -451,
+                "bias_cp": 0.02140082310964156
+              },
+              "836": {
+                "control": -71,
+                "targeted": -71,
+                "bias_cp": 0.015470606447411977
+              },
+              "862": {
+                "control": 401,
+                "targeted": 400,
+                "bias_cp": 0.0020622294634469853
+              },
+              "943": {
+                "control": 350,
+                "targeted": 350,
+                "bias_cp": 0.015143767139872848
+              }
+            }
+          }
+        },
+        "B9-targeted": {
+          "mae_delta": -0.2452,
+          "mae_ci95": [
+            -0.31416033685763944,
+            -0.17623966314236056
+          ],
+          "suspicious_delta": 0.048,
+          "bias_drift": 0.03693984265306654,
+          "retained_fraction": 0.8353168517758297,
+          "crossings": {
+            "changed": 217,
+            "total_bias_cp": 0.061497172049019846,
+            "weights": {
+              "431": {
+                "control": -285,
+                "targeted": -284,
+                "bias_cp": -0.025139511205745816
+              },
+              "447": {
+                "control": 144,
+                "targeted": 144,
+                "bias_cp": -0.019834559034173742
+              },
+              "499": {
+                "control": 255,
+                "targeted": 254,
+                "bias_cp": 0.02588509278564473
+              },
+              "596": {
+                "control": 320,
+                "targeted": 319,
+                "bias_cp": 0.04348694667390841
+              },
+              "810": {
+                "control": -163,
+                "targeted": -163,
+                "bias_cp": 0.02010119975451917
+              },
+              "862": {
+                "control": 401,
+                "targeted": 400,
+                "bias_cp": 0.001944260341424782
+              },
+              "883": {
+                "control": 190,
+                "targeted": 191,
+                "bias_cp": -0.021724490835959065
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "error_halved": true,
+        "sound_stable": true,
+        "drift": true,
+        "improvement": true
+      }
+    },
+    "C6": {
+      "qb": null,
+      "pooled": {
+        "mean": 2.733634360246556,
+        "p95": 7.049647655841575,
+        "p99": 10.013507443619746,
+        "maximum": 19.601173330626324
+      },
+      "reduction": 0.5263458140378153,
+      "by_network": {
+        "B0": {
+          "mean": 2.61809555024606,
+          "p95": 6.741985225283748,
+          "p99": 9.712014211844393,
+          "maximum": 17.70479159154945
+        },
+        "B3": {
+          "mean": 2.758134367712201,
+          "p95": 6.969713784741631,
+          "p99": 10.239939275537365,
+          "maximum": 17.082597824447994
+        },
+        "B6": {
+          "mean": 2.663524518394814,
+          "p95": 6.926126935756096,
+          "p99": 9.759960811410922,
+          "maximum": 15.941643159744075
+        },
+        "B7": {
+          "mean": 2.671524001327734,
+          "p95": 6.9509467691001365,
+          "p99": 9.695228971591947,
+          "maximum": 15.860812008187906
+        },
+        "B8": {
+          "mean": 2.7966621051642617,
+          "p95": 7.194536016843449,
+          "p99": 10.114925775656934,
+          "maximum": 17.61480057323118
+        },
+        "B9-control": {
+          "mean": 2.8073034609678165,
+          "p95": 7.215257250980741,
+          "p99": 10.169027541929186,
+          "maximum": 16.65053665353442
+        },
+        "B9-targeted": {
+          "mean": 2.820196517913005,
+          "p95": 7.287800510413502,
+          "p99": 10.121973392463019,
+          "maximum": 19.601173330626324
+        }
+      },
+      "reduction_by_network": {
+        "B0": 0.5623080585317203,
+        "B3": 0.5448861273229353,
+        "B6": 0.5361488131019416,
+        "B7": 0.5484528796526161,
+        "B8": 0.5172534976391803,
+        "B9-control": 0.4989222678204539,
+        "B9-targeted": 0.4682238878884537
+      },
+      "changes_vs_c0": {
+        "B0": {
+          "sound_mae": -0.08753119868406145,
+          "optimistic": 6,
+          "pessimistic": -5
+        },
+        "B3": {
+          "sound_mae": -0.0017979688706049046,
+          "optimistic": 9,
+          "pessimistic": 0
+        },
+        "B6": {
+          "sound_mae": -0.08766246242366549,
+          "optimistic": 4,
+          "pessimistic": -6
+        },
+        "B7": {
+          "sound_mae": 0.10657497263289883,
+          "optimistic": 6,
+          "pessimistic": 4
+        },
+        "B8": {
+          "sound_mae": 0.02460773866557986,
+          "optimistic": 8,
+          "pessimistic": -1
+        },
+        "B9-control": {
+          "sound_mae": 0.01862566370955676,
+          "optimistic": 0,
+          "pessimistic": -5
+        },
+        "B9-targeted": {
+          "sound_mae": 0.2573581310344082,
+          "optimistic": 1,
+          "pessimistic": -10
+        }
+      },
+      "pairs": {
+        "B8": {
+          "mae_delta": -0.23999375947425142,
+          "mae_ci95": [
+            -0.31052995177755394,
+            -0.1694575671709489
+          ],
+          "suspicious_delta": -0.07924806378941254,
+          "bias_drift": 0.12521611374643069,
+          "retained_fraction": 0.8333019293376991,
+          "crossings": null
+        },
+        "B9-targeted": {
+          "mae_delta": -0.26003403283611076,
+          "mae_ci95": [
+            -0.3268881538958116,
+            -0.19317991177640992
+          ],
+          "suspicious_delta": -0.003649475364660268,
+          "bias_drift": -0.01470963271159373,
+          "retained_fraction": 0.8858515891648971,
+          "crossings": null
+        }
+      },
+      "checks": {
+        "error_halved": true,
+        "sound_stable": false,
+        "drift": true,
+        "improvement": true
+      }
+    }
+  },
+  "score_order": [
+    "float",
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "float_pairs": {
+    "B8": {
+      "mae_delta": -0.28800336471679155,
+      "mae_ci95": [
+        -0.3402054464219431,
+        -0.23580128301164
+      ],
+      "suspicious_delta": -0.20446417753584323,
+      "bias_drift": 0.0,
+      "retained_fraction": 1.0
+    },
+    "B9-targeted": {
+      "mae_delta": -0.2935413064859408,
+      "mae_ci95": [
+        -0.3362760462668743,
+        -0.2508065667050073
+      ],
+      "suspicious_delta": 0.011060157346933462,
+      "bias_drift": 0.0,
+      "retained_fraction": 1.0
+    }
+  }
+}
