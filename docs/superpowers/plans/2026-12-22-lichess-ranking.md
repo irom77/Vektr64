@@ -462,8 +462,8 @@ approval for a live change. A2 diagnostics run locally with no GPU rental.
    verified lines. Prioritize decisions where the champion actually sacrificed.
 3. Pursue A3 only if the traces support selective extensions. Keep broader
    search diagnostics and Black's repertoire independent.
-4. Review the 56 French and Ruy losses from exits at least −40 cp for later mistakes.
-   Gather more French games before drawing conclusions from the 10-game holdout.
+4. [Loss review](../../../regression/losses/README.md) found no clear French/Ruy difference.
+   Trace the 35 persistent errors with quiet replies to separate search from evaluation failures.
 
 ## Constraints
 
