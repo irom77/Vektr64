@@ -527,7 +527,7 @@ uv run --project ops vektr-ops tune first --write            # put the tuned val
   the commit given by `--ref` (default `HEAD`) and takes the parameters, their start values and
   their ranges from that same commit, not from edits you have not committed.
 - Numbers that belong to a technique that is switched off (`null_*`, `lmr_*`, `asp_*`, `rfp_*`,
-  `lmp_*`, `fut_*`, `iir_*`, `razor_*`, `se_*`, `pc_*` while the switch they belong to is 0) are not tuned, because they would only drift at
+  `lmp_*`, `fut_*`, `iir_*`, `razor_*`, `se_*`, `pc_*`, `king_*`, `corr_*`, `capt_*`, `hist_*` while the switch they belong to is 0) are not tuned, because they would only drift at
   random. The command prints one line saying what it left out. To tune one anyway, name it
   with `--only`.
 - It reads the champion's speed on the box from the store, so the `.env` must be on the laptop,

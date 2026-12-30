@@ -167,3 +167,19 @@ def test_parameters_of_the_newer_switches_are_left_out_while_off():
     params = tune.read_params(text)
     assert [p.name for p in tune.tunable(params, None)] == ["se_margin"]
     assert [(p.name, sw) for p, sw in tune.switched_off(params)] == [("rfp_margin", "rfp"), ("pc_margin", "probcut")]
+
+
+def test_parameters_of_the_experimental_switches_are_left_out_while_off():
+    # history_max is always in use: the `hist_` prefix must not catch it.
+    text = "history_max 70163 10000 78999\n" + "".join(
+        f"{switch} 0 0 1\n{number} 64 1 512\n"
+        for switch, number in (
+            ("king_retry", "king_lead"),
+            ("corr_hist", "corr_limit"),
+            ("capt_hist", "capt_limit"),
+            ("hist_lmr", "hist_threshold"),
+        )
+    )
+    assert [p.name for p in tune.tunable(tune.read_params(text), None)] == ["history_max"]
+    on = tune.read_params(text.replace("hist_lmr 0", "hist_lmr 1"))
+    assert [p.name for p in tune.tunable(on, None)] == ["history_max", "hist_threshold"]
