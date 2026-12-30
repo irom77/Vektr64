@@ -57,7 +57,7 @@ The later game analysis (8–20 December) saw a latest blitz rating of 2,653.
 | Experiment C | First correction-history version [rejected in games](../../../regression/a2/matches/README.md) |
 | Experiments A3, B, D | Not started. A2 covers the sacrifice-specific part of B |
 | Search improvements | Capture history and history-based reductions [tested, neither adopted](../../../regression/a2/matches/README.md) |
-| Black's repertoire | Self-play shows no French or Ruy Lopez weakness; the bot's own book lines are untested |
+| Black's repertoire | [Keep the book](../../../regression/openings/README.md). Only 2 of 82 French and Ruy losses followed bad exits. Sicilian gains of 1.5 and 2.0 points both include zero in their intervals. |
 | Time management | not started under this plan |
 
 ## 1. Initial plan
@@ -462,6 +462,8 @@ approval for a live change. A2 diagnostics run locally with no GPU rental.
    verified lines. Prioritize decisions where the champion actually sacrificed.
 3. Pursue A3 only if the traces support selective extensions. Keep broader
    search diagnostics and Black's repertoire independent.
+4. Review the 56 French and Ruy losses from exits at least −40 cp for later mistakes.
+   Gather more French games before drawing conclusions from the 10-game holdout.
 
 ## Constraints
 
