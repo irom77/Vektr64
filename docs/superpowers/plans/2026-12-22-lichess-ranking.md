@@ -8,7 +8,7 @@ of the first:
 2. the priorities as revised after analysing 500 Lichess games;
 3. the experiments that followed from the regression pilot.
 
-**[Offline matches](../../../regression/a2/matches/README.md) — retain the champion.** King retry, correction history and capture history were rejected. History-based reductions scored +6.6 ± 6.8 Elo, then +1.6 ± 6.3 in a separate confirmation.
+**[Offline matches](../../../regression/a2/matches/README.md) — retain the champion.** King retry, correction history and capture history were rejected. History-based reductions scored +6.6 ± 6.8 Elo, then +1.6 ± 6.3 in a separate confirmation. Tuning them over 12,000 games moved nothing by a full step, so they stay off.
 
 **[A2.6C.3 source replays](../../../regression/a2/coverage/origins/source/README.md) — retain the champion.** All six independent changes preserved both optimistic lower bounds and 13...Nxe5.
 

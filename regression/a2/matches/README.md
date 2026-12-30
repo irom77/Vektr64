@@ -45,3 +45,15 @@ Tuned values are a proposal: they need a fresh match against the champion.
 ```sh
 ops/.venv/bin/python regression/a2/matches/tune.py hist1
 ```
+
+**Run `hist1`, 30 December 2026: no change worth testing.** After 12,000 games every value ended
+within one final step of its start, so no match was played and `hist_lmr` stays off.
+
+| Setting | Start | Final | Final step |
+|---|---:|---:|---|
+| `hist_threshold` | 64 | 68 (69 at the tuner's 0.1 log2 rounding) | a factor of about 1.46 |
+| `lmr_base` | 80 | 79 | 10 |
+| `lmr_div` | 228 | 229 | 15 |
+
+This says these three numbers have no better setting that 12,000 games can show from this start.
+It does not rule out another design, such as reductions that scale with the history score.
