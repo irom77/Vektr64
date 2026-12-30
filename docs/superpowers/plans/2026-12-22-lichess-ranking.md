@@ -462,8 +462,8 @@ approval for a live change. A2 diagnostics run locally with no GPU rental.
    verified lines. Prioritize decisions where the champion actually sacrificed.
 3. Pursue A3 only if the traces support selective extensions. Keep broader
    search diagnostics and Black's repertoire independent.
-4. [Loss review](../../../regression/losses/README.md) found no clear French/Ruy difference.
-   Trace the 35 persistent errors with quiet replies to separate search from evaluation failures.
+4. [Reply diagnosis](../../../regression/replies/README.md) favors search at 10M (20/31), mixed at 3M.
+   The verdict changes with the cutoff, so it is unsettled. Next: adaptive time management (1.3).
 
 ## Constraints
 
