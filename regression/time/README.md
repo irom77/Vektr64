@@ -1,7 +1,5 @@
 # Adaptive time
-
 **Candidate, off by default.** Both SPRTs accepted. No time losses, crashes or illegal moves.
-
 From depth 5, multiply the original soft limit by 1.15 and three factors, clamped together to 0.5–2× and capped at hard.
 For best move node share s, consecutive depths h and positive drop d in cp from the better of two previous scores,
 the factors are 1 + 0.60(0.5 − s), 1 + 0.06(3 − min(h,6)) and 1 + d/100.
@@ -40,4 +38,27 @@ Inspect any abnormal termination before restarting. Calibration resumes per game
 (cd engine && cargo build --release && target/release/vektr bench)
 mkdir -p state/time-matches
 setsid nohup bash regression/time/run.sh >>state/time-matches/run.log 2>&1 </dev/null &
+```
+
+## Near-live check (2026-12-30–31)
+
+Both fixed-length stages were clean. Same frozen binary, champion and shuffle as above, on vs off with colors
+reversed per pair. A used 12000–12499, 10 parallel, Threads 1, Hash 16, Move Overhead 100 ms.
+B used 12600–12619, 3 parallel, Threads 3, Hash 128, Move Overhead 300 ms. Pondering was untested.
+The bridge’s separate 500 ms reserve was not simulated (see docs/runbook.md:403 and bot/config.template.yml:58,67).
+
+Times are seconds, on / off. Pool non-book move times and take each side’s lowest pre-increment clock per game.
+
+| Stage | Games | Mean per move | Median low | Minimum low | Time losses / crashes / illegal moves |
+|---|---:|---:|---:|---:|---:|
+| A 30+0.3 | 1000 | 0.632 / 0.648 | 8.425 / 7.429 | 1.073 / 0.846 | 0 / 0 / 0 |
+| B 180+2 | 40 | 3.813 / 3.898 | 45.599 / 34.053 | 18.490 / 10.570 | 0 / 0 / 0 |
+
+A had a planned margin of roughly ±12 Elo. The paired estimate was +10.4 Elo (95% CI +0.2 to +20.6),
+so the interval was not wholly below zero. B cleared the 3 s floor and its median low was 134% of off
+(75% required). B’s score says nothing about strength.
+Run or resume from the root with frozen files in place (use `test` for four scratch games).
+```sh
+printf '128 300\n' >state/time-matches/live-settings
+setsid nohup ops/.venv/bin/python regression/time/live.py run >>state/time-matches/live.log 2>&1 </dev/null &
 ```
