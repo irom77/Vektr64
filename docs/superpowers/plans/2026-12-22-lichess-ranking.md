@@ -58,7 +58,7 @@ The later game analysis (8–20 December) saw a latest blitz rating of 2,653.
 | Experiments A3, B, D | Not started. A2 covers the sacrifice-specific part of B |
 | Search improvements | Capture history and history-based reductions [tested, neither adopted](../../../regression/a2/matches/README.md) |
 | Black's repertoire | [Keep the book](../../../regression/openings/README.md). Only 2 of 82 French and Ruy losses followed bad exits. Sicilian gains of 1.5 and 2.0 points both include zero in their intervals. |
-| Time management | [Adaptive clock candidate](../../../regression/time/README.md), default off, both SPRTs accepted |
+| Time management | [Adaptive clock candidate](../../../regression/time/README.md), default off, both SPRTs accepted, 30+0.3 and 180+2 clock checks clean, pondering untested |
 
 ## 1. Initial plan
 
