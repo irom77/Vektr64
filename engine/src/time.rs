@@ -53,6 +53,7 @@ mod tests {
     #[test]
     fn clock_only_main_only() {
         let mut p = Params::default();
+        p.adapt_time = 0;
         let mut l = Limits { soft_ms: Some(50), hard_ms: Some(100), ..Limits::default() };
         assert!(!enabled(&p, &l, 0));
         p.adapt_time = 1;
