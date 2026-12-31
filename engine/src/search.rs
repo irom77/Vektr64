@@ -243,6 +243,7 @@ pub struct Searcher {
     hard_ms: Option<u64>,
     ponder: Option<Arc<Ponder>>,
     node_limit: Option<u64>,
+    adaptive: Option<crate::time::Adaptive>,
     root_depth: u32,
     aborted: bool,
     pv: Vec<Vec<Move>>,
@@ -285,6 +286,7 @@ impl Searcher {
             hard_ms: None,
             ponder: None,
             node_limit: None,
+            adaptive: None,
             root_depth: 0,
             aborted: false,
             pv: (0..=MAX_PLY).map(|_| Vec::with_capacity(MAX_PLY)).collect(),
@@ -436,7 +438,10 @@ impl Searcher {
             nodes: 0,
             pv: Vec::new(),
         };
-        if pos.legal_moves().is_empty() {
+        self.adaptive = crate::time::enabled(&self.params, limits, self.helper).then(Default::default);
+        let legal = pos.legal_moves().len();
+        let mut factor = 1.;
+        if legal == 0 {
             return result;
         }
 
@@ -446,6 +451,7 @@ impl Searcher {
                 continue;
             }
             self.root_depth = depth;
+            if let Some(a) = &mut self.adaptive { a.work.clear(); }
             let score = if self.params.aspiration != 0
                 && depth as i32 >= self.params.asp_min_depth
                 && result.score.abs() < MATE - MAX_PLY as i32
@@ -467,12 +473,21 @@ impl Searcher {
                 pv: self.pv[0].clone(),
             };
             let elapsed = self.start.elapsed().as_millis() as u64;
+            if let (Some(a), Some(best)) = (&mut self.adaptive, result.best_move) {
+                factor = a.finish(&self.params, depth, best, score, legal == 1);
+            }
             on_iter(&result, elapsed);
             if let (Some(soft), Some(counted)) = (limits.soft_ms, self.counted_ms()) {
+                let soft = if self.adaptive.is_some() {
+                    crate::time::scaled(soft, limits.hard_ms.unwrap(), factor)
+                } else { soft };
                 if counted >= soft {
                     break;
                 }
             }
+        }
+        if self.adaptive.is_some() && std::env::var_os("VEKTR_CALIBRATE").is_some() {
+            println!("info string scale {factor}");
         }
         result.nodes = self.nodes;
         self.published.store(self.nodes, Ordering::Relaxed);
@@ -888,6 +903,7 @@ impl Searcher {
             let wide = trial.is_some_and(|t| t.wide) || hit.is_some_and(|h| h.wide());
             #[cfg(not(feature = "search-trace"))]
             let wide = false;
+            let before_move = self.nodes;
             let mut reduced = false;
             let mut score = 0;
             if self.params.lmr != 0
@@ -937,6 +953,9 @@ impl Searcher {
                 } else {
                     -self.negamax(pos, new_depth, ply + 1, -beta, -alpha, true)
                 };
+            }
+            if ply == 0 {
+                if let Some(a) = &mut self.adaptive { a.record(mv, self.nodes - before_move); }
             }
             pos.undo_to(board.clone());
             #[cfg(feature = "search-trace")]
@@ -1218,5 +1237,37 @@ mod offline_tests {
         h.on_cutoff(&b,a,&[z],0,10,&p,None);
         assert_eq!(h.adjust_lmr(&b,a,2,5,64),1);
         assert_eq!(h.adjust_lmr(&b,z,2,5,64),3);
+    }
+}
+
+#[cfg(test)]
+mod adaptive_tests {
+    use super::*;
+
+    #[test]
+    fn pondering_ignores_both_limits_until_hit() {
+        let mut s = Searcher::new(1);
+        s.set_param("adapt_time", 1);
+        let hit = Arc::new(Ponder::new());
+        let l = Limits { soft_ms: Some(1), hard_ms: Some(2), ponder: Some(hit.clone()), ..Limits::default() };
+        let r = s.search(&mut Position::startpos(), &l, &mut |r, _| {
+            if r.depth == 1 { std::thread::sleep(std::time::Duration::from_millis(5)); }
+            if r.depth == 5 { hit.hit(); }
+        });
+        assert!(r.depth >= 5);
+    }
+
+    #[test]
+    fn retries_and_special_positions() {
+        let mut a = crate::time::Adaptive::default();
+        let moves = Position::startpos().legal_moves();
+        let p = Params::default();
+        a.record(moves[0], 20);
+        a.record(moves[1], 50);
+        a.record(moves[0], 30);
+        assert_eq!(a.share(moves[0]), 0.5);
+        assert_eq!(a.finish(&p, 1, moves[0], 0, false), 1.);
+        assert_eq!(a.finish(&p, 7, moves[0], -MATE + 2, false), 1.);
+        assert_eq!(a.finish(&p, 8, moves[0], 0, true), p.adapt_min as f64 / 100.);
     }
 }

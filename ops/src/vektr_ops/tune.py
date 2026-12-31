@@ -71,6 +71,7 @@ SWITCH_OF = (
     ("corr_", "corr_hist"),
     ("capt_", "capt_hist"),
     ("hist_", "hist_lmr"),
+    ("adapt_", "adapt_time"),
 )
 
 

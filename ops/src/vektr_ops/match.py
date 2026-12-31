@@ -102,6 +102,7 @@ def run_batch(
     workdir: Path,
     low_priority: bool,
     swap: bool = False,
+    fail_fast: bool = False,
 ) -> tuple[BatchResult, str]:
     """Play one batch; returns engine `a`'s result and the PGN, also when interrupted.
 
@@ -115,16 +116,31 @@ def run_batch(
         fastchess, first, second, tc=tc, book=book, pairs=pairs, jobs=jobs, seed=seed,
         pgn_out=pgn_out,
     )
+    if fail_fast:
+        args.remove("-recover")
     with open(workdir / "fastchess.log", "w") as log:
         process = subprocess.Popen(
             args,
             cwd=workdir,
-            stdout=log,
+            stdout=subprocess.PIPE if fail_fast else log,
+            text=True,
             stderr=subprocess.STDOUT,
             preexec_fn=(lambda: os.nice(19)) if low_priority else None,
         )
         try:
-            process.wait()
+            if fail_fast:
+                assert process.stdout is not None
+                for line in process.stdout:
+                    log.write(line)
+                    log.flush()
+                    if any(word in line.lower() for word in (
+                        "on time", "time forfeit", "timeout", "illegal", "crash", "disconnect", "stall", "abandon"
+                    )):
+                        process.send_signal(signal.SIGINT)
+                        process.wait()
+                        raise RuntimeError(line.strip())
+            if process.wait() and fail_fast:
+                raise RuntimeError(f"fastchess failed in {workdir}")
         except KeyboardInterrupt:
             process.send_signal(signal.SIGINT)
             try:
