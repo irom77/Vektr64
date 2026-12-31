@@ -1007,3 +1007,15 @@ fn all_new_switches_a_reused_searcher_matches_a_fresh_one() {
         assert_eq!(run(&mut reused, fen, 4), fresh, "position {i}");
     }
 }
+
+#[test]
+fn adaptive_fixed_and_disabled_searches_agree() {
+    for limits in [Limits::depth(5), Limits { nodes: Some(8192), ..Limits::default() }] {
+        let run = |settings: &[(&str, i32)]| {
+            let r = searcher_with(settings).search(&mut Position::startpos(), &limits, &mut |_, _| {});
+            (r.nodes, r.score, r.pv)
+        };
+        assert_eq!(run(&[]), run(&[("adapt_time", 0)]));
+        assert_eq!(run(&[]), run(&[("adapt_time", 1)]));
+    }
+}

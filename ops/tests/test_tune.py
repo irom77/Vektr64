@@ -178,8 +178,11 @@ def test_parameters_of_the_experimental_switches_are_left_out_while_off():
             ("corr_hist", "corr_limit"),
             ("capt_hist", "capt_limit"),
             ("hist_lmr", "hist_threshold"),
+            ("adapt_time", "adapt_base"),
         )
     )
     assert [p.name for p in tune.tunable(tune.read_params(text), None)] == ["history_max"]
     on = tune.read_params(text.replace("hist_lmr 0", "hist_lmr 1"))
     assert [p.name for p in tune.tunable(on, None)] == ["history_max", "hist_threshold"]
+    on = tune.read_params(text.replace("adapt_time 0", "adapt_time 1"))
+    assert [p.name for p in tune.tunable(on, None)] == ["history_max", "adapt_base"]

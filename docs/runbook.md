@@ -414,7 +414,7 @@ working-tree engine instead of the champion.
 
 ## Search techniques and tuning
 
-The engine's search constants (how it spends its clock, how it orders moves) and fourteen technique
+The engine's search constants (how it spends its clock, how it orders moves) and technique
 switches live in one text file, `engine/params/search.txt`. Each line is
 `name value min max` (the default and the range of each parameter are in that file itself);
 `#` starts a comment. The file is compiled into the engine, and every
@@ -422,9 +422,7 @@ line is also a UCI option, so a test can set it with `setoption name <name> valu
 Changing a line changes what the engine plays, so it goes through the gate like any other
 engine change.
 
-The fourteen switches are `0` (off) or `1` (on). The newer ones (`rfp` to `history_malus`, below
-the first five in the table) ship at `0`, so merging them changes nothing about how the bot
-plays; each is turned on only after its gate. Of those, `rfp`, `futility`, `razoring`, `history_malus`, `cont_hist`, `iir` and `singular` are on. Each has a few numbers of its own, listed after the switch in the file.
+Switches are 0 (off) or 1 (on). The offline experiments default to 0.
 
 | Switch | What it does, in plain words | Its numbers |
 |---|---|---|
@@ -442,6 +440,11 @@ plays; each is turned on only after its gate. Of those, `rfp`, `futility`, `razo
 | `singular` | Singular extensions: when the stored best move is much better than every other, it looks one ply deeper on that move. Costs extra searches to find out. | `se_min_depth`, `se_margin` |
 | `probcut` | If a shallow search of the captures already beats the bar by a wide margin, it trusts that a full search would too, and stops. | `pc_min_depth`, `pc_margin` |
 | `history_malus` | When a quiet move causes a cutoff, the quiet moves tried before it there are marked down as well, and every mark is pulled back towards zero. Without it, a quiet move that failed ranks the same as one never tried. Only changes the order moves are tried in. | none (uses `history_max`) |
+| `king_retry` | Retry reduced king moves. | `king_lead`, `king_window` |
+| `corr_hist` | Correct static evaluations using history. | `corr_limit` |
+| `capt_hist` | Break capture ordering ties. | `capt_limit` |
+| `hist_lmr` | Adjust reductions using history. | `hist_threshold` |
+| `adapt_time` | Scale the soft clock budget using best move effort, stability and score drops. | `adapt_depth`, `adapt_base`, `adapt_share`, `adapt_hold`, `adapt_drop`, `adapt_min`, `adapt_max` |
 
 ### Turning a switch on
 

@@ -22,7 +22,7 @@ BIN = STATE / "vektr"
 BOOK = ROOT / "tools/8moves_v3.pgn"
 NET = ROOT / "state/pilot/champ.vknn"  # the champion's network, not the embedded default
 NET_SHA = "88dc106bff3e2904a5f87cab19c3e1c06f48eba9721eb06ed4ef07dbdd6d6245"
-SWITCHES = ("king_retry", "corr_hist", "capt_hist", "hist_lmr")
+SWITCHES = ("king_retry", "corr_hist", "capt_hist", "hist_lmr", "adapt_time")
 
 
 def digest(path):
@@ -47,16 +47,21 @@ def freeze():
 
 
 def run(switch, smoke, confirm=False):
+    adaptive = switch == "adapt_time"
+    if adaptive and STATE == ROOT / "state/a2-matches":
+        raise SystemExit("Specify a separate --state for adaptive time")
     sha = freeze()
     if digest(NET) != NET_SHA:
         raise SystemExit("Champion network changed")
     name = switch + (".smoke" if smoke else ".confirm" if confirm else "")
     # The confirmation is a separate test: longer games, openings no earlier match used.
     tc, first, seed = ("10+0.1", 4000, 9000) if confirm else ("5+0.05", 0, 2606)
+    if adaptive:
+        first = 8200 if confirm else 6000
     size, limit = (4, 4) if smoke else (200, 2000)
     jobs = min(
         size,
-        16,
+        10 if adaptive else 16,
         match.concurrency(
             psutil.cpu_count(logical=False) or 1,
             psutil.virtual_memory().available // (1 << 20),
@@ -95,6 +100,8 @@ def run(switch, smoke, confirm=False):
                 size,
             ):
                 raise SystemExit("Binary, book or batch history mismatch")
+            if adaptive and row["bad"]:
+                raise SystemExit("Bad game in history")
             total = stats.add(total, tuple(row["penta"]))
         while sum(total) < limit and stats.decide(stats.llr(total, 0, 8)) == "continue":
             if digest(BIN) != sha:
@@ -104,7 +111,7 @@ def run(switch, smoke, confirm=False):
             work = STATE / name / str(batch)
             work.mkdir(parents=True, exist_ok=True)
             book = work / "openings.pgn"
-            offset = start + (2000 if smoke else first)
+            offset = start + ((8000 if adaptive else 2000) if smoke else first)
             selected = games[offset : offset + size]
             if len(selected) != size:
                 raise SystemExit("Insufficient openings")
@@ -120,8 +127,9 @@ def run(switch, smoke, confirm=False):
                 workdir=work,
                 low_priority=False,
                 swap=bool(batch % 2),
+                fail_fast=adaptive,
             )
-            if result.games != 2 * size:
+            if result.games != 2 * size or (adaptive and result.bad):
                 raise SystemExit(f"Incomplete batch, inspect {work}")
             endings = [g.get("Termination", "").lower() for g in results.headers(pgn)]
             times = sum("time" in e for e in endings)
@@ -163,5 +171,8 @@ if __name__ == "__main__":
     only = parser.add_mutually_exclusive_group()
     only.add_argument("--smoke", action="store_true")
     only.add_argument("--confirm", action="store_true")
+    parser.add_argument("--state", type=Path, default=STATE, help="Experiment directory with its own frozen vektr")
     args = parser.parse_args()
+    STATE = args.state.resolve()
+    BIN = STATE / "vektr"
     run(args.switch, args.smoke, args.confirm)

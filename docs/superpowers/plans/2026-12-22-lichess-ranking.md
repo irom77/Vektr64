@@ -58,7 +58,7 @@ The later game analysis (8–20 December) saw a latest blitz rating of 2,653.
 | Experiments A3, B, D | Not started. A2 covers the sacrifice-specific part of B |
 | Search improvements | Capture history and history-based reductions [tested, neither adopted](../../../regression/a2/matches/README.md) |
 | Black's repertoire | [Keep the book](../../../regression/openings/README.md). Only 2 of 82 French and Ruy losses followed bad exits. Sicilian gains of 1.5 and 2.0 points both include zero in their intervals. |
-| Time management | not started under this plan |
+| Time management | [Adaptive clock candidate](../../../regression/time/README.md), default off, both SPRTs accepted |
 
 ## 1. Initial plan
 
@@ -463,7 +463,7 @@ approval for a live change. A2 diagnostics run locally with no GPU rental.
 3. Pursue A3 only if the traces support selective extensions. Keep broader
    search diagnostics and Black's repertoire independent.
 4. [Reply diagnosis](../../../regression/replies/README.md) favors search at 10M (20/31), mixed at 3M.
-   The verdict changes with the cutoff, so it is unsettled. Next: adaptive time management (1.3).
+   The verdict changes with the cutoff, so it is unsettled. Evaluate the adaptive clock candidate at live controls offline before promotion (1.3).
 
 ## Constraints
 
