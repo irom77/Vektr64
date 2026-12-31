@@ -63,7 +63,7 @@ capt_hist 0 0 1
 capt_limit 511 32 511
 hist_lmr 0 0 1
 hist_threshold 64 1 4096
-adapt_time 0 0 1
+adapt_time 1 0 1
 adapt_depth 5 2 12
 adapt_base 115 50 150
 adapt_share 60 1 90
